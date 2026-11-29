@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta 15 · Scheda di progetto</title>
+<link rel="icon" href="data:,">
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@100..800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+.p15s{width:1200px;box-sizing:border-box;background:#fff;color:#44527C;font-family:"Urbanist","Helvetica Neue",Arial,sans-serif;font-size:16.5px;font-weight:500;line-height:1.5;-webkit-font-smoothing:antialiased}
+.p15s *{box-sizing:border-box}
+.p15s h1,.p15s h2,.p15s h3{margin:0;font-weight:300;letter-spacing:-.035em;line-height:1.04;color:#203262}
+.p15s p{margin:0}
+.p15s ul,.p15s ol{list-style:none;margin:0;padding:0}
+.p15s .lab{display:inline-flex;align-items:center;gap:12px;font-size:12.5px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:#1F59A1}
+.p15s .lab::before{content:"";width:20px;height:7px;border-radius:99px;background:linear-gradient(90deg,#1F59A1,#7BB2D6);rotate:-9deg}
+.p15s .hd{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center;margin:24px 24px 0;padding:46px 40px 46px 46px;border-radius:44px;background:#203262;color:rgba(255,255,255,.86)}
+.p15s .hd .lab{color:#95C1DE}
+.p15s .hd .lab::before{background:linear-gradient(90deg,#95C1DE,#7BB2D6)}
+.p15s .hd h1{margin-top:18px;font-size:68px;color:#fff}
+.p15s .hd p{margin-top:18px;font-size:17.5px}
+.p15s .hd p b{font-weight:700;color:#fff}
+.p15s .shot{position:relative;margin:0;aspect-ratio:16/10;overflow:hidden;border-radius:28px;background:#fff;box-shadow:0 30px 60px -30px rgba(6,12,40,.7)}
+.p15s .shot img{display:block;width:100%;height:100%;object-fit:cover}
+.p15s .bd{display:flex;flex-direction:column;gap:54px;padding:54px 52px 40px}
+.p15s h2{margin-top:14px;font-size:42px}
+.p15s .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px}
+.p15s .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.p15s .steps figure{margin:0;padding:12px 12px 20px;border-radius:30px;background:#F2F6FB}
+.p15s .steps img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:20px}
+.p15s .steps figcaption{padding:16px 10px 0;font-size:15.5px;line-height:1.45}
+.p15s .steps i{display:block;margin-bottom:8px;font-size:12px;font-weight:700;font-style:normal;letter-spacing:.14em;color:#1F59A1}
+.p15s .steps b{display:block;margin-bottom:6px;font-size:24px;font-weight:300;letter-spacing:-.03em;line-height:1.1;color:#203262}
+.p15s .pal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 14px;margin-top:22px}
+.p15s .sw{display:flex;flex-direction:column;gap:3px}
+.p15s .sw i{display:flex;align-items:flex-end;height:92px;padding:12px 14px;border-radius:22px;font-size:12.5px;font-weight:700;font-style:normal;letter-spacing:.04em}
+.p15s .sw b{margin-top:8px;font-size:17px;font-weight:700;color:#203262}
+.p15s .sw code{font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.06em;color:#65719A}
+.p15s .sw span{font-size:14.5px;line-height:1.4}
+.p15s .note{margin-top:14px;font-size:14.5px;color:#65719A}
+.p15s .fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.p15s .fx li{padding:22px 22px 24px;border-radius:26px;background:#F2F6FB;font-size:15.5px;line-height:1.45}
+.p15s .fx li:first-child{background:#1F59A1;color:rgba(255,255,255,.92)}
+.p15s .fx b{display:block;margin-bottom:6px;font-size:24px;font-weight:300;letter-spacing:-.03em;line-height:1.1;color:#203262}
+.p15s .fx li:first-child b{color:#fff}
+.p15s .fx i{display:block;margin-bottom:12px;font-size:12px;font-weight:700;font-style:normal;letter-spacing:.14em;color:#1F59A1}
+.p15s .fx li:first-child i{color:#fff}
+.p15s .ty{margin-top:22px;padding:28px 30px;border-radius:28px;background:#F2F6FB}
+.p15s .ty .t{font-size:58px;font-weight:300;line-height:1;letter-spacing:-.04em;color:#203262}
+.p15s .ty .m{margin-top:14px;font-size:12.5px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:#1F59A1}
+.p15s .sc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin-top:18px}
+.p15s .sc span{padding:6px 0;font-size:15.5px}
+.p15s .sc span:nth-child(odd){font-size:13px;font-weight:700;letter-spacing:.04em;color:#1F59A1;white-space:nowrap;padding-top:8px}
+.p15s .ok{display:grid;gap:8px;margin-top:22px}
+.p15s .ok li{position:relative;padding:12px 16px 12px 44px;border-radius:18px;background:#F2F6FB;font-size:15.5px;line-height:1.45}
+.p15s .ok li::before{content:"";position:absolute;left:18px;top:19px;width:10px;height:5px;border-left:1.8px solid #1F59A1;border-bottom:1.8px solid #1F59A1;transform:rotate(-45deg)}
+.p15s .ph{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 12px;margin-top:22px}
+.p15s .ph figure{margin:0}
+.p15s .ph img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:20px;background:#203262}
+.p15s .ph figcaption{margin-top:10px;font-size:13.5px;line-height:1.4}
+.p15s .ph figcaption b{display:block;font-size:15px;font-weight:700;color:#203262}
+.p15s .ft{margin:0 52px;padding:22px 0 36px;font-size:14px;color:#65719A}
+</style>
+</helmet>
+<div class="p15s">
+<header class="hd">
+<div>
+<p class="lab">Proposta 15 · Materia</p>
+<h1>Scheda di progetto</h1>
+<p>Una homepage <b>bianca e blu Confindustria</b> che non parte da un oggetto in posa ma da una materia viva: un <b>gel blu steso sulla pagina</b>, reso in tempo reale dal browser, che si sposta sotto il mouse come sotto un dito. Il titolo è al centro, il fondo della pagina cambia colore da una sezione all’altra e in chiusura torna la stessa materia, in crema bianca sul blu.</p>
+</div>
+<figure class="shot"><img src="./assets/p15-s-apertura.webp" alt="L’apertura della proposta: pagina bianca, testata a isola di vetro, titolo sottile al centro «La bellezza è materia nostra.» e sotto una spalmata di gel blu lucido che sale verso destra" width="1200" height="750"></figure>
+</header>
+<div class="bd">
+
+<section aria-labelledby="s-idea">
+<p class="lab">L’idea</p>
+<h2 id="s-idea">La materia al posto dell’oggetto</h2>
+<div class="steps">
+<figure><img src="./assets/p15-s-apertura.webp" alt="" width="1200" height="750"><figcaption><i>01 · LA STESURA</i><b>Il blu di Confindustria, in gel</b>Pagina bianca, titolo al centro, pochi elementi. Al caricamento una spatola invisibile stende il gel da sinistra a destra, mentre il titolo arriva «steso» nello stesso verso.</figcaption></figure>
+<figure><img src="./assets/p15-s-dito.webp" alt="" width="1200" height="750"><figcaption><i>02 · IL DITO</i><b>Tocca con mano</b>Il puntatore è un polpastrello: dove passa lascia un solco e la materia si alza ai lati; la luce dello studio segue il mouse. Lasciato in pace, il gel torna piano com’era.</figcaption></figure>
+<figure><img src="./assets/p15-s-socio.webp" alt="" width="1200" height="750"><figcaption><i>03 · IL ROVESCIO</i><b>Crema bianca sul blu</b>In «C’è posto per la tua impresa» la stessa materia torna rovesciata: crema bianca su fondo blu, da toccare allo stesso modo. Apertura e chiusura si rispondono.</figcaption></figure>
+</div>
+</section>
+
+<section aria-labelledby="s-pal">
+<p class="lab">Colore</p>
+<h2 id="s-pal">I blu e il bianco di confindustria.it</h2>
+<div class="pal">
+<div class="sw"><i style="background:#203262;color:#fff">Aa 12,4:1</i><b>Blu scuro</b><code>#203262</code><span>Titoli sul bianco, sezione dei numeri, footer, parti spesse del gel</span></div>
+<div class="sw"><i style="background:#1F59A1;color:#fff">Aa 7,0:1</i><b>Blu</b><code>#1F59A1</code><span>Corpo del gel, pulsante principale, etichette, fondo di «Associarsi»</span></div>
+<div class="sw"><i style="background:#7BB2D6;color:#203262">su blu scuro 5,4:1</i><b>Azzurro</b><code>#7BB2D6</code><span>Veli sottili del gel, barra dell’export</span></div>
+<div class="sw"><i style="background:#95C1DE;color:#203262">su blu scuro 6,5:1</i><b>Azzurro chiaro</b><code>#95C1DE</code><span>Etichette sul blu, ombre nei solchi della crema</span></div>
+<div class="sw"><i style="background:#fff;color:#203262;box-shadow:inset 0 0 0 1px #E8F0F9">pagina</i><b>Bianco</b><code>#FFFFFF</code><span>Fondo dell’apertura e dei servizi, crema, isola della testata</span></div>
+<div class="sw"><i style="background:#F2F6FB;color:#1F59A1">blu 6,5:1</i><b>Carta</b><code>#F2F6FB</code><span>Fondo dell’agenda</span></div>
+<div class="sw"><i style="background:#E8F0F9;color:#203262">10,7:1</i><b>Nebbia</b><code>#E8F0F9</code><span>Riquadro dei servizi, tasselli delle date, parola da completare</span></div>
+<div class="sw"><i style="background:#44527C;color:#fff">7,6:1 su bianco</i><b>Testo</b><code>#44527C</code><span>Testi da leggere; #65719A per date e fonti (4,8:1)</span></div>
+</div>
+<p class="note">Colori misurati sulla homepage di confindustria.it il 29/11/2026. Nessun altro colore nella pagina: anche le foto dei servizi sono virate nei due blu. Contrasti con la formula WCAG 2.2, tutti sopra il livello AA.</p>
+</section>
+
+<section aria-labelledby="s-fx">
+<p class="lab">Movimento</p>
+<h2 id="s-fx">Cosa si muove</h2>
+<ol class="fx">
+<li><i>01 · APERTURA</i><b>La spatola stende il gel</b>In 1,7 secondi il gel viene steso da sinistra a destra con il suo cordone davanti; titolo, testo e pulsanti arrivano nello stesso verso. Sui telefoni un dito invisibile lo tocca due volte e poi lo lascia in pace.</li>
+<li><i>02 · PUNTATORE</i><b>La materia risponde</b>Il mouse scava un solco, trascina il gel e sposta la luce. Vicino ai testi il dito «si alza»: titolo e pulsanti restano sempre puliti e cliccabili.</li>
+<li><i>03 · SCORRIMENTO</i><b>La pagina cambia colore</b>Niente blocchi che si susseguono: è il fondo dell’intera pagina a passare da bianco a blu scuro, a carta, a blu, seguendo la sezione in vista.</li>
+<li><i>04 · NUMERI</i><b>Il gel misura l’export</b>I numeri contano fino al valore; nel vetrino il gel si stende fino al 48% della lunghezza: la quota dell’export sul fatturato.</li>
+<li><i>05 · SERVIZI</i><b>Una frase da completare</b>«La mia impresa vuole…»: scegliendo il bisogno cambiano la parola, il servizio e la foto, che entra con una passata in diagonale.</li>
+<li><i>06 · SEZIONI</i><b>Titoli stesi, non sollevati</b>Ogni titolo compare con la stessa passata da sinistra a destra; riquadri e copertine salgono uno dopo l’altro; in chiusura la spatola stende la crema.</li>
+</ol>
+</section>
+
+<div class="two">
+<section aria-labelledby="s-ty">
+<p class="lab">Tipografia</p>
+<h2 id="s-ty">Urbanist, sottile e geometrico</h2>
+<div class="ty"><p class="t">La bellezza è materia nostra.</p><p class="m">Lo stesso carattere per etichette, date e fonti</p></div>
+<div class="sc">
+<span>101 px · 300</span><span>Titolo dell’apertura (a 1440 px; si riduce con l’altezza della finestra)</span>
+<span>68 px · 300</span><span>Titoli di sezione</span>
+<span>207 px · 150</span><span>Il 48% dell’export; 104 px per gli altri tre numeri</span>
+<span>17–19,5 px · 500</span><span>Testi da leggere</span>
+<span>12,5 px · 700</span><span>Etichette in maiuscolo, con un piccolo tratto di gel davanti</span>
+</div>
+<p class="note">Soglie rispettate: almeno 16 px per i testi da leggere, 12 px per tutto il resto.</p>
+</section>
+<section aria-labelledby="s-ok">
+<p class="lab">Qualità</p>
+<h2 id="s-ok">Accessibilità e prestazioni</h2>
+<ul class="ok">
+<li>Con «riduci movimento», nel canvas e dove WebGL manca la pagina è ferma e completa: al posto della materia viva c’è la sua immagine, identica.</li>
+<li>La materia è decorativa e nascosta ai lettori di schermo; niente si muove da solo per più di qualche secondo, quindi non servono pulsanti di pausa.</li>
+<li>Servizi con ruoli di scheda e frecce da tastiera; il calendario ha un riassunto a parole per ogni mese; ricerca e area riservata si chiudono con Esc.</li>
+<li>60 fotogrammi al secondo su tutta la pagina, computer e telefono; la materia si ferma quando esce dallo schermo. Nessun errore in console.</li>
+<li>Provata dal vivo da 390 a 2560 px di larghezza e da 640 a 1300 px di altezza: la spalmata si ridisegna sulla fascia libera sotto i testi.</li>
+</ul>
+</section>
+</div>
+
+<section aria-labelledby="s-ph">
+<p class="lab">Immagini</p>
+<h2 id="s-ph">Materia calcolata, foto vere</h2>
+<div class="ph">
+<figure><img src="./assets/p15-sv-1.webp" alt="" width="1500" height="1000"><figcaption><b>Essere a norma</b>Pexels 3735709 · Polina Tankilevitch</figcaption></figure>
+<figure><img src="./assets/p15-sv-2.webp" alt="" width="1500" height="1000"><figcaption><b>Esportare</b>Pexels 4487361</figcaption></figure>
+<figure><img src="./assets/p15-sv-3.webp" alt="" width="1500" height="1000"><figcaption><b>Formare le persone</b>Pexels 18999540 · Matheus Bertelli</figcaption></figure>
+<figure><img src="./assets/p15-sv-4.webp" alt="" width="1500" height="1000"><figcaption><b>Crescere sostenibile</b>Pexels 4465969</figcaption></figure>
+<figure><img src="./assets/p15-sv-5.webp" alt="" width="1500" height="1000"><figcaption><b>Leggere il mercato</b>Pexels 7651553</figcaption></figure>
+</div>
+<p class="note">Gel e crema non sono foto né immagini preparate: sono un campo di spessore che il browser illumina a ogni fotogramma (WebGL), per questo si possono toccare. Le immagini ferme usate nel canvas, sui browser senza WebGL e nelle copertine del Centro Studi escono dallo stesso calcolo. Le cinque foto dei servizi sono foto vere di Pexels (uso libero, anche con modifiche), virate nei due blu della pagina.</p>
+</section>
+</div>
+<p class="ft">Prototipo di restyling — Proposta 15, «Materia» · direzione non definitiva · contenuti dal sito pubblico al 17/11/2026</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":3466}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
