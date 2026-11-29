@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>Proposta 12 · Gel blu — Homepage, Vasetto</title>
+<title>Proposta 12 · Gel blu — Homepage, Vasetto bianco</title>
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
@@ -85,7 +85,7 @@ body{margin:0;background:#040A1E}
 
 /* apertura */
 .p12 .hx{position:relative;height:var(--hv,880px);min-height:640px;overflow:hidden;background:#081536}
-.p12 .hx-media{position:absolute;inset:0;transform-origin:78.3% 50.1%}
+.p12 .hx-media{position:absolute;inset:0;transform-origin:78.3% 50.4%}
 .p12 .hx-media img,.p12 .hx-gl{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
 .p12 .hx-gl{opacity:0;transition:opacity .6s}
 .p12 .hx[data-hx] .hx-gl{transition:none}
@@ -757,7 +757,7 @@ body{margin:0;background:#040A1E}
 <address>Via Accademia, 33 – 20131 Milano · C.F. 05901970151 · PEC <a href="mailto:cosmetica_italia@pec.it">cosmetica_italia@pec.it</a></address>
 <button class="ft-up" type="button" onClick="{{ toTop }}">Torna su<span class="go"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></span></button>
 </div>
-<p class="ft-note">Prototipo di restyling — Proposta 12 · Gel blu, variante «Vasetto» · direzione non definitiva · contenuti dal sito pubblico al 17/11/2026</p>
+<p class="ft-note">Prototipo di restyling — Proposta 12 · Gel blu, variante «Vasetto bianco» · direzione non definitiva · contenuti dal sito pubblico al 17/11/2026</p>
 </div>
 </footer>
 </div>
@@ -803,7 +803,7 @@ class Component extends DCLogic {
     this.qEl = null;
   }
   variant() {
-    return {"d": {"on": "./assets/p12-vasetto.webp", "off": "./assets/p12-vasetto-spento.webp", "mask": "./assets/p12-vasetto-maschera.png", "w": 2880, "h": 1620, "cx": 0.7831, "cy": 0.5014, "hz": 0.5765, "ox": 0.77, "oy": 0.69, "ot": 0.2852}, "m": {"on": "./assets/p12-vasetto-m.webp", "off": "./assets/p12-vasetto-m-spento.webp", "mask": "./assets/p12-vasetto-m-maschera.png", "w": 1080, "h": 1920, "cx": 0.5038, "cy": 0.3741, "hz": 0.4135, "ox": 0.4986, "oy": 0.486, "ot": 0.2531}};
+    return {"d": {"on": "./assets/p12-vasetto.webp", "off": "./assets/p12-vasetto-spento.webp", "mask": "./assets/p12-vasetto-maschera.png", "w": 2880, "h": 1620, "cx": 0.7827, "cy": 0.5038, "hz": 0.5765, "ox": 0.77, "oy": 0.69, "ot": 0.291}, "m": {"on": "./assets/p12-vasetto-m.webp", "off": "./assets/p12-vasetto-m-spento.webp", "mask": "./assets/p12-vasetto-m-maschera.png", "w": 1080, "h": 1920, "cx": 0.5033, "cy": 0.3757, "hz": 0.4135, "ox": 0.4986, "oy": 0.486, "ot": 0.256}};
   }
   data() {
     if (this._d) return this._d;
