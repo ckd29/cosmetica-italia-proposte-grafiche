@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta 14 · Scheda di progetto</title>
+<link rel="icon" href="data:,">
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200..700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+.p14s{width:1200px;box-sizing:border-box;background:#fff;color:#46537B;font-family:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.p14s *{box-sizing:border-box}
+.p14s h1,.p14s h2,.p14s h3{margin:0;font-weight:300;letter-spacing:-.035em;line-height:1.04;color:#203262}
+.p14s p{margin:0}
+.p14s ul,.p14s ol{list-style:none;margin:0;padding:0}
+.p14s .lab{display:inline-flex;align-items:center;gap:10px;font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#1F59A1}
+.p14s .lab::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.p14s .hd{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center;margin:24px 24px 0;padding:46px 40px 46px 46px;border-radius:44px;background:#203262;color:rgba(255,255,255,.82)}
+.p14s .hd .lab{color:#95C1DE}
+.p14s .hd h1{margin-top:18px;font-size:66px;color:#fff}
+.p14s .hd p{margin-top:18px;font-size:17px}
+.p14s .hd p b{font-weight:500;color:#fff}
+.p14s .shot{position:relative;margin:0;aspect-ratio:16/10;overflow:hidden;border-radius:28px;background:#fff;box-shadow:0 30px 60px -30px rgba(6,12,40,.7)}
+.p14s .shot img{display:block;width:100%;height:100%;object-fit:cover}
+.p14s .bd{display:flex;flex-direction:column;gap:52px;padding:52px 52px 40px}
+.p14s h2{margin-top:14px;font-size:40px}
+.p14s .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px}
+.p14s .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.p14s .steps figure{margin:0;padding:12px 12px 20px;border-radius:30px;background:#F3F7FB}
+.p14s .steps img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:20px}
+.p14s .steps figcaption{padding:16px 10px 0;font-size:15px;line-height:1.45}
+.p14s .steps i{display:block;margin-bottom:8px;font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:12px;font-style:normal;letter-spacing:.08em;color:#1F59A1}
+.p14s .steps b{display:block;margin-bottom:6px;font-size:22px;font-weight:300;letter-spacing:-.03em;line-height:1.1;color:#203262}
+.p14s .pal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 14px;margin-top:22px}
+.p14s .sw{display:flex;flex-direction:column;gap:3px}
+.p14s .sw i{display:flex;align-items:flex-end;height:92px;padding:12px 14px;border-radius:22px;font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:12px;font-style:normal}
+.p14s .sw b{margin-top:8px;font-size:16px;font-weight:600;color:#203262}
+.p14s .sw code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:12px;color:#5E6B93}
+.p14s .sw span{font-size:14px;line-height:1.4}
+.p14s .note{margin-top:14px;font-size:14px;color:#5E6B93}
+.p14s .fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.p14s .fx li{padding:22px 22px 24px;border-radius:26px;background:#F3F7FB;font-size:15px;line-height:1.45}
+.p14s .fx li:first-child{background:#1F59A1;color:rgba(255,255,255,.9)}
+.p14s .fx b{display:block;margin-bottom:6px;font-size:22px;font-weight:300;letter-spacing:-.03em;color:#203262}
+.p14s .fx li:first-child b{color:#fff}
+.p14s .fx i{display:block;margin-bottom:12px;font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:12px;font-style:normal;letter-spacing:.08em;color:#1F59A1}
+.p14s .fx li:first-child i{color:#fff}
+.p14s .ty{margin-top:22px;padding:28px 30px;border-radius:28px;background:#F3F7FB}
+.p14s .ty .t{font-size:56px;font-weight:300;line-height:1;letter-spacing:-.046em;color:#203262}
+.p14s .ty .m{margin-top:14px;font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#1F59A1}
+.p14s .sc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin-top:18px}
+.p14s .sc span{padding:6px 0;font-size:15px}
+.p14s .sc span:nth-child(odd){font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:12px;color:#1F59A1;white-space:nowrap;padding-top:9px}
+.p14s .ok{display:grid;gap:8px;margin-top:22px}
+.p14s .ok li{position:relative;padding:12px 16px 12px 44px;border-radius:18px;background:#F3F7FB;font-size:15px;line-height:1.45}
+.p14s .ok li::before{content:"";position:absolute;left:18px;top:19px;width:10px;height:5px;border-left:1.8px solid #1F59A1;border-bottom:1.8px solid #1F59A1;transform:rotate(-45deg)}
+.p14s .ph{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 12px;margin-top:22px}
+.p14s .ph figure{margin:0}
+.p14s .ph img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;background:#203262}
+.p14s .ph figcaption{margin-top:10px;font-size:13px;line-height:1.4;text-align:center}
+.p14s .ph figcaption b{display:block;font-size:14px;font-weight:600;color:#203262}
+.p14s .ft{margin:0 52px;padding:22px 0 36px;font-size:14px;color:#5E6B93}
+</style>
+</helmet>
+<div class="p14s">
+<header class="hd">
+<div>
+<p class="lab">Proposta 14 · Oblò</p>
+<h1>Scheda di progetto</h1>
+<p>Una homepage <b>bianca e blu Confindustria</b>. Sulla pagina bianca si apre un grande oblò blu in cui si tuffano foto vere di cosmetici; scorrendo, l’oblò si allarga fino a riempire lo schermo e ci si immerge nel blu, dove aspettano i numeri del settore. Lo stesso cerchio torna nella filiera, nelle copertine e nell’invito ad associarsi.</p>
+</div>
+<figure class="shot"><img src="./assets/p14-apertura.webp" alt="L’apertura della proposta: pagina bianca, titolo sottile «La casa della cosmetica italiana.» che entra nell’oblò blu e lì diventa bianco, dentro l’oblò un flacone di profumo in uno schizzo d’acqua" width="1200" height="750"></figure>
+</header>
+<div class="bd">
+
+<section aria-labelledby="s-idea">
+<p class="lab">L’idea</p>
+<h2 id="s-idea">Dal bianco al blu, in tre tempi</h2>
+<div class="steps">
+<figure><img src="./assets/p14-apertura.webp" alt="" width="1200" height="750"><figcaption><i>01 · L’OBLÒ</i><b>Una finestra sul blu</b>Pagina bianca, pochi elementi. Il titolo attraversa il bordo dell’oblò e dentro diventa bianco. Le quattro foto vere (profumo, cipria, siero, crema) si tuffano una dopo l’altra.</figcaption></figure>
+<figure><img src="./assets/p14-immersione.webp" alt="" width="1200" height="750"><figcaption><i>02 · L’IMMERSIONE</i><b>Scorrendo ci si tuffa</b>L’apertura resta ferma e l’oblò si allarga finché il blu copre tutto. La testata si ritira e torna in bianco; arrivano i quattro numeri del Centro Studi.</figcaption></figure>
+<figure><img src="./assets/p14-filiera.webp" alt="" width="1200" height="750"><figcaption><i>03 · IL CERCHIO CHE TORNA</i><b>Un solo segno</b>Nella filiera l’oblò mostra una foto vera per passaggio e il suo bordo segna l’avanzamento. Vuoto, in «Questo spazio aspetta la tua impresa», è lo spazio che aspetta un socio.</figcaption></figure>
+</div>
+</section>
+
+<section aria-labelledby="s-pal">
+<p class="lab">Colore</p>
+<h2 id="s-pal">I blu e il bianco di confindustria.it</h2>
+<div class="pal">
+<div class="sw"><i style="background:#203262;color:#fff">Aa 12,4:1</i><b>Blu scuro</b><code>#203262</code><span>Il blu più usato su confindustria.it (testata, «In evidenza», footer): qui titoli, vetrine blu e pulsanti scuri</span></div>
+<div class="sw"><i style="background:#1F59A1;color:#fff">Aa 7,0:1</i><b>Blu</b><code>#1F59A1</code><span>Il blu dei riquadri di confindustria.it: pulsante principale, etichette, date del prossimo appuntamento, luce dell’oblò</span></div>
+<div class="sw"><i style="background:#7BB2D6;color:#203262">su blu scuro 5,4:1</i><b>Azzurro</b><code>#7BB2D6</code><span>I titoli chiari di confindustria.it: riflessi dell’acqua e cerchi d’onda</span></div>
+<div class="sw"><i style="background:#95C1DE;color:#203262">su blu scuro 6,5:1</i><b>Azzurro chiaro</b><code>#95C1DE</code><span>La fascia del Centro Studi di confindustria.it: etichette sul blu, copertine, alone dell’oblò</span></div>
+<div class="sw"><i style="background:#fff;color:#203262;box-shadow:inset 0 0 0 1px #E7EFF8">pagina</i><b>Bianco</b><code>#FFFFFF</code><span>Fondo della pagina, riquadri e pulsanti sul blu</span></div>
+<div class="sw"><i style="background:#F3F7FB;color:#1F59A1">blu 6,5:1</i><b>Carta</b><code>#F3F7FB</code><span>Riquadri dell’agenda, voce attiva dei servizi, barre del footer</span></div>
+<div class="sw"><i style="background:#E7EFF8;color:#203262">10,7:1</i><b>Nebbia</b><code>#E7EFF8</code><span>Pulsanti secondari e tasselli al passaggio del mouse</span></div>
+<div class="sw"><i style="background:#46537B;color:#fff">7,5:1 su bianco</i><b>Testo</b><code>#46537B</code><span>Testi da leggere; #5E6B93 per date e fonti (5,2:1)</span></div>
+</div>
+<p class="note">Colori misurati sulla homepage di confindustria.it il 29/11/2026 (colori calcolati dal browser, pesati per area). Nessun altro colore nell’interfaccia: il calore viene dalle foto. Contrasti con la formula WCAG 2.2, tutti sopra il livello AA.</p>
+</section>
+
+<section aria-labelledby="s-fx">
+<p class="lab">Movimento</p>
+<h2 id="s-fx">Cosa si muove</h2>
+<ol class="fx">
+<li><i>01 · APERTURA</i><b>La goccia che apre l’oblò</b>Al caricamento una goccia blu cade sulla pagina bianca, si allarga nell’oblò e il primo cosmetico si tuffa; il titolo sale riga per riga. Poi una foto nuova ogni 6,5 secondi, con le onde dentro l’oblò.</li>
+<li><i>02 · SCORRIMENTO</i><b>L’immersione</b>L’oblò cresce con lo scorrimento fino a coprire la finestra; testi e pulsanti finiscono sotto il blu e i numeri contano fino al valore.</li>
+<li><i>03 · SERVIZI</i><b>La foto che si apre</b>La voce attiva cambia da sola (un anello segna il tempo) o al passaggio del mouse; la foto nuova si apre a cerchio dal lato dell’elenco.</li>
+<li><i>04 · FILIERA</i><b>Cinque passaggi, un oblò</b>La sezione resta ferma: scorrendo cambiano il passaggio e la foto, che si apre dal centro, e il bordo dell’oblò avanza di un quinto.</li>
+<li><i>05 · SEZIONI</i><b>Un ingresso per sezione</b>Titoli che salgono dalla maschera, riquadri dell’agenda che si alzano con le date che scattano, copertine che si posano, l’oblò vuoto che si apre con le sue onde.</li>
+<li><i>06 · TESTATA</i><b>Il vetro che cambia tono</b>Scorrendo diventa una capsula di vetro: chiara sulla pagina bianca, scura con le scritte bianche sulle vetrine blu.</li>
+</ol>
+</section>
+
+<div class="two">
+<section aria-labelledby="s-ty">
+<p class="lab">Tipografia</p>
+<h2 id="s-ty">Hanken Grotesk, sottile</h2>
+<div class="ty"><p class="t">La casa della cosmetica italiana.</p><p class="m">Geist Mono per occhielli, date e fonti</p></div>
+<div class="sc">
+<span>96 px · 300</span><span>Titolo dell’apertura (a 1440 px; si riduce con l’altezza della finestra)</span>
+<span>65 px · 300</span><span>Titoli di sezione</span>
+<span>120 px · 200</span><span>I quattro numeri del settore</span>
+<span>17–19 px · 400</span><span>Testi da leggere</span>
+<span>12–13 px · 500</span><span>Occhielli in maiuscolo, date, fonti</span>
+</div>
+<p class="note">Soglie rispettate: almeno 16 px per i testi da leggere, 12 px per tutto il resto.</p>
+</section>
+<section aria-labelledby="s-ok">
+<p class="lab">Qualità</p>
+<h2 id="s-ok">Accessibilità e prestazioni</h2>
+<ul class="ok">
+<li>Con «riduci movimento» e nel canvas la pagina è ferma e completa dal primo fotogramma: niente immersione, niente sezioni nascoste.</li>
+<li>Le foto dell’apertura si mettono in pausa col pulsante; le miniature hanno nomi per i lettori di schermo e nessuna scritta a video.</li>
+<li>L’oblò è una finestra rotonda (border-radius), non un ritaglio: nessun difetto di disegno mentre le foto si muovono; 60 fotogrammi al secondo su tutta la pagina, immersione compresa.</li>
+<li>Nessun errore in console; le foto dopo la prima si scaricano solo quando servono.</li>
+<li>Sul telefono l’apertura va in colonna (testi, oblò, in evidenza) e le vetrine blu restano a tutta larghezza con gli angoli arrotondati.</li>
+</ul>
+</section>
+</div>
+
+<section aria-labelledby="s-ph">
+<p class="lab">Immagini</p>
+<h2 id="s-ph">Foto vere e licenze</h2>
+<div class="ph">
+<figure><img src="./assets/p14-sv-1.webp" alt="" style="object-position:70% 60%"><figcaption><b>Fernando Serrano</b>Pexels 16100838 · servizi</figcaption></figure>
+<figure><img src="./assets/p14-fa-1.webp" alt=""><figcaption><b>Anna Tarazevich</b>Pexels 8539949 · formula</figcaption></figure>
+<figure><img src="./assets/p14-fa-2.webp" alt=""><figcaption><b>Ivan Babydov</b>Pexels 7788364 · ingredienti</figcaption></figure>
+<figure><img src="./assets/p14-fa-3.webp" alt=""><figcaption><b>cottonbro studio</b>Pexels 5532672 · produzione</figcaption></figure>
+<figure><img src="./assets/p14-fa-4.webp" alt=""><figcaption><b>Roman Odintsov</b>Pexels 7691164 · packaging</figcaption></figure>
+<figure><img src="./assets/p14-fa-5.webp" alt=""><figcaption><b>Porto container</b>dalla Proposta 8 · mondo</figcaption></figure>
+</div>
+<p class="note">Licenza Pexels: uso libero, anche con modifiche. Nell’apertura tornano le quattro foto vere scontornate della Proposta 11 «con foto» (Pexels 11705153 di Bolarinwa Olasunkanmi, 34947148 di Ray Suarez, 19522721 di Vilvah Store e una foto Unsplash per il siero), con i marchi già tolti; nei servizi le foto Pexels 12530458, 3932230 (Andrea Piacquadio) e 11188236 (Andrzej Gdula) già usate nel «Sipario».</p>
+</section>
+</div>
+<p class="ft">Prototipo di restyling — Proposta 14, oblò · direzione non definitiva · contenuti dal sito pubblico al 17/11/2026</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":3450}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

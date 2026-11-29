@@ -1,0 +1,1489 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta 14 · Oblò — Homepage</title>
+<link rel="icon" href="data:,">
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200..700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+.p14{position:relative;overflow:clip;
+  --navy:#203262;--blue:#1F59A1;--blue2:#2B6DBA;--sky:#7BB2D6;--ice:#95C1DE;--deep:#182450;--paper:#F3F7FB;--mist:#E7EFF8;
+  --ink:#203262;--ink2:#46537B;--ink3:#5E6B93;--on2:rgba(255,255,255,.8);--on3:rgba(255,255,255,.64);
+  --sans:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --ease:cubic-bezier(.22,.8,.2,1);--R:44px;--r:28px;--th:84px;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 .1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  font-family:var(--sans);font-size:17px;line-height:1.55;color:var(--ink2);background:#fff;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.p14c{container:site/inline-size;position:relative;--gut:clamp(20px,3.34cqi,56px)}
+.p14 *,.p14 *::before,.p14 *::after{box-sizing:border-box}
+.p14 a{color:inherit;text-underline-offset:3px}
+.p14 :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:10px}
+.p14 [data-tone="d"] :focus-visible,.p14 .top.is-dark :focus-visible{outline-color:#fff}
+:where(.p14) :where(h1,h2,h3){margin:0;font-weight:300;line-height:1.04;letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
+:where(.p14) p{margin:0}
+:where(.p14) :where(ul,ol,dl,dd){list-style:none;margin:0;padding:0}
+:where(.p14) img{max-width:100%}
+.p14 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.p14 .skip{position:absolute;left:12px;top:-80px;z-index:90;background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-weight:500;text-decoration:none}
+.p14 .skip:focus{top:12px}
+.p14 .wrap{width:100%;max-width:1760px;margin:0 auto;padding:0 var(--gut)}
+.p14 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.p14 .ic-s{width:16px;height:16px}
+
+/* etichette e titoli */
+.p14 .lab{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;font-weight:500;line-height:1.3;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.p14 .lab::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.p14 [data-tone="d"] .lab{color:var(--ice)}
+.p14 .h2{font-size:clamp(34px,4.5cqi,66px)}
+.p14 [data-tone="d"] :where(h2,h3){color:#fff}
+.p14 .sec{position:relative;padding:clamp(72px,8.6cqi,132px) 0}
+.p14 .sh{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px clamp(32px,6cqi,96px);align-items:end;margin-bottom:clamp(36px,4.6cqi,68px)}
+.p14 .sh .h2{margin-top:20px}
+.p14 .sh-p{max-width:460px;font-size:18px;line-height:1.55;justify-self:end}
+.p14 [data-tone="d"] .sh-p{color:var(--on2)}
+
+/* pulsanti */
+.p14 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:999px;font:inherit;font-size:16px;font-weight:600;letter-spacing:-.005em;line-height:1.2;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .3s,color .3s,box-shadow .3s,translate .4s var(--ease)}
+.p14 .btn .ar{transition:translate .4s var(--ease)}
+.p14 .btn:hover .ar{translate:4px 0}
+.p14 .btn-blue{background:var(--blue);color:#fff;box-shadow:0 16px 30px -16px rgba(31,89,161,.75)}
+.p14 .btn-blue:hover{background:var(--navy)}
+.p14 [data-tone="d"] .btn-blue:hover{background:var(--blue2)}
+.p14 .btn-navy{background:var(--navy);color:#fff}
+.p14 .btn-navy:hover{background:var(--blue)}
+.p14 .btn-white{background:#fff;color:var(--navy);box-shadow:0 16px 30px -18px rgba(8,16,48,.6)}
+.p14 .btn-white:hover{background:var(--mist)}
+.p14 .btn-soft{background:var(--mist);color:var(--navy)}
+.p14 .btn-soft:hover{background:#D9E6F4}
+.p14 .btn-glass{background:rgba(255,255,255,.12);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.p14 .btn-glass:hover{background:rgba(255,255,255,.2)}
+/* due azioni insieme: capsula di vetro */
+.p14 .cap{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;padding:6px;border-radius:999px;background:rgba(32,50,98,.06)}
+.p14 .cap-l{display:inline-flex;align-items:center;min-height:52px;padding:0 24px 0 20px;border:0;border-radius:999px;background:none;font:inherit;font-size:16px;font-weight:600;color:var(--navy);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .3s}
+.p14 .cap-l:hover{background:rgba(32,50,98,.08)}
+.p14 [data-tone="d"] .cap{background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.p14 [data-tone="d"] .cap-l{color:#fff}
+.p14 [data-tone="d"] .cap-l:hover{background:rgba(255,255,255,.12)}
+/* link singolo: testo con la freccia nel cerchio */
+.p14 .lk{display:inline-flex;align-items:center;gap:12px;font-size:16px;font-weight:600;color:var(--navy);text-decoration:none}
+.p14 .lk-c{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(32,50,98,.08);color:var(--navy);transition:background .3s,color .3s,translate .4s var(--ease)}
+.p14 .lk:hover .lk-c{background:var(--navy);color:#fff;translate:3px 0}
+.p14 [data-tone="d"] .lk{color:#fff}
+.p14 [data-tone="d"] .lk-c{background:rgba(255,255,255,.14);color:#fff}
+.p14 [data-tone="d"] .lk:hover .lk-c{background:#fff;color:var(--navy)}
+.p14 .pill{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--mist);font-size:15px;font-weight:500;color:var(--navy);text-decoration:none;white-space:nowrap;transition:background .3s}
+.p14 .pill:hover{background:#D9E6F4}
+
+/* testata */
+.p14 .top{position:sticky;top:0;z-index:60;height:var(--th);color:var(--navy);transition:opacity .35s,color .4s,translate .5s var(--ease)}
+.p14 .top-bg{position:absolute;inset:0;border-radius:0;pointer-events:none;transition:inset .5s var(--ease),border-radius .5s var(--ease),background .4s,box-shadow .4s}
+.p14 .top.is-solid .top-bg{inset:10px calc(var(--gut) - 16px);border-radius:999px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 18px 44px -22px rgba(32,50,98,.42),inset 0 0 0 1px rgba(32,50,98,.06)}
+.p14 .top.is-dark{color:#fff}
+.p14 .top.is-dark.is-solid .top-bg{background:rgba(22,36,82,.6);box-shadow:0 18px 44px -22px rgba(4,10,34,.7),inset 0 0 0 1px rgba(255,255,255,.1)}
+.p14 .top.is-away{opacity:0;translate:0 -14px;pointer-events:none}
+.p14 .top-in{position:relative;display:flex;align-items:center;gap:20px;height:var(--th)}
+.p14 .brand{display:block;flex:none}
+.p14 .brand img{display:block;height:36px;width:auto;transition:filter .4s}
+.p14 .top.is-dark .brand img{filter:brightness(0) invert(1)}
+.p14 .nav{display:flex;justify-content:center;flex:1;min-width:0}
+.p14 .nav-ul{display:flex;gap:2px}
+.p14 .navbtn{display:flex;align-items:center;gap:6px;height:42px;padding:0 14px;border:0;border-radius:999px;background:none;font:inherit;font-size:15px;font-weight:500;color:inherit;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background .25s}
+.p14 .navbtn:hover,.p14 .navbtn.is-open{background:rgba(32,50,98,.08)}
+.p14 .top.is-dark .navbtn:hover,.p14 .top.is-dark .navbtn.is-open{background:rgba(255,255,255,.14)}
+.p14 .navbtn .ic{width:13px;height:13px;opacity:.6;transition:rotate .3s}
+.p14 .navbtn.is-open .ic{rotate:180deg;opacity:1}
+.p14 .nav-m{display:none}
+.p14 .tools{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
+.p14 .icbtn{display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:rgba(32,50,98,.07);color:inherit;cursor:pointer;transition:background .25s}
+.p14 .icbtn:hover{background:rgba(32,50,98,.14)}
+.p14 .top.is-dark .icbtn{background:rgba(255,255,255,.14)}
+.p14 .top.is-dark .icbtn:hover{background:rgba(255,255,255,.24)}
+.p14 .top .btn{min-height:46px;padding:0 22px;font-size:15px}
+.p14 .top .btn-navy{box-shadow:none}
+.p14 .top.is-dark .btn-navy{background:#fff;color:var(--navy)}
+.p14 .top.is-dark .btn-navy:hover{background:var(--mist)}
+.p14 .burger{display:none}
+.p14 .mega{position:absolute;top:calc(100% - 4px);left:50%;translate:-50% 0;z-index:70;width:min(1120px,calc(100cqi - 2*var(--gut)));border-radius:32px;background:#fff;color:var(--ink2);box-shadow:0 40px 90px -40px rgba(32,50,98,.5),inset 0 0 0 1px rgba(32,50,98,.06);animation:p14-drop .45s var(--ease)}
+.p14 .mega-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;padding:34px 30px 30px 38px}
+.p14 .mega .lab{color:var(--blue)}
+.p14 .mega h2{margin-top:14px;font-size:36px;color:var(--ink)}
+.p14 .mega-p{margin-top:12px;max-width:320px;font-size:16px}
+.p14 .mlinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:start}
+.p14 .mlinks a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:0 18px;border-radius:18px;background:var(--paper);font-size:15px;font-weight:500;line-height:1.25;color:var(--navy);text-decoration:none;transition:background .25s,color .25s}
+.p14 .mlinks a:hover{background:var(--navy);color:#fff}
+.p14 .mlinks .ic{opacity:.5}
+.p14 .mlinks a:hover .ic{opacity:1}
+@keyframes p14-drop{from{opacity:0;translate:-50% -10px}}
+
+/* finestre (ricerca, area riservata) */
+.p14 .scrim{position:fixed;inset:0;z-index:80;border:0;background:rgba(24,36,80,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:default;animation:p14-fade .3s}
+.p14 .modal{position:fixed;left:50%;top:min(16vh,140px);z-index:81;translate:-50% 0;width:min(680px,calc(100cqi - 32px));max-height:calc(100vh - 2*min(16vh,140px) + 60px);overflow:auto;border-radius:32px;background:#fff;color:var(--ink2);box-shadow:0 50px 120px -40px rgba(24,36,80,.7);animation:p14-pop .45s var(--ease)}
+@keyframes p14-fade{from{opacity:0}}
+@keyframes p14-pop{from{opacity:0;translate:-50% 16px}}
+.p14 .pal-top{display:flex;align-items:center;gap:14px;padding:12px 14px 12px 26px;color:var(--navy)}
+.p14 .pal-top input{flex:1;min-width:0;height:56px;border:0;background:none;font:inherit;font-size:19px;color:var(--ink);outline:0}
+.p14 .pal-top input::placeholder{color:var(--ink3)}
+.p14 .mclose{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--paper);color:var(--navy);cursor:pointer}
+.p14 .mclose:hover{background:var(--mist)}
+.p14 .pal-body{padding:6px 14px 10px}
+.p14 .pal-h{padding:14px 12px 8px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.p14 .pal-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 6px}
+.p14 .pal-chip{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--mist);font:inherit;font-size:15px;font-weight:500;color:var(--navy);cursor:pointer}
+.p14 .pal-chip:hover{background:#D9E6F4}
+.p14 .pal-row{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:12px;border-radius:16px;text-decoration:none;color:var(--ink)}
+.p14 .pal-row:hover,.p14 .pal-row:focus-visible{background:var(--paper)}
+.p14 .pal-type{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.p14 .pal-t{font-size:16px;font-weight:500;line-height:1.35}
+.p14 .pal-d{font-family:var(--mono);font-size:12px;color:var(--ink3);white-space:nowrap}
+.p14 .pal-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 26px 18px;font-size:14px;color:var(--ink3)}
+.p14 .kbd{padding:3px 9px;border-radius:8px;background:var(--paper);font-family:var(--mono);font-size:12px}
+.p14 .demo-tag{display:inline-block;margin-right:8px;padding:2px 8px;border-radius:999px;background:var(--mist);font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.p14 .login-b{padding:30px 32px 32px}
+.p14 .login-hd{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.p14 .login-hd h2{font-size:34px}
+.p14 .login-b p{font-size:17px}
+.p14 .login-b .note{margin-top:14px;font-size:15px;color:var(--ink3)}
+.p14 .login-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+
+/* grana leggerissima sulle superfici blu: spezza le fasce delle sfumature scure (non si vede come grana) */
+.p14 :is(.nu,.fa-pin,.so)::before,.p14 .hx-sea::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background-image:var(--grain);mix-blend-mode:overlay;pointer-events:none}
+.p14[data-live] .nu::before{top:calc(var(--hv) * .34)}
+.p14 .hx-sea::after{z-index:auto}
+.p14 :is(.nu,.fa-pin){isolation:isolate}
+/* APERTURA: pagina bianca e oblò blu. L'oblò (.hx-world) è una finestra rotonda (border-radius + overflow, niente clip-path:
+   con il clip-path Chrome disegna riquadri neri attorno al cerchio mentre le foto dentro si muovono). Dentro la finestra
+   .hx-in ha le stesse misure dell'apertura e resta fermo rispetto alla pagina: contiene la luce, il titolo in bianco (copia
+   di quello blu, stessa posizione) e le foto vere dei cosmetici. Raggio e centro sono due proprietà registrate, così
+   l'ingresso le può animare. Dal vivo sul desktop l'apertura resta ferma e, scorrendo, l'oblò si allarga fino a riempire
+   lo schermo (--hs 0→1). */
+@property --p14-rad{syntax:"<length>";inherits:true;initial-value:0px}
+@property --p14-cy{syntax:"<length>";inherits:true;initial-value:0px}
+.p14 main{margin-top:calc(-1 * var(--th))}
+.p14 .hx{position:relative;--hv0:var(--hv,880px);--r0:min(calc(var(--hv0) * .38),25cqi);--cxl:min(72cqi,calc(46cqi + var(--r0)));--cyl:calc(var(--hv0) * .5);--sh:var(--hv0);--hs:0;--hf:0;--mx:0;--my:0;background:#fff}
+.p14 .hx-pin{position:relative;height:var(--hv0);overflow:hidden}
+.p14[data-live] .hx{height:calc(var(--hv) * 1.9)}
+.p14[data-live] .hx-pin{position:sticky;top:0}
+/* alone azzurro e ombra sotto l'oblò, sulla pagina bianca */
+.p14 .hx-haze{position:absolute;left:var(--cxl);top:var(--cyl);width:calc(var(--r0) * 3.3);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(149,193,222,.34),rgba(149,193,222,.12) 55%,rgba(149,193,222,0));opacity:calc(1 - var(--hs) * 3);pointer-events:none}
+.p14 .hx-shade{position:absolute;left:var(--cxl);top:calc(var(--cyl) + var(--r0) * .84);width:calc(var(--r0) * 1.5);height:calc(var(--r0) * .44);translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(32,50,98,.42),rgba(32,50,98,0));filter:blur(calc(var(--r0) * .07));opacity:calc(1 - var(--hs) * 4);pointer-events:none}
+/* cerchi d'acqua sulla pagina quando la goccia arriva (solo all'ingresso) */
+.p14 .hx-rip{position:absolute;left:var(--cxl);top:var(--cyl);width:calc(var(--r0) * 2);aspect-ratio:1;translate:-50% -50%;pointer-events:none}
+.p14 .hx-rip i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(123,178,214,.75);opacity:0}
+
+.p14 .hx-stage{position:absolute;inset:0;z-index:2;pointer-events:none}
+.p14 .hx-world{position:absolute;--p14-rad:calc(var(--r0) + var(--hs) * (var(--rmax,160cqi) - var(--r0)));--p14-cy:var(--cyl);left:calc(var(--cxl) - var(--p14-rad));top:calc(var(--p14-cy) - var(--p14-rad));width:calc(var(--p14-rad) * 2);height:calc(var(--p14-rad) * 2);border-radius:50%;overflow:hidden;background:var(--navy)}
+.p14 .hx-in{position:absolute;left:calc(var(--p14-rad) - var(--cxl));top:calc(var(--p14-rad) - var(--p14-cy));width:100cqi;height:var(--sh)}
+.p14 .hx-sea{position:absolute;inset:0;background:
+  radial-gradient(circle calc(var(--r0) * 1.05) at var(--cxl) calc(var(--cyl) - var(--r0) * .62),rgba(149,193,222,.5),rgba(149,193,222,0)),
+  radial-gradient(circle calc(var(--r0) * 1.5) at var(--cxl) var(--cyl),#2E73C0 0%,#1F59A1 46%,rgba(31,89,161,0) 100%),
+  linear-gradient(180deg,#263D78 0%,var(--navy) 62%)}
+.p14 .hx-cau{position:absolute;left:var(--cxl);top:var(--cyl);width:calc(var(--r0) * 2.6);aspect-ratio:1;translate:-50% -50%;border-radius:50%;overflow:hidden;-webkit-mask-image:radial-gradient(closest-side,#000 52%,transparent 100%);mask-image:radial-gradient(closest-side,#000 52%,transparent 100%);opacity:calc(1 - var(--hs))}
+.p14 .hx-cau::before,.p14 .hx-cau::after{content:"";position:absolute;inset:-14%;background:radial-gradient(38% 26% at 30% 28%,rgba(190,222,244,.34),transparent 72%),radial-gradient(30% 22% at 74% 66%,rgba(123,178,214,.3),transparent 72%),radial-gradient(22% 30% at 24% 76%,rgba(46,115,192,.4),transparent 72%)}
+.p14 .hx-cau::after{rotate:140deg;scale:1.15;opacity:.7}
+.p14[data-rv-on] .hx-cau::before{animation:p14-turn 22s linear infinite}
+.p14[data-rv-on] .hx-cau::after{animation:p14-turn 31s linear infinite reverse}
+@keyframes p14-turn{to{rotate:360deg}}
+.p14 .hx-rim{position:absolute;left:var(--cxl);top:var(--cyl);width:calc(var(--r0) * 2);aspect-ratio:1;translate:-50% -50%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 calc(var(--r0) * .12) calc(var(--r0) * .2) calc(var(--r0) * -.1) rgba(255,255,255,.4),inset 0 calc(var(--r0) * -.16) calc(var(--r0) * .3) calc(var(--r0) * -.14) rgba(10,18,56,.75);opacity:calc(1 - var(--hs) * 6)}
+
+/* foto: una in scena per volta; ognuna ha la sua misura (--k = larghezza rispetto al diametro) e il suo centro (--ox, --oy) */
+.p14 .hx-obj{position:absolute;left:var(--cxl);top:var(--cyl);width:calc(var(--r0) * 2);aspect-ratio:1;translate:calc(-50% + var(--mx) * -16px) calc(-50% + var(--my) * -12px);scale:calc(1 + var(--hs) * .1);opacity:calc(1 - var(--hf))}
+.p14 .hx-fl{position:absolute;inset:0}
+.p14[data-rv-on] .hx-fl{animation:p14-float 7s ease-in-out infinite}
+@keyframes p14-float{0%,100%{transform:translate(-.5%,-2%)}50%{transform:translate(.5%,2%)}}
+.p14 .hx-img{position:absolute;left:50%;top:50%;display:block;width:calc(100% * var(--k,1));max-width:none;height:auto;aspect-ratio:1600/1800;translate:calc(-50% + var(--ox,0%)) calc(-50% + var(--oy,0%));opacity:0;visibility:hidden}
+.p14 .hx-img[data-on]{opacity:1;visibility:visible}
+.p14 .hx-img[data-sw="out"]{animation:p14-sink .6s cubic-bezier(.5,0,.8,.4) forwards}
+.p14 .hx-img[data-sw="in"]{animation:p14-plunge 1.2s cubic-bezier(.16,.9,.24,1) .32s backwards}
+@keyframes p14-sink{60%{opacity:.25}to{transform:translateY(30%);opacity:0}}
+@keyframes p14-plunge{0%{transform:translateY(-62%);opacity:0}28%{opacity:1}100%{transform:none}}
+.p14 .hx-i1{--k:1;--ox:-.4%;--oy:1.6%}
+.p14 .hx-i2{--k:1.3;--ox:3.9%;--oy:6%}
+.p14 .hx-i3{--k:1.24;--ox:-5.8%;--oy:1.6%}
+.p14 .hx-i4{--k:1.3;--ox:7.1%;--oy:-1%}
+/* onde lente e continue dall'oggetto: l'acqua dell'oblò non sta mai ferma */
+.p14 .hx-wc{position:absolute;left:var(--cxl);top:calc(var(--cyl) + var(--r0) * .08);width:calc(var(--r0) * 2);aspect-ratio:1;translate:-50% -50%;opacity:calc(1 - var(--hs) * 4)}
+.p14 .hx-wc i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(214,234,248,.6);box-shadow:0 0 18px rgba(149,193,222,.35);opacity:0;scale:.16}
+.p14[data-rv-on] .hx[data-done] .hx-wc i{animation:p14-wavec 7s cubic-bezier(.3,.5,.4,1) infinite}
+.p14[data-rv-on] .hx[data-done] .hx-wc i:nth-child(2){animation-delay:3.5s}
+@keyframes p14-wavec{0%{opacity:0;scale:.16}10%{opacity:.55}70%{opacity:.12}100%{opacity:0;scale:1.04}}
+/* onde dentro l'oblò a ogni tuffo */
+.p14 .hx-wv{position:absolute;left:var(--cxl);top:calc(var(--cyl) + var(--r0) * .08);width:calc(var(--r0) * 2);aspect-ratio:1;translate:-50% -50%;opacity:calc(1 - var(--hs) * 4)}
+.p14 .hx-wv i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(214,234,248,.7);box-shadow:0 0 22px rgba(149,193,222,.5),inset 0 0 22px rgba(149,193,222,.3);opacity:0;scale:.12}
+.p14 .hx-wv[data-p] i{animation:p14-wave 1.9s cubic-bezier(.2,.7,.3,1) both}
+.p14 .hx-wv[data-p="b"] i{animation-name:p14-wave2}
+.p14 .hx-wv i:nth-child(2){animation-delay:.22s}
+.p14 .hx-wv i:nth-child(3){animation-delay:.46s}
+@keyframes p14-wave{0%{opacity:0;scale:.12}18%{opacity:.85}100%{opacity:0;scale:1.06}}
+@keyframes p14-wave2{0%{opacity:0;scale:.12}18%{opacity:.85}100%{opacity:0;scale:1.06}}
+
+/* testi: quelli blu stanno sulla pagina, la copia bianca dentro il mondo blu (stesse misure, stessa posizione) */
+.p14 .hx-copy{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--th) - 24px);padding-bottom:calc(var(--hv0) * .12)}
+.p14 .hx-copy2{z-index:auto;opacity:calc(1 - var(--hf));translate:0 calc(var(--hf) * -46px)}
+.p14 .h1{display:flex;flex-direction:column;align-items:flex-start;margin:22px 0 0;font-size:clamp(44px,min(6.7cqi,calc(var(--hv0) * .128)),118px);font-weight:300;line-height:1.03;letter-spacing:-.046em;color:var(--navy);white-space:nowrap}
+.p14 .h1 .ln{display:block;overflow:hidden;padding:.09em 0 .13em;margin:-.09em 0 -.13em}
+.p14 .h1 .ln>span{display:block}
+.p14 .hx-p{margin-top:clamp(18px,calc(var(--hv0) * .034),30px);max-width:min(470px,35cqi);font-size:19px;line-height:1.55}
+.p14 .hx-cta{margin-top:clamp(20px,calc(var(--hv0) * .038),34px)}
+.p14 .hx-copy2 .lab{color:var(--ice)}
+.p14 .hx-copy2 .h1{color:#fff}
+.p14 .hx-copy2 .hx-p{color:var(--on2)}
+.p14 .hx-copy2 .hx-cta{visibility:hidden}
+.p14 .hx[data-dv] .hx-copy:not(.hx-copy2) :is(a,button),.p14 .hx[data-dv] :is(.hx-ev,.hx-nav){visibility:hidden}
+
+/* in evidenza: prossimo appuntamento e ultima circolare */
+.p14 .hx-ev{position:absolute;left:0;right:0;bottom:clamp(20px,calc(var(--hv0) * .044),44px);z-index:1;pointer-events:none}
+.p14 .hx-bar{display:flex;gap:12px}
+.p14 .hx-it{pointer-events:auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"i m g" "i t g";column-gap:14px;row-gap:1px;align-items:center;min-height:68px;padding:10px 12px 10px 10px;border-radius:24px;background:#fff;box-shadow:0 20px 44px -24px rgba(32,50,98,.5),inset 0 0 0 1px rgba(32,50,98,.06);color:var(--ink);text-decoration:none;transition:translate .45s var(--ease),box-shadow .3s}
+.p14 .hx-it:hover{translate:0 -3px;box-shadow:0 26px 50px -24px rgba(32,50,98,.6),inset 0 0 0 1px rgba(32,50,98,.06)}
+.p14 .hx-i{grid-area:i;display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:var(--mist);color:var(--blue)}
+.p14 .hx-it:first-child .hx-i{background:var(--navy);color:#fff}
+.p14 .hx-m{grid-area:m;display:flex;gap:10px;align-self:end;font-family:var(--mono);font-size:12px;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);white-space:nowrap}
+.p14 .hx-d{color:var(--ink3);letter-spacing:.02em}
+.p14 .hx-t{grid-area:t;align-self:start;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.p14 .hx-go{grid-area:g;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(32,50,98,.07);color:var(--navy);transition:background .3s,color .3s}
+.p14 .hx-it:hover .hx-go{background:var(--navy);color:#fff}
+
+/* miniature delle foto: pausa, anello del tempo, clic per scegliere (senza scritte a video) */
+.p14 .hx-nav{position:absolute;right:var(--gut);bottom:clamp(20px,calc(var(--hv0) * .044),44px);z-index:1;display:none;align-items:center;gap:4px;padding:6px 8px 6px 6px;border-radius:999px;background:#fff;box-shadow:0 20px 44px -24px rgba(32,50,98,.5),inset 0 0 0 1px rgba(32,50,98,.06)}
+.p14[data-rv-on] .hx-nav{display:flex}
+.p14 .hx-np{display:grid;place-items:center;width:44px;height:44px;margin-right:4px;border:0;border-radius:50%;background:var(--mist);color:var(--navy);cursor:pointer;transition:background .25s}
+.p14 .hx-np:hover{background:#D9E6F4}
+.p14 .hx-np .ic{width:17px;height:17px}
+.p14 .hx-np .hx-ig{display:none;fill:currentColor;stroke:none}
+.p14 .hx-np[aria-pressed="true"] .hx-ip{display:none}
+.p14 .hx-np[aria-pressed="true"] .hx-ig{display:block}
+.p14 .hx-nk{position:relative;display:grid;place-items:center;flex:none;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.p14 .hx-th{width:38px;height:38px;border-radius:50%;background:#1D2F66 url(./assets/p11-orizzonte-foto-mini.webp) 0 0/400% 100% no-repeat;opacity:.72;scale:.86;transition:opacity .5s,scale .7s var(--ease)}
+.p14 .hx-nk[data-k="1"] .hx-th{background-position:33.333% 0}
+.p14 .hx-nk[data-k="2"] .hx-th{background-position:66.667% 0}
+.p14 .hx-nk[data-k="3"] .hx-th{background-position:100% 0}
+.p14 .hx-nk:hover .hx-th{opacity:1;scale:.93}
+.p14 .hx-nk[aria-current] .hx-th{opacity:1;scale:1}
+.p14 .hx-rg{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;opacity:0}
+.p14 .hx-nk[aria-current] .hx-rg{opacity:1}
+.p14 .hx-rp{stroke-dasharray:100;stroke-dashoffset:100}
+.p14 .hx-nav[data-t] .hx-nk[aria-current] .hx-rp{animation:p14-ring var(--sw-d,6500ms) linear forwards}
+.p14 .hx-nav[data-t="b"] .hx-nk[aria-current] .hx-rp{animation-name:p14-ring2}
+.p14 .hx-nav[data-held] .hx-rp{animation-play-state:paused!important}
+@keyframes p14-ring{to{stroke-dashoffset:0}}
+@keyframes p14-ring2{to{stroke-dashoffset:0}}
+
+/* ingresso dell'apertura: cade una goccia blu, si apre nell'oblò, il cosmetico si tuffa, il titolo sale riga per riga.
+   Lo stato nascosto esiste solo con data-rv-on (pagina viva); a ingresso finito data-done toglie le animazioni. */
+.p14[data-rv-on] .hx:not([data-in]) .hx-world{--p14-rad:0px}
+.p14[data-rv-on] .hx:not([data-in]) :is(.h1 .ln>span){transform:translateY(112%)}
+.p14[data-rv-on] .hx:not([data-in]) :is(.hx-copy .lab,.hx-p,.hx-cta,.hx-it,.hx-nav,.hx-haze,.hx-shade){opacity:0}
+.p14[data-rv-on] .hx:not([data-in]) .hx-img{opacity:0}
+.p14[data-rv-on] .hx[data-in]:not([data-done]) .hx-world{animation:p14-open 1.5s both}
+@keyframes p14-open{0%{--p14-rad:8px;--p14-cy:calc(var(--sh) * -.03);animation-timing-function:cubic-bezier(.6,0,.95,.5)}30%{--p14-rad:10px;--p14-cy:var(--cyl);animation-timing-function:cubic-bezier(.2,1.14,.32,1)}100%{--p14-rad:var(--r0);--p14-cy:var(--cyl)}}
+.p14[data-rv-on] .hx[data-in]:not([data-done]) .hx-rip i{animation:p14-rip 1.5s cubic-bezier(.2,.7,.3,1) .5s both}
+.p14[data-rv-on] .hx[data-in]:not([data-done]) .hx-rip i:nth-child(2){animation-delay:.74s}
+@keyframes p14-rip{0%{opacity:0;scale:.06}14%{opacity:.9}100%{opacity:0;scale:1.5}}
+.p14[data-rv-on] .hx[data-in]:not([data-done]) .hx-img[data-on]{animation:p14-plunge 1.3s cubic-bezier(.16,.9,.24,1) .62s backwards}
+.p14[data-rv-on] .hx[data-in]:not([data-done]) .h1 .ln>span{animation:p14-line 1.05s var(--ease) calc(.2s + var(--i) * .13s) backwards}
+@keyframes p14-line{from{transform:translateY(112%)}}
+.p14[data-rv-on] .hx[data-in]:not([data-done]) :is(.hx-copy .lab,.hx-p,.hx-cta,.hx-it,.hx-nav){animation:p14-up .9s var(--ease) var(--d,.1s) backwards}
+.p14[data-rv-on] .hx[data-in]:not([data-done]) :is(.hx-haze,.hx-shade){animation:p14-fade 1.2s ease .9s backwards}
+@keyframes p14-up{from{opacity:0;transform:translateY(22px)}}
+.p14 .hx-p{--d:.62s}.p14 .hx-cta{--d:.76s}.p14 .hx-it{--d:1s}.p14 .hx-it+.hx-it{--d:1.1s}.p14 .hx-nav{--d:1.2s}
+
+/* I NUMERI DEL SETTORE: il mondo blu in cui ci si immerge */
+.p14 .nu{position:relative;z-index:3;padding:clamp(64px,7.4cqi,112px) 0 clamp(68px,8cqi,124px);border-radius:var(--R);background:var(--navy);color:#fff}
+.p14[data-live] .nu{margin:calc(var(--hv) * -.34) 0 0;padding-top:calc(var(--hv) * .1 + 30px);border-radius:0 0 var(--R) var(--R);background:linear-gradient(180deg,rgba(32,50,98,0) calc(var(--hv) * .1),var(--navy) calc(var(--hv) * .34))}
+.p14 .nu-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3cqi,48px)}
+.p14 .nu-v{display:flex;align-items:baseline;font-size:clamp(54px,8.3cqi,132px);font-weight:200;line-height:.95;letter-spacing:-.055em;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.p14 .nu-v small{margin-left:.22em;font-size:.25em;font-weight:400;letter-spacing:0;color:var(--ice)}
+.p14 .nu-dd{margin-top:clamp(16px,2cqi,26px);font-size:15px;line-height:1.5;color:var(--on2)}
+.p14 .nu-dd b{display:block;margin-bottom:2px;font-size:18px;font-weight:600;letter-spacing:-.01em;color:#fff}
+.p14 .nu-src{display:block;margin-top:12px;font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--on3)}
+/* SERVIZI: una foto grande che cambia e quattro voci; quella attiva si apre */
+.p14 .sv-g{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:clamp(20px,3.6cqi,60px);align-items:stretch}
+.p14 .sv-media{position:relative;min-height:clamp(380px,41cqi,620px);border-radius:var(--R);overflow:hidden;background:var(--mist);isolation:isolate}
+.p14 .sv-ph{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0;visibility:hidden}
+.p14 .sv-ph.is-was{opacity:1;visibility:visible;z-index:1}
+.p14 .sv-ph.is-on{opacity:1;visibility:visible;z-index:2}
+.p14[data-rv-on] .sv-ph.is-on{animation:p14-iris 1.1s var(--ease)}
+@keyframes p14-iris{from{clip-path:circle(0% at 100% 50%)}to{clip-path:circle(142% at 100% 50%)}}
+.p14 .sv-ph:nth-child(1){object-position:62% 50%}
+.p14 .sv-ph:nth-child(3){object-position:54% 30%}
+.p14 .sv-tag{position:absolute;left:18px;bottom:18px;z-index:3;display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 18px 0 8px;border-radius:999px;background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);font-size:15px;font-weight:600;color:var(--navy)}
+.p14 .sv-tag-n{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border-radius:999px;background:var(--navy);font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.06em;color:#fff}
+.p14 .sv-list{display:flex;flex-direction:column;justify-content:center;gap:6px}
+.p14 .sv-row{border-radius:var(--r);transition:background .5s}
+.p14 .sv-row.is-on{background:var(--paper)}
+.p14 .sv-btn{display:grid;grid-template-columns:36px minmax(0,1fr) auto;grid-template-areas:"n t p" "n k p";column-gap:14px;align-items:center;width:100%;padding:20px 20px 20px 24px;border:0;border-radius:var(--r);background:none;font:inherit;text-align:left;color:var(--ink);cursor:pointer}
+.p14 .sv-n{grid-area:n;align-self:start;padding-top:9px;font-family:var(--mono);font-size:13px;color:var(--blue)}
+.p14 .sv-t{grid-area:t;font-size:clamp(23px,2.25cqi,31px);font-weight:300;line-height:1.14;letter-spacing:-.03em;color:var(--ink)}
+.p14 .sv-k{grid-area:k;margin-top:6px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.p14 .sv-pl{grid-area:p;position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(32,50,98,.07);color:var(--navy);transition:background .4s,color .4s}
+.p14 .sv-pl .ic path:first-child{transition:scale .4s var(--ease);transform-origin:50% 50%;transform-box:fill-box}
+.p14 .sv-row.is-on .sv-pl{background:var(--navy);color:#fff}
+.p14 .sv-row.is-on .sv-pl .ic path:first-child{scale:1 0}
+.p14 .sv-rg{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);rotate:-90deg;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;opacity:0}
+.p14 .sv-rg circle{stroke-dasharray:100;stroke-dashoffset:100}
+.p14[data-rv-on] .sv-g[data-run]:not([data-user]) .sv-row.is-on .sv-rg{opacity:1}
+.p14[data-rv-on] .sv-g[data-run]:not([data-user]) .sv-row.is-on .sv-rg circle{animation:p14-ring 5.2s linear forwards}
+.p14 .sv-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .65s var(--ease)}
+.p14 .sv-row.is-on .sv-more{grid-template-rows:1fr}
+.p14 .sv-more>div{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .65s}
+.p14 .sv-row.is-on .sv-more>div{visibility:visible;transition-delay:0s}
+.p14 .sv-p{max-width:520px;padding:0 24px 0 74px;font-size:17px}
+.p14 .sv-links{display:flex;flex-wrap:wrap;gap:8px;padding:20px 24px 24px 74px}
+.p14 .sv-links .btn{min-height:46px;padding:0 22px;font-size:15px}
+.p14 .sv-links .pill{background:#fff}
+.p14 .sv-links .pill:hover{background:var(--mist)}
+
+/* AGENDA: tre riquadri alla pari, date in tasselli (blu quello del prossimo appuntamento) */
+.p14 .bd{padding-top:0}
+.p14 .ag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.p14 .lv{display:flex;flex-direction:column;padding:30px 28px 28px 30px;border-radius:36px;background:var(--paper)}
+.p14 .lv-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:20px}
+.p14 .lv-h h3{font-size:30px;letter-spacing:-.03em}
+.p14 .lv-h span{font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--ink3);white-space:nowrap}
+.p14 .lv-l{display:flex;flex-direction:column;gap:4px;flex:1}
+.p14 .lv-i{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin:0 -12px;padding:12px;border-radius:24px;color:var(--ink);text-decoration:none;transition:background .3s}
+.p14 .lv-i:hover{background:#fff}
+.p14 .ad{display:grid;place-items:center;align-content:center;min-width:66px;height:66px;padding:0 9px;border-radius:20px;background:#fff;color:var(--navy);transition:background .3s}
+.p14 .lv-i:hover .ad{background:var(--mist)}
+.p14 .ad b{font-size:23px;font-weight:400;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.p14 .ad i{margin-top:6px;font-family:var(--mono);font-size:12px;font-style:normal;line-height:1;letter-spacing:.08em;color:var(--blue)}
+.p14 .lv-i.is-next .ad,.p14 .lv-i.is-next:hover .ad{background:var(--blue);color:#fff;box-shadow:0 16px 28px -16px rgba(31,89,161,.9)}
+.p14 .lv-i.is-next .ad i{color:#fff}
+.p14 .lv-m{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:26px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.p14 .pk{display:inline-flex;align-items:center;min-height:24px;padding:0 9px;border-radius:999px;background:#fff;color:var(--navy);transition:background .3s}
+.p14 .lv-i:hover .pk{background:var(--mist)}
+.p14 .lv-s{display:inline-flex;align-items:center;gap:6px;color:var(--blue);white-space:nowrap}
+.p14 .lv-s.is-flag{color:#A4552B}
+.p14 .lv-s.is-lock{color:var(--ink3)}
+.p14 .lv-s .ic{width:13px;height:13px}
+.p14 .lv-t{display:-webkit-box;margin-top:7px;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3;font-size:16px;font-weight:500;line-height:1.4;color:var(--ink)}
+.p14 .lv-f{align-self:flex-start;margin-top:22px}
+
+/* FILIERA: vetrina blu a tutta larghezza; a sinistra i cinque passaggi, a destra un oblò con la foto vera del passaggio */
+.p14 .fa{position:relative;border-radius:var(--R);background:var(--navy);color:#fff;--hv0:var(--hv,860px);--D:min(calc(var(--hv0) * .64),38cqi)}
+.p14 .fa-pin{position:relative;display:flex;align-items:center;min-height:var(--hv0);padding:max(calc(var(--th) + 20px),clamp(72px,8cqi,116px)) 0 clamp(72px,8cqi,116px);border-radius:var(--R);background:radial-gradient(circle calc(var(--D) * 1.25) at 73% 50%,rgba(46,115,192,.62),rgba(46,115,192,0)),var(--navy);overflow:hidden}
+.p14[data-live] .fa{height:calc(var(--hv) * 3.1)}
+.p14[data-live] .fa-pin{position:sticky;top:0;height:var(--hv);min-height:0;padding:var(--th) 0 24px}
+.p14 .fa-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(24px,4cqi,64px);align-items:center}
+.p14 .fa-h .h2{margin-top:20px;font-size:clamp(32px,3.9cqi,56px)}
+.p14 .fa-steps{display:flex;flex-direction:column;gap:2px;margin-top:clamp(22px,2.6cqi,40px)}
+.p14 .fa-b{display:flex;align-items:baseline;gap:18px;width:100%;padding:7px 0;border:0;background:none;font:inherit;text-align:left;color:rgba(255,255,255,.5);cursor:pointer;transition:color .4s}
+.p14 .fa-b:hover{color:rgba(255,255,255,.86)}
+.p14 .fa-n{flex:none;width:26px;font-family:var(--mono);font-size:13px;color:var(--ice);opacity:.72;transition:opacity .4s}
+.p14 .fa-w{font-size:clamp(22px,2.1cqi,29px);font-weight:300;line-height:1.15;letter-spacing:-.03em;transition:font-size .5s var(--ease)}
+.p14 .fa-st.is-on .fa-b{color:#fff}
+.p14 .fa-st.is-on .fa-n{opacity:1}
+.p14 .fa-st.is-on .fa-w{font-size:clamp(28px,2.9cqi,40px)}
+.p14 .fa-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.p14 .fa-st.is-on .fa-more{grid-template-rows:1fr}
+.p14 .fa-more>div{min-height:0;overflow:hidden;padding-left:44px}
+.p14 .fa-k{padding-top:2px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ice)}
+.p14 .fa-t{max-width:440px;padding:8px 0 12px;font-size:17px;line-height:1.5;color:var(--on2)}
+.p14 .fa-cta{margin-top:clamp(20px,2.4cqi,34px)}
+.p14 .fa-skip{gap:10px;display:none}
+.p14[data-live] .fa-skip{display:inline-flex}
+.p14 .fa-stage{position:relative;justify-self:end;width:var(--D);aspect-ratio:1;margin-right:calc(var(--D) * .07)}
+.p14 .fa-ob{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#1B2B5C;box-shadow:0 40px 80px -30px rgba(6,12,40,.75)}
+.p14 .fa-ph{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0;visibility:hidden}
+.p14 .fa-ph.is-was{opacity:1;visibility:visible;z-index:1}
+.p14 .fa-ph.is-on{opacity:1;visibility:visible;z-index:2}
+.p14[data-rv-on] .fa-ph.is-on{animation:p14-iris2 1s var(--ease)}
+@keyframes p14-iris2{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(72% at 50% 50%)}}
+.p14 .fa-ob::after{content:"";position:absolute;inset:0;z-index:3;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 -60px 90px -50px rgba(10,18,56,.55)}
+.p14 .fa-arc{position:absolute;inset:calc(var(--D) * -.045);width:auto;height:auto;rotate:-90deg;fill:none;stroke-width:.5;overflow:visible}
+.p14 .fa-tr{stroke:rgba(255,255,255,.16)}
+.p14 .fa-pg{stroke:#fff;stroke-width:.9;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--fk,1) * 20);transition:stroke-dashoffset .9s var(--ease)}
+.p14 .fa-cap{position:absolute;left:50%;bottom:calc(var(--D) * .07);z-index:4;translate:-50% 0;display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--navy);white-space:nowrap}
+
+/* PUBBLICAZIONI: tre copertine */
+.p14 .pb-p .lk{margin-top:18px}
+.p14 .cv-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.p14 .cv{position:relative;display:flex;flex-direction:column;min-height:clamp(320px,29cqi,430px);padding:30px 28px 26px 30px;border-radius:36px;overflow:hidden;isolation:isolate;color:var(--ink);text-decoration:none;transition:translate .6s var(--ease),box-shadow .5s}
+.p14 .cv:hover{translate:0 -8px;box-shadow:0 40px 60px -40px rgba(32,50,98,.55)}
+.p14 .cv::before{content:"";position:absolute;z-index:-1;right:-22%;top:-34%;width:86%;aspect-ratio:1;border-radius:50%;transition:scale .9s var(--ease)}
+.p14 .cv:hover::before{scale:1.12}
+.p14 .cv-1{background:var(--navy);color:#fff}
+.p14 .cv-1::before{background:radial-gradient(circle at 40% 60%,#2E73C0,#1F59A1 70%)}
+.p14 .cv-2{background:#CFE2F2}
+.p14 .cv-2::before{background:radial-gradient(circle at 40% 60%,#fff,#95C1DE 78%)}
+.p14 .cv-3{background:var(--paper)}
+.p14 .cv-3::before{background:radial-gradient(circle at 40% 60%,#D9E8F5,#B9D6EC 80%)}
+.p14 .cv-k{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.p14 .cv-1 .cv-k{color:#fff}
+.p14 .cv-t{margin-top:auto;padding-top:120px;max-width:340px;font-size:clamp(22px,2.05cqi,28px);font-weight:300;line-height:1.16;letter-spacing:-.03em}
+.p14 .cv-f{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:26px}
+.p14 .cv-d{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink3)}
+.p14 .cv-1 .cv-d{color:var(--on3)}
+.p14 .cv-go{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--navy);transition:background .3s,color .3s}
+.p14 .cv:hover .cv-go{background:var(--navy);color:#fff}
+.p14 .cv-1:hover .cv-go{background:var(--ice);color:var(--navy)}
+
+/* ASSOCIARSI: l'oblò vuoto che aspetta un'impresa */
+.p14 .so{position:relative;padding:clamp(96px,11cqi,164px) 0 clamp(64px,6.6cqi,100px);border-radius:var(--R);overflow:hidden;isolation:isolate;background:radial-gradient(circle 46cqi at 50% 40%,rgba(46,115,192,.5),rgba(46,115,192,0)),var(--navy);color:#fff;text-align:center;--D:min(58cqi,600px)}
+.p14 .so-ring{position:absolute;left:50%;top:clamp(40px,4.4cqi,70px);z-index:-1;width:var(--D);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(circle at 50% 30%,rgba(149,193,222,.3),rgba(46,115,192,.16) 58%,rgba(46,115,192,0) 72%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 34px 60px -34px rgba(255,255,255,.34),0 50px 90px -50px rgba(6,12,40,.8)}
+.p14 .so-ring i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.34);opacity:0}
+.p14[data-rv-on] .so[data-in] .so-ring i{animation:p14-halo 6s linear infinite}
+.p14[data-rv-on] .so[data-in] .so-ring i:nth-child(2){animation-delay:2s}
+.p14[data-rv-on] .so[data-in] .so-ring i:nth-child(3){animation-delay:4s}
+@keyframes p14-halo{0%{opacity:0;scale:1}12%{opacity:.7}100%{opacity:0;scale:1.62}}
+.p14 .so-c{display:flex;flex-direction:column;align-items:center}
+.p14 .so-t{margin-top:22px;font-size:clamp(36px,5.2cqi,76px)}
+.p14 .so-p{max-width:540px;margin-top:22px;font-size:18px;color:var(--on2)}
+.p14 .so-cta{margin-top:32px}
+.p14 .so-perks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:980px;margin-top:clamp(84px,11.4cqi,168px)}
+.p14 .so-perks li{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.09);font-size:15px;color:#fff}
+.p14 .so-perks li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ice)}
+
+/* FOOTER: mappa del sito in un pannello bianco */
+.p14 .ft{position:relative;margin-top:clamp(8px,1.1cqi,16px);padding:clamp(40px,4.6cqi,72px) 0 30px;background:linear-gradient(180deg,#fff 0,var(--paper) 22%)}
+.p14 .ft-panel{padding:clamp(26px,3.2cqi,48px);border-radius:var(--R);background:#fff;box-shadow:0 40px 90px -60px rgba(32,50,98,.5),inset 0 0 0 1px rgba(32,50,98,.05)}
+.p14 .ft-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(32px,7cqi,110px);align-items:start}
+.p14 .ft-brand img{display:block;height:44px;width:auto}
+.p14 .ft-brand p{max-width:420px;margin-top:20px;font-size:16px}
+.p14 .ft-soc{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.p14 .ft-soc a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:999px;background:var(--paper);font-size:15px;font-weight:500;color:var(--navy);text-decoration:none;transition:background .3s}
+.p14 .ft-soc a:hover{background:var(--mist)}
+.p14 .ft-h{margin-top:16px;font-size:clamp(26px,2.6cqi,36px)}
+.p14 .ft-form{display:flex;gap:6px;margin-top:22px;padding:6px;border-radius:999px;background:var(--paper)}
+.p14 .ft-form input{flex:1;min-width:0;height:52px;padding:0 20px;border:0;border-radius:999px;background:none;font:inherit;font-size:16px;color:var(--ink)}
+.p14 .ft-form input::placeholder{color:var(--ink3)}
+.p14 .ft-form input:focus-visible{outline-offset:0}
+.p14 .ft-msg{margin-top:12px;font-size:15px}
+.p14 .ft-map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 24px;margin-top:clamp(40px,5cqi,72px)}
+.p14 .ft-mh{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.p14 .ft-col ul{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.p14 .ft-col a{display:inline-block;padding:6px 0;font-size:16px;font-weight:500;line-height:1.3;color:var(--ink);text-decoration:none;transition:color .25s,translate .4s var(--ease)}
+.p14 .ft-col a:hover{color:var(--blue);translate:4px 0}
+.p14 .ft-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;margin-top:clamp(36px,4.4cqi,60px);padding:10px 10px 10px 24px;border-radius:999px;background:var(--paper);font-size:14px;color:var(--ink2)}
+.p14 .ft-legal{display:flex;flex-wrap:wrap;gap:4px 20px}
+.p14 .ft-legal a{display:inline-block;padding:6px 0;text-decoration:none}
+.p14 .ft-legal a:hover{color:var(--blue)}
+.p14 .ft-addr a{font-weight:600;color:var(--ink);text-decoration:none}
+.p14 .ft-addr a:hover{color:var(--blue)}
+.p14 .ft-up{display:inline-flex;align-items:center;gap:12px;padding:0 0 0 8px;border:0;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--navy);cursor:pointer}
+.p14 .ft-up .go{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;transition:background .3s,color .3s,translate .4s var(--ease)}
+.p14 .ft-up:hover .go{background:var(--navy);color:#fff;translate:0 -3px}
+.p14 .ft-note{margin-top:22px;padding:0 6px;font-size:14px;color:var(--ink3)}
+/* TITOLI A RIGHE: ogni riga sta in una maschera, così può salire da sotto */
+.p14 .h2{display:flex;flex-direction:column;align-items:flex-start}
+.p14 .h2 .ln{display:block;overflow:hidden;padding:.08em .04em .2em 0;margin:-.08em 0 -.2em}
+.p14 .h2 .ln>span{display:block}
+.p14 .so-t{align-items:center}
+
+/* INGRESSI ALLO SCORRIMENTO: un ingresso per sezione. Lo stato nascosto esiste solo con data-rv-on sulla radice (pagina viva,
+   niente «riduci movimento»); ogni blocco [data-rv] entra una volta, quando riceve data-in. Solo animazioni «backwards»:
+   a fine corsa valgono gli stili di base, gli stessi della pagina ferma. */
+.p14[data-rv-on] [data-rv="h"]:not([data-in]) :is(.lab,.sh-p){opacity:0}
+.p14[data-rv-on] [data-rv="h"]:not([data-in]) .ln>span{transform:translateY(112%)}
+.p14[data-rv-on] [data-rv="h"][data-in] .lab{animation:p14-up .8s var(--ease) backwards}
+.p14[data-rv-on] [data-rv="h"][data-in] .ln>span{animation:p14-line 1.05s var(--ease) calc(.08s + var(--i,0) * .12s) backwards}
+.p14[data-rv-on] [data-rv="h"][data-in] .sh-p{animation:p14-up .9s var(--ease) .34s backwards}
+/* numeri: le cifre salgono una dopo l'altra mentre contano */
+.p14 .nu-it:nth-child(2){--n:1}.p14 .nu-it:nth-child(3){--n:2}.p14 .nu-it:nth-child(4){--n:3}
+.p14[data-rv-on] [data-rv="nu"]:not([data-in]) .nu-it{opacity:0}
+.p14[data-rv-on] [data-rv="nu"][data-in] .nu-it{animation:p14-up2 1.1s var(--ease) calc(var(--n,0) * .13s) backwards}
+@keyframes p14-up2{from{opacity:0;transform:translateY(56px)}}
+/* servizi: la foto si apre a oblò, le voci arrivano da destra */
+.p14 .sv-row:nth-child(2){--n:1}.p14 .sv-row:nth-child(3){--n:2}.p14 .sv-row:nth-child(4){--n:3}
+.p14[data-rv-on] [data-rv="sv"]:not([data-in]) .sv-media{clip-path:circle(0% at 50% 50%)}
+.p14[data-rv-on] [data-rv="sv"]:not([data-in]) .sv-row{opacity:0}
+.p14[data-rv-on] [data-rv="sv"][data-in] .sv-media{animation:p14-ob 1.35s var(--ease) backwards}
+@keyframes p14-ob{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(76% at 50% 50%)}}
+.p14[data-rv-on] [data-rv="sv"][data-in] .sv-row{animation:p14-side .85s var(--ease) calc(.3s + var(--n,0) * .09s) backwards}
+@keyframes p14-side{from{opacity:0;transform:translateX(44px)}}
+/* agenda: i tre riquadri si alzano in fila, i tasselli delle date scattano al loro posto */
+.p14 .lv:nth-child(2){--n:1}.p14 .lv:nth-child(3){--n:2}
+.p14 .lv-l li:nth-child(2){--m:1}.p14 .lv-l li:nth-child(3){--m:2}
+.p14[data-rv-on] [data-rv="ag"]:not([data-in]) .lv{opacity:0}
+.p14[data-rv-on] [data-rv="ag"]:not([data-in]) .ad{opacity:0}
+.p14[data-rv-on] [data-rv="ag"][data-in] .lv{animation:p14-up2 1s var(--ease) calc(var(--n,0) * .12s) backwards}
+.p14[data-rv-on] [data-rv="ag"][data-in] .ad{animation:p14-pop .7s cubic-bezier(.2,1.3,.3,1) calc(.4s + var(--n,0) * .12s + var(--m,0) * .09s) backwards}
+@keyframes p14-pop{from{opacity:0;transform:scale(.55)}}
+/* filiera: i passaggi arrivano da sinistra, l'oblò si apre e il suo anello si disegna */
+.p14 .fa-st:nth-child(2){--n:1}.p14 .fa-st:nth-child(3){--n:2}.p14 .fa-st:nth-child(4){--n:3}.p14 .fa-st:nth-child(5){--n:4}
+.p14[data-rv-on] [data-rv="fa-l"]:not([data-in]) .fa-st{opacity:0}
+.p14[data-rv-on] [data-rv="fa-l"][data-in] .fa-st{animation:p14-left .8s var(--ease) calc(.1s + var(--n,0) * .08s) backwards}
+@keyframes p14-left{from{opacity:0;transform:translateX(-36px)}}
+.p14[data-rv-on] [data-rv="fa-st"]:not([data-in]) .fa-ob{clip-path:circle(0% at 50% 50%)}
+.p14[data-rv-on] [data-rv="fa-st"]:not([data-in]) :is(.fa-arc,.fa-cap){opacity:0}
+.p14[data-rv-on] [data-rv="fa-st"][data-in] .fa-ob{animation:p14-ob2 1.3s var(--ease) backwards}
+@keyframes p14-ob2{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(51% at 50% 50%)}}
+.p14[data-rv-on] [data-rv="fa-st"][data-in] .fa-arc{animation:p14-fade .9s ease .5s backwards}
+.p14[data-rv-on] [data-rv="fa-st"][data-in] .fa-pg{animation:p14-draw 1.4s var(--ease) .6s backwards}
+@keyframes p14-draw{from{stroke-dashoffset:100}}
+.p14[data-rv-on] [data-rv="fa-st"][data-in] .fa-cap{animation:p14-up .8s var(--ease) .8s backwards}
+.p14[data-rv-on] [data-rv="cta"]:not([data-in]){opacity:0}
+.p14[data-rv-on] [data-rv="cta"][data-in]{animation:p14-up .9s var(--ease) .2s backwards}
+/* pubblicazioni: le copertine si posano una dopo l'altra, il loro disco sorge */
+.p14 .cv-row li:nth-child(2){--n:1}.p14 .cv-row li:nth-child(3){--n:2}
+.p14[data-rv-on] [data-rv="pubs"]:not([data-in]) .cv{opacity:0}
+.p14[data-rv-on] [data-rv="pubs"][data-in] .cv{animation:p14-lay 1.1s var(--ease) calc(var(--n,0) * .13s) backwards}
+@keyframes p14-lay{from{opacity:0;transform:translateY(70px) rotate(2.4deg)}}
+.p14[data-rv-on] [data-rv="pubs"][data-in] .cv::before{animation:p14-sun 1.5s var(--ease) calc(.2s + var(--n,0) * .13s) backwards}
+@keyframes p14-sun{from{transform:translate(18%,-22%) scale(.5);opacity:0}}
+/* associarsi: l'oblò vuoto si apre, poi titolo, pulsanti e vantaggi */
+.p14 .so-perks li:nth-child(2){--n:1}.p14 .so-perks li:nth-child(3){--n:2}.p14 .so-perks li:nth-child(4){--n:3}.p14 .so-perks li:nth-child(5){--n:4}
+.p14[data-rv-on] .so:not([data-in]) :is(.so-ring,.lab,.so-p,.so-cta,.so-perks li){opacity:0}
+.p14[data-rv-on] .so:not([data-in]) .ln>span{transform:translateY(112%)}
+.p14[data-rv-on] .so[data-in] .so-ring{animation:p14-grow 1.5s var(--ease) backwards}
+@keyframes p14-grow{from{opacity:0;transform:scale(.62)}}
+.p14[data-rv-on] .so[data-in] .lab{animation:p14-up .8s var(--ease) .25s backwards}
+.p14[data-rv-on] .so[data-in] .ln>span{animation:p14-line 1.05s var(--ease) calc(.34s + var(--i,0) * .12s) backwards}
+.p14[data-rv-on] .so[data-in] .so-p{animation:p14-up .9s var(--ease) .62s backwards}
+.p14[data-rv-on] .so[data-in] .so-cta{animation:p14-up .9s var(--ease) .74s backwards}
+.p14[data-rv-on] .so[data-in] .so-perks li{animation:p14-up .8s var(--ease) calc(.9s + var(--n,0) * .07s) backwards}
+/* footer: il pannello sale */
+.p14[data-rv-on] .ft:not([data-in]) :is(.ft-panel,.ft-note){opacity:0}
+.p14[data-rv-on] .ft[data-in] .ft-panel{animation:p14-up2 1.1s var(--ease) backwards}
+.p14[data-rv-on] .ft[data-in] .ft-note{animation:p14-fade 1s ease .5s backwards}
+
+/* MISURE INTERMEDIE */
+@container site (max-width:1400px){
+  .p14 .navbtn{padding:0 10px;font-size:14px}
+  .p14 .nav-ul{gap:0}
+  .p14 .brand img{height:32px}
+  .p14 .top-in{gap:12px}
+}
+@container site (max-width:1240px){
+  .p14 .nav{display:none}
+  .p14 .burger{display:grid}
+  .p14 .top.is-menu .nav{display:block;position:absolute;left:calc(var(--gut) - 8px);right:calc(var(--gut) - 8px);top:calc(100% - 2px);max-height:calc(100dvh - var(--th) - 12px);overflow:auto;padding:12px;border-radius:30px;background:#fff;color:var(--navy);box-shadow:0 40px 90px -40px rgba(32,50,98,.55),inset 0 0 0 1px rgba(32,50,98,.06)}
+  .p14 .nav-ul{flex-direction:column;gap:2px}
+  .p14 .navbtn{justify-content:space-between;width:100%;height:54px;padding:0 16px;font-size:17px}
+  .p14 .navbtn .ic{width:16px;height:16px}
+  .p14 .mega{position:static;translate:none;width:auto;margin:2px 0 6px;border-radius:22px;background:var(--paper);box-shadow:none;animation:none}
+  .p14 .mega-in{display:block;padding:8px}
+  .p14 .mega-in>div{display:none}
+  .p14 .mlinks{grid-template-columns:minmax(0,1fr);gap:0}
+  .p14 .mlinks a{min-height:48px;background:none}
+  .p14 .nav-m{display:flex;gap:8px;padding:12px 4px 4px}
+  .p14 .nav-m .btn{flex:1;padding:0 12px}
+  .p14 .hx-t{max-width:190px}
+}
+@container site (max-width:1100px){
+  .p14 .ag{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .p14 .ag .lv:nth-child(3){grid-column:1/-1}
+}
+/* TABLET E TELEFONO: apertura in colonna (testi, oblò, in evidenza), niente immersione */
+@container site (max-width:960px){
+  .p14 .sh{grid-template-columns:minmax(0,1fr);align-items:start}
+  .p14 .sh-p{justify-self:start}
+  .p14 .hx{--r0:min(43cqi,270px);--cxl:50cqi;--cyl:calc(var(--r0) + 20px);--sh:calc(var(--r0) * 2 + 40px)}
+  .p14 .hx-pin{display:flex;flex-direction:column;height:auto;overflow:visible}
+  .p14 .hx-copy{position:static;display:block;padding-top:calc(var(--th) + clamp(20px,5cqi,44px));padding-bottom:0}
+  .p14 .hx-copy2,.p14 .hx-haze,.p14 .hx-shade,.p14 .hx-rip{display:none}
+  .p14 .h1{margin-top:18px;font-size:clamp(42px,11.4cqi,88px);white-space:normal}
+  .p14 .hx-p{max-width:560px;margin-top:22px}
+  .p14 .hx-cta{margin-top:26px}
+  .p14 .hx-stage{position:relative;inset:auto;order:2;flex:none;width:100%;height:var(--sh);margin-top:26px}
+  .p14 .hx-nav{position:static;order:3;align-self:center;margin-top:-6px}
+  .p14 .hx-ev{position:static;order:4;margin-top:20px;padding-bottom:28px}
+  .p14 .hx-bar{flex-direction:column}
+  .p14 .hx-t{max-width:none}
+  .p14 .nu-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 20px}
+  .p14 .nu-v{font-size:clamp(50px,13.4cqi,104px)}
+  .p14 .sv-g{grid-template-columns:minmax(0,1fr)}
+  .p14 .sv-media{min-height:0;aspect-ratio:16/11}
+  .p14 .ag{grid-template-columns:minmax(0,1fr)}
+  .p14 .fa{--D:min(76cqi,440px)}
+  .p14 .fa-in{grid-template-columns:minmax(0,1fr)}
+  .p14 .fa-stage{order:-1;justify-self:center;margin:0 0 12px}
+  .p14 .cv-row{grid-template-columns:minmax(0,1fr)}
+  .p14 .cv{min-height:0}
+  .p14 .cv::before{right:-14%;top:-58%;width:62%}
+  .p14 .cv-t{padding-top:84px}
+  .p14 .so{--D:min(112cqi,640px)}
+  .p14 .ft-head{grid-template-columns:minmax(0,1fr)}
+  .p14 .ft-map{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .p14 .ft-bar{flex-direction:column;align-items:flex-start;padding:20px 22px;border-radius:28px}
+}
+@container site (max-width:640px){
+  .p14{--R:32px;--r:24px;--th:72px}
+  .p14 .hide-s{display:none}
+  .p14 .brand img{height:30px}
+  .p14 .icbtn{width:44px;height:44px}
+  .p14 .sec{padding:64px 0}
+  .p14 .bd{padding-top:0}
+  .p14 .hx-p{font-size:17px}
+  .p14 .cap{border-radius:32px}
+  .p14 .hx-cta .cap{display:flex}
+  .p14 .hx-cta .cap>*{flex:1 1 auto;justify-content:center}
+  .p14 .nu-row{gap:34px 14px}
+  .p14 .nu-dd b{font-size:16px}
+  .p14 .sv-btn{grid-template-columns:28px minmax(0,1fr) auto;column-gap:10px;padding:16px 14px 16px 16px}
+  .p14 .sv-p{padding:0 16px 0 54px}
+  .p14 .sv-links{padding:16px 16px 20px 54px}
+  .p14 .sv-tag{left:12px;bottom:12px}
+  .p14 .lv{padding:24px 20px 22px 22px;border-radius:30px}
+  .p14 .lv-h h3{font-size:26px}
+  .p14 .ad{min-width:60px;height:60px}
+  .p14 .fa-pin{padding:calc(var(--th) + 20px) 0 60px}
+  .p14 .fa-cta .cap{display:flex;flex-direction:column;align-items:stretch;border-radius:32px}
+  .p14 .fa-cta .cap>*{justify-content:center}
+  .p14 .cv{padding:24px 22px 22px 24px;border-radius:30px}
+  .p14 .so{padding:84px 0 60px}
+  .p14 .so-cta .cap{flex-direction:column;align-items:stretch;border-radius:32px}
+  .p14 .so-cta .cap>*{justify-content:center}
+  .p14 .so-perks{justify-content:flex-start;margin-top:56px}
+  .p14 .ft-panel{padding:24px 20px}
+  .p14 .ft-map{gap:28px 16px}
+  .p14 .ft-form{flex-direction:column;border-radius:32px}
+  .p14 .ft-form input{text-align:center}
+  .p14 .modal{top:12px;max-height:calc(100dvh - 24px);border-radius:28px}
+  .p14 .pal-row{grid-template-columns:minmax(0,1fr) auto}
+  .p14 .pal-type{grid-column:1/-1}
+  .p14 .login-b{padding:24px 22px 26px}
+}
+</style>
+</helmet>
+<div class="p14" ref="{{ setRootRef }}">
+<div class="p14c">
+<a class="skip" href="#p14-main">Vai al contenuto</a>
+
+<header class="{{ topCls }}" ref="{{ setTopRef }}">
+<span class="top-bg" aria-hidden="true"></span>
+<div class="wrap top-in">
+<a class="brand" href="P14-Home.dc.html"><img src="./assets/36177f9c5a71babc9e46fe5220b0b522.png" alt="Cosmetica Italia — Associazione Nazionale Imprese Cosmetiche, vai alla homepage" width="1006" height="212"></a>
+<nav class="nav" id="p14-nav" aria-label="Navigazione principale">
+<ul class="nav-ul">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="6">
+<li>
+<sc-if value="{{ n.isLink }}" hint-placeholder-val="{{ false }}"><a class="navbtn" href="{{ n.href }}">{{ n.label }}</a></sc-if>
+<sc-if value="{{ n.hasMenu }}" hint-placeholder-val="{{ true }}"><button class="{{ n.cls }}" type="button" aria-expanded="{{ n.expanded }}" onClick="{{ n.toggle }}">{{ n.label }}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></sc-if>
+<sc-if value="{{ n.open }}" hint-placeholder-val="{{ false }}">
+<div class="mega">
+<div class="mega-in">
+<div><p class="lab">Esplora</p><h2>{{ n.label }}</h2><p class="mega-p">{{ n.intro }}</p></div>
+<ul class="mlinks"><sc-for list="{{ n.links }}" as="l" hint-placeholder-count="6"><li><a href="{{ l.href }}"><span>{{ l.label }}<span class="sr">{{ l.srExt }}</span></span><sc-if value="{{ l.ext }}" hint-placeholder-val="{{ false }}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></sc-if><sc-if value="{{ l.int }}" hint-placeholder-val="{{ true }}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></sc-if></a></li></sc-for></ul>
+</div>
+</div>
+</sc-if>
+</li>
+</sc-for>
+</ul>
+<div class="nav-m">
+<button class="btn btn-soft" type="button" onClick="{{ toggleLogin }}">Area riservata</button>
+<a class="btn btn-blue" href="#socio" onClick="{{ closeMenu }}">Diventa socio</a>
+</div>
+</nav>
+<div class="tools">
+<button class="icbtn" type="button" aria-haspopup="dialog" aria-expanded="{{ searchExp }}" onClick="{{ toggleSearch }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg><span class="sr">Cerca nel sito</span></button>
+<button class="btn btn-navy hide-s" type="button" aria-haspopup="dialog" aria-expanded="{{ loginExp }}" onClick="{{ toggleLogin }}">Area riservata</button>
+<button class="icbtn burger" type="button" aria-expanded="{{ menuExp }}" aria-controls="p14-nav" onClick="{{ toggleMenu }}"><sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if><sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg></sc-if><span class="sr">Menu</span></button>
+</div>
+</div>
+</header>
+
+<main id="p14-main">
+<section class="hx" data-tone="l" aria-labelledby="p14-h1" ref="{{ setHxRef }}">
+<div class="hx-pin" ref="{{ setPinRef }}">
+<span class="hx-haze" aria-hidden="true"></span><span class="hx-shade" aria-hidden="true"></span>
+<span class="hx-rip" aria-hidden="true"><i></i><i></i></span>
+<div class="wrap hx-copy">
+<p class="lab">Associazione nazionale imprese cosmetiche</p>
+<h1 id="p14-h1" class="h1"><span class="ln"><span style="--i:0">La casa della</span></span> <span class="ln"><span style="--i:1">cosmetica italiana.</span></span></h1>
+<p class="hx-p">Circa 650 imprese, dalle multinazionali alle PMI: rappresentiamo una filiera che ricerca, produce ed esporta bellezza in tutto il mondo.</p>
+<div class="hx-cta"><div class="cap"><a class="btn btn-blue" href="https://www.cosmeticaitalia.it/conoscere-lindustria-cosmetica/La-cosmetica-italiana/">Scopri il settore<svg class="ic ic-s ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a class="cap-l" href="#socio">Diventa socio</a></div></div>
+</div>
+<div class="hx-stage" aria-hidden="true">
+<div class="hx-world">
+<div class="hx-in">
+<span class="hx-sea"></span><span class="hx-cau"></span>
+<div class="wrap hx-copy hx-copy2">
+<p class="lab">Associazione nazionale imprese cosmetiche</p>
+<p class="h1"><span class="ln"><span style="--i:0">La casa della</span></span> <span class="ln"><span style="--i:1">cosmetica italiana.</span></span></p>
+<p class="hx-p">Circa 650 imprese, dalle multinazionali alle PMI: rappresentiamo una filiera che ricerca, produce ed esporta bellezza in tutto il mondo.</p>
+<div class="hx-cta"><div class="cap"><a tabindex="-1" class="btn btn-blue" href="https://www.cosmeticaitalia.it/conoscere-lindustria-cosmetica/La-cosmetica-italiana/">Scopri il settore<svg class="ic ic-s ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a tabindex="-1" class="cap-l" href="#socio">Diventa socio</a></div></div>
+</div>
+<span class="hx-wc"><i></i><i></i></span><span class="hx-wv" ref="{{ setWvRef }}"><i></i><i></i><i></i></span>
+<div class="hx-obj">
+<div class="hx-fl">
+<img class="hx-img hx-sw hx-i1" data-on="" src="./assets/p11-orizzonte-foto-1.webp" alt="" width="1600" height="1800" fetchpriority="high" decoding="async">
+<img class="hx-img hx-sw hx-i2" data-src="./assets/p11-chiara-foto-4.webp" alt="" width="1600" height="1800" decoding="async">
+<img class="hx-img hx-sw hx-i3" data-src="./assets/p11-orizzonte-foto-5.webp" alt="" width="1600" height="1800" decoding="async">
+<img class="hx-img hx-sw hx-i4" data-src="./assets/p11-orizzonte-foto-2.webp" alt="" width="1600" height="1800" decoding="async">
+</div>
+</div>
+<span class="hx-rim"></span>
+</div>
+</div>
+</div>
+<div class="wrap hx-ev">
+<div class="hx-bar" role="list" aria-label="In evidenza">
+<a class="hx-it" role="listitem" href="{{ evHref }}"><span class="hx-i" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="3.5"></rect><path d="M4 10.5h16M9 3.5v4M15 3.5v4"></path></svg></span><span class="hx-m"><span>In agenda</span><span class="hx-d">{{ evDate }}</span></span><span class="hx-t">{{ evTitle }}</span><span class="hx-go" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+<a class="hx-it" role="listitem" href="{{ ciHref }}"><span class="hx-i" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3.5H8a2.5 2.5 0 0 0-2.5 2.5v12A2.5 2.5 0 0 0 8 20.5h8a2.5 2.5 0 0 0 2.5-2.5V8z"></path><path d="M14 3.5V8h4.5M9.5 12.5h5M9.5 16h5"></path></svg></span><span class="hx-m"><span>Ultima circolare</span><span class="hx-d">{{ ciDate }}</span></span><span class="hx-t">{{ ciTitle }}</span><span class="hx-go" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+</div>
+</div>
+<div class="hx-nav" role="group" aria-label="Foto dell’apertura"><button class="hx-np" type="button" aria-label="Metti in pausa le foto" aria-pressed="false"><svg class="ic hx-ip" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11"></path></svg><svg class="ic hx-ig" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6l9.5-5.8z"></path></svg></button><button class="hx-nk" type="button" data-k="0" aria-current="true" aria-label="Foto 1 di 4: profumo nell’acqua"><span class="hx-th"></span><svg class="hx-rg" viewBox="0 0 48 48" aria-hidden="true"><circle class="hx-rp" cx="24" cy="24" r="22.5" pathLength="100"></circle></svg></button><button class="hx-nk" type="button" data-k="1" aria-label="Foto 2 di 4: pennello nella cipria"><span class="hx-th"></span><svg class="hx-rg" viewBox="0 0 48 48" aria-hidden="true"><circle class="hx-rp" cx="24" cy="24" r="22.5" pathLength="100"></circle></svg></button><button class="hx-nk" type="button" data-k="2" aria-label="Foto 3 di 4: siero con contagocce"><span class="hx-th"></span><svg class="hx-rg" viewBox="0 0 48 48" aria-hidden="true"><circle class="hx-rp" cx="24" cy="24" r="22.5" pathLength="100"></circle></svg></button><button class="hx-nk" type="button" data-k="3" aria-label="Foto 4 di 4: onda di crema"><span class="hx-th"></span><svg class="hx-rg" viewBox="0 0 48 48" aria-hidden="true"><circle class="hx-rp" cx="24" cy="24" r="22.5" pathLength="100"></circle></svg></button></div>
+</div>
+</section>
+
+<section class="nu" data-tone="d" aria-labelledby="p14-nu">
+<div class="wrap">
+<div class="sh" data-rv="h">
+<div><p class="lab">Centro Studi</p><h2 id="p14-nu" class="h2"><span class="ln"><span style="--i:0">Dentro il blu,</span></span> <span class="ln"><span style="--i:1">i numeri di un’industria</span></span></h2></div>
+<p class="sh-p">Stime e dati del Centro Studi sull’industria cosmetica italiana, aggiornati con i report di marzo e settembre.<br><a class="lk nu-lk" href="P8-CentroStudi.dc.html">Tutti i numeri del settore<span class="lk-c" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></p>
+</div>
+<dl class="nu-row" data-rv="nu">
+<div class="nu-it"><dt><span class="sr">18,1 miliardi di euro</span><span class="nu-v" aria-hidden="true"><span ref="{{ cntRef0 }}">18</span>,<span ref="{{ cntRef4 }}">1</span><small>mld €</small></span></dt><dd class="nu-dd"><b>Fatturato dell’industria</b>Stima per il 2026<span class="nu-src">Fonte: Scenario economico 2026</span></dd></div>
+<div class="nu-it"><dt><span class="sr">48 per cento</span><span class="nu-v" aria-hidden="true"><span ref="{{ cntRef1 }}">48</span><small>%</small></span></dt><dd class="nu-dd"><b>Quota dell’export</b>Sul fatturato, 2025<span class="nu-src">Fonte: Outlook 2025</span></dd></div>
+<div class="nu-it"><dt><span class="sr">500mila</span><span class="nu-v" aria-hidden="true"><span ref="{{ cntRef2 }}">500</span><small>mila</small></span></dt><dd class="nu-dd"><b>Lavoratori lungo la filiera</b>Di cui 105mila diretti<span class="nu-src">Fonte: Osservatorio TEHA 2026</span></dd></div>
+<div class="nu-it"><dt><span class="sr">circa 650</span><span class="nu-v" aria-hidden="true">~<span ref="{{ cntRef3 }}">650</span></span></dt><dd class="nu-dd"><b>Imprese associate</b>Dalle multinazionali alle PMI<span class="nu-src">Fonte: cosmeticaitalia.it</span></dd></div>
+</dl>
+</div>
+</section>
+<section class="sec sv" data-tone="l" aria-labelledby="p14-sv">
+<div class="wrap">
+<div class="sh" data-rv="h">
+<div><p class="lab">Servizi agli associati</p><h2 id="p14-sv" class="h2"><span class="ln"><span style="--i:0">Accanto alle imprese,</span></span> <span class="ln"><span style="--i:1">dalla norma al mercato</span></span></h2></div>
+<p class="sh-p">Dall’assistenza normativa ai mercati esteri, dalla formazione alla sostenibilità: l’associazione lavora ogni giorno al fianco delle imprese.</p>
+</div>
+<div class="sv-g" data-rv="sv" ref="{{ setSvRef }}">
+<div class="sv-media" aria-hidden="true">
+<img class="{{ sv0 }}" src="./assets/p14-sv-1.webp" alt="" width="1600" height="1066" loading="lazy" decoding="async">
+<img class="{{ sv1 }}" src="./assets/p11-sipario-sv-2.webp" alt="" width="1600" height="899" loading="lazy" decoding="async">
+<img class="{{ sv2 }}" src="./assets/p11-sipario-sv-3.webp" alt="" width="1600" height="1067" loading="lazy" decoding="async">
+<img class="{{ sv3 }}" src="./assets/p11-sipario-sv-4.webp" alt="" width="1600" height="1063" loading="lazy" decoding="async">
+<span class="sv-tag"><span class="sv-tag-n">{{ svNum }}</span><span>{{ svPill }}</span></span>
+</div>
+<ol class="sv-list">
+<sc-for list="{{ svcs }}" as="v" hint-placeholder-count="4">
+<li class="{{ v.cls }}" onMouseEnter="{{ v.on }}">
+<h3 class="sv-h"><button class="sv-btn" type="button" aria-expanded="{{ v.exp }}" onClick="{{ v.on }}" onFocus="{{ v.on }}"><span class="sv-n">{{ v.num }}</span><span class="sv-t">{{ v.title }}</span><span class="sv-k">{{ v.kicker }}</span><span class="sv-pl" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg><svg class="sv-rg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22.5" pathLength="100"></circle></svg></span></button></h3>
+<div class="sv-more"><div>
+<p class="sv-p">{{ v.desc }}</p>
+<div class="sv-links"><a class="btn btn-navy" href="{{ v.href }}">Scopri il servizio<span class="sr"> {{ v.kicker }}{{ v.srExt }}</span><svg class="ic ic-s ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><sc-for list="{{ v.links }}" as="l" hint-placeholder-count="2"><a class="pill" href="{{ l.href }}">{{ l.label }}<span class="sr">{{ l.srExt }}</span></a></sc-for></div>
+</div></div>
+</li>
+</sc-for>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="sec bd" data-tone="l" aria-labelledby="p14-bd">
+<div class="wrap">
+<div class="sh" data-rv="h">
+<div><p class="lab">In agenda</p><h2 id="p14-bd" class="h2"><span class="ln"><span style="--i:0">Appuntamenti, circolari</span></span> <span class="ln"><span style="--i:1">e iniziative</span></span></h2></div>
+<p class="sh-p">I prossimi eventi, le ultime circolari per gli associati e i progetti in evidenza.</p>
+</div>
+<div class="ag" data-rv="ag">
+<div class="lv">
+<div class="lv-h"><h3>Appuntamenti</h3><span>{{ agNote }}</span></div>
+<ol class="lv-l"><sc-for list="{{ agItems }}" as="a" hint-placeholder-count="3"><li><a class="{{ a.cls }}" href="{{ a.href }}"><span class="ad"><b>{{ a.d }}</b><i>{{ a.m }}</i></span><span class="lv-c"><span class="lv-m"><span class="pk">{{ a.type }}</span><span class="{{ a.scls }}">{{ a.st }}</span></span><span class="lv-t">{{ a.title }}<span class="sr">{{ a.sr }}</span></span></span></a></li></sc-for></ol>
+<a class="lk lv-f" href="https://www.cosmeticaitalia.it/appuntamenti/elenco-completo/">Calendario completo<span class="lk-c" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+</div>
+<div class="lv">
+<div class="lv-h"><h3>Circolari</h3><span>Testi per gli associati</span></div>
+<ol class="lv-l"><sc-for list="{{ ciItems }}" as="c" hint-placeholder-count="3"><li><a class="lv-i" href="{{ c.href }}"><span class="ad"><b>{{ c.d }}</b><i>{{ c.m }}</i></span><span class="lv-c"><span class="lv-m"><span>N. {{ c.num }}</span><span class="lv-s is-lock"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Riservata</span></span><span class="lv-t">{{ c.title }}</span></span></a></li></sc-for></ol>
+<a class="lk lv-f" href="https://www.cosmeticaitalia.it/circolari/">Tutte le circolari<span class="lk-c" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+</div>
+<div class="lv">
+<div class="lv-h"><h3>Iniziative</h3></div>
+<ol class="lv-l"><sc-for list="{{ inItems }}" as="c" hint-placeholder-count="3"><li><a class="lv-i" href="{{ c.href }}"><span class="ad"><b>{{ c.d }}</b><i>{{ c.m }}</i></span><span class="lv-c"><span class="lv-m"><span class="pk">{{ c.kind }}</span></span><span class="lv-t">{{ c.title }}<span class="sr">{{ c.sr }}</span></span></span></a></li></sc-for></ol>
+<a class="lk lv-f" href="https://www.cosmeticaitalia.it/elenco-notizie/">Tutte le notizie<span class="lk-c" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="fa" data-tone="d" aria-labelledby="p14-fa" data-s="{{ faS }}" ref="{{ setFlRef }}">
+<div class="fa-pin">
+<div class="wrap fa-in">
+<div class="fa-c">
+<div class="fa-h" data-rv="h"><p class="lab">La filiera</p><h2 id="p14-fa" class="h2"><span class="ln"><span style="--i:0">Dalla formula al flacone,</span></span> <span class="ln"><span style="--i:1">una filiera che parla italiano</span></span></h2></div>
+<ol class="fa-steps" data-rv="fa-l">
+<sc-for list="{{ filiera }}" as="f" hint-placeholder-count="5">
+<li class="{{ f.cls }}">
+<button type="button" class="fa-b" aria-current="{{ f.cur }}" onClick="{{ f.pick }}"><span class="fa-n">{{ f.num }}</span><span class="fa-w">{{ f.word }}</span></button>
+<div class="fa-more"><div><p class="fa-k">{{ f.kicker }}</p><p class="fa-t">{{ f.text }}</p></div></div>
+</li>
+</sc-for>
+</ol>
+<div class="fa-cta" data-rv="cta"><div class="cap"><a class="btn btn-white" href="https://www.cosmeticaitalia.it/conoscere-lindustria-cosmetica/La-cosmetica-italiana/">La cosmetica italiana<svg class="ic ic-s ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a class="cap-l" href="P8-CentroStudi.dc.html">I numeri del settore</a><button type="button" class="cap-l fa-skip" onClick="{{ faSkip }}">Salta la filiera<svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></button></div></div>
+</div>
+<div class="fa-stage" aria-hidden="true" data-rv="fa-st" style="{{ faStyle }}">
+<div class="fa-ob">
+<img class="{{ fa1 }}" src="./assets/p14-fa-1.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async">
+<img class="{{ fa2 }}" src="./assets/p14-fa-2.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async">
+<img class="{{ fa3 }}" src="./assets/p14-fa-3.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async">
+<img class="{{ fa4 }}" src="./assets/p14-fa-4.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async">
+<img class="{{ fa5 }}" src="./assets/p14-fa-5.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async">
+</div>
+<svg class="fa-arc" viewBox="0 0 100 100"><circle class="fa-tr" cx="50" cy="50" r="49.4" pathLength="100"></circle><circle class="fa-pg" cx="50" cy="50" r="49.4" pathLength="100"></circle></svg>
+<span class="fa-cap">{{ faCap }}</span>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec pb" data-tone="l" aria-labelledby="p14-pb">
+<div class="wrap">
+<div class="sh" data-rv="h">
+<div><p class="lab">Centro Studi</p><h2 id="p14-pb" class="h2"><span class="ln"><span style="--i:0">Ultime pubblicazioni</span></span></h2></div>
+<p class="sh-p pb-p">Report, scenari e studi dei partner per leggere il settore.<br><a class="lk" href="P8-CentroStudi.dc.html">Tutte le pubblicazioni<span class="lk-c" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></p>
+</div>
+<ul class="cv-row" data-rv="pubs"><sc-for list="{{ pubs }}" as="p" hint-placeholder-count="3"><li><a class="{{ p.cls }}" href="{{ p.href }}"><span class="cv-k">{{ p.kind }}</span><span class="cv-t">{{ p.title }}<span class="sr">{{ p.srExt }}</span></span><span class="cv-f"><span class="cv-d">{{ p.date }}</span><span class="cv-go" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span></a></li></sc-for></ul>
+</div>
+</section>
+
+<section class="so" data-tone="d" id="socio" aria-labelledby="p14-so" data-rv="so">
+<span class="so-ring" aria-hidden="true"><i></i><i></i><i></i></span>
+<div class="wrap so-c">
+<p class="lab">Associarsi</p>
+<h2 id="p14-so" class="h2 so-t"><span class="ln"><span style="--i:0">Questo spazio aspetta</span></span> <span class="ln"><span style="--i:1">la tua impresa</span></span></h2>
+<p class="so-p">Rappresentanza, informazione e servizi per le imprese di tutta la filiera cosmetica: scopri i requisiti e i vantaggi dell’adesione.</p>
+<div class="so-cta"><div class="cap"><a class="btn btn-white" href="https://www.cosmeticaitalia.it/diventa-socio/per-quali-ragioni-conviene-associarsi-a-cosmetica-italia/">Diventa socio<svg class="ic ic-s ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a class="cap-l" href="https://www.cosmeticaitalia.it/associazione/Organismi-associativi/imprese-associate/">Le imprese associate</a></div></div>
+<ul class="so-perks"><sc-for list="{{ perks }}" as="k" hint-placeholder-count="5"><li>{{ k }}</li></sc-for></ul>
+</div>
+</section>
+</main>
+<footer class="ft" data-tone="l" data-rv="ft">
+<div class="wrap">
+<div class="ft-panel">
+<div class="ft-head">
+<div class="ft-brand"><img src="./assets/36177f9c5a71babc9e46fe5220b0b522.png" alt="Cosmetica Italia — Associazione Nazionale Imprese Cosmetiche" width="1006" height="212" loading="lazy" decoding="async"><p>Cosmetica Italia rappresenta le imprese cosmetiche in Italia e in Europa. Aderisce a Federchimica e a Confindustria.</p><ul class="ft-soc"><li><a href="https://www.linkedin.com/company/cosmetica-italia">LinkedIn<span class="sr"> (sito esterno)</span><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a></li><li><a href="https://www.instagram.com/associazionecosmeticaitalia/">Instagram<span class="sr"> (sito esterno)</span><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a></li></ul></div>
+<div class="ft-news"><p class="lab">Newsletter</p><h2 class="ft-h">Resta aggiornato con la newsletter</h2><form class="ft-form" onSubmit="{{ onNews }}"><label class="sr" for="p14-mail">Email per la newsletter</label><input id="p14-mail" type="email" autocomplete="email" placeholder="La tua email"><button class="btn btn-navy" type="submit">Iscriviti<svg class="ic ic-s ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></form><sc-if value="{{ newsSent }}" hint-placeholder-val="{{ false }}"><p class="ft-msg" role="status"><span class="demo-tag">Demo</span>Nessuna iscrizione è stata inviata.</p></sc-if></div>
+</div>
+<nav class="ft-map" aria-label="Mappa del sito"><sc-for list="{{ ftMap }}" as="c" hint-placeholder-count="5"><div class="ft-col"><p class="ft-mh">{{ c.label }}</p><ul><sc-for list="{{ c.links }}" as="l" hint-placeholder-count="4"><li><a href="{{ l.href }}">{{ l.label }}</a></li></sc-for></ul></div></sc-for></nav>
+<div class="ft-bar">
+<ul class="ft-legal"><li><a href="https://www.cosmeticaitalia.it/associazione/privacy/index.html">Privacy policy</a></li><li><a href="https://www.cosmeticaitalia.it/associazione/privacy/cookie/index.html">Cookie policy</a></li><li><a href="https://www.cosmeticaitalia.it/associazione/credits/index.html">Credits</a></li><li><a href="https://www.cosmeticaitalia.it/press-area-r.html">Press Area</a></li></ul>
+<p class="ft-addr">Via Accademia, 33 – 20131 Milano · C.F. 05901970151 · PEC <a href="mailto:cosmetica_italia@pec.it">cosmetica_italia@pec.it</a></p>
+<button class="ft-up" type="button" onClick="{{ toTop }}">Torna su<span class="go"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></span></button>
+</div>
+</div>
+<p class="ft-note">Prototipo di restyling — Proposta 14, oblò · direzione non definitiva · contenuti dal sito pubblico al 17/11/2026</p>
+</div>
+</footer>
+</div>
+
+<sc-if value="{{ searchOpen }}" hint-placeholder-val="{{ false }}">
+<button class="scrim" type="button" aria-label="Chiudi la ricerca" onClick="{{ toggleSearch }}"></button>
+<div class="modal" role="dialog" aria-modal="true" aria-label="Cerca nel sito">
+<div class="pal-top"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg><label class="sr" for="p14-q">Cerca circolari, studi, appuntamenti</label><input id="p14-q" type="search" autocomplete="off" placeholder="Cerca circolari, studi, appuntamenti…" value="{{ q }}" onChange="{{ onQ }}" onKeyDown="{{ onPalKey }}" ref="{{ setQRef }}"><button class="mclose" type="button" onClick="{{ toggleSearch }}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg><span class="sr">Chiudi</span></button></div>
+<div class="pal-body">
+<sc-if value="{{ showChips }}" hint-placeholder-val="{{ true }}">
+<p class="pal-h">Ricerche frequenti</p>
+<div class="pal-chips"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="5"><button class="pal-chip" type="button" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div>
+<p class="pal-h">Suggeriti</p>
+<sc-for list="{{ suggested }}" as="r" hint-placeholder-count="4"><a class="pal-row" href="{{ r.href }}"><span class="pal-type">{{ r.type }}</span><span class="pal-t">{{ r.title }}</span><span class="pal-d">{{ r.date }}</span></a></sc-for>
+</sc-if>
+<sc-if value="{{ hasResults }}" hint-placeholder-val="{{ false }}">
+<p class="pal-h" aria-live="polite">{{ resultsLabel }}</p>
+<sc-for list="{{ results }}" as="r" hint-placeholder-count="4"><a class="pal-row" href="{{ r.href }}"><span class="pal-type">{{ r.type }}</span><span class="pal-t">{{ r.title }}</span><span class="pal-d">{{ r.date }}</span></a></sc-for>
+</sc-if>
+<sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}"><p class="pal-h" aria-live="polite">Nessun risultato per «{{ q }}»</p></sc-if>
+</div>
+<div class="pal-foot"><span><span class="demo-tag">Demo</span>{{ indexCount }} contenuti di esempio tratti dal sito attuale</span><span class="kbd">esc</span></div>
+</div>
+</sc-if>
+<sc-if value="{{ loginOpen }}" hint-placeholder-val="{{ false }}">
+<button class="scrim" type="button" aria-label="Chiudi" onClick="{{ toggleLogin }}"></button>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="p14-login-t">
+<div class="login-b">
+<div class="login-hd"><h2 id="p14-login-t">Area riservata</h2><button class="mclose" type="button" onClick="{{ toggleLogin }}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg><span class="sr">Chiudi</span></button></div>
+<p>Circolari, report integrali del Centro Studi e documenti dedicati sono consultabili dopo l’accesso.</p>
+<p class="note"><span class="demo-tag">Prototipo</span>L’accesso non è attivo in questa demo: nessuna credenziale viene richiesta o verificata.</p>
+<div class="login-row"><a class="btn btn-navy" href="https://www.cosmeticaitalia.it/associazione/area-riservata/">Area riservata del sito attuale</a><a class="btn btn-soft" href="https://www.cosmeticaitalia.it/associazione/area-riservata/registrazione/">Registrazione</a></div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6932}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: null, menu: false, search: false, login: false, q: '', scrolled: false, tone: 'l', away: false, sv: 0, svWas: -1, fa: 1, faWas: 0, newsSent: false };
+    this.qEl = null;
+  }
+  data() {
+    if (this._d) return this._d;
+    const S = 'https://www.cosmeticaitalia.it';
+    const CS = 'P8-CentroStudi.dc.html';
+    this._d = {
+      nav: [
+        { id: 'ass', label: 'L’associazione', intro: 'Chi siamo, come siamo organizzati, notizie e appuntamenti.', links: [['Chi siamo', S + '/associazione/chi-siamo/storia/'], ['Organismi associativi', S + '/associazione/Organismi-associativi/governance/'], ['Imprese associate', S + '/associazione/Organismi-associativi/imprese-associate/'], ['Gruppi', S + '/Gruppi/'], ['Struttura organizzativa', S + '/associazione/struttura-organizzativa-e-operativa/struttura-organizzativa/'], ['Enti correlati', S + '/associazione/enti-correlati/cosmetica-italia-servizi-srl/'], ['Notizie', S + '/elenco-notizie/'], ['Appuntamenti', S + '/appuntamenti/elenco-completo/'], ['Press Area', S + '/press-area-r.html']] },
+        { id: 'set', label: 'Il settore', intro: 'L’industria cosmetica italiana: numeri, filiera e cultura del prodotto.', links: [['La cosmetica italiana', S + '/conoscere-lindustria-cosmetica/La-cosmetica-italiana/'], ['I numeri della cosmetica', CS], ['ABC Cosmetici', S + '/abc-cosmetici/Conoscere-i-cosmetici/cose-un-cosmetico/'], ['Domande e risposte', S + '/abc-cosmetici/qa/'], ['Education', S + '/education/progetto/'], ['Milano Beauty Week', S + '/appuntamenti/milano-beauty-week/']] },
+        { id: 'serv', label: 'Servizi agli associati', intro: 'Assistenza, informazione e strumenti per le imprese associate.', links: [['Tecnico regolatorio', S + '/tecnico-regolatorio/'], ['Circolari', S + '/circolari/'], ['Attività internazionali', S + '/servizi-per-linternazionalizzazione/'], ['Corsi di Cosmetica Italia Servizi', 'https://www.cosmeticaitaliaservizi.it/corsi/'], ['Webinar', S + '/pubblicazioni/webinar/'], ['Information Day', S + '/appuntamenti/information-day/'], ['Cosmoprof', S + '/appuntamenti/cosmoprof/'], ['Newsletter', S + '/newsletter/iscrizione/']] },
+        { id: 'temi', label: 'Temi e posizioni', intro: 'Le priorità dell’associazione e la documentazione di riferimento.', links: [['Sostenibilità', S + '/sostenibilita/cosmetica-italia-per-la-sostenibilita/'], ['Osservatorio sulla sostenibilità', S + '/sostenibilita/osservatorio-sulla-sostenibilita/'], ['Regolamento 1223/2009', S + '/pubblicazioni/documentazione-su-regolamento-1223-2009/'], ['Linee guida', S + '/pubblicazioni/linee-guida/'], ['Quaderni', S + '/pubblicazioni/quaderni/'], ['Statuto e normativa', S + '/associazione/chi-siamo/statuto-e-normativa/']] },
+        { id: 'cs', label: 'Centro Studi', intro: 'Analisi economiche, scenari e studi sul settore.', links: [['Tutte le pubblicazioni', CS], ['Scenario economico 2026', S + '/centro-studi/Scenario-economico-della-cosmetica-2026/'], ['Outlook 2025', S + '/centro-studi/Outlook-2025/'], ['Studi dei partner', CS]] },
+        { id: 'tib', label: 'This is Bellezza', intro: '', href: S + '/thisisbellezza/', links: [] }
+      ],
+      suggested: [
+        { type: 'Circolare', title: '2026/100 · Ultime novità sul PPWR', date: '10/11/2026', href: S + '/circolari/dettaglio/Ultime-novita-sul-PPWR/' },
+        { type: 'Studio', title: 'Scenario economico della cosmetica 2026', date: '16/09/2026', href: CS },
+        { type: 'Webinar', title: 'Finanza agevolata: partecipa a Cosmoprof Worldwide Bologna', date: '19/11/2026', href: S + '/appuntamenti/elenco-completo/' },
+        { type: 'Servizio', title: 'Certificati di libera vendita', date: '', href: S + '/tecnico-regolatorio/clv/' }
+      ],
+      index: [
+        { type: 'Circolare', title: '2026/100 Ultime novità sul PPWR', date: '10/11/2026', k: 'imballaggi packaging', href: S + '/circolari/dettaglio/Ultime-novita-sul-PPWR/' },
+        { type: 'Circolare', title: '2026/99 Normativa Cybersecurity: registrazione e verifiche di coerenza', date: '05/11/2026', k: 'nis', href: S + '/circolari/' },
+        { type: 'Circolare', title: '2026/98 Cosmoprof North America Miami 2027: modalità di partecipazione', date: '28/10/2026', k: 'fiera usa', href: S + '/circolari/' },
+        { type: 'Circolare', title: '2026/97 Cosmoprof India 2026: modalità di partecipazione', date: '22/10/2026', k: 'fiera mumbai', href: S + '/circolari/' },
+        { type: 'Circolare', title: '2026/96 Indonesia: proroga per la certificazione Halal dei cosmetici', date: '19/10/2026', k: 'export', href: S + '/circolari/' },
+        { type: 'Circolare', title: '2026/95 Criticità nell’esportazione verso l’Arabia Saudita', date: '08/10/2026', k: 'export', href: S + '/circolari/' },
+        { type: 'Circolare', title: '2026/94 Greenwashing: FAQ MIMIT sul D.Lgs. 30/2026', date: '07/10/2026', k: 'green claim ambientali', href: S + '/circolari/' },
+        { type: 'Notizia', title: 'Regolamento imballaggi e rifiuti di imballaggio (PPWR): Q&A', date: '11/11/2026', k: 'packaging webinar', href: S + '/elenco-notizie/' },
+        { type: 'Notizia', title: 'Corsi di formazione IAP', date: '12/11/2026', k: 'autodisciplina pubblicitaria', href: S + '/elenco-notizie/' },
+        { type: 'Notizia', title: 'Cosmoprof North America Miami: le opportunità del mercato beauty negli Stati Uniti', date: '06/11/2026', k: 'usa export', href: S + '/elenco-notizie/' },
+        { type: 'Notizia', title: 'Information Day 2026: disponibili i materiali', date: '22/10/2026', k: 'tecnico regolatorio', href: S + '/elenco-notizie/' },
+        { type: 'Notizia', title: 'Webinar EUDR: regolamento prodotti a deforestazione zero', date: '28/10/2026', k: 'deforestazione', href: S + '/elenco-notizie/' },
+        { type: 'Studio', title: 'Scenario economico della cosmetica 2026', date: '16/09/2026', k: 'centro studi report fatturato', href: CS },
+        { type: 'Studio', title: 'Outlook 2025', date: '26/03/2026', k: 'centro studi export', href: CS },
+        { type: 'Studio', title: 'Mappe del beauty contemporaneo', date: '31/03/2026', k: 'consumi trend', href: CS },
+        { type: 'Studio', title: 'L’e-commerce di cosmetica in Italia nel 2025', date: 'marzo 2026', k: 'online consumi', href: CS },
+        { type: 'Studio', title: 'I trend della cosmetica online', date: 'luglio 2026', k: 'e-commerce', href: CS },
+        { type: 'Appuntamento', title: 'Finanza agevolata: partecipa a Cosmoprof Worldwide Bologna con gli incentivi', date: '19/11/2026', k: 'fiera webinar', href: S + '/appuntamenti/elenco-completo/' },
+        { type: 'Appuntamento', title: 'Osservatorio sulla sostenibilità del settore cosmetico in Italia 2026', date: '24/11/2026', k: 'sostenibilita', href: S + '/appuntamenti/elenco-completo/' },
+        { type: 'Appuntamento', title: 'L’economia circolare e la sua declinazione per le aziende cosmetiche', date: '17/12/2026', k: 'sostenibilita circolare', href: S + '/appuntamenti/elenco-completo/' },
+        { type: 'Pagina', title: 'Certificati di libera vendita', date: '', k: 'clv export tecnico regolatorio', href: S + '/tecnico-regolatorio/clv/' },
+        { type: 'Pagina', title: 'Etichettatura ambientale degli imballaggi', date: '', k: 'packaging sostenibilita', href: S + '/etichettatura-ambientale/etichettatura2023/index.html' },
+        { type: 'Pagina', title: 'Perché associarsi a Cosmetica Italia', date: '', k: 'diventa socio adesione', href: S + '/diventa-socio/per-quali-ragioni-conviene-associarsi-a-cosmetica-italia/' },
+        { type: 'Pagina', title: 'Schede Paesi per l’internazionalizzazione', date: '', k: 'export mercati esteri', href: S + '/servizi-per-linternazionalizzazione/paesi/' }
+      ],
+      chips: ['PPWR', 'Greenwashing', 'Cosmoprof', 'Scenario economico', 'Export'],
+      services: [
+        { pill: 'Regolamento 1223/2009', kicker: 'Tecnico regolatorio', title: 'Norme chiare, prodotti sicuri', desc: 'Linee guida, documenti e assistenza per applicare le regole sul prodotto cosmetico, dalla formula all’etichetta.', href: S + '/tecnico-regolatorio/', links: [['Linee guida', S + '/pubblicazioni/linee-guida/'], ['Certificati di libera vendita', S + '/tecnico-regolatorio/clv/']] },
+        { pill: 'Cosmoprof nel mondo', kicker: 'Attività internazionali', title: 'Il made in Italy sui mercati esteri', desc: 'Fiere, missioni e schede Paese per accompagnare le imprese che esportano.', href: S + '/servizi-per-linternazionalizzazione/', links: [['Schede Paesi', S + '/servizi-per-linternazionalizzazione/paesi/'], ['Cosmoprof', S + '/appuntamenti/cosmoprof/']] },
+        { pill: 'Corsi e webinar', kicker: 'Formazione', title: 'Competenze che crescono', desc: 'Corsi, webinar e Information Day, anche con Cosmetica Italia Servizi.', href: 'https://www.cosmeticaitaliaservizi.it/corsi/', links: [['Webinar', S + '/pubblicazioni/webinar/'], ['Information Day', S + '/appuntamenti/information-day/']] },
+        { pill: 'Osservatorio 2026', kicker: 'Sostenibilità', title: 'Una filiera più sostenibile', desc: 'L’Osservatorio di settore, percorsi e strumenti per misurare e migliorare.', href: S + '/sostenibilita/osservatorio-sulla-sostenibilita/', links: [['Cosmetica Italia per la sostenibilità', S + '/sostenibilita/cosmetica-italia-per-la-sostenibilita/']] }
+      ],
+      filiera: [
+        { word: 'Formula', kicker: 'Ricerca e sviluppo', text: 'Nei laboratori delle imprese e dei terzisti nascono le formule, tra sicurezza ed efficacia.', cap: 'in laboratorio, la formula' },
+        { word: 'Ingredienti', kicker: 'Materie prime', text: 'Principi attivi e materie prime scelti e controllati secondo il Regolamento 1223/2009.', cap: 'polveri e materie prime' },
+        { word: 'Produzione', kicker: 'Stabilimenti e conto terzi', text: 'Impianti e aziende in conto terzi che producono anche per i marchi internazionali.', cap: 'sulla linea di riempimento' },
+        { word: 'Packaging', kicker: 'Confezionamento', text: 'Flaconi, astucci e macchinari: la parte della filiera che dà forma al prodotto.', cap: 'flaconi, tubi e vasetti' },
+        { word: 'Mondo', kicker: 'Distribuzione ed export', text: 'Profumerie, farmacie, grande distribuzione, online e mercati esteri: nel 2025 l’export vale il 48% del fatturato.', cap: 'pronti per l’export' }
+      ],
+      pubs: [
+        { kind: 'Confindustria', date: 'Ottobre 2026', title: 'Fronteggiare gli shock internazionali e rafforzare le imprese', href: S + '/centro-studi/Per-far-crescere-lItalia-fronteggiare-gli-shock-internazionali-e-rafforzare-le-imprese-ottobre-2026/' },
+        { kind: 'Gi Group', date: 'Ottobre 2026', title: 'Evoluzioni del settore e nuove leve per attrarre i talenti di oggi e di domani', href: S + '/centro-studi/Gi-Group-La-cosmetica-italiana-evoluzioni-del-settore-e-nuove-leve-per-attrarre-i-talenti-di-oggi-e-di-domani/' },
+        { kind: 'Centro Studi', date: '16 settembre 2026', title: 'Scenario economico della cosmetica 2026', href: S + '/centro-studi/Scenario-economico-della-cosmetica-2026/' }
+      ],
+      agenda: [
+        { s: '2026-11-19', e: '2026-11-19', type: 'Webinar', title: 'Finanza agevolata: partecipa a Cosmoprof Worldwide Bologna e al suo network internazionale con il sostegno degli incentivi', flag: '', href: S + '/appuntamenti/elenco-completo/' },
+        { s: '2026-11-24', e: '2026-11-24', type: 'Sostenibilità', title: 'Dalle iniziative alle scelte d’impresa – Osservatorio sulla sostenibilità del settore cosmetico in Italia 2026', flag: '', href: S + '/appuntamenti/elenco-completo/' },
+        { s: '2026-12-10', e: '2026-12-12', type: 'Fiera', title: 'Cosmoprof India, Mumbai', flag: '', href: S + '/circolari/dettaglio/Fiera-COSMOPROF-INDIA-2026-iniziative-e-modalita-di-partecipazione/' },
+        { s: '2026-12-17', e: '2026-12-17', type: 'Progetto', title: 'L’economia circolare e la sua declinazione per le aziende cosmetiche', flag: 'Posticipato', href: S + '/appuntamenti/elenco-completo/' },
+        { s: '2027-01-18', e: '2027-01-18', type: 'Corso', title: 'AI@Beauty: come orientarsi in modo pratico tra nuovi strumenti e prompt', flag: '', href: 'https://www.cosmeticaitaliaservizi.it/corsi/' },
+        { s: '2027-01-21', e: '2027-01-21', type: 'Corso', title: 'Basi teoriche della formulazione cosmetica', flag: '', href: 'https://www.cosmeticaitaliaservizi.it/corsi/' },
+        { s: '2027-03-18', e: '2027-03-21', type: 'Fiera', title: 'Cosmoprof Worldwide Bologna 2027', flag: '', href: 'https://www.cosmoprof.com/' }
+      ],
+      circolari: [
+        { num: '2026/100', date: '10/11/2026', title: 'Ultime novità sul PPWR', href: S + '/circolari/dettaglio/Ultime-novita-sul-PPWR/' },
+        { num: '2026/99', date: '05/11/2026', title: 'Normativa Cybersecurity: aggiornamenti su registrazione e verifiche di coerenza', href: S + '/circolari/dettaglio/Normativa-Cybersecurity-aggiornamenti-su-registrazione-e-verifiche-di-coerenza/' },
+        { num: '2026/98', date: '28/10/2026', title: 'Fiera Cosmoprof North America Miami 2027: iniziative e modalità di partecipazione', href: S + '/circolari/dettaglio/Fiera-COSMOPROF-NORTH-AMERICA-MIAMI-2027-iniziative-e-modalita-di-partecipazione/' },
+        { num: '2026/97', date: '22/10/2026', title: 'Fiera Cosmoprof India 2026: iniziative e modalità di partecipazione', href: S + '/circolari/dettaglio/Fiera-COSMOPROF-INDIA-2026-iniziative-e-modalita-di-partecipazione/' }
+      ],
+      iniziative: [
+        { kind: 'Sostenibilità', date: '24 NOV 2026', title: 'Osservatorio sulla sostenibilità del settore cosmetico 2026', href: S + '/sostenibilita/osservatorio-sulla-sostenibilita/' },
+        { kind: 'Centro Studi', date: '16 SET 2026', title: 'Scenario economico della cosmetica 2026', href: S + '/centro-studi/Scenario-economico-della-cosmetica-2026/' },
+        { kind: 'Notizia', date: '11 NOV 2026', title: 'Regolamento imballaggi e rifiuti di imballaggio (PPWR): Q&A', href: S + '/elenco-notizie/Regolamento-imballaggi-e-rifiuti-di-imballaggio-PPWR-QA-00001/' }
+      ],
+      perks: ['Rappresentanza in Italia e in Europa', 'Informazione normativa tempestiva', 'Consulenza tecnica ed economica', 'Supporto all’export', 'Servizi a condizioni dedicate']
+    };
+    return this._d;
+  }
+  // pagina viva: finestra di altezza normale e niente «riduci movimento»; nel canvas (finestra molto alta) tutto è fermo e visibile
+  _anim() {
+    if (typeof window === 'undefined' || this._rm) return false;
+    const h = window.innerHeight;
+    return h >= 360 && h <= 1400;
+  }
+  // misure: altezza della finestra, apertura ferma con immersione e filiera ferma solo sul desktop dal vivo
+  _fit() {
+    const root = this.rootEl;
+    if (!root || typeof window === 'undefined') return;
+    const h = window.innerHeight, w = root.getBoundingClientRect().width;
+    const live = !this._rm && h >= 620 && h <= 1400 && w > 960;
+    this._liveOn = live;
+    if (live) { root.style.setProperty('--hv', h + 'px'); root.setAttribute('data-live', ''); }
+    else { root.style.removeProperty('--hv'); root.removeAttribute('data-live'); }
+    this._geo();
+    this._frame();
+    if (this._rv && !this._anim()) this._rvOff();
+  }
+  // geometria dell'oblò: centro, raggio a riposo e raggio che copre tutta la finestra
+  _geo() {
+    const hx = this.hxEl, pin = this.pinEl;
+    if (!hx || !pin) return;
+    const rim = hx.querySelector('.hx-rim');
+    if (!rim) return;
+    // il bordo dell'oblò (.hx-rim) non si sposta mai rispetto all'apertura: dà centro e raggio a riposo
+    const W = pin.clientWidth, H = pin.clientHeight;
+    const rr = rim.getBoundingClientRect(), pr = pin.getBoundingClientRect();
+    const cx = rr.left + rr.width / 2 - pr.left, cy = rr.top + rr.height / 2 - pr.top;
+    const r0 = rim.offsetWidth / 2;
+    const d = (x, y) => Math.sqrt((cx - x) * (cx - x) + (cy - y) * (cy - y));
+    const rmax = Math.max(d(0, 0), d(W, 0), d(0, H), d(W, H)) + 6;
+    const gut = parseFloat(getComputedStyle(pin.querySelector('.wrap') || pin).paddingLeft) || 40;
+    this._g = { cx, cy, r0, rmax, dTop: d(gut, 42) };
+    hx.style.setProperty('--rmax', rmax.toFixed(1) + 'px');
+  }
+  _toneAt() {
+    const root = this.rootEl;
+    if (!root) return 'l';
+    if (!this._tn || !this._tn.length) this._tn = Array.from(root.querySelectorAll('[data-tone]'));
+    let t = this.state.tone;
+    for (const el of this._tn) { const r = el.getBoundingClientRect(); if (r.top <= 42 && r.bottom > 42) { t = el.getAttribute('data-tone'); break; } }
+    return t;
+  }
+  _frame() {
+    this._fr = 0;
+    if (typeof window === 'undefined') return;
+    const cl = (x) => Math.min(1, Math.max(0, x));
+    const y = window.scrollY;
+    let tone = this._toneAt(), away = false;
+    const hx = this.hxEl;
+    if (hx && this._liveOn && this._g) {
+      // immersione: l'apertura resta ferma per 0,9 finestre; nei primi tre quarti il cerchio si allarga fino a coprire tutto
+      const travel = Math.max(1, hx.offsetHeight - window.innerHeight);
+      const p = cl(y / travel);
+      const e = Math.pow(cl(p / .78), 1.6), f = cl((p - .6) / .32);
+      if (e !== this._hs) { this._hs = e; hx.style.setProperty('--hs', e.toFixed(4)); }
+      if (f !== this._hf) { this._hf = f; hx.style.setProperty('--hf', f.toFixed(4)); }
+      // dv: immersione cominciata (il giro delle foto si ferma, l'oblò non segue più il puntatore);
+      // sub: testi e comandi della pagina bianca ormai sotto il blu, quindi non più raggiungibili
+      const dv = p > .12, sub = p > .7;
+      if (dv !== this._dv) { this._dv = dv; if (this._sw) { this._sw.cov = dv; if (this._sw.hold) this._sw.hold(); } }
+      if (sub !== this._sub) { this._sub = sub; if (sub) hx.setAttribute('data-dv', ''); else hx.removeAttribute('data-dv'); }
+      if (hx.getBoundingClientRect().bottom > 42) {
+        // la testata sparisce mentre il blu avanza e torna, in bianco, quando l'ha coperta tutta
+        const g = this._g, r = g.r0 + e * (g.rmax - g.r0);
+        if (p < .03) tone = 'l';
+        else if (r < g.dTop) { tone = this.state.tone; away = true; }
+        else tone = 'd';
+      }
+    } else if (hx && (this._hs || this._hf || this._dv || this._sub)) {
+      this._hs = 0; this._hf = 0; this._dv = false; this._sub = false;
+      hx.style.removeProperty('--hs'); hx.style.removeProperty('--hf'); hx.removeAttribute('data-dv');
+      if (this._sw) { this._sw.cov = false; if (this._sw.hold) this._sw.hold(); }
+    }
+    const sc = y > 24;
+    if (sc !== this.state.scrolled || tone !== this.state.tone || away !== this.state.away) this.setState({ scrolled: sc, tone, away });
+    if (this._liveOn) this._faFrame();
+  }
+  // apertura: l'ingresso parte quando la prima foto è decodificata e i caratteri sono pronti (al massimo dopo 1 s)
+  _hxGo() {
+    const hx = this.hxEl;
+    if (!hx) return;
+    const img = hx.querySelector('.hx-img');
+    let started = false;
+    const go = () => {
+      if (started) return;
+      started = true;
+      clearTimeout(this._hxT);
+      this._hxR = requestAnimationFrame(() => {
+        hx.setAttribute('data-in', '');
+        this._hxT = setTimeout(() => { hx.setAttribute('data-done', ''); this._swGo(); }, 2300);
+      });
+    };
+    this._hxT = setTimeout(go, 1000);
+    const a = img && img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+    const b = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    Promise.all([a, b]).then(go, go);
+  }
+  // onde nell'oblò: partono a ogni tuffo
+  _wave() {
+    const w = this.wvEl;
+    if (!w) return;
+    this._wvK = 1 - (this._wvK || 0);
+    w.setAttribute('data-p', this._wvK ? 'a' : 'b');
+  }
+  // foto che cambiano da sole: finito l'ingresso la prima resta 3,4 s, poi ne entra una nuova ogni 6,5 s. Le miniature segnano
+  // quella in scena e il tempo che le resta; pausa col pulsante, con l'apertura fuori dallo schermo, con la scheda nascosta e
+  // durante l'immersione. Nel canvas, a pagina ferma e con «riduci movimento» resta la prima foto e le altre non si scaricano.
+  _swGo() {
+    const hx = this.hxEl;
+    if (!hx || !this.rootEl || !this.rootEl.hasAttribute('data-rv-on') || this._sw) return;
+    const ims = Array.prototype.slice.call(hx.querySelectorAll('.hx-sw'));
+    if (ims.length < 2) return;
+    const nav = hx.querySelector('.hx-nav');
+    const its = nav ? Array.prototype.slice.call(nav.querySelectorAll('[data-k]')) : [];
+    const pp = nav ? nav.querySelector('.hx-np') : null;
+    const load = (im) => { const s = im.getAttribute('data-src'); if (s && !im.getAttribute('src')) im.setAttribute('src', s); };
+    load(ims[1]);
+    const gen = this._swGen = (this._swGen || 0) + 1;
+    const sw = this._sw = { k: 0, busy: false, run: false, want: -1, t: 0, due: 0, left: 0, user: false, off: false, hid: false, cov: !!this._dv, tick: 0, hold: null };
+    const ok = () => gen === this._swGen && this.rootEl && this.rootEl.hasAttribute('data-rv-on');
+    const held = () => sw.user || sw.off || sw.hid || sw.cov;
+    const mark = (i, ms) => {
+      if (!nav) return;
+      nav.style.setProperty('--sw-d', ms + 'ms');
+      sw.tick = 1 - sw.tick;
+      nav.setAttribute('data-t', sw.tick ? 'a' : 'b');
+      its.forEach((el) => { if (+el.getAttribute('data-k') === i) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current'); });
+    };
+    const arm = (ms) => {
+      clearTimeout(sw.t); sw.t = 0; sw.left = ms; sw.due = performance.now() + ms;
+      if (!held()) sw.t = setTimeout(() => { sw.t = 0; show((sw.k + 1) % ims.length); }, ms);
+    };
+    const hold = () => {
+      if (nav) { if (held()) nav.setAttribute('data-held', ''); else nav.removeAttribute('data-held'); }
+      if (held()) { if (sw.t) { clearTimeout(sw.t); sw.t = 0; sw.left = Math.max(0, sw.due - performance.now()); } }
+      else if (!sw.t && !sw.busy) arm(sw.left);
+    };
+    // un clic durante un cambio non va perso: la foto scelta entra appena il cambio finisce
+    const show = (i) => {
+      if (!ok()) return;
+      if (sw.busy || sw.run) { sw.want = i; return; }
+      sw.want = -1;
+      if (i === sw.k) return;
+      const cur = ims[sw.k], nx = ims[i];
+      load(nx);
+      const go = () => {
+        sw.busy = false;
+        if (!ok()) return;
+        sw.run = true;
+        cur.setAttribute('data-sw', 'out'); nx.setAttribute('data-sw', 'in'); nx.setAttribute('data-on', '');
+        clearTimeout(this._swT);
+        this._swT = setTimeout(() => {
+          cur.removeAttribute('data-on'); cur.removeAttribute('data-sw'); nx.removeAttribute('data-sw');
+          sw.run = false;
+          if (sw.want >= 0 && sw.want !== sw.k) show(sw.want);
+        }, 1500);
+        sw.k = i;
+        load(ims[(i + 1) % ims.length]);
+        mark(i, 6500);
+        arm(6500);
+        clearTimeout(this._wvT);
+        this._wvT = setTimeout(() => this._wave(), 520);
+      };
+      if (nx.complete && nx.naturalWidth) go();
+      else if (nx.decode) { sw.busy = true; nx.decode().then(go, () => { sw.busy = false; if (ok()) arm(6500); }); }
+    };
+    sw.hold = hold;
+    const L = this._swL = [];
+    const on = (el, ev, f) => { el.addEventListener(ev, f); L.push([el, ev, f]); };
+    if (pp) on(pp, 'click', () => { sw.user = !sw.user; pp.setAttribute('aria-pressed', sw.user ? 'true' : 'false'); pp.setAttribute('aria-label', sw.user ? 'Fai ripartire le foto' : 'Metti in pausa le foto'); hold(); });
+    its.forEach((el) => on(el, 'click', () => show(+el.getAttribute('data-k'))));
+    on(document, 'visibilitychange', () => { sw.hid = !!document.hidden; hold(); });
+    mark(0, 3400);
+    arm(3400);
+    if (typeof IntersectionObserver !== 'undefined') {
+      this._swio = new IntersectionObserver((l) => { sw.off = !l[l.length - 1].isIntersecting; hold(); });
+      this._swio.observe(this.pinEl || hx);
+    }
+  }
+  _swStop() {
+    clearTimeout(this._swT); clearTimeout(this._wvT);
+    if (this.wvEl) this.wvEl.removeAttribute('data-p');
+    if (this._sw) { clearTimeout(this._sw.t); this._sw = null; }
+    this._swGen = (this._swGen || 0) + 1;
+    if (this._swio) { this._swio.disconnect(); this._swio = null; }
+    (this._swL || []).forEach((x) => x[0].removeEventListener(x[1], x[2]));
+    this._swL = null;
+    const hx = this.hxEl;
+    if (!hx) return;
+    Array.prototype.slice.call(hx.querySelectorAll('.hx-sw')).forEach((im, i) => {
+      im.removeAttribute('data-sw');
+      if (i === 0) im.setAttribute('data-on', ''); else im.removeAttribute('data-on');
+    });
+    const nav = hx.querySelector('.hx-nav');
+    if (nav) { nav.removeAttribute('data-t'); nav.removeAttribute('data-held'); Array.prototype.slice.call(nav.querySelectorAll('[data-k]')).forEach((el, i) => { if (i === 0) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current'); }); }
+  }
+  // servizi: la voce attiva cambia da sola finché nessuno ne sceglie una
+  _svGo(i, user) {
+    if (user) { this._svUser = true; if (this._svT) { clearInterval(this._svT); this._svT = 0; } if (this.svEl) this.svEl.setAttribute('data-user', ''); }
+    if (i === this.state.sv) return;
+    this.setState({ svWas: this.state.sv, sv: i });
+  }
+  // voce scelta col mouse, col clic o con la tastiera. Quando una voce si apre le altre si spostano: se un'altra voce finisce
+  // sotto il puntatore rimasto fermo, il browser manda un «mouseenter» che non va seguito (stesse coordinate dell'ultimo)
+  _svPick(i, e) {
+    if (e && e.type === 'mouseenter') {
+      const x = e.clientX, y = e.clientY, o = this._svXY;
+      if (o && Math.abs(x - o[0]) < 3 && Math.abs(y - o[1]) < 3) return;
+      this._svXY = [x, y];
+    }
+    this._svGo(i, true);
+  }
+  _svTick() {
+    if (this._svT || this._svUser || !this._svVis || !this._anim()) return;
+    this._svT = setInterval(() => { if (this._svUser || !this._svVis || document.hidden) return; this._svGo((this.state.sv + 1) % 4, false); }, 5200);
+  }
+  // filiera: passaggio attivo (scorrimento sul desktop dal vivo, ciclo lento altrove)
+  _faGo(k, user) {
+    k = Math.max(1, Math.min(5, k));
+    if (user) this._faUser = true;
+    if (user && this._liveOn && this.flEl) {
+      const r = this.flEl.getBoundingClientRect();
+      const span = Math.max(1, r.height - window.innerHeight);
+      window.scrollTo({ top: window.scrollY + r.top + ((k - .5) / 5) * span, behavior: this._rm ? 'auto' : 'smooth' });
+    }
+    if (k === this.state.fa) return;
+    this.setState({ faWas: this.state.fa, fa: k });
+  }
+  _faFrame() {
+    const el = this.flEl;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const span = Math.max(1, r.height - window.innerHeight);
+    const p = Math.min(1, Math.max(0, -r.top / span));
+    const k = Math.min(5, 1 + Math.floor(p * 5));
+    if (k !== this.state.fa) this._faGo(k, false);
+  }
+  _faTick() {
+    if (this._fat || this._faUser || !this._faVis || this._liveOn || !this._anim()) return;
+    this._fat = setInterval(() => { if (this._faUser || this._liveOn || document.hidden) return; this._faGo(this.state.fa >= 5 ? 1 : this.state.fa + 1, false); }, 3400);
+  }
+  // ingressi allo scorrimento: un solo osservatore sui blocchi [data-rv], ognuno entra una volta sola
+  _sections() {
+    const root = this.rootEl;
+    if (!root || typeof window === 'undefined') return;
+    const IO = typeof IntersectionObserver !== 'undefined';
+    if (this._anim() && IO) {
+      this._rvBl = Array.prototype.slice.call(root.querySelectorAll('[data-rv]'));
+      root.setAttribute('data-rv-on', '');
+      this._hxGo();
+      this._rv = new IntersectionObserver((list) => {
+        list.forEach((x) => { if (x.isIntersecting) this._rvIn(x.target); });
+        // dopo un salto (ancore, «Torna su») i blocchi scavalcati, ormai sopra la finestra, sono già pronti
+        this._rvBl.forEach((b) => { if (!b.hasAttribute('data-in') && b.getBoundingClientRect().bottom <= 0) this._rvIn(b); });
+      }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+      this._rvBl.forEach((el) => this._rv.observe(el));
+      const els = this.cnt || [];
+      for (let i = 0; i < 5; i++) if (els[i]) els[i].textContent = '0';
+      // servizi e filiera: i cicli automatici girano solo quando la sezione è in vista
+      this._vio = new IntersectionObserver((list) => {
+        list.forEach((x) => {
+          if (x.target === this.svEl) {
+            // data-run fa correre l'anello del tempo sulla voce attiva: riparte da capo insieme al ciclo
+            this._svVis = x.isIntersecting;
+            if (x.isIntersecting) { this.svEl.setAttribute('data-run', ''); this._svTick(); }
+            else { this.svEl.removeAttribute('data-run'); if (this._svT) { clearInterval(this._svT); this._svT = 0; } }
+          }
+          if (x.target === this.flEl) { this._faVis = x.isIntersecting; if (x.isIntersecting) this._faTick(); else if (this._fat) { clearInterval(this._fat); this._fat = 0; } }
+        });
+      }, { threshold: .3 });
+      if (this.svEl) this._vio.observe(this.svEl);
+      if (this.flEl) this._vio.observe(this.flEl);
+    } else this._count();
+  }
+  _rvIn(el) {
+    if (el.hasAttribute('data-in')) return;
+    el.setAttribute('data-in', '');
+    if (this._rv) this._rv.unobserve(el);
+    if (el.getAttribute('data-rv') === 'nu') this._rvc = setTimeout(() => this._count(), 250);
+  }
+  // finestra diventata molto alta (canvas) o «riduci movimento» attivato dopo il caricamento: tutto visibile e fermo
+  _rvOff() {
+    const root = this.rootEl;
+    if (!this._rv || !root) return;
+    this._rv.disconnect();
+    this._rv = null;
+    if (this._vio) { this._vio.disconnect(); this._vio = null; }
+    if (this._svT) { clearInterval(this._svT); this._svT = 0; }
+    if (this._fat) { clearInterval(this._fat); this._fat = 0; }
+    if (this.svEl) this.svEl.removeAttribute('data-run');
+    root.removeAttribute('data-rv-on');
+    this._swStop();
+    this._counted = false;
+    this._count(true);
+  }
+  _count(now) {
+    if (this._counted) return;
+    this._counted = true;
+    const els = this.cnt || [];
+    const tg = [181, 48, 500, 650];
+    const put = (k) => {
+      const v = tg.map((x) => Math.round(x * k));
+      if (els[0]) els[0].textContent = String(Math.floor(v[0] / 10));
+      if (els[4]) els[4].textContent = String(v[0] % 10);
+      for (let i = 1; i < 4; i++) if (els[i]) els[i].textContent = String(v[i]);
+    };
+    if (this._raf) { cancelAnimationFrame(this._raf); this._raf = 0; }
+    if (now || !this._anim()) { put(1); return; }
+    put(0);
+    const t0 = performance.now();
+    const step = (t) => {
+      const p = Math.min(1, (t - t0) / 2000);
+      put(1 - Math.pow(1 - p, 3));
+      this._raf = p < 1 ? requestAnimationFrame(step) : 0;
+    };
+    this._raf = requestAnimationFrame(step);
+  }
+  componentDidMount() {
+    if (typeof window === 'undefined') return;
+    this._rmq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    this._rm = !!(this._rmq && this._rmq.matches);
+    this._rmc = () => { if (this._rmq && this._rmq.matches) { this._rm = true; this._fitB(); this._rvOff(); } };
+    if (this._rmq && this._rmq.addEventListener) this._rmq.addEventListener('change', this._rmc);
+    this._fitB = () => this._fit();
+    this._fit();
+    window.addEventListener('resize', this._fitB);
+    this._sc = () => { if (!this._fr) this._fr = requestAnimationFrame(() => this._frame()); };
+    window.addEventListener('scroll', this._sc, { passive: true });
+    this._key = (e) => {
+      if (e.key !== 'Escape') return;
+      const s = this.state;
+      if (s.search || s.login || s.open || s.menu) this.setState({ search: false, login: false, open: null, menu: false });
+    };
+    document.addEventListener('keydown', this._key);
+    this._down = (e) => {
+      if (!this.state.open || !this.topEl) return;
+      if (!this.topEl.contains(e.target)) this.setState({ open: null });
+    };
+    document.addEventListener('pointerdown', this._down);
+    // l'oblò segue appena il puntatore (solo mouse, solo dal vivo, non durante l'immersione)
+    this._ploop = () => {
+      this._praf = 0;
+      const hx = this.hxEl;
+      if (!hx) return;
+      const tx = this._liveOn && !this._dv ? (this._ptx || 0) : 0, ty = this._liveOn && !this._dv ? (this._pty || 0) : 0;
+      this._px = (this._px || 0) + (tx - (this._px || 0)) * .07;
+      this._py = (this._py || 0) + (ty - (this._py || 0)) * .07;
+      hx.style.setProperty('--mx', this._px.toFixed(4));
+      hx.style.setProperty('--my', this._py.toFixed(4));
+      if (Math.abs(tx - this._px) > .002 || Math.abs(ty - this._py) > .002) this._praf = requestAnimationFrame(this._ploop);
+    };
+    this._pm = (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      if (!this._liveOn || !this.rootEl || !this.rootEl.hasAttribute('data-rv-on')) return;
+      this._ptx = (e.clientX / window.innerWidth - .5) * 2;
+      this._pty = (e.clientY / window.innerHeight - .5) * 2;
+      if (!this._praf) this._praf = requestAnimationFrame(this._ploop);
+    };
+    window.addEventListener('pointermove', this._pm, { passive: true });
+    // i caratteri e le foto cambiano le misure: la geometria dell'oblò va rifatta
+    if (typeof ResizeObserver !== 'undefined' && this.pinEl) {
+      this._ro = new ResizeObserver(() => { if (this._roF) return; this._roF = requestAnimationFrame(() => { this._roF = 0; this._geo(); this._frame(); }); });
+      this._ro.observe(this.pinEl);
+    }
+    this._sections();
+  }
+  componentWillUnmount() {
+    if (typeof window === 'undefined') return;
+    if (this._sc) window.removeEventListener('scroll', this._sc);
+    if (this._fitB) window.removeEventListener('resize', this._fitB);
+    if (this._pm) window.removeEventListener('pointermove', this._pm);
+    if (this._key) document.removeEventListener('keydown', this._key);
+    if (this._down) document.removeEventListener('pointerdown', this._down);
+    if (this._ro) this._ro.disconnect();
+    [this._roF, this._fr, this._praf, this._raf, this._hxR].forEach((x) => { if (x) cancelAnimationFrame(x); });
+    [this._rv, this._vio].forEach((o) => { if (o) o.disconnect(); });
+    [this._svT, this._fat].forEach((x) => { if (x) clearInterval(x); });
+    [this._rvc, this._hxT].forEach((x) => { if (x) clearTimeout(x); });
+    this._swStop();
+    if (this._rmq && this._rmq.removeEventListener) this._rmq.removeEventListener('change', this._rmc);
+  }
+  renderVals() {
+    const s = this.state;
+    const d = this.data();
+    const isExt = (h) => /^https?:/.test(h) && h.indexOf('https://www.cosmeticaitalia.it') !== 0;
+    const lk = (l) => ({ label: l[0], href: l[1], ext: isExt(l[1]), int: !isExt(l[1]), srExt: isExt(l[1]) ? ' (sito esterno)' : '' });
+    const nav = d.nav.map((n) => ({
+      label: n.label, intro: n.intro, href: n.href || '', isLink: !!n.href, hasMenu: !n.href,
+      open: s.open === n.id,
+      expanded: s.open === n.id ? 'true' : 'false',
+      cls: 'navbtn' + (s.open === n.id ? ' is-open' : ''),
+      toggle: () => this.setState({ open: s.open === n.id ? null : n.id, search: false, login: false }),
+      links: n.links.map(lk)
+    }));
+    const norm = (t) => (t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const words = norm(s.q).split(/\s+/).filter(Boolean);
+    const results = words.length ? d.index.filter((it) => { const h = norm(it.title + ' ' + it.type + ' ' + it.k); return words.every((w) => h.indexOf(w) !== -1); }) : [];
+    const MS = ['GEN', 'FEB', 'MAR', 'APR', 'MAG', 'GIU', 'LUG', 'AGO', 'SET', 'OTT', 'NOV', 'DIC'];
+    const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    const pd = (x) => { const m = x.split('-'); return new Date(+m[0], +m[1] - 1, +m[2]); };
+    // «In evidenza»: il primo appuntamento non ancora finito
+    const evUp = d.agenda.find((a) => pd(a.e) >= t0) || d.agenda[d.agenda.length - 1];
+    const evDate = (() => { const a = pd(evUp.s), b = pd(evUp.e), m = (x) => MS[x.getMonth()].toLowerCase(); if (+a === +b) return a.getDate() + ' ' + m(a); return a.getMonth() === b.getMonth() ? a.getDate() + '–' + b.getDate() + ' ' + m(b) : a.getDate() + ' ' + m(a) + ' – ' + b.getDate() + ' ' + m(b); })();
+    // agenda: tre riquadri alla pari (prossimi appuntamenti, ultime circolari, iniziative recenti)
+    const two = (n) => String(n).padStart(2, '0');
+    const agItems = d.agenda.map((a) => {
+      const st = pd(a.s), en = pd(a.e);
+      const dd = Math.round((st - t0) / 864e5);
+      let rel = st <= t0 && en >= t0 ? 'In corso' : (dd === 1 ? 'Domani' : (dd < 60 ? 'Tra ' + dd + ' giorni' : 'Tra ' + Math.round(dd / 30) + ' mesi'));
+      if (a.flag) rel = a.flag;
+      const one = +st === +en, sm = st.getMonth() === en.getMonth();
+      return { end: en, d: one ? two(st.getDate()) : two(st.getDate()) + '–' + two(en.getDate()), m: one || sm ? MS[st.getMonth()] : MS[st.getMonth()] + '–' + MS[en.getMonth()], type: a.type, st: rel, scls: 'lv-s' + (a.flag ? ' is-flag' : ''), title: a.title, href: a.href, sr: isExt(a.href) ? ' (sito esterno)' : '' };
+    }).filter((a) => a.end >= t0).slice(0, 3).map((a, i) => Object.assign(a, { cls: 'lv-i' + (i === 0 ? ' is-next' : '') }));
+    const ciItems = d.circolari.slice(0, 3).map((c) => { const p = c.date.split('/'); return { d: p[0], m: MS[+p[1] - 1], num: c.num, title: c.title, href: c.href }; });
+    const inItems = d.iniziative.map((c) => {
+      const p = c.date.split(' '), mi = MS.indexOf(p[1]);
+      if (p.length !== 3 || mi < 0 || !/^\d+$/.test(p[0]) || !/^\d{4}$/.test(p[2])) return null;
+      return { t: new Date(+p[2], mi, +p[0]), d: two(p[0]), m: p[1], kind: c.kind, title: c.title, href: c.href, sr: isExt(c.href) ? ' (sito esterno)' : '' };
+    }).filter((c) => c && c.t <= t0).sort((a, b) => b.t - a.t).slice(0, 3);
+    const svc = (i) => 'sv-ph' + (i === s.sv ? ' is-on' : '') + (i === s.svWas ? ' is-was' : '');
+    const fac = (i) => 'fa-ph' + (i === s.fa ? ' is-on' : '') + (i === s.faWas ? ' is-was' : '');
+    const fa = d.filiera[s.fa - 1];
+    return {
+      svcs: d.services.map((v, i) => ({
+        cls: 'sv-row' + (i === s.sv ? ' is-on' : ''), exp: i === s.sv ? 'true' : 'false',
+        on: (e) => this._svPick(i, e),
+        num: two(i + 1), pill: v.pill, kicker: v.kicker, title: v.title, desc: v.desc, href: v.href, srExt: isExt(v.href) ? ' (sito esterno)' : '',
+        links: v.links.map((l) => ({ label: l[0], href: l[1], srExt: isExt(l[1]) ? ' (sito esterno)' : '' }))
+      })),
+      sv0: svc(0), sv1: svc(1), sv2: svc(2), sv3: svc(3),
+      svPill: d.services[s.sv].pill, svNum: two(s.sv + 1) + ' / 04',
+      setSvRef: (el) => { this.svEl = el; },
+      filiera: d.filiera.map((f, i) => ({ word: f.word, kicker: f.kicker, text: f.text, num: two(i + 1), cls: 'fa-st' + (i + 1 === s.fa ? ' is-on' : '') + (i + 1 < s.fa ? ' is-done' : ''), cur: i + 1 === s.fa ? 'step' : 'false', pick: () => this._faGo(i + 1, true) })),
+      fa1: fac(1), fa2: fac(2), fa3: fac(3), fa4: fac(4), fa5: fac(5),
+      faS: String(s.fa),
+      faStyle: '--fk:' + s.fa,
+      faCap: two(s.fa) + ' · ' + fa.cap,
+      faSkip: () => { const n = this.flEl && this.flEl.nextElementSibling; if (n) n.scrollIntoView({ behavior: this._rm ? 'auto' : 'smooth', block: 'start' }); },
+      setFlRef: (el) => { this.flEl = el; },
+      pubs: d.pubs.map((p, i) => ({ kind: p.kind, date: p.date, title: p.title, href: p.href, cls: 'cv cv-' + (i + 1), srExt: isExt(p.href) ? ' (sito esterno)' : '' })),
+      agItems, ciItems, inItems, agNote: 'Aggiornato al ' + t0.getDate() + ' ' + MS[t0.getMonth()].toLowerCase(),
+      evHref: evUp.href, evTitle: evUp.title, evDate: evDate,
+      ciHref: d.circolari[0].href, ciTitle: d.circolari[0].title, ciDate: (() => { const c = d.circolari[0].date.split('/'); return (+c[0]) + ' ' + MS[+c[1] - 1].toLowerCase(); })(),
+      perks: d.perks,
+      // mappa del sito nel footer: quattro voci per sezione, prese dal menu della testata
+      ftMap: d.nav.filter((n) => !n.href).map((n) => { const pick = { ass: [0, 1, 2, 6], set: [0, 1, 2, 4], serv: [0, 1, 2, 4], temi: [0, 2, 3, 4], cs: [0, 1, 2, 3] }[n.id] || [0, 1, 2, 3]; return { label: n.label, links: pick.map((i) => n.links[i]).filter(Boolean).map((l) => ({ label: l[0], href: l[1] })) }; }),
+      newsSent: s.newsSent,
+      onNews: (e) => { e.preventDefault(); this.setState({ newsSent: true }); },
+      toTop: () => { window.scrollTo({ top: 0, behavior: this._rm ? 'auto' : 'smooth' }); },
+      cntRef0: (el) => { this.cnt = this.cnt || []; if (el) this.cnt[0] = el; },
+      cntRef1: (el) => { this.cnt = this.cnt || []; if (el) this.cnt[1] = el; },
+      cntRef2: (el) => { this.cnt = this.cnt || []; if (el) this.cnt[2] = el; },
+      cntRef3: (el) => { this.cnt = this.cnt || []; if (el) this.cnt[3] = el; },
+      cntRef4: (el) => { this.cnt = this.cnt || []; if (el) this.cnt[4] = el; },
+      setRootRef: (el) => { this.rootEl = el; },
+      setTopRef: (el) => { this.topEl = el; },
+      setHxRef: (el) => { this.hxEl = el; },
+      setPinRef: (el) => { this.pinEl = el; },
+      setWvRef: (el) => { this.wvEl = el; },
+      setQRef: (el) => { this.qEl = el; },
+      nav,
+      topCls: 'top' + (s.scrolled || s.open || s.menu ? ' is-solid' : '') + (s.menu ? ' is-menu' : '') + (s.tone === 'd' && !s.menu && !s.open ? ' is-dark' : '') + (s.away && !s.menu && !s.open ? ' is-away' : ''),
+      menuExp: s.menu ? 'true' : 'false',
+      menuOpen: s.menu,
+      menuClosed: !s.menu,
+      searchExp: s.search ? 'true' : 'false',
+      loginExp: s.login ? 'true' : 'false',
+      searchOpen: s.search,
+      loginOpen: s.login,
+      toggleMenu: () => this.setState({ menu: !s.menu, open: null }),
+      closeMenu: () => this.setState({ menu: false, open: null }),
+      toggleSearch: () => this.setState({ search: !s.search, login: false, open: null, menu: false }, () => { if (this.state.search && this.qEl) this.qEl.focus(); }),
+      toggleLogin: () => this.setState({ login: !s.login, search: false, open: null, menu: false }),
+      q: s.q,
+      onQ: (e) => this.setState({ q: e.target.value }),
+      onPalKey: (e) => { if (e.key === 'Escape') this.setState({ search: false }); },
+      indexCount: d.index.length,
+      showChips: words.length === 0,
+      chips: d.chips.map((c) => ({ label: c, pick: () => this.setState({ q: c }) })),
+      suggested: d.suggested,
+      results: results.slice(0, 8),
+      hasResults: results.length > 0,
+      noResults: words.length > 0 && results.length === 0,
+      resultsLabel: results.length === 1 ? '1 risultato' : results.length + ' risultati' + (results.length > 8 ? ' (mostrati i primi 8)' : '')
+    };
+  }
+}
+</script>
+</body>
+</html>
