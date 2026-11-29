@@ -308,6 +308,36 @@
       "is_interactive": true
     },
     {
+      "file": "P11-Home-orizzonte-foto.dc.html",
+      "x": 12760,
+      "y": 15400,
+      "w": 1440,
+      "h": 6782,
+      "title": "P11 · Riflessi — Homepage A · orizzonte con foto vere nell'apertura",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "P11-Home-chiaroscuro.dc.html",
+      "x": 14280,
+      "y": 15400,
+      "w": 1440,
+      "h": 6782,
+      "title": "P11 · Riflessi — Homepage A · chiaroscuro: orizzonte con foto e sezioni alternate fra blu notte e lastre chiare",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "P11-Home-chiaroscuro-vetrine.dc.html",
+      "x": 15800,
+      "y": 15400,
+      "w": 1440,
+      "h": 6782,
+      "title": "P11 · Riflessi — Homepage A · chiaroscuro con vetrine: pagina chiara, blu notte nell'apertura e nella filiera, palco di associarsi in vetrina",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
       "file": "P11-Home-mobile.dc.html",
       "x": 12760,
       "y": 0,
@@ -349,13 +379,23 @@
       "y": 0,
       "w": 1440,
       "h": 6714,
-      "title": "P12 · Gel blu — Homepage desktop, variante vasetto",
+      "title": "P12 · Gel blu — Homepage desktop, variante vasetto, tappo bianco",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "P12-Home-vasetto-argento.dc.html",
+      "x": 18720,
+      "y": 0,
+      "w": 1440,
+      "h": 6714,
+      "title": "P12 · Gel blu — Homepage desktop, variante vasetto, tappo argento",
       "expand": "fill",
       "is_interactive": true
     },
     {
       "file": "P12-Home-goccia.dc.html",
-      "x": 18720,
+      "x": 20240,
       "y": 0,
       "w": 1440,
       "h": 6714,
@@ -365,7 +405,7 @@
     },
     {
       "file": "P12-Home-flacone-mobile.dc.html",
-      "x": 20240,
+      "x": 21760,
       "y": 0,
       "w": 390,
       "h": 5897,
@@ -374,16 +414,25 @@
     },
     {
       "file": "P12-Home-vasetto-mobile.dc.html",
-      "x": 20710,
+      "x": 22230,
       "y": 0,
       "w": 390,
       "h": 5897,
-      "title": "P12 · Homepage mobile 390, vasetto (1/2)",
+      "title": "P12 · Homepage mobile 390, vasetto bianco (1/2)",
+      "is_interactive": true
+    },
+    {
+      "file": "P12-Home-vasetto-argento-mobile.dc.html",
+      "x": 22700,
+      "y": 0,
+      "w": 390,
+      "h": 5897,
+      "title": "P12 · Homepage mobile 390, vasetto argento (1/2)",
       "is_interactive": true
     },
     {
       "file": "P12-Home-goccia-mobile.dc.html",
-      "x": 21180,
+      "x": 23170,
       "y": 0,
       "w": 390,
       "h": 5897,
@@ -392,16 +441,16 @@
     },
     {
       "file": "P12-Home-mobile-2.dc.html",
-      "x": 21650,
+      "x": 23640,
       "y": 0,
       "w": 390,
       "h": 4719,
-      "title": "P12 · Homepage mobile 390 (2/2, comune alle tre varianti)",
+      "title": "P12 · Homepage mobile 390 (2/2, comune a tutte le varianti)",
       "is_interactive": true
     },
     {
       "file": "P12-Scheda.dc.html",
-      "x": 22120,
+      "x": 24110,
       "y": 0,
       "w": 1200,
       "h": 3269,
@@ -434,6 +483,116 @@
       "h": 4399,
       "title": "P11 · Versione chiara — Homepage mobile 390 (2/2)",
       "is_interactive": true
+    },
+    {
+      "file": "P11-Home-chiara-foto.dc.html",
+      "x": 10660,
+      "y": 22600,
+      "w": 1440,
+      "h": 6782,
+      "title": "P11 · Riflessi — versione chiara con una foto vera nell'apertura · Homepage desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "P11-Home-sipario.dc.html",
+      "x": 8200,
+      "y": 29800,
+      "w": 1440,
+      "h": 6753,
+      "title": "P11 · Riflessi — Homepage «Sipario»: il chiaroscuro rifatto, con le sezioni a fogli sovrapposti",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "P11-Home-sipario-mobile.dc.html",
+      "x": 9720,
+      "y": 29800,
+      "w": 390,
+      "h": 5541,
+      "title": "P11 · Sipario — Homepage mobile 390 (1/2)",
+      "is_interactive": true
+    },
+    {
+      "file": "P11-Home-sipario-mobile-2.dc.html",
+      "x": 10190,
+      "y": 29800,
+      "w": 390,
+      "h": 3850,
+      "title": "P11 · Sipario — Homepage mobile 390 (2/2)",
+      "is_interactive": true
+    },
+    {
+      "file": "P14-Home.dc.html",
+      "x": 0,
+      "y": 23000,
+      "w": 1440,
+      "h": 6932,
+      "title": "P14 · Oblò — Homepage desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "P14-Home-mobile.dc.html",
+      "x": 1520,
+      "y": 23000,
+      "w": 390,
+      "h": 5049,
+      "title": "P14 · Homepage mobile 390 (1/2)",
+      "is_interactive": true
+    },
+    {
+      "file": "P14-Home-mobile-2.dc.html",
+      "x": 1990,
+      "y": 23000,
+      "w": 390,
+      "h": 4888,
+      "title": "P14 · Homepage mobile 390 (2/2)",
+      "is_interactive": true
+    },
+    {
+      "file": "P14-Scheda.dc.html",
+      "x": 2460,
+      "y": 23000,
+      "w": 1200,
+      "h": 3450,
+      "title": "P14 · Scheda di progetto"
+    },
+    {
+      "file": "P15-Home.dc.html",
+      "x": 0,
+      "y": 30600,
+      "w": 1440,
+      "h": 6681,
+      "title": "P15 · Materia — Homepage desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "P15-Home-mobile.dc.html",
+      "x": 1520,
+      "y": 30600,
+      "w": 390,
+      "h": 4876,
+      "title": "P15 · Homepage mobile 390 (1/2)",
+      "is_interactive": true
+    },
+    {
+      "file": "P15-Home-mobile-2.dc.html",
+      "x": 1990,
+      "y": 30600,
+      "w": 390,
+      "h": 5091,
+      "title": "P15 · Homepage mobile 390 (2/2)",
+      "is_interactive": true
+    },
+    {
+      "file": "P15-Scheda.dc.html",
+      "x": 2460,
+      "y": 30600,
+      "w": 1200,
+      "h": 3466,
+      "title": "P15 · Scheda di progetto"
     }
   ],
   "annotations": [
@@ -505,8 +664,8 @@
       "x": 8200,
       "y": 15100,
       "w": 240,
-      "maxW": 4480,
-      "text": "Proposta 11 · Riflessi — altre tre aperture di «Dal disegno»: petrolio (la prima versione), palco (lo sfondo di «Questo spazio aspetta la tua impresa») e studio vivo (finito l’ingresso, la luce dello studio gira piano attorno ai cosmetici)",
+      "maxW": 9040,
+      "text": "Proposta 11 · Riflessi — altre quattro aperture di «Dal disegno»: petrolio (la prima versione), palco (lo sfondo di «Questo spazio aspetta la tua impresa»), studio vivo (finito l’ingresso, la luce dello studio gira piano attorno ai cosmetici) e orizzonte con foto (le foto vere della chiara con foto, rifatte per il blu notte, che si alternano da sole). In fondo a destra i due chiaroscuri, l’orizzonte con foto meno scura con l’apertura uguale: il primo alterna il blu notte a lastre chiare dai colori della chiara; il secondo, con le vetrine, ha la pagina chiara: apertura e filiera blu notte com’erano, con gli angoli arrotondati, e il palco di «Questo spazio aspetta la tua impresa» in una vetrina incassata",
       "kind": "title1"
     },
     {
@@ -514,8 +673,8 @@
       "x": 15680,
       "y": -300,
       "w": 240,
-      "maxW": 7640,
-      "text": "Proposta 12 · Gel blu — un oggetto cosmetico di cristallo su un gel blu notte, in tre varianti (flacone, vasetto, goccia) con le stesse sezioni",
+      "maxW": 9630,
+      "text": "Proposta 12 · Gel blu — un oggetto cosmetico di cristallo su un gel blu notte, in tre varianti (flacone, vasetto con tappo bianco o argento, goccia) con le stesse sezioni",
       "kind": "title1"
     },
     {
@@ -523,8 +682,35 @@
       "x": 8200,
       "y": 22300,
       "w": 240,
+      "maxW": 3900,
+      "text": "Proposta 11 · Riflessi — versione chiara di «Orizzonte»: la stessa collezione in cristallo e cromo in uno studio bianco pieno di luce, con cielo azzurro, piano di porcellana lucida e ombre morbide; sezioni in vetro bianco, inchiostro blu notte e cobalto. A destra la stessa pagina con foto vere scontornate nell'apertura, che si alternano da sole (profumo e siero con contagocce nell'acqua, pennello nella cipria lilla, onda di crema; marchi tolti)",
+      "kind": "title1"
+    },
+    {
+      "id": "tP11s",
+      "x": 8200,
+      "y": 29500,
+      "w": 240,
       "maxW": 2380,
-      "text": "Proposta 11 · Riflessi — versione chiara di «Orizzonte»: la stessa collezione in cristallo e cromo in uno studio bianco pieno di luce, con cielo azzurro, piano di porcellana lucida e ombre morbide; sezioni in vetro bianco, inchiostro blu notte e cobalto",
+      "text": "Proposta 11 · Riflessi — «Sipario»: il chiaroscuro rifatto da cima a fondo. Le sezioni sono fogli con gli angoli arrotondati che scorrono uno sopra l’altro (dal vivo ogni foglio resta fermo mentre il successivo lo copre); apertura blu notte con le foto vere: titolo più sottile, il flacone si tuffa in scena, galleggia e prende un riflesso di luce a ogni foto; servizi con quattro foto vere nitide; agenda e circolari subito dopo i servizi, con le date in tasselli; filiera e palco blu notte, numeri e footer chiari",
+      "kind": "title1"
+    },
+    {
+      "id": "tP14",
+      "x": 0,
+      "y": 22700,
+      "w": 240,
+      "maxW": 3660,
+      "text": "Proposta 14 · Oblò — bianco e blu di confindustria.it: sulla pagina bianca un grande oblò blu in cui si tuffano le foto vere dei cosmetici; scorrendo, l’oblò si allarga fino a riempire lo schermo e ci si immerge nel blu, dove contano i numeri del settore. Lo stesso cerchio torna nella filiera (una foto vera per passaggio), nelle copertine e in «Questo spazio aspetta la tua impresa»",
+      "kind": "title1"
+    },
+    {
+      "id": "tP15",
+      "x": 0,
+      "y": 30300,
+      "w": 240,
+      "maxW": 3660,
+      "text": "Proposta 15 · Materia — bianco e blu di confindustria.it, senza oggetti in posa: sotto il titolo al centro una spalmata di gel blu resa in tempo reale, che si stende al caricamento e si sposta sotto il mouse come sotto un dito; il fondo della pagina cambia colore da una sezione all’altra. Numeri con il gel che misura l’export, servizi in una frase da completare, agenda con il mese a colpo d’occhio e, in chiusura, crema bianca sul blu",
       "kind": "title1"
     }
   ],
