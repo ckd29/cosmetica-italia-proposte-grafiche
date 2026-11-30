@@ -139,7 +139,7 @@ body{margin:0;background:#fff}
 .p15 .login-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 /* temi */
 .p15,.p15 [data-bg="w"],.p15[data-morph][data-cur="w"],.p15[data-morph][data-cur="w"] [data-bg]{--bg:#fff;--fg:#203262;--fg2:#44527C;--fg3:#65719A;--lab:#1F59A1;--soft:rgba(32,50,98,.06);--soft2:rgba(32,50,98,.11);--focus:#1F59A1}
-.p15 [data-bg="p"],.p15[data-morph][data-cur="p"],.p15[data-morph][data-cur="p"] [data-bg]{--bg:#F2F6FB;--fg:#203262;--fg2:#44527C;--fg3:#65719A;--lab:#1F59A1;--soft:rgba(32,50,98,.06);--soft2:rgba(32,50,98,.11);--focus:#1F59A1}
+.p15 [data-bg="p"],.p15[data-morph][data-cur="p"],.p15[data-morph][data-cur="p"] [data-bg]{--bg:#fff;--fg:#203262;--fg2:#44527C;--fg3:#65719A;--lab:#1F59A1;--soft:rgba(32,50,98,.06);--soft2:rgba(32,50,98,.11);--focus:#1F59A1}
 .p15 [data-bg="n"],.p15[data-morph][data-cur="n"],.p15[data-morph][data-cur="n"] [data-bg]{--bg:#203262;--fg:#fff;--fg2:rgba(255,255,255,.84);--fg3:rgba(255,255,255,.66);--lab:#95C1DE;--soft:rgba(255,255,255,.09);--soft2:rgba(255,255,255,.17);--focus:#fff}
 .p15 [data-bg="b"],.p15[data-morph][data-cur="b"],.p15[data-morph][data-cur="b"] [data-bg]{--bg:#1F59A1;--fg:#fff;--fg2:rgba(255,255,255,.9);--fg3:rgba(255,255,255,.78);--lab:#CFE3F3;--soft:rgba(255,255,255,.13);--soft2:rgba(255,255,255,.22);--focus:#fff}
 
@@ -419,6 +419,37 @@ body{margin:0;background:#fff}
 @media (prefers-reduced-motion:reduce){
   .p15 *,.p15 *::before,.p15 *::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
 }
+/* ===== tocchi caldi (30/11/2026): il fondo resta sempre bianco; il caldo sta in pochi elementi (tocco dell'apertura, barra dell'export, foto vere, prossimo appuntamento, crema avorio) ===== */
+/* agenda sul bianco: i tre riquadri restano bianchi e si staccano con l'ombra */
+.p15 .ag-c{box-shadow:0 0 0 1px rgba(32,50,98,.07),0 36px 70px -46px rgba(32,50,98,.42)}
+/* la barra dell'export è di fondotinta: il segno della legenda prende il suo colore */
+.p15 .ex-lg span:first-child::before{background:#EFC2AA}
+/* pubblicazioni: foto vere al posto delle materie */
+.p15 .cv-art{background:#DCE6F2}
+/* sul telefono l'apertura è un po' più alta: sotto il gel c'è posto per il tocco caldo */
+@container site (max-width:640px){.p15 .hx{min-height:var(--hv,790px)}}
+/* sulle finestre strette il tocco caldo arriva dove sta l'invito «Tocca con mano»: lì l'invito non compare */
+@container site (max-width:1150px){.p15 .hx[data-gl][data-fine] .hx-hint{display:none}}
+
+/* agenda: meno caselle azzurrine. Circolari e notizie hanno la data in cifre sottili, senza casella */
+.p15 .ag-c + .ag-c .dt{align-items:flex-start;justify-content:flex-start;gap:5px;width:58px;height:auto;padding-top:2px;border-radius:0;background:none}
+.p15 .ag-c + .ag-c .dt b{font-size:30px;font-weight:400;letter-spacing:-.035em;line-height:.9}
+.p15 .ag-c + .ag-c .dt i{font-size:11px;letter-spacing:.12em}
+.p15 .ag-c + .ag-c .lv-i{align-items:start;grid-template-columns:50px minmax(0,1fr);padding-top:11px;padding-bottom:11px}
+/* il prossimo appuntamento ha il colore del fondotinta, nel calendario e nell'elenco: è l'unico accento caldo dei riquadri */
+.p15 .cal-d.is-ev{background:#DCE7F4;color:var(--navy)}
+.p15 .cal-d.is-ev.is-nx{background:#F4CBB7}
+.p15 .lv-i.is-next .dt{background:#F4CBB7;color:var(--navy)}
+.p15 .lv-i.is-next .dt i{color:#5B4636}
+.p15 .cal-d.is-today:not(.is-ev){box-shadow:inset 0 0 0 1.5px var(--navy);color:var(--navy)}
+
+/* accanto al titolo dell'agenda una foto vera: persone a un incontro */
+.p15 .ag .sh-2{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:28px clamp(32px,5cqi,84px)}
+.p15 .ag-lead{max-width:480px;margin-top:24px;font-size:18px;line-height:1.55}
+.p15 .ag-ph{display:block;aspect-ratio:2/1;border-radius:36px;overflow:hidden;background:#E9EEF5}
+.p15 .ag-ph img{display:block;width:100%;height:100%;object-fit:cover}
+@container site (max-width:1000px){.p15 .ag .sh-2{grid-template-columns:1fr}.p15 .ag-ph{aspect-ratio:16/9;max-width:640px}}
+@container site (max-width:640px){.p15 .ag-ph{border-radius:28px}.p15 .ag-lead{font-size:17px;margin-top:18px}}
 </style>
 </helmet>
 <div class="p15" ref="{{ setRootRef }}">
@@ -465,7 +496,7 @@ body{margin:0;background:#fff}
 <div class="hx-cta rv-u" style="--d:660ms" ref="{{ setCtaRef }}"><div class="cap"><a class="btn btn-blue" href="#settore">Scopri il settore<svg class="ic ic-s ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a class="cap-l" href="#socio">Diventa socio</a></div></div>
 </div>
 <div class="hx-gel" aria-hidden="true">
-<picture><source media="(max-width:640px)" srcset="./assets/p15-gel-m.webp"><img class="hx-ph" src="./assets/p15-gel.webp" alt="" width="2880" height="972" decoding="async"></picture>
+<picture><source media="(max-width:640px)" srcset="./assets/p15d-gel-m.webp"><img class="hx-ph" src="./assets/p15d-gel.webp" alt="" width="2880" height="972" decoding="async"></picture>
 <canvas class="hx-cv" ref="{{ setCvRef }}"></canvas>
 </div>
 <p class="{{ hintCls }}" aria-hidden="true" style="--d:2600ms"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"></circle><path d="M12 5.2a6.8 6.8 0 1 0 6.8 6.8"></path><path d="M12 1.6A10.4 10.4 0 0 1 22.4 12" opacity=".45"></path></svg>Tocca con mano</p>
@@ -484,7 +515,7 @@ body{margin:0;background:#fff}
 <p class="src">Fonte: Outlook 2025</p>
 </div>
 <div class="ex-bar" role="img" aria-label="Su 100 euro di fatturato, 48 arrivano dall’export e 52 dal mercato interno.">
-<div class="ex-track"><img class="ex-gel" src="./assets/p15-bar.webp" alt="" width="784" height="424" loading="lazy" decoding="async"></div>
+<div class="ex-track"><img class="ex-gel" src="./assets/p15d-bar.webp" alt="" width="784" height="424" loading="lazy" decoding="async"></div>
 <p class="ex-lg rv-f" style="--d:900ms" aria-hidden="true"><span>Export · 48%</span><span>Mercato interno · 52%</span></p>
 </div>
 </div>
@@ -496,9 +527,9 @@ body{margin:0;background:#fff}
 <div class="pb" data-rv="pb">
 <div class="pb-h rv-u"><h3>Dal Centro Studi</h3><a class="lk" href="P8-CentroStudi.dc.html">Tutte le pubblicazioni<span class="lk-c" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></div>
 <ul class="pb-g">
-<li class="rv-u" style="--d:80ms"><a class="cv" href="https://www.cosmeticaitalia.it/centro-studi/Scenario-economico-della-cosmetica-2026/"><span class="cv-art"><img src="./assets/p15-cv-1.webp" alt="" width="1040" height="585" loading="lazy" decoding="async"></span><span class="cv-b"><span class="cv-k">Centro Studi</span><span class="cv-t">Scenario economico della cosmetica 2026</span><span class="cv-f"><span>16 settembre 2026</span><span class="cv-go" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span></span></a></li>
-<li class="rv-u" style="--d:200ms"><a class="cv" href="https://www.cosmeticaitalia.it/centro-studi/Per-far-crescere-lItalia-fronteggiare-gli-shock-internazionali-e-rafforzare-le-imprese-ottobre-2026/"><span class="cv-art"><img src="./assets/p15-cv-2.webp" alt="" width="1040" height="585" loading="lazy" decoding="async"></span><span class="cv-b"><span class="cv-k">Confindustria</span><span class="cv-t">Fronteggiare gli shock internazionali e rafforzare le imprese</span><span class="cv-f"><span>Ottobre 2026</span><span class="cv-go" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span></span></a></li>
-<li class="rv-u" style="--d:320ms"><a class="cv" href="https://www.cosmeticaitalia.it/centro-studi/Gi-Group-La-cosmetica-italiana-evoluzioni-del-settore-e-nuove-leve-per-attrarre-i-talenti-di-oggi-e-di-domani/"><span class="cv-art"><img src="./assets/p15-cv-3.webp" alt="" width="1040" height="585" loading="lazy" decoding="async"></span><span class="cv-b"><span class="cv-k">Gi Group</span><span class="cv-t">Evoluzioni del settore e nuove leve per attrarre i talenti di oggi e di domani</span><span class="cv-f"><span>Ottobre 2026</span><span class="cv-go" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span></span></a></li>
+<li class="rv-u" style="--d:80ms"><a class="cv" href="https://www.cosmeticaitalia.it/centro-studi/Scenario-economico-della-cosmetica-2026/"><span class="cv-art"><img src="./assets/p15d-cv-1.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></span><span class="cv-b"><span class="cv-k">Centro Studi</span><span class="cv-t">Scenario economico della cosmetica 2026</span><span class="cv-f"><span>16 settembre 2026</span><span class="cv-go" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span></span></a></li>
+<li class="rv-u" style="--d:200ms"><a class="cv" href="https://www.cosmeticaitalia.it/centro-studi/Per-far-crescere-lItalia-fronteggiare-gli-shock-internazionali-e-rafforzare-le-imprese-ottobre-2026/"><span class="cv-art"><img src="./assets/p15d-cv-2.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></span><span class="cv-b"><span class="cv-k">Confindustria</span><span class="cv-t">Fronteggiare gli shock internazionali e rafforzare le imprese</span><span class="cv-f"><span>Ottobre 2026</span><span class="cv-go" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span></span></a></li>
+<li class="rv-u" style="--d:320ms"><a class="cv" href="https://www.cosmeticaitalia.it/centro-studi/Gi-Group-La-cosmetica-italiana-evoluzioni-del-settore-e-nuove-leve-per-attrarre-i-talenti-di-oggi-e-di-domani/"><span class="cv-art"><img src="./assets/p15d-cv-3.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></span><span class="cv-b"><span class="cv-k">Gi Group</span><span class="cv-t">Evoluzioni del settore e nuove leve per attrarre i talenti di oggi e di domani</span><span class="cv-f"><span>Ottobre 2026</span><span class="cv-go" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span></span></a></li>
 </ul>
 </div>
 </div>
@@ -513,11 +544,11 @@ body{margin:0;background:#fff}
 </div>
 <div class="sv-panel rv-u" style="--d:420ms" id="p15-sv-panel" role="tabpanel" aria-labelledby="{{ needTab }}">
 <div class="sv-media" aria-hidden="true">
-<img class="{{ sv0 }}" src="./assets/p15-sv-1.webp" alt="" width="1500" height="1000" loading="lazy" decoding="async">
-<img class="{{ sv1 }}" src="./assets/p15-sv-2.webp" alt="" width="1500" height="1000" loading="lazy" decoding="async">
-<img class="{{ sv2 }}" src="./assets/p15-sv-3.webp" alt="" width="1500" height="1000" loading="lazy" decoding="async">
-<img class="{{ sv3 }}" src="./assets/p15-sv-4.webp" alt="" width="1500" height="1000" loading="lazy" decoding="async">
-<img class="{{ sv4 }}" src="./assets/p15-sv-5.webp" alt="" width="1500" height="1000" loading="lazy" decoding="async">
+<img class="{{ sv0 }}" src="./assets/p15w-sv-1.webp" alt="" width="1500" height="1000" loading="lazy" decoding="async">
+<img class="{{ sv1 }}" src="./assets/p15w-sv-2.webp" alt="" width="1500" height="1000" loading="lazy" decoding="async">
+<img class="{{ sv2 }}" src="./assets/p15w-sv-3.webp" alt="" width="1500" height="1000" loading="lazy" decoding="async">
+<img class="{{ sv3 }}" src="./assets/p15w-sv-4.webp" alt="" width="1500" height="1000" loading="lazy" decoding="async">
+<img class="{{ sv4 }}" src="./assets/p15w-sv-5.webp" alt="" width="1500" height="1000" loading="lazy" decoding="async">
 </div>
 <div class="sv-body" data-k="{{ nk }}">
 <p class="lab">{{ needKicker }}</p>
@@ -533,8 +564,8 @@ body{margin:0;background:#fff}
 <section class="ag sec" id="agenda" data-bg="p" data-rv="ag" aria-labelledby="p15-ag-h">
 <div class="wrap">
 <div class="sh sh-2">
-<div><p class="lab rv-f">In agenda</p><h2 id="p15-ag-h" class="h2 rv-t">Il mese di Cosmetica Italia, a colpo d’occhio.</h2></div>
-<p class="sh-p rv-u" style="--d:260ms">I prossimi appuntamenti, le ultime circolari per gli associati e le notizie in evidenza: tutto sullo stesso piano.</p>
+<div><p class="lab rv-f">In agenda</p><h2 id="p15-ag-h" class="h2 rv-t">Il mese di Cosmetica Italia, a colpo d’occhio.</h2><p class="ag-lead rv-u" style="--d:260ms">I prossimi appuntamenti, le ultime circolari per gli associati e le notizie in evidenza: tutto sullo stesso piano.</p></div>
+<div class="ag-ph rv-u" style="--d:320ms" aria-hidden="true"><img src="./assets/p15d-ag-1.webp" alt="" width="1200" height="600" loading="lazy" decoding="async"></div>
 </div>
 <div class="ag-g">
 <article class="ag-c rv-u" style="--d:80ms" aria-labelledby="p15-ag-1">
@@ -572,7 +603,7 @@ body{margin:0;background:#fff}
 <div class="rv-u" style="--d:500ms" ref="{{ setCta2Ref }}"><div class="cap"><a class="btn btn-white" href="https://www.cosmeticaitalia.it/diventa-socio/per-quali-ragioni-conviene-associarsi-a-cosmetica-italia/">Diventa socio<svg class="ic ic-s ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a class="cap-l" href="https://www.cosmeticaitalia.it/associazione/Organismi-associativi/imprese-associate/">Le imprese associate</a></div></div>
 </div>
 <div class="so-gel" aria-hidden="true">
-<picture><source media="(max-width:640px)" srcset="./assets/p15-crema-m.webp"><img class="hx-ph" src="./assets/p15-crema.webp" alt="" width="2880" height="1000" loading="lazy" decoding="async"></picture>
+<picture><source media="(max-width:640px)" srcset="./assets/p15d-crema-m.webp"><img class="hx-ph" src="./assets/p15d-crema.webp" alt="" width="2880" height="1000" loading="lazy" decoding="async"></picture>
 <canvas class="hx-cv" ref="{{ setCv2Ref }}"></canvas>
 </div>
 </section>
@@ -628,7 +659,7 @@ body{margin:0;background:#fff}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6681}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6773}}'>
 // Motore delle texture della Proposta 15: un campo di spessore (gel o crema) stampato lungo dei percorsi,
 // spostato dal dito (puntatore) e illuminato come in uno studio. Niente librerie.
 // uso: const g = P15Gel(canvas, { strokes(w,h) -> [{pts, half, seed, pig, ...}], light:[x,y], scale }); g.resize(); g.play(ms)
@@ -652,7 +683,7 @@ void main(){ vUV=aUV; vec2 p=aPos/uRes*2.-1.; gl_Position=vec4(p.x,-p.y,0.,1.); 
   const FS_STAMP = `#version 300 es
 precision highp float;
 in vec2 vUV; out vec4 o;
-uniform float uSeed, uProg, uAspect, uPig, uPigSplit, uGain, uTail, uFine, uVeil;
+uniform float uSeed, uProg, uAspect, uPig, uPigSplit, uGain, uTail, uFine, uVeil, uHue, uId;
 ${NOISE}
 void main(){
   float u=vUV.x, v=vUV.y;
@@ -676,10 +707,13 @@ void main(){
   float front = smoothstep(uProg+.004, uProg-.03, u);
   float bead = exp(-pow((u-uProg+.035)/.04,2.))*.55*(1.-smoothstep(.9,1.02,uProg));
   t = (t + bead*dome)*front*uGain;
-  // pigmento: 1 gel blu, 0 crema bianca; con uPigSplit le due materie si incontrano a metà passata
+  // pigmento: 1 gel, 0 crema; uHue sceglie la tinta della crema; con uPigSplit le due materie si incontrano a metà passata
   float pig = uPig;
   if (uPigSplit > 0.) { float m = uPigSplit + .05*(fbm1(v*2.1+uSeed*5.)-.5) + .018*sin(v*9.+uSeed); pig = smoothstep(m-.012, m+.012, u); }
-  o = vec4(max(t,0.), pig, 0., 1.);
+  // prima passata: di che materia è fatta la zona (un po' oltre il bordo, così il colore segue la materia quando il dito la sposta);
+  // seconda passata: lo spessore
+  if (uId > .5) o = vec4(0., pig, uHue, 1.-smoothstep(1.12,1.26,w));
+  else o = vec4(max(t,0.), 0., 0., step(.0006,t));
 }`;
   const VS_QUAD = `#version 300 es
 in vec2 aPos; out vec2 vUv; void main(){ vUv=aPos*.5+.5; gl_Position=vec4(aPos,0.,1.); }`;
@@ -710,28 +744,32 @@ void main(){
   vec4 b = texture(uBase, vUv);
   t = mix(t, b.r, uHeal);
   float pig = mix(c.g, b.g, uHeal);
-  o = vec4(max(t,0.)*uKeep, pig, 0., 1.);
+  float hue = mix(c.b, b.b, uHeal);
+  float tk = max(t,0.)*uKeep;
+  o = vec4(tk, pig, hue, step(.0006,tk));
 }`;
   const FS_SHADE = `#version 300 es
 precision highp float;
 in vec2 vUv; out vec4 o;
-uniform sampler2D uT; uniform vec2 uTex, uCss; uniform float uTime, uTs; uniform vec2 uLight; uniform float uShadow, uDark, uSlope, uTint, uSoft;
+uniform sampler2D uT; uniform vec2 uTex, uCss; uniform float uTime, uTs; uniform vec2 uLight; uniform float uShadow, uDark, uSlope, uTint, uSoft, uCrSp;
+uniform vec3 uG[6]; uniform vec3 uCrS[4]; uniform vec3 uCrM[4]; uniform vec3 uCrL[4]; uniform vec3 uShG[2]; uniform vec3 uShC[2]; uniform vec3 uSpec, uFres, uCrAo, uShD;
 ${NOISE}
 float Tl(vec2 uv,float l){ return textureLod(uT,uv,l).r; }
 vec3 rampGel(float t){
-  vec3 c0=vec3(.80,.89,.96), c1=vec3(.584,.757,.871), c2=vec3(.40,.63,.84), c3=vec3(.20,.45,.76), c4=vec3(.122,.349,.631), c5=vec3(.125,.196,.384);
-  vec3 c=mix(c0,c1,smoothstep(.0,.12,t));
-  c=mix(c,c2,smoothstep(.10,.26,t));
-  c=mix(c,c3,smoothstep(.22,.44,t));
-  c=mix(c,c4,smoothstep(.40,.66,t));
-  c=mix(c,c5,smoothstep(.70,1.25,t));
+  vec3 c=mix(uG[0],uG[1],smoothstep(.0,.12,t));
+  c=mix(c,uG[2],smoothstep(.10,.26,t));
+  c=mix(c,uG[3],smoothstep(.22,.44,t));
+  c=mix(c,uG[4],smoothstep(.40,.66,t));
+  c=mix(c,uG[5],smoothstep(.70,1.25,t));
   return c;
 }
+// tinta della crema: quattro colori lungo uHue (0..1)
+vec3 pal4(vec3 a[4], float h){ float x=clamp(h,0.,1.)*3.; float i=min(floor(x),2.); int k=int(i); return mix(a[k],a[k+1],x-i); }
 float lobe(vec2 n, vec2 c, vec2 r){ vec2 d=(n-c)/r; return exp(-dot(d,d)); }
 void main(){
   vec2 px = 1./uTex; vec2 uv = vUv;
   vec4 s0 = texture(uT,uv);
-  float t = s0.r, pig = s0.g;
+  float t = s0.r, pig = s0.g, hue = s0.b;
   // rilievo fine: a densità normale si legge un po' più largo, così i riflessi restano linee continue
   float e=(1.25+uSoft*.9)*uTs, fl=.8+uSoft*1.1;
   float tx = (Tl(uv+vec2(px.x*e,0.),fl)-Tl(uv-vec2(px.x*e,0.),fl))/(1.+uSoft*.72);
@@ -765,17 +803,17 @@ void main(){
   float rim = smoothstep(.16,.0,t)*smoothstep(.0,.05,t);
   gel *= 1.-rim*.25*(1.-env);
   float k4 = lobe(N.xy, uLight*.47, vec2(.045,.03)*(1.+uSoft*1.2));
-  gel += vec3(1.)*(smoothstep(.34,.9,k1)*.9 + k2*.5*(1.-uSoft*.3) + smoothstep(.25,.85,k4)*.5*(1.-uSoft*.4) + k3) + vec3(.86,.94,1.)*fres*env*.34;
+  gel += uSpec*(smoothstep(.34,.9,k1)*.9 + k2*.5*(1.-uSoft*.3) + smoothstep(.25,.85,k4)*.5*(1.-uSoft*.4) + k3) + uFres*fres*env*.34;
   // --- crema bianca: rilievo pieno, lato in luce bianco e solchi azzurri, lucido appena
   vec3 Nc = normalize(vec3(-g*1.9, 1.));
   float dc = dot(Nc, normalize(vec3(uLight*1.2, .52)));
   float wrap = clamp(dc*.5+.5, 0., 1.);
   float cav = clamp((soft - t)*2.2, -1., 1.);
-  vec3 cream = mix(vec3(.47,.61,.85), vec3(.80,.87,.97), smoothstep(.02,.46,wrap));
-  cream = mix(cream, vec3(.975,.985,1.), smoothstep(.40,.70,wrap));
-  cream *= 1.-max(cav,0.)*vec3(.26,.19,.08);
+  vec3 cream = mix(pal4(uCrS,hue), pal4(uCrM,hue), smoothstep(.02,.46,wrap));
+  cream = mix(cream, pal4(uCrL,hue), smoothstep(.40,.70,wrap));
+  cream *= 1.-max(cav,0.)*uCrAo;
   float spc = pow(max(dot(reflect(-normalize(vec3(uLight, .7)), Nc), vec3(0.,0.,1.)), 0.), 26.);
-  cream = min(cream + vec3(spc*.30), vec3(1.));
+  cream = min(cream + uSpec*spc*uCrSp, vec3(1.));
   vec3 col = mix(cream, gel, pig);
   float aa = mix(smoothstep(.02,.055,t), a, pig);
   // bollicine d'aria, solo nel gel
@@ -787,11 +825,15 @@ void main(){
   col = mix(col, col*(.80+.5*(1.-ring)) + vec3(.9)*smoothstep(.5,.0,length((bf-bc)/br-vec2(-.35,.4)))*.9, bub*.7);
   // ombra sul piano, dal lato opposto alla luce
   vec2 so = Ld*px*uTs;
-  float s1 = Tl(uv+so*10., 2.5);
-  float s2 = Tl(uv+so*46., 4.4);
+  vec4 q1 = textureLod(uT, uv+so*10., 2.5);
+  vec4 q2 = textureLod(uT, uv+so*46., 4.4);
+  float s1 = q1.r, s2 = q2.r;
+  // sotto il gel l'ombra prende il suo colore, sotto la crema resta neutra
+  float gq = clamp((q1.g*.6+q2.g*.4)/max(q1.a*.6+q2.a*.4,1e-3), 0., 1.);
   float shA = clamp(s1*.40 + s2*.34, 0., .6)*uShadow;
   // sul bianco l'ombra è azzurra e leggera; sui fondi blu è un blu più scuro del fondo
-  vec3 shCol = mix(mix(vec3(.47,.62,.82), vec3(.21,.33,.60), clamp(s1*1.2,0.,1.)), vec3(.035,.07,.20), uDark);
+  float sk = clamp(s1*1.2,0.,1.);
+  vec3 shCol = mix(mix(mix(uShC[0],uShC[1],sk), mix(uShG[0],uShG[1],sk), gq), uShD, uDark);
   shA *= mix(1., .82, uDark);
   float gr = (hash21(gl_FragCoord.xy+fract(uTime)*91.)-.5)*.014;
   vec3 outc = mix(shCol, col+gr, aa);
@@ -799,9 +841,15 @@ void main(){
   o = vec4(outc*outa, outa);
 }`;
   function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(s)); return null; } return s; }
-  function prog(vs, fs) { const a = sh(gl.VERTEX_SHADER, vs), b = sh(gl.FRAGMENT_SHADER, fs); if (!a || !b) return null; const p = gl.createProgram(); gl.attachShader(p, a); gl.attachShader(p, b); gl.bindAttribLocation(p, 0, 'aPos'); gl.bindAttribLocation(p, 1, 'aUV'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(p)); return null; } const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const inf = gl.getActiveUniform(p, i); u[inf.name] = gl.getUniformLocation(p, inf.name); } return { p, u }; }
+  function prog(vs, fs) { const a = sh(gl.VERTEX_SHADER, vs), b = sh(gl.FRAGMENT_SHADER, fs); if (!a || !b) return null; const p = gl.createProgram(); gl.attachShader(p, a); gl.attachShader(p, b); gl.bindAttribLocation(p, 0, 'aPos'); gl.bindAttribLocation(p, 1, 'aUV'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(p)); return null; } const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const inf = gl.getActiveUniform(p, i); u[inf.name.replace(/\[0\]$/, '')] = gl.getUniformLocation(p, inf.name); } return { p, u }; }
   const pStamp = prog(VS_STAMP, FS_STAMP), pSim = prog(VS_QUAD, FS_SIM), pShade = prog(VS_QUAD, FS_SHADE);
   if (!pStamp || !pSim || !pShade) return null;
+  // tavolozza: quella di base è il gel blu e la crema bianca; opt.pal ne cambia le voci
+  const PAL = Object.assign({ gel: [[.80, .89, .96], [.584, .757, .871], [.40, .63, .84], [.20, .45, .76], [.122, .349, .631], [.125, .196, .384]], spec: [1, 1, 1], fres: [.86, .94, 1],
+    crS: [[.47, .61, .85]], crM: [[.80, .87, .97]], crL: [[.975, .985, 1]], crAo: [.26, .19, .08], crSp: .30,
+    shG: [[.47, .62, .82], [.21, .33, .60]], shC: null, shD: [.035, .07, .20] }, opt.pal || {});
+  const flat = (a, n) => { const o = []; for (let i = 0; i < n; i++) { const c = a[Math.min(i, a.length - 1)]; o.push(c[0], c[1], c[2]); } return new Float32Array(o); };
+  const PU = { gel: flat(PAL.gel, 6), crS: flat(PAL.crS, 4), crM: flat(PAL.crM, 4), crL: flat(PAL.crL, 4), shG: flat(PAL.shG, 2), shC: flat(PAL.shC || PAL.shG, 2) };
   const quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const S = { W: 0, H: 0, TW: 0, TH: 0, ts: 1, strokes: [], prog: 0, playing: false, t0: 0, dur: 1400, raf: 0, ptr: null, last: null, lastMove: -1e9, healing: false, dirty: true, light: (opt.light || [-.52, .58]).slice(), lightT: (opt.light || [-.52, .58]).slice(), dead: false, touched: false, onFrame: null };
   let base = null, simA = null, simB = null;
@@ -834,16 +882,22 @@ void main(){
   }
   function stampTo(target, p) {
     gl.bindFramebuffer(gl.FRAMEBUFFER, target.f); gl.viewport(0, 0, target.w, target.h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.enable(gl.BLEND); gl.blendEquation(gl.MAX); gl.blendFunc(gl.ONE, gl.ONE);
+    gl.enable(gl.BLEND);
     gl.useProgram(pStamp.p); const U = pStamp.u;
     gl.uniform2f(U.uRes, S.W, S.H);
     S.strokes.forEach((r, i) => {
       gl.bindBuffer(gl.ARRAY_BUFFER, r.buf); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 16, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 16, 8);
       const st = r.st, d0 = st.delay || 0, sp = st.span || 1; const pp = Math.max(0, Math.min(1, (p - d0) / sp));
-      gl.uniform1f(U.uSeed, st.seed || 1); gl.uniform1f(U.uAspect, r.asp); gl.uniform1f(U.uProg, p >= 1 ? 1.08 : pp * 1.08 - .0001);
-      gl.uniform1f(U.uFine, S.dpr >= 1.75 ? 1 : .12); gl.uniform1f(U.uPig, st.pig === undefined ? 1 : st.pig); gl.uniform1f(U.uPigSplit, st.split || 0); gl.uniform1f(U.uGain, st.gain || 1); gl.uniform1f(U.uVeil, st.veil === undefined ? (st.pig === 0 ? .46 : .16) : st.veil); gl.uniform1f(U.uTail, st.tail === undefined ? .4 : st.tail);
+      gl.uniform1f(U.uSeed, st.seed || 1); gl.uniform1f(U.uAspect, r.asp); const u0 = -1.3 / r.asp - .04; gl.uniform1f(U.uProg, p >= 1 ? 1.08 : u0 + pp * (1.08 - u0));
+      gl.uniform1f(U.uFine, S.dpr >= 1.75 ? 1 : .12); gl.uniform1f(U.uPig, st.pig === undefined ? 1 : st.pig); gl.uniform1f(U.uPigSplit, st.split || 0); gl.uniform1f(U.uGain, st.gain || 1); gl.uniform1f(U.uVeil, st.veil === undefined ? (st.pig === 0 ? .46 : .16) : st.veil); gl.uniform1f(U.uTail, st.tail === undefined ? .4 : st.tail); gl.uniform1f(U.uHue, st.hue || 0);
+      // identità della materia: l'ultima passata vince dove si sovrappone
+      gl.uniform1f(U.uId, 1); gl.colorMask(false, true, true, false); gl.blendEquation(gl.FUNC_ADD); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, r.n);
+      // spessore: resta il più alto
+      gl.uniform1f(U.uId, 0); gl.colorMask(true, false, false, true); gl.blendEquation(gl.MAX); gl.blendFunc(gl.ONE, gl.ONE);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, r.n);
     });
+    gl.colorMask(true, true, true, true);
     gl.disable(gl.BLEND); gl.blendEquation(gl.FUNC_ADD); gl.disableVertexAttribArray(1);
   }
   function simStep(p0, p1, push, heal) {
@@ -866,6 +920,8 @@ void main(){
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, simA.t); gl.uniform1i(U.uT, 0);
     gl.uniform2f(U.uTex, S.TW, S.TH); gl.uniform2f(U.uCss, S.W, S.H); gl.uniform1f(U.uTime, time); gl.uniform1f(U.uTs, S.ts);
     gl.uniform2f(U.uLight, S.light[0], S.light[1]); gl.uniform1f(U.uShadow, opt.shadow === undefined ? 1 : opt.shadow); gl.uniform1f(U.uDark, opt.dark ? 1 : 0); gl.uniform1f(U.uSlope, S.slope || 1); gl.uniform1f(U.uTint, opt.tint || 0); gl.uniform1f(U.uSoft, S.dpr >= 1.75 ? 0 : 1);
+    gl.uniform3fv(U.uG, PU.gel); gl.uniform3fv(U.uCrS, PU.crS); gl.uniform3fv(U.uCrM, PU.crM); gl.uniform3fv(U.uCrL, PU.crL); gl.uniform3fv(U.uShG, PU.shG); gl.uniform3fv(U.uShC, PU.shC);
+    gl.uniform3fv(U.uSpec, PAL.spec); gl.uniform3fv(U.uFres, PAL.fres); gl.uniform3fv(U.uCrAo, PAL.crAo); gl.uniform3fv(U.uShD, PAL.shD); gl.uniform1f(U.uCrSp, PAL.crSp);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
   function copyBase() { // sim = base
@@ -941,25 +997,49 @@ void main(){
   return api;
 }
 
+// Variante: materie, colori e passate dell'apertura e di «Associarsi» (la scrive il build; vuota = gel blu e crema bianca)
+const P15_VAR = {"hvMin":790,"hero":{"strokes":"duo","mats":[[1,0],[0,0.3333333333333333]],"opt":{"pal":{"spec":[1,1,1],"fres":[0.86,0.94,1],"crL":[[1.0,0.985,0.955],[0.965,0.79,0.7],[0.875,0.66,0.49],[0.66,0.45,0.31]],"crM":[[0.955,0.915,0.86],[0.895,0.68,0.585],[0.78,0.56,0.4],[0.56,0.36,0.24]],"crS":[[0.8,0.72,0.64],[0.73,0.48,0.395],[0.6,0.39,0.25],[0.38,0.22,0.14]],"crAo":[0.1,0.15,0.2],"crSp":0.26,"shC":[[0.72,0.62,0.54],[0.42,0.33,0.27]]}}},"cream":{"mats":[[0,0]],"opt":{"pal":{"spec":[1,1,1],"fres":[0.86,0.94,1],"crL":[[1.0,0.985,0.955],[0.965,0.79,0.7],[0.875,0.66,0.49],[0.66,0.45,0.31]],"crM":[[0.955,0.915,0.86],[0.895,0.68,0.585],[0.78,0.56,0.4],[0.56,0.36,0.24]],"crS":[[0.8,0.72,0.64],[0.73,0.48,0.395],[0.6,0.39,0.25],[0.38,0.22,0.14]],"crAo":[0.1,0.15,0.2],"crSp":0.26,"shC":[[0.72,0.62,0.54],[0.42,0.33,0.27]]}}}};
 // Percorsi delle spalmate, in px del riquadro che le ospita; clear = fin dove arrivano i testi (lì la materia non va)
+// M = materie delle passate: [[pigmento (1 gel, 0 crema), tinta della crema 0..1], ...]
 const P15_STROKES = {
+  // la passata di gel dell'apertura e, sotto la sua coda, un piccolo tocco di fondotinta: l'unica nota calda
+  duo(w, h, clear, M) {
+    M = M || [[1, 0], [0, .3333]];
+    const g = P15_STROKES.hero(w, h, clear, [M[0]])[0], P = g.pts, n = P.length, m = w < 700;
+    const top = Math.min(Math.max(clear || 0, 0), h - 150), band = h - top;
+    const dab = (cx, cy, hh) => { const L = hh * 4.5; return { pts: [[cx - L / 2, cy + .04 * L], [cx - L / 6, cy + .05 * L], [cx + L / 6, cy], [cx + L / 2, cy - .1 * L]], half: hh, seed: 6.2, pig: M[1][0], hue: M[1][1], tail: .2, delay: .62, span: .38 }; };
+    if (m) {
+      // telefono: sotto il gel non c'è posto, il tocco sta sopra la testa della passata, a sinistra
+      const hh = Math.min(g.half * .34, (P[0][1] - g.half - top - 26) / 2.45);
+      return hh < 10 ? [g] : [g, dab(.29 * w, top + 14 + hh * 1.5, hh)];
+    }
+    // quanto spazio resta fra il bordo basso del gel e il fondo del riquadro, nel punto del tocco
+    const cx = .742 * w;
+    let i = 0; while (i < n - 2 && P[i + 1][0] < cx) i++;
+    const gy = P[i][1] + (P[i + 1][1] - P[i][1]) * (cx - P[i][0]) / (P[i + 1][0] - P[i][0]);
+    // dove la passata sale ripida il suo bordo basso scende di più: se ne tiene conto con la pendenza
+    const sl = Math.hypot(1, (P[i + 1][1] - P[i][1]) / (P[i + 1][0] - P[i][0]));
+    const lower = gy + g.half * .78 * sl, floor = h - Math.max(50, band * .14);
+    const hh = Math.min(g.half * .33, (floor - lower - 22) / 2.5);
+    return hh < 11 ? [g] : [g, dab(cx, floor - hh * 1.2, hh)];
+  },
   // apertura: la passata parte in basso a sinistra e sale a destra, accanto ai testi
-  hero(w, h, clear) {
+  hero(w, h, clear, M) {
     const top = Math.min(Math.max(clear || 0, 0), h - 150), band = h - top, m = w < 700, tall = band > w * .34;
     const half = Math.min(m ? w * .135 : tall ? w * .085 : w * .07, band * .29, 112);
     const bot = h - Math.max(34, band * .12) - half * 1.08;
     const rise = Math.max(0, Math.min(tall ? band * .5 : top * .5 + band * .2, tall ? half * 3.2 : half * 1.9, bot - (tall ? top + half * 1.25 : half * 1.2)));
     const X = m ? [.215, .42, .64, .84] : [.165, .31, .5, .7, .845], Y = m ? [.3, 0, .35, 1] : [.22, 0, .12, .5, 1];
-    return [{ pts: X.map((x, i) => [x * w, bot - Y[i] * rise]), half, seed: 3.7, pig: 1 }];
+    return [{ pts: X.map((x, i) => [x * w, bot - Y[i] * rise]), half, seed: 3.7, pig: M ? M[0][0] : 1, hue: M ? M[0][1] : 0 }];
   },
   // associarsi: crema bianca, da destra a sinistra
-  cream(w, h, clear) {
+  cream(w, h, clear, M) {
     const top = Math.min(Math.max(clear || 0, 0), h - 150), band = h - top, m = w < 700;
     const half = Math.min(m ? w * .13 : w * .068, band * .29, 110);
     const bot = h - Math.max(m ? 48 : 30, band * .12) - half * 1.08;
     const rise = Math.max(0, Math.min(m ? band * .42 : top * .5 + band * .2, m ? half * 2.6 : half * 1.9, bot - (m ? top + half * 1.25 : half * 1.2)));
     const X = m ? [.79, .6, .38, .17] : [.84, .7, .5, .31, .16], Y = m ? [.3, 0, .35, 1] : [.2, 0, .1, .48, 1];
-    return [{ pts: X.map((x, i) => [x * w, bot - Y[i] * rise]), half, seed: 8.3, pig: 0 }];
+    return [{ pts: X.map((x, i) => [x * w, bot - Y[i] * rise]), half, seed: 8.3, pig: M ? M[0][0] : 0, hue: M ? M[0][1] : 0 }];
   }
 };
 
@@ -1063,7 +1143,7 @@ class Component extends DCLogic {
     // l'apertura riempie la finestra (fino a 1000 px): oltre, si vede già la sezione dopo
     // sulle finestre alte e strette l'apertura non supera la larghezza: sotto si vede già la sezione dopo
     const w = root.getBoundingClientRect().width;
-    if (this._anim() && h >= 560) root.style.setProperty('--hv', Math.min(h, 1000, Math.max(Math.round(w * .98), 720)) + 'px'); else root.style.removeProperty('--hv');
+    if (this._anim() && h >= 560) root.style.setProperty('--hv', Math.min(h, 1000, Math.max(Math.round(w * .98), (w < 700 && P15_VAR.hvMin) || 720)) + 'px'); else root.style.removeProperty('--hv');
     this._gelFit(false);
     this._frame();
     if (this._rv && !this._anim()) this._rvOff();
@@ -1085,8 +1165,10 @@ class Component extends DCLogic {
   _clear(key) {
     const G = key === 'hero' ? [this.ctaEl, this.cvEl] : [this.cta2El, this.cv2El];
     if (!G[0] || !G[1]) return 8;
-    const a = G[0].getBoundingClientRect(), b = G[1].getBoundingClientRect();
-    return Math.max(0, a.bottom - b.top + 22);
+    // posizioni d'impaginazione, non quelle a schermo: durante l'ingresso i pulsanti sono ancora spostati di qualche pixel
+    const sec = G[1].closest('[data-bg]');
+    const y = (el) => { let t = 0; while (el && el !== sec) { t += el.offsetTop; el = el.offsetParent; } return t; };
+    return Math.max(0, y(G[0]) + G[0].offsetHeight - y(G[1]) + 22);
   }
   // i testi sono zona franca: vicino a paragrafo e pulsanti il dito «si alza» e la materia non viene trascinata
   _push(key, x, y) {
@@ -1094,6 +1176,11 @@ class Component extends DCLogic {
     let d = 1e4;
     for (const el of els) { if (!el) continue; const r = el.firstElementChild && el !== this.hpEl && el !== this.spEl ? el.firstElementChild.getBoundingClientRect() : el.getBoundingClientRect(); const dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom); d = Math.min(d, Math.hypot(dx, dy)); }
     return Math.max(0, Math.min(1, (d - 26) / 44));
+  }
+  // opzioni del motore per una delle due materie: passate, colori e fondo scuro vengono dalla variante, se c'è
+  _gopt(key, clear, base) {
+    const V = P15_VAR[key] || {}, fn = P15_STROKES[V.strokes || key];
+    return Object.assign({ strokes: (w, h) => fn(w, h, clear(), V.mats) }, base, V.opt || {});
   }
   // materia viva: gel nell'apertura, crema in «Associarsi». Se WebGL manca resta l'immagine ferma.
   _gelOn() {
@@ -1103,7 +1190,7 @@ class Component extends DCLogic {
       if (!cv || !host) return;
       const G = { key, cv, host, clear: 0, light, vis: true };
       let g = null;
-      try { g = P15Gel(cv, { strokes: (w, h) => P15_STROKES[key](w, h, G.clear), light, dark, scale: 1.5, minDpr: 2, maxDpr: 2, radius: 38 }); } catch (e) { g = null; }
+      try { g = P15Gel(cv, this._gopt(key, () => G.clear, { light, dark, scale: 1.5, minDpr: 2, maxDpr: 2, radius: 38 })); } catch (e) { g = null; }
       if (!g) return;
       G.g = g; G.clear = this._clear(key);
       host.setAttribute('data-gl', '');
@@ -1129,10 +1216,10 @@ class Component extends DCLogic {
     for (const k in this._gels) { const G = this._gels[k]; const c = this._clear(k); const ch = Math.abs(c - G.clear) > 1.5; if (ch) G.clear = c; G.g.resize(force || ch); }
   }
   // sui telefoni non c'è un puntatore: un dito invisibile passa sul gel un paio di volte e poi lo lascia in pace
-  _ghost(key) {
+  _ghost(key, n) {
     const G = this._gels && this._gels[key];
     if (!G || !G.vis || this._gh) return;
-    const r = G.g.state.strokes[0];
+    const r = G.g.state.strokes[(n || 0) % (G.g.state.strokes.length || 1)];
     if (!r) return;
     const pts = r.st.pts, half = r.st.half, t0 = performance.now(), dur = 1500;
     const at = (k) => { const x = k * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(x)), f = x - i; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f]; };
@@ -1166,7 +1253,7 @@ class Component extends DCLogic {
   _hxDone() {
     if (!window.matchMedia || window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
     this._ghT1 = setTimeout(() => this._ghost('hero'), 1300);
-    this._ghT2 = setTimeout(() => this._ghost('hero'), 9500);
+    this._ghT2 = setTimeout(() => this._ghost('hero', 1), 9500);
   }
   // ingressi allo scorrimento: un solo osservatore sui blocchi [data-rv], ognuno entra una volta sola
   _sections() {
@@ -1294,7 +1381,7 @@ class Component extends DCLogic {
       if (this.soEl) this._ro.observe(this.soEl);
       if (this.cta2El) this._ro.observe(this.cta2El);
     }
-    window.__p15 = { Gel: typeof P15Gel === 'function' ? P15Gel : null, strokes: P15_STROKES, clear: (k) => this._clear(k) };
+    window.__p15 = { Gel: typeof P15Gel === 'function' ? P15Gel : null, strokes: P15_STROKES, clear: (k) => this._clear(k), opt: (k, base) => this._gopt(k, () => this._clear(k), base) };
     this._sections();
   }
   componentWillUnmount() {
@@ -1360,6 +1447,7 @@ class Component extends DCLogic {
       if (ev) {
         const L = +dt === +ev.st || col === 0 || day === 1, R = +dt === +ev.end || col === 6 || day === dim;
         cls += ' is-ev' + (L && R ? '' : L ? ' is-a' : R ? ' is-z' : ' is-m');
+        if (ev === up[0]) cls += ' is-nx';
         if (inMonth.indexOf(ev) < 0) inMonth.push(ev);
       }
       if (+dt === +t0) cls += ' is-today';

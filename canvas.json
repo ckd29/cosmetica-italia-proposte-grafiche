@@ -563,7 +563,7 @@
       "x": 0,
       "y": 30600,
       "w": 1440,
-      "h": 6681,
+      "h": 6773,
       "title": "P15 · Materia — Homepage desktop",
       "expand": "fill",
       "is_interactive": true
@@ -573,7 +573,7 @@
       "x": 1520,
       "y": 30600,
       "w": 390,
-      "h": 4876,
+      "h": 4926,
       "title": "P15 · Homepage mobile 390 (1/2)",
       "is_interactive": true
     },
@@ -582,7 +582,7 @@
       "x": 1990,
       "y": 30600,
       "w": 390,
-      "h": 5091,
+      "h": 5278,
       "title": "P15 · Homepage mobile 390 (2/2)",
       "is_interactive": true
     },
@@ -591,7 +591,7 @@
       "x": 2460,
       "y": 30600,
       "w": 1200,
-      "h": 3466,
+      "h": 4392,
       "title": "P15 · Scheda di progetto"
     }
   ],
@@ -710,7 +710,7 @@
       "y": 30300,
       "w": 240,
       "maxW": 3660,
-      "text": "Proposta 15 · Materia — bianco e blu di confindustria.it, senza oggetti in posa: sotto il titolo al centro una spalmata di gel blu resa in tempo reale, che si stende al caricamento e si sposta sotto il mouse come sotto un dito; il fondo della pagina cambia colore da una sezione all’altra. Numeri con il gel che misura l’export, servizi in una frase da completare, agenda con il mese a colpo d’occhio e, in chiusura, crema bianca sul blu",
+      "text": "Proposta 15 · Materia — bianco e blu di confindustria.it, senza oggetti in posa: sotto il titolo al centro una spalmata di gel blu resa in tempo reale, che si stende al caricamento e si sposta sotto il mouse come sotto un dito; il fondo della pagina cambia colore da una sezione all’altra. Sul bianco pochi tocchi caldi: fondotinta accanto al gel e nella barra dell’export, foto vere a colori naturali, il prossimo appuntamento in evidenza nell’agenda. Servizi in una frase da completare e, in chiusura, crema avorio sul blu",
       "kind": "title1"
     }
   ],
