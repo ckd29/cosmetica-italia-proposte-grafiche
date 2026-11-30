@@ -1,0 +1,1546 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta 15 · Materia — anteprima D «Bianco, con tocchi caldi»</title>
+<link rel="icon" href="data:,">
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@100..800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+@property --p15-sw{syntax:'<percentage>';inherits:false;initial-value:130%}
+.p15{position:relative;overflow:clip;
+  --navy:#203262;--blue:#1F59A1;--blue2:#2A6BB8;--sky:#7BB2D6;--ice:#95C1DE;--deep:#182650;--mist:#E8F0F9;--paper:#F4F8FC;
+  --sans:"Urbanist","Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.22,.8,.2,1);--th:92px;
+  font-family:var(--sans);font-size:17px;font-weight:500;line-height:1.55;color:var(--fg2);background:#fff;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.p15c{container:site/inline-size;position:relative;--gut:clamp(20px,4.4cqi,72px)}
+.p15 *,.p15 *::before,.p15 *::after{box-sizing:border-box}
+.p15 a{color:inherit}
+.p15 :focus-visible{outline:2px solid var(--focus,#1F59A1);outline-offset:3px;border-radius:12px}
+:where(.p15) :where(h1,h2,h3){margin:0;font-weight:300;line-height:1.02;letter-spacing:-.035em;color:var(--fg);text-wrap:balance}
+:where(.p15) p{margin:0}
+:where(.p15) :where(ul,ol,dl,dd){list-style:none;margin:0;padding:0}
+:where(.p15) img{max-width:100%}
+:where(.p15) button{font:inherit;color:inherit}
+.p15 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.p15 .skip{position:absolute;left:12px;top:-80px;z-index:90;background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;text-decoration:none}
+.p15 .skip:focus{top:12px}
+.p15 .wrap{width:100%;max-width:1380px;margin:0 auto;padding:0 var(--gut)}
+.p15 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.p15 .ic-s{width:16px;height:16px}
+
+/* sezioni: ognuna ha il suo fondo; dal vivo il fondo è uno solo, quello della pagina, e cambia colore passando da una all'altra */
+.p15 [data-bg]{position:relative;background:var(--bg);color:var(--fg2)}
+.p15[data-morph]{background:var(--bg);transition:background-color .9s var(--ease)}
+.p15[data-morph] [data-bg]{background:transparent}
+.p15[data-morph] :where(h1,h2,h3,p,li,dt,dd,b,i,span,a,label){transition:color .7s var(--ease),background-color .7s var(--ease)}
+.p15 .sec{padding:clamp(84px,9.6cqi,152px) 0}
+
+/* etichette: un piccolo tratto di gel e il nome della sezione */
+.p15 .lab{display:inline-flex;align-items:center;gap:12px;font-size:12.5px;font-weight:700;line-height:1.3;letter-spacing:.17em;text-transform:uppercase;color:var(--lab)}
+.p15 .lab::before{content:"";width:20px;height:7px;border-radius:99px;background:linear-gradient(90deg,var(--lab),var(--sky));rotate:-9deg;flex:none}
+.p15 .h2{font-size:clamp(34px,4.7cqi,70px)}
+.p15 .sh .h2{margin-top:22px}
+.p15 .sh-2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px clamp(32px,7cqi,120px);align-items:end}
+.p15 .sh-p{max-width:480px;font-size:18px;line-height:1.55;justify-self:end}
+.p15 .sh-p .lk{margin-top:20px}
+
+/* pulsanti */
+.p15 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border:0;border-radius:999px;font:inherit;font-size:16px;font-weight:700;letter-spacing:.005em;line-height:1.2;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .3s,color .3s,box-shadow .3s,scale .5s var(--ease)}
+.p15 .btn .ar{transition:translate .45s var(--ease)}
+.p15 .btn:hover .ar{translate:4px 0}
+.p15 .btn:active{scale:.97}
+.p15 .btn-blue{background:var(--blue);color:#fff;box-shadow:0 18px 32px -18px rgba(31,89,161,.8)}
+.p15 .btn-blue:hover{background:var(--navy)}
+.p15 .btn-navy{background:var(--navy);color:#fff}
+.p15 .btn-navy:hover{background:var(--blue)}
+.p15 .btn-white{background:#fff;color:var(--navy);box-shadow:0 18px 32px -20px rgba(8,16,48,.55)}
+.p15 .btn-white:hover{background:var(--mist)}
+.p15 .btn-soft{background:var(--mist);color:var(--navy)}
+.p15 .btn-soft:hover{background:#D8E5F4}
+/* due azioni insieme: una capsula */
+.p15 .cap{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:4px;padding:6px;border-radius:999px;background:var(--soft)}
+.p15 .cap-l{display:inline-flex;align-items:center;min-height:54px;padding:0 26px 0 22px;border:0;border-radius:999px;background:none;font:inherit;font-size:16px;font-weight:700;color:var(--fg);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .3s}
+.p15 .cap-l:hover{background:var(--soft2)}
+/* link singolo: testo con la freccia nel cerchio */
+.p15 .lk{display:inline-flex;align-items:center;gap:12px;font-size:16px;font-weight:700;color:var(--fg);text-decoration:none}
+.p15 .lk-c{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--soft2);color:var(--fg);flex:none;transition:background-color .3s,color .3s,translate .45s var(--ease)}
+.p15 .lk:hover .lk-c{background:var(--fg);color:var(--bg);translate:4px 0}
+.p15 .pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;background:var(--soft);font-size:15px;font-weight:600;color:var(--fg);text-decoration:none;white-space:nowrap;transition:background-color .3s}
+.p15 .pill:hover{background:var(--soft2)}
+
+/* testata: un'isola di vetro bianco che resta in cima */
+.p15 .top{position:sticky;top:0;z-index:60;height:0;--bg:#fff;--fg:#203262;--fg2:#44527C;--fg3:#65719A;--lab:#1F59A1;--soft:rgba(32,50,98,.06);--soft2:rgba(32,50,98,.11);--focus:#1F59A1;color:var(--fg)}
+.p15 .isl{position:absolute;left:clamp(12px,2.2cqi,40px);right:clamp(12px,2.2cqi,40px);top:14px;margin:0 auto;max-width:1300px;height:64px;display:flex;align-items:center;gap:10px;padding:0 9px 0 24px;border-radius:999px;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 1px rgba(32,50,98,.05),0 22px 44px -26px rgba(32,50,98,.4);transition:background-color .4s,box-shadow .4s,height .5s var(--ease),top .5s var(--ease)}
+.p15 .top.is-solid .isl{background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 1px rgba(32,50,98,.06),0 26px 50px -24px rgba(32,50,98,.5)}
+.p15 .brand{display:flex;align-items:center;flex:none;margin-right:auto}
+.p15 .brand img{display:block;height:32px;width:auto}
+.p15 .nav{display:flex;align-items:center;margin-right:auto}
+.p15 .nav-ul{display:flex;align-items:center;gap:2px}
+.p15 .navbtn{display:inline-flex;align-items:center;gap:5px;height:44px;padding:0 14px;border:0;border-radius:999px;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--fg);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .25s}
+.p15 .navbtn .ic{width:14px;height:14px;stroke-width:2.2;opacity:.55;transition:rotate .4s var(--ease)}
+.p15 .navbtn:hover,.p15 .navbtn.is-open{background:var(--soft)}
+.p15 .navbtn.is-open .ic{rotate:180deg}
+.p15 .nav-m{display:none}
+.p15 .tools{display:flex;align-items:center;gap:6px;flex:none}
+.p15 .icbtn{display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:none;color:var(--fg);cursor:pointer;transition:background-color .25s}
+.p15 .icbtn:hover{background:var(--soft)}
+.p15 .top .btn{min-height:46px;padding:0 22px;font-size:15px}
+.p15 .burger{display:none}
+/* menu: un foglio sotto l'isola */
+.p15 .mega{position:absolute;left:0;right:0;top:calc(100% + 10px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:20px 56px;padding:36px 40px 34px;border-radius:36px;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 0 0 1px rgba(32,50,98,.05),0 44px 90px -40px rgba(32,50,98,.55);animation:p15-drop .45s var(--ease)}
+.p15 .mega h2{margin-top:14px;font-size:40px}
+.p15 .mega-p{margin-top:12px;max-width:340px;font-size:16px;color:var(--fg2)}
+.p15 .mlinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;align-content:start}
+.p15 .mlinks a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:0 12px 0 18px;border-radius:18px;font-size:17px;font-weight:600;color:var(--fg);text-decoration:none;transition:background-color .25s}
+.p15 .mlinks a .ic{opacity:.4;transition:opacity .25s,translate .4s var(--ease)}
+.p15 .mlinks a:hover{background:var(--soft)}
+.p15 .mlinks a:hover .ic{opacity:1;translate:3px 0}
+@keyframes p15-drop{from{opacity:0;translate:0 -10px}}
+@keyframes p15-fade{from{opacity:0}}
+@keyframes p15-pop{from{opacity:0;translate:-50% 14px}}
+
+/* finestre: ricerca e area riservata */
+.p15 .scrim{position:fixed;inset:0;z-index:80;border:0;background:rgba(24,38,80,.42);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:default;animation:p15-fade .3s}
+.p15 .modal{position:fixed;left:50%;top:min(15vh,130px);z-index:81;translate:-50% 0;width:min(700px,calc(100% - 32px));max-height:calc(100vh - 2*min(15vh,130px) + 60px);overflow:auto;border-radius:36px;background:#fff;color:#44527C;box-shadow:0 50px 120px -40px rgba(24,38,80,.75);animation:p15-pop .45s var(--ease);--fg:#203262;--fg2:#44527C;--fg3:#65719A;--lab:#1F59A1;--soft:rgba(32,50,98,.06);--soft2:rgba(32,50,98,.11);--bg:#fff}
+.p15 .pal-top{display:flex;align-items:center;gap:14px;padding:14px 14px 10px 28px;color:var(--navy)}
+.p15 .pal-top input{flex:1;min-width:0;height:58px;border:0;background:none;font:inherit;font-size:21px;font-weight:500;color:var(--navy);outline:0}
+.p15 .pal-top input::placeholder{color:#65719A}
+.p15 .mclose{display:grid;place-items:center;flex:none;width:46px;height:46px;border:0;border-radius:50%;background:var(--paper);color:var(--navy);cursor:pointer}
+.p15 .mclose:hover{background:var(--mist)}
+.p15 .pal-body{padding:4px 16px 10px}
+.p15 .pal-h{padding:14px 12px 8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#65719A}
+.p15 .pal-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 6px}
+.p15 .pal-chip{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--mist);font-size:15px;font-weight:600;color:var(--navy);cursor:pointer}
+.p15 .pal-chip:hover{background:#D8E5F4}
+.p15 .pal-row{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:12px;border-radius:18px;text-decoration:none;color:var(--navy)}
+.p15 .pal-row:hover,.p15 .pal-row:focus-visible{background:var(--paper)}
+.p15 .pal-type{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.p15 .pal-t{font-size:17px;font-weight:600;line-height:1.3}
+.p15 .pal-d{font-size:13px;font-weight:600;color:#65719A;white-space:nowrap}
+.p15 .pal-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 28px 20px;font-size:14px;color:#65719A}
+.p15 .kbd{padding:3px 10px;border-radius:9px;background:var(--paper);font-size:12px;font-weight:700;letter-spacing:.06em}
+.p15 .demo-tag{display:inline-block;margin-right:8px;padding:2px 9px;border-radius:999px;background:var(--mist);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.p15 .login-b{padding:32px 34px 34px}
+.p15 .login-hd{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.p15 .login-hd h2{font-size:38px}
+.p15 .login-b p{font-size:17px}
+.p15 .login-b .note{margin-top:14px;font-size:15px;color:#65719A}
+.p15 .login-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+/* temi */
+.p15,.p15 [data-bg="w"],.p15[data-morph][data-cur="w"],.p15[data-morph][data-cur="w"] [data-bg]{--bg:#fff;--fg:#203262;--fg2:#44527C;--fg3:#65719A;--lab:#1F59A1;--soft:rgba(32,50,98,.06);--soft2:rgba(32,50,98,.11);--focus:#1F59A1}
+.p15 [data-bg="p"],.p15[data-morph][data-cur="p"],.p15[data-morph][data-cur="p"] [data-bg]{--bg:#fff;--fg:#203262;--fg2:#44527C;--fg3:#65719A;--lab:#1F59A1;--soft:rgba(32,50,98,.06);--soft2:rgba(32,50,98,.11);--focus:#1F59A1}
+.p15 [data-bg="n"],.p15[data-morph][data-cur="n"],.p15[data-morph][data-cur="n"] [data-bg]{--bg:#203262;--fg:#fff;--fg2:rgba(255,255,255,.84);--fg3:rgba(255,255,255,.66);--lab:#95C1DE;--soft:rgba(255,255,255,.09);--soft2:rgba(255,255,255,.17);--focus:#fff}
+.p15 [data-bg="b"],.p15[data-morph][data-cur="b"],.p15[data-morph][data-cur="b"] [data-bg]{--bg:#1F59A1;--fg:#fff;--fg2:rgba(255,255,255,.9);--fg3:rgba(255,255,255,.78);--lab:#CFE3F3;--soft:rgba(255,255,255,.13);--soft2:rgba(255,255,255,.22);--focus:#fff}
+
+/* ===== apertura: titolo al centro e, sotto, la spalmata di gel ===== */
+.p15 .hx{display:flex;flex-direction:column;align-items:center;min-height:var(--hv,900px);padding:calc(var(--th) + var(--hx-pt)) 0 0;overflow:clip;--hx-pt:clamp(26px,min(3.6cqi,calc(var(--hv,900px)*.058)),56px)}
+.p15 .hx-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center}
+.p15 .h1{margin-top:clamp(14px,1.7cqi,24px);font-size:clamp(46px,min(7cqi,calc(var(--hv,900px)*.114)),108px);font-weight:300;line-height:.98;letter-spacing:-.04em}
+.p15 .h1 .ln{display:block}
+.p15 .hx-p{max-width:700px;margin-top:clamp(16px,1.7cqi,24px);font-size:clamp(17px,1.36cqi,19.5px);line-height:1.5}
+.p15 .hx-cta{margin-top:clamp(20px,2cqi,30px)}
+.p15 .hx-gel{position:absolute;left:0;right:0;bottom:0;height:min(54%,520px);z-index:1;pointer-events:none}
+.p15 .hx-ph,.p15 .hx-cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.p15 .hx-ph{object-fit:contain;object-position:50% 100%}
+.p15 .hx-cv{visibility:hidden}
+.p15 .hx[data-gl] .hx-cv{visibility:visible}
+.p15 .hx[data-gl] .hx-ph{visibility:hidden}
+.p15 .hx-hint{position:absolute;z-index:2;right:calc(var(--gut) + 1.5cqi);bottom:clamp(20px,2.6cqi,40px);display:none;align-items:center;gap:10px;height:40px;padding:0 18px 0 14px;border-radius:999px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(32,50,98,.06),0 14px 30px -18px rgba(32,50,98,.5);font-size:14px;font-weight:700;color:var(--navy);white-space:nowrap;pointer-events:none;transition:opacity .6s,translate .6s var(--ease)}
+.p15 .hx[data-gl][data-fine] .hx-hint{display:inline-flex}
+.p15 .hx-hint .ic{width:18px;height:18px}
+/* dove la materia è viva il puntatore è un polpastrello */
+.p15 .hx[data-gl][data-fine]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='15' fill='%231F59A1' fill-opacity='.12' stroke='%231F59A1' stroke-opacity='.6' stroke-width='1.5'/%3E%3Ccircle cx='20' cy='20' r='2.5' fill='%231F59A1'/%3E%3C/svg%3E") 20 20,auto}
+.p15 .so[data-gl][data-fine]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='15' fill='%23fff' fill-opacity='.16' stroke='%23fff' stroke-opacity='.8' stroke-width='1.5'/%3E%3Ccircle cx='20' cy='20' r='2.5' fill='%23fff'/%3E%3C/svg%3E") 20 20,auto}
+.p15 .hx-hint.is-off{opacity:0;translate:0 10px}
+
+/* ===== il settore in numeri ===== */
+.p15 .ex{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.5fr);gap:32px clamp(36px,6cqi,104px);align-items:center;margin-top:clamp(52px,6.4cqi,104px)}
+.p15 .fig{display:flex;align-items:baseline;gap:.06em;font-weight:200;letter-spacing:-.055em;line-height:.82;color:var(--fg);font-variant-numeric:tabular-nums}
+.p15 .fig b{font-weight:inherit}
+.p15 .fig i{font-style:normal;font-size:.42em;font-weight:300;letter-spacing:-.02em;margin-left:.08em}
+.p15 .ex .fig{font-size:clamp(104px,14.4cqi,212px);font-weight:150}
+.p15 .ex-t{margin-top:22px;max-width:360px;font-size:21px;line-height:1.35;font-weight:500;color:var(--fg)}
+.p15 .src{margin-top:12px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--fg3)}
+.p15 .ex-bar{position:relative;padding:0 0 46px}
+/* il vetrino ha proporzioni fisse: così il gel arriva sempre al 48% della sua lunghezza */
+.p15 .ex-track{position:relative;aspect-ratio:742/132;border-radius:999px;background:var(--soft)}
+.p15 .ex-gel{position:absolute;left:-2.35%;top:-26%;height:185.2%;width:auto;display:block;max-width:none;pointer-events:none}
+.p15 .ex-lg{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:16px;font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--fg)}
+.p15 .ex-lg span{display:inline-flex;align-items:center;gap:9px}
+.p15 .ex-lg span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sky)}
+.p15 .ex-lg span + span{color:var(--fg3)}
+.p15 .ex-lg span + span::before{background:var(--soft2)}
+.p15 .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(28px,4.4cqi,72px);margin-top:clamp(56px,6.6cqi,104px)}
+.p15 .kp .fig{font-size:clamp(64px,7.2cqi,108px);font-weight:200}
+.p15 .kp-l{margin-top:20px;font-size:19px;font-weight:700;color:var(--fg)}
+.p15 .kp-d{margin-top:4px;font-size:16px}
+/* dal Centro Studi: tre pubblicazioni con la copertina fatta di materia */
+.p15 .pb{margin-top:clamp(72px,8cqi,128px)}
+.p15 .pb-h{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:26px}
+.p15 .pb-h h3{font-size:clamp(26px,2.5cqi,36px)}
+.p15 .pb-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.p15 .cv{display:flex;flex-direction:column;height:100%;border-radius:32px;background:var(--soft);overflow:hidden;text-decoration:none;color:var(--fg2);transition:background-color .4s,translate .6s var(--ease)}
+.p15 .cv:hover{background:var(--soft2);translate:0 -6px}
+.p15 .cv-art{position:relative;aspect-ratio:16/9;overflow:hidden;background:#E6EEF8}
+.p15 .cv-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:scale 1.2s var(--ease)}
+.p15 .cv:hover .cv-art img{scale:1.06}
+.p15 .cv-b{display:flex;flex-direction:column;flex:1;gap:12px;padding:24px 26px 24px}
+.p15 .cv-k{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--lab)}
+.p15 .cv-t{font-size:21px;font-weight:600;line-height:1.24;letter-spacing:-.01em;color:var(--fg)}
+.p15 .cv-f{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--fg3)}
+.p15 .cv-go{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--soft2);color:var(--fg);transition:background-color .3s,color .3s}
+.p15 .cv:hover .cv-go{background:var(--fg);color:var(--bg)}
+
+/* ===== servizi: una frase da completare ===== */
+.p15 .sv-q{margin-top:22px;font-size:clamp(34px,5.4cqi,84px);line-height:1.06;text-wrap:initial}
+.p15 .slot{display:inline-block;vertical-align:baseline;overflow:hidden;margin:-.08em 0 -.12em;padding:.08em .26em .12em;border-radius:.3em;background:var(--mist);color:var(--blue)}
+.p15 .slot span{display:inline-block}
+.p15 .sv-opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(26px,3cqi,40px)}
+.p15 .sv-opt{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border:0;border-radius:999px;background:var(--soft);font-size:16px;font-weight:700;color:var(--fg);cursor:pointer;white-space:nowrap;transition:background-color .3s,color .3s}
+.p15 .sv-opt:hover{background:var(--soft2)}
+.p15 .sv-opt[aria-selected="true"]{background:var(--fg);color:var(--bg)}
+.p15 .sv-panel{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);min-height:clamp(420px,37cqi,540px);margin-top:clamp(28px,3cqi,44px);border-radius:40px;overflow:hidden;background:var(--mist);--fg:#203262;--fg2:#44527C;--fg3:#65719A;--lab:#1F59A1;--soft:rgba(32,50,98,.07);--soft2:rgba(32,50,98,.13);--bg:#E8F0F9;color:var(--fg2)}
+.p15 .sv-media{position:relative;min-height:300px;background:#C9DBEE;overflow:hidden}
+.p15 .sv-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0}
+.p15 .sv-ph.is-was{opacity:1;z-index:1}
+.p15 .sv-ph.is-on{opacity:1;z-index:2}
+.p15 .sv-body{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(30px,4cqi,60px)}
+.p15 .sv-t{margin-top:20px;font-size:clamp(30px,3.1cqi,46px);line-height:1.06}
+.p15 .sv-d{margin-top:16px;font-size:18px;max-width:420px}
+.p15 .sv-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.p15 .sv-go{margin-top:30px}
+
+/* ===== agenda: tre riquadri alla pari, con il mese a colpo d'occhio ===== */
+.p15 .ag-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(40px,4.6cqi,68px)}
+.p15 .ag-c{display:flex;flex-direction:column;padding:30px 30px 26px;border-radius:36px;background:#fff;box-shadow:0 40px 70px -54px rgba(32,50,98,.45);--fg:#203262;--fg2:#44527C;--fg3:#65719A;--lab:#1F59A1;--soft:rgba(32,50,98,.06);--soft2:rgba(32,50,98,.11);--bg:#fff;color:var(--fg2)}
+.p15 .ag-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.p15 .ag-h h3{font-size:27px;font-weight:400;letter-spacing:-.025em}
+.p15 .ag-n{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--fg3);white-space:nowrap}
+.p15 .ag-n .ic{width:14px;height:14px;stroke-width:2}
+.p15 .cal{margin-top:20px;padding:16px 16px 14px;border-radius:26px;background:var(--paper)}
+.p15 .cal-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding-left:8px}
+.p15 .cal-m{font-size:15px;font-weight:700;color:var(--fg);text-transform:capitalize}
+.p15 .cal-nv{display:flex;gap:4px}
+.p15 .cal-b{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:var(--fg);cursor:pointer;transition:background-color .25s}
+.p15 .cal-b:hover{background:var(--mist)}
+.p15 .cal-b[disabled]{opacity:.35;cursor:default}
+.p15 .cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:2px;text-align:center}
+.p15 .cal-w{padding:6px 0 4px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3)}
+.p15 .cal-d{display:grid;place-items:center;height:34px;font-size:14px;font-weight:600;color:var(--fg2);font-variant-numeric:tabular-nums}
+.p15 .cal-d.is-ev{background:var(--blue);color:#fff;font-weight:700;border-radius:17px}
+.p15 .cal-d.is-a{border-radius:17px 0 0 17px}
+.p15 .cal-d.is-m{border-radius:0}
+.p15 .cal-d.is-z{border-radius:0 17px 17px 0}
+.p15 .cal-d.is-today:not(.is-ev){box-shadow:inset 0 0 0 1.5px var(--blue);border-radius:17px;color:var(--blue);font-weight:700}
+.p15 .lv{display:grid;gap:2px;margin-top:14px}
+.p15 .lv-i{display:grid;grid-template-columns:58px minmax(0,1fr);gap:16px;align-items:center;margin:0 -10px;padding:9px 10px;border-radius:24px;text-decoration:none;color:var(--fg2);transition:background-color .3s}
+.p15 .lv-i:hover{background:var(--paper)}
+.p15 .dt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:58px;height:58px;border-radius:19px;background:var(--mist);color:var(--fg)}
+.p15 .dt b{font-size:19px;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.p15 .dt i{font-style:normal;font-size:10.5px;font-weight:700;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3)}
+.p15 .lv-i.is-next .dt{background:var(--blue);color:#fff}
+.p15 .lv-i.is-next .dt i{color:rgba(255,255,255,.82)}
+.p15 .lv-m{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--fg3)}
+.p15 .lv-m .tg{color:var(--blue);letter-spacing:.12em;text-transform:uppercase;font-size:11.5px}
+.p15 .lv-m .fl{padding:1px 8px;border-radius:999px;background:#FBEAD9;color:#8A4A12}
+.p15 .lv-m .lk-ic{display:inline-flex;align-items:center;gap:5px}
+.p15 .lv-m .ic{width:13px;height:13px;stroke-width:2.1}
+.p15 .lv-t{display:block;margin-top:3px;font-size:16.5px;font-weight:600;line-height:1.28;color:var(--fg)}
+.p15 .ag-f{margin-top:auto;padding-top:22px}
+
+/* ===== associarsi: testo sul blu e, sotto, una spalmata di crema bianca ===== */
+.p15 .so{overflow:clip;padding:clamp(88px,9.6cqi,150px) 0 0;--focus:#fff}
+.p15 .so-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center}
+.p15 .so .h2{margin-top:22px;font-size:clamp(38px,6cqi,92px)}
+.p15 .so-p{max-width:580px;margin-top:22px;font-size:19px}
+.p15 .so-perks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;max-width:900px;margin-top:28px}
+.p15 .so-perks li{display:inline-flex;align-items:center;gap:9px;font-size:16px;font-weight:600;color:var(--fg)}
+.p15 .so-perks .ic{width:18px;height:18px;stroke-width:2.2;color:var(--ice)}
+.p15 .so .cap{margin-top:34px}
+.p15 .so-gel{position:relative;z-index:1;height:clamp(300px,36cqi,500px);margin-top:clamp(-170px,-11cqi,-70px);pointer-events:none}
+.p15 .so-gel .hx-ph,.p15 .so-gel .hx-cv{position:absolute;left:0;top:0;width:100%;height:100%}
+.p15 .so[data-gl] .hx-cv{visibility:visible}
+.p15 .so[data-gl] .hx-ph{visibility:hidden}
+
+/* ===== footer: newsletter, mappa del sito, contatti ===== */
+.p15 .ft{padding:clamp(72px,7.4cqi,112px) 0 30px;--focus:#fff}
+.p15 .ft-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:44px clamp(40px,8cqi,130px);align-items:start}
+.p15 .ft-logo{display:block;height:38px;width:auto;filter:brightness(0) invert(1)}
+.p15 .ft-about{max-width:440px;margin-top:22px;font-size:16.5px}
+.p15 .ft-soc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.p15 .ft-h{margin-top:20px;font-size:clamp(28px,3cqi,42px);line-height:1.08}
+.p15 .ft-form{display:flex;gap:6px;margin-top:26px;padding:6px;border-radius:999px;background:var(--soft)}
+.p15 .ft-form input{flex:1;min-width:0;height:54px;padding:0 22px;border:0;border-radius:999px;background:none;font:inherit;font-size:17px;font-weight:500;color:#fff;outline:0}
+.p15 .ft-form input::placeholder{color:rgba(255,255,255,.66)}
+.p15 .ft-form input:focus-visible{box-shadow:inset 0 0 0 2px #fff}
+.p15 .ft-msg{margin-top:14px;font-size:15px;color:var(--fg2)}
+.p15 .ft-msg .demo-tag{background:rgba(255,255,255,.14);color:#fff}
+.p15 .ft-map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:36px 28px;margin-top:clamp(56px,6cqi,92px)}
+.p15 .ft-mh{font-size:12.5px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--lab)}
+.p15 .ft-col ul{display:grid;gap:2px;margin-top:14px}
+.p15 .ft-col a{display:inline-block;padding:5px 0;font-size:16.5px;font-weight:500;color:var(--fg2);text-decoration:none;transition:color .25s,translate .4s var(--ease)}
+.p15 .ft-col a:hover{color:#fff;translate:4px 0}
+.p15 .ft-base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;margin-top:clamp(52px,5.4cqi,84px);padding:12px 12px 12px 28px;border-radius:999px;background:var(--soft);font-size:14.5px;color:var(--fg2)}
+.p15 .ft-legal{display:flex;flex-wrap:wrap;gap:6px 22px}
+.p15 .ft-legal a{font-weight:600;text-decoration:none;color:var(--fg2)}
+.p15 .ft-legal a:hover{color:#fff}
+.p15 .ft-addr a{color:#fff;font-weight:600;text-decoration:none}
+.p15 .ft-up{display:inline-flex;align-items:center;gap:12px;border:0;background:none;font-size:14.5px;font-weight:700;color:#fff;cursor:pointer;padding:0}
+.p15 .ft-up .lk-c{background:rgba(255,255,255,.16);color:#fff}
+.p15 .ft-up:hover .lk-c{background:#fff;color:var(--navy);translate:0 -3px}
+.p15 .ft-note{margin-top:22px;padding:0 28px;font-size:13px;color:var(--fg3)}
+/* ===== ingressi: lo stato nascosto c'è solo con data-rv-on sulla radice (pagina viva); nel canvas e con «riduci movimento» tutto è fermo e completo ===== */
+.p15 .rv-t{padding-bottom:.16em;margin-bottom:-.16em}
+/* i titoli arrivano «stesi» da sinistra a destra, come la materia */
+.p15[data-rv-on] .rv-t{-webkit-mask-image:linear-gradient(100deg,#000 calc(var(--p15-sw) - 28%),transparent var(--p15-sw));mask-image:linear-gradient(100deg,#000 calc(var(--p15-sw) - 28%),transparent var(--p15-sw));--p15-sw:130%;transition:--p15-sw 1.5s var(--ease) var(--d,0ms),translate 1.3s var(--ease) var(--d,0ms),color .7s var(--ease)}
+.p15[data-rv-on] [data-rv]:not([data-in]) .rv-t{--p15-sw:0%;translate:0 .14em;transition:none}
+.p15[data-rv-on] .rv-u{transition:opacity 1s var(--ease) var(--d,0ms),translate 1.2s var(--ease) var(--d,0ms),color .7s var(--ease),background-color .7s var(--ease)}
+.p15[data-rv-on] [data-rv]:not([data-in]) .rv-u{opacity:0;translate:0 28px;transition:none}
+.p15[data-rv-on] .rv-f{transition:opacity 1.1s var(--ease) var(--d,0ms),color .7s var(--ease)}
+.p15[data-rv-on] [data-rv]:not([data-in]) .rv-f{opacity:0;transition:none}
+/* l'isola scende all'apertura */
+.p15[data-rv-on] .isl{animation:p15-isl 1s var(--ease) both}
+@keyframes p15-isl{from{opacity:0;translate:0 -18px}}
+/* la barra dell'export: il gel si stende lungo il vetrino */
+.p15[data-rv-on] .ex-track{transition:scale 1.2s var(--ease) .15s,opacity .6s .15s;transform-origin:0 50%}
+.p15[data-rv-on] [data-rv]:not([data-in]) .ex-track{scale:.2 1;opacity:0;transition:none}
+.p15[data-rv-on] .ex-gel{clip-path:inset(-20% -6% -20% 0);transition:clip-path 1.7s cubic-bezier(.3,.7,.2,1) .55s}
+.p15[data-rv-on] [data-rv]:not([data-in]) .ex-gel{clip-path:inset(-20% 100% -20% 0);transition:none}
+/* servizi: la parola cambia, la foto entra con una passata */
+.p15[data-rv-on] .slot span[data-k="a"]{animation:p15-slot-a .7s var(--ease)}
+.p15[data-rv-on] .slot span[data-k="b"]{animation:p15-slot-b .7s var(--ease)}
+@keyframes p15-slot-a{from{opacity:0;translate:0 .7em}}
+@keyframes p15-slot-b{from{opacity:0;translate:0 .7em}}
+.p15[data-rv-on] .sv-ph.is-on{animation:p15-wipe 1.1s cubic-bezier(.3,.7,.2,1)}
+@keyframes p15-wipe{from{clip-path:polygon(0 0,0 0,-22% 100%,0 100%)}to{clip-path:polygon(0 0,122% 0,100% 100%,0 100%)}}
+.p15[data-rv-on] .sv-body[data-k="a"] > *{animation:p15-body-a .8s var(--ease) both}
+.p15[data-rv-on] .sv-body[data-k="b"] > *{animation:p15-body-b .8s var(--ease) both}
+.p15 .sv-body > :nth-child(2){animation-delay:.06s}.p15 .sv-body > :nth-child(3){animation-delay:.12s}.p15 .sv-body > :nth-child(4){animation-delay:.18s}.p15 .sv-body > :nth-child(5){animation-delay:.24s}
+@keyframes p15-body-a{from{opacity:0;translate:0 18px}}
+@keyframes p15-body-b{from{opacity:0;translate:0 18px}}
+
+/* ===== misure intermedie ===== */
+@container site (max-width:1400px){
+  .p15 .navbtn{gap:3px;padding:0 9px;font-size:14.5px}
+  .p15 .navbtn .ic{width:12px;height:12px}
+  .p15 .isl{padding-left:20px}
+  .p15 .brand img{height:28px}
+  .p15 .top .btn{padding:0 18px}
+}
+@container site (max-width:1220px){
+  .p15 .burger{display:grid}
+  .p15 .hide-s{display:none}
+  .p15 .nav{position:absolute;left:0;right:0;top:calc(100% + 10px);display:none;flex-direction:column;align-items:stretch;margin:0;padding:12px;border-radius:32px;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 0 0 1px rgba(32,50,98,.05),0 44px 90px -40px rgba(32,50,98,.55);max-height:min(calc(100vh - 110px),760px);overflow:auto;animation:p15-drop .45s var(--ease)}
+  .p15 .top.is-menu .nav{display:flex}
+  .p15 .nav-ul{flex-direction:column;align-items:stretch;gap:2px}
+  .p15 .navbtn{width:100%;justify-content:space-between;height:56px;padding:0 18px;font-size:19px}
+  .p15 .navbtn .ic{width:18px;height:18px}
+  .p15 .mega{position:static;display:block;padding:2px 6px 12px;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;animation:none}
+  .p15 .mega > div{display:none}
+  .p15 .mlinks{grid-template-columns:1fr;gap:2px}
+  .p15 .mlinks a{min-height:48px;font-size:17px;font-weight:500;color:var(--fg2)}
+  .p15 .nav-m{display:flex;gap:8px;padding:12px 4px 4px}
+  .p15 .nav-m .btn{flex:1;min-height:52px;font-size:16px}
+}
+@container site (max-width:1000px){
+  .p15 .sh-2{grid-template-columns:1fr}
+  .p15 .sh-p{justify-self:start}
+  .p15 .ex{grid-template-columns:1fr}
+  .p15 .ex-t{max-width:520px}
+  .p15 .sv-panel{grid-template-columns:1fr;min-height:0}
+  .p15 .sv-media{min-height:0;aspect-ratio:16/10}
+  .p15 .ag-g{grid-template-columns:minmax(0,1fr);max-width:640px}
+  .p15 .ft-top{grid-template-columns:1fr}
+  .p15 .ft-map{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .p15 .pb-g{grid-template-columns:1fr}
+  .p15 .cv{flex-direction:row}
+  .p15 .cv-art{flex:none;width:38%;aspect-ratio:auto;min-height:170px}
+}
+/* ===== telefono ===== */
+@container site (max-width:640px){
+  .p15{--th:80px;font-size:16.5px}
+  .p15 .isl{top:10px;height:58px;padding:0 6px 0 18px}
+  .p15 .lab{font-size:11.5px;letter-spacing:.14em;gap:10px}
+  .p15 .hx .lab{font-size:10.5px;letter-spacing:.1em;gap:8px}
+  .p15 .hx .lab::before{width:16px}
+  .p15 .brand img{height:26px}
+  .p15 .hx{min-height:var(--hv,740px)}
+  .p15 .h1{font-size:clamp(42px,12.6cqi,58px)}
+  .p15 .hx-p{font-size:17px}
+  .p15 .hx-gel{height:min(46%,400px)}
+  .p15 .cap{border-radius:32px}
+  .p15 .hx .cap,.p15 .so .cap{flex-direction:column;align-items:stretch;width:min(100%,340px)}
+  .p15 .hx .cap .btn,.p15 .so .cap .btn{width:100%}
+  .p15 .hx .cap .cap-l,.p15 .so .cap .cap-l{justify-content:center}
+  .p15 .h2{font-size:clamp(32px,9.4cqi,40px)}
+  .p15 .sh-p{font-size:17px}
+  .p15 .ex .fig{font-size:118px}
+  .p15 .ex-t{font-size:19px}
+  .p15 .ex-lg{font-size:13px}
+  .p15 .kp{grid-template-columns:1fr;gap:38px}
+  .p15 .kp .fig{font-size:76px}
+  .p15 .cv{flex-direction:column}
+  .p15 .cv-art{width:auto;aspect-ratio:16/9;min-height:0}
+  .p15 .cv-b{padding:20px 22px 22px}
+  .p15 .pb-h{flex-wrap:wrap}
+  .p15 .sv-q{font-size:clamp(34px,10cqi,44px)}
+  .p15 .sv-opts{gap:8px}
+  .p15 .sv-opt{min-height:46px;padding:0 18px;font-size:15px}
+  .p15 .sv-panel{border-radius:32px}
+  .p15 .sv-body{padding:28px 24px 30px}
+  .p15 .sv-d{font-size:17px}
+  .p15 .ag-c{padding:24px 22px 22px;border-radius:32px}
+  .p15 .so .h2{font-size:clamp(38px,11cqi,48px)}
+  .p15 .so-p{font-size:17.5px}
+  .p15 .so-perks{flex-direction:column;align-items:center;gap:10px}
+  .p15 .so-gel{height:300px;margin-top:-20px}
+  .p15 .ft-map{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .p15 .ft-form{flex-direction:column;border-radius:32px}
+  .p15 .ft-form .btn{width:100%}
+  .p15 .ft-base{border-radius:30px;padding:20px 22px;flex-direction:column;align-items:flex-start}
+  .p15 .ft-note{padding:0 4px}
+  .p15 .login-b{padding:26px 22px 26px}
+  .p15 .pal-row{grid-template-columns:1fr;gap:2px}
+  .p15 .pal-d{display:none}
+  .p15 .modal{top:84px;border-radius:30px}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){
+  .p15 *,.p15 *::before,.p15 *::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
+/* ===== anteprima D: fondo sempre bianco; il caldo sta in pochi elementi (tocco dell'apertura, barra dell'export, foto, crema) ===== */
+/* agenda sul bianco: i tre riquadri restano bianchi e si staccano con l'ombra */
+.p15 .ag-c{box-shadow:0 0 0 1px rgba(32,50,98,.07),0 36px 70px -46px rgba(32,50,98,.42)}
+/* la barra dell'export è di fondotinta: il segno della legenda prende il suo colore */
+.p15 .ex-lg span:first-child::before{background:#EFC2AA}
+/* pubblicazioni: foto vere al posto delle materie */
+.p15 .cv-art{background:#DCE6F2}
+/* sul telefono l'apertura è un po' più alta: sotto il gel c'è posto per il tocco caldo */
+@container site (max-width:640px){.p15 .hx{min-height:var(--hv,790px)}}
+
+/* agenda: meno caselle azzurrine. Circolari e notizie hanno la data in cifre sottili, senza casella */
+.p15 .ag-c + .ag-c .dt{align-items:flex-start;justify-content:flex-start;gap:5px;width:58px;height:auto;padding-top:2px;border-radius:0;background:none}
+.p15 .ag-c + .ag-c .dt b{font-size:30px;font-weight:400;letter-spacing:-.035em;line-height:.9}
+.p15 .ag-c + .ag-c .dt i{font-size:11px;letter-spacing:.12em}
+.p15 .ag-c + .ag-c .lv-i{align-items:start;grid-template-columns:50px minmax(0,1fr);padding-top:11px;padding-bottom:11px}
+/* il prossimo appuntamento ha il colore del fondotinta, nel calendario e nell'elenco: è l'unico accento caldo dei riquadri */
+.p15 .cal-d.is-ev{background:#DCE7F4;color:var(--navy)}
+.p15 .cal-d.is-ev.is-nx{background:#F4CBB7}
+.p15 .lv-i.is-next .dt{background:#F4CBB7;color:var(--navy)}
+.p15 .lv-i.is-next .dt i{color:#5B4636}
+.p15 .cal-d.is-today:not(.is-ev){box-shadow:inset 0 0 0 1.5px var(--navy);color:var(--navy)}
+
+/* accanto al titolo dell'agenda una foto vera: persone a un incontro */
+.p15 .ag .sh-2{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:28px clamp(32px,5cqi,84px)}
+.p15 .ag-lead{max-width:480px;margin-top:24px;font-size:18px;line-height:1.55}
+.p15 .ag-ph{display:block;aspect-ratio:2/1;border-radius:36px;overflow:hidden;background:#E9EEF5}
+.p15 .ag-ph img{display:block;width:100%;height:100%;object-fit:cover}
+@container site (max-width:1000px){.p15 .ag .sh-2{grid-template-columns:1fr}.p15 .ag-ph{aspect-ratio:16/9;max-width:640px}}
+@container site (max-width:640px){.p15 .ag-ph{border-radius:28px}.p15 .ag-lead{font-size:17px;margin-top:18px}}
+</style>
+</helmet>
+<div class="p15" ref="{{ setRootRef }}">
+<div class="p15c">
+<a class="skip" href="#p15-main">Vai al contenuto</a>
+
+<header class="{{ topCls }}" ref="{{ setTopRef }}">
+<div class="isl">
+<a class="brand" href="P15-Home-anteprima-d.dc.html"><img src="./assets/36177f9c5a71babc9e46fe5220b0b522.png" alt="Cosmetica Italia — Associazione Nazionale Imprese Cosmetiche, vai alla homepage" width="1006" height="212"></a>
+<nav class="nav" id="p15-nav" aria-label="Navigazione principale">
+<ul class="nav-ul">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="6">
+<li>
+<sc-if value="{{ n.isLink }}" hint-placeholder-val="{{ false }}"><a class="navbtn" href="{{ n.href }}">{{ n.label }}</a></sc-if>
+<sc-if value="{{ n.hasMenu }}" hint-placeholder-val="{{ true }}"><button class="{{ n.cls }}" type="button" aria-expanded="{{ n.expanded }}" onClick="{{ n.toggle }}">{{ n.label }}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></sc-if>
+<sc-if value="{{ n.open }}" hint-placeholder-val="{{ false }}">
+<div class="mega">
+<div><p class="lab">Esplora</p><h2>{{ n.label }}</h2><p class="mega-p">{{ n.intro }}</p></div>
+<ul class="mlinks"><sc-for list="{{ n.links }}" as="l" hint-placeholder-count="6"><li><a href="{{ l.href }}"><span>{{ l.label }}<span class="sr">{{ l.srExt }}</span></span><sc-if value="{{ l.ext }}" hint-placeholder-val="{{ false }}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></sc-if><sc-if value="{{ l.int }}" hint-placeholder-val="{{ true }}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></sc-if></a></li></sc-for></ul>
+</div>
+</sc-if>
+</li>
+</sc-for>
+</ul>
+<div class="nav-m">
+<button class="btn btn-soft" type="button" onClick="{{ toggleLogin }}">Area riservata</button>
+<a class="btn btn-blue" href="#socio" onClick="{{ closeMenu }}">Diventa socio</a>
+</div>
+</nav>
+<div class="tools">
+<button class="icbtn" type="button" aria-haspopup="dialog" aria-expanded="{{ searchExp }}" onClick="{{ toggleSearch }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg><span class="sr">Cerca nel sito</span></button>
+<button class="btn btn-navy hide-s" type="button" aria-haspopup="dialog" aria-expanded="{{ loginExp }}" onClick="{{ toggleLogin }}">Area riservata</button>
+<button class="icbtn burger" type="button" aria-expanded="{{ menuExp }}" aria-controls="p15-nav" onClick="{{ toggleMenu }}"><sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if><sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg></sc-if><span class="sr">Menu</span></button>
+</div>
+</div>
+</header>
+
+<main id="p15-main">
+<section class="hx" data-bg="w" data-rv="hx" aria-labelledby="p15-h1" ref="{{ setHxRef }}">
+<div class="wrap hx-copy">
+<p class="lab rv-f">Associazione nazionale imprese cosmetiche</p>
+<h1 id="p15-h1" class="h1 rv-t" style="--d:120ms"><span class="ln">La bellezza è</span> <span class="ln">materia nostra.</span></h1>
+<p class="hx-p rv-u" style="--d:520ms" ref="{{ setHpRef }}">Cosmetica Italia riunisce circa 650 imprese, dalle multinazionali alle PMI: l’industria che ricerca, produce ed esporta cosmetici in tutto il mondo.</p>
+<div class="hx-cta rv-u" style="--d:660ms" ref="{{ setCtaRef }}"><div class="cap"><a class="btn btn-blue" href="#settore">Scopri il settore<svg class="ic ic-s ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a class="cap-l" href="#socio">Diventa socio</a></div></div>
+</div>
+<div class="hx-gel" aria-hidden="true">
+<picture><source media="(max-width:640px)" srcset="./assets/p15d-gel-m.webp"><img class="hx-ph" src="./assets/p15d-gel.webp" alt="" width="2880" height="972" decoding="async"></picture>
+<canvas class="hx-cv" ref="{{ setCvRef }}"></canvas>
+</div>
+<p class="{{ hintCls }}" aria-hidden="true" style="--d:2600ms"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"></circle><path d="M12 5.2a6.8 6.8 0 1 0 6.8 6.8"></path><path d="M12 1.6A10.4 10.4 0 0 1 22.4 12" opacity=".45"></path></svg>Tocca con mano</p>
+</section>
+
+<section class="nu sec" id="settore" data-bg="n" data-rv="nu" aria-labelledby="p15-nu-h">
+<div class="wrap">
+<div class="sh sh-2">
+<div><p class="lab rv-f">Il settore</p><h2 id="p15-nu-h" class="h2 rv-t">Quasi metà della bellezza italiana prende la via del mondo.</h2></div>
+<div class="sh-p rv-u" style="--d:260ms"><p>Stime e dati del Centro Studi sull’industria cosmetica italiana, aggiornati con i report di marzo e settembre.</p><a class="lk" href="P8-CentroStudi.dc.html">Tutti i numeri del settore<span class="lk-c" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></div>
+</div>
+<div class="ex" data-rv="ex">
+<div class="rv-u">
+<p class="fig"><span class="sr">48%</span><b aria-hidden="true" ref="{{ cntRef0 }}">48</b><i aria-hidden="true">%</i></p>
+<p class="ex-t">del fatturato dell’industria cosmetica italiana arriva dall’export.</p>
+<p class="src">Fonte: Outlook 2025</p>
+</div>
+<div class="ex-bar" role="img" aria-label="Su 100 euro di fatturato, 48 arrivano dall’export e 52 dal mercato interno.">
+<div class="ex-track"><img class="ex-gel" src="./assets/p15d-bar.webp" alt="" width="784" height="424" loading="lazy" decoding="async"></div>
+<p class="ex-lg rv-f" style="--d:900ms" aria-hidden="true"><span>Export · 48%</span><span>Mercato interno · 52%</span></p>
+</div>
+</div>
+<ul class="kp" data-rv="kp">
+<li class="rv-u"><p class="fig"><span class="sr">18,1 miliardi di euro</span><b aria-hidden="true"><span ref="{{ cntRef1 }}">18</span>,<span ref="{{ cntRef4 }}">1</span></b><i aria-hidden="true">mld €</i></p><p class="kp-l">Fatturato dell’industria</p><p class="kp-d">Stima per il 2026</p><p class="src">Fonte: Scenario economico 2026</p></li>
+<li class="rv-u" style="--d:120ms"><p class="fig"><span class="sr">500mila</span><b aria-hidden="true" ref="{{ cntRef2 }}">500</b><i aria-hidden="true">mila</i></p><p class="kp-l">Lavoratori lungo la filiera</p><p class="kp-d">Di cui 105mila diretti</p><p class="src">Fonte: Osservatorio TEHA 2026</p></li>
+<li class="rv-u" style="--d:240ms"><p class="fig"><span class="sr">circa 650</span><b aria-hidden="true">~<span ref="{{ cntRef3 }}">650</span></b></p><p class="kp-l">Imprese associate</p><p class="kp-d">Dalle multinazionali alle PMI</p><p class="src">Fonte: cosmeticaitalia.it</p></li>
+</ul>
+<div class="pb" data-rv="pb">
+<div class="pb-h rv-u"><h3>Dal Centro Studi</h3><a class="lk" href="P8-CentroStudi.dc.html">Tutte le pubblicazioni<span class="lk-c" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></div>
+<ul class="pb-g">
+<li class="rv-u" style="--d:80ms"><a class="cv" href="https://www.cosmeticaitalia.it/centro-studi/Scenario-economico-della-cosmetica-2026/"><span class="cv-art"><img src="./assets/p15d-cv-1.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></span><span class="cv-b"><span class="cv-k">Centro Studi</span><span class="cv-t">Scenario economico della cosmetica 2026</span><span class="cv-f"><span>16 settembre 2026</span><span class="cv-go" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span></span></a></li>
+<li class="rv-u" style="--d:200ms"><a class="cv" href="https://www.cosmeticaitalia.it/centro-studi/Per-far-crescere-lItalia-fronteggiare-gli-shock-internazionali-e-rafforzare-le-imprese-ottobre-2026/"><span class="cv-art"><img src="./assets/p15d-cv-2.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></span><span class="cv-b"><span class="cv-k">Confindustria</span><span class="cv-t">Fronteggiare gli shock internazionali e rafforzare le imprese</span><span class="cv-f"><span>Ottobre 2026</span><span class="cv-go" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span></span></a></li>
+<li class="rv-u" style="--d:320ms"><a class="cv" href="https://www.cosmeticaitalia.it/centro-studi/Gi-Group-La-cosmetica-italiana-evoluzioni-del-settore-e-nuove-leve-per-attrarre-i-talenti-di-oggi-e-di-domani/"><span class="cv-art"><img src="./assets/p15d-cv-3.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></span><span class="cv-b"><span class="cv-k">Gi Group</span><span class="cv-t">Evoluzioni del settore e nuove leve per attrarre i talenti di oggi e di domani</span><span class="cv-f"><span>Ottobre 2026</span><span class="cv-go" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span></span></a></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="sv sec" id="servizi" data-bg="w" data-rv="sv" aria-labelledby="p15-sv-h">
+<div class="wrap">
+<p class="lab rv-f">Servizi agli associati</p>
+<h2 id="p15-sv-h" class="h2 sv-q rv-t">La mia impresa vuole <span class="slot"><span data-k="{{ nk }}">{{ needVerb }}</span></span></h2>
+<div class="sv-opts rv-u" style="--d:300ms" role="tablist" aria-label="Scegli di cosa ha bisogno la tua impresa">
+<sc-for list="{{ needs }}" as="n" hint-placeholder-count="5"><button class="sv-opt" type="button" role="tab" id="{{ n.tabId }}" aria-selected="{{ n.sel }}" aria-controls="p15-sv-panel" tabindex="{{ n.tab }}" onClick="{{ n.pick }}" onKeyDown="{{ n.key }}">{{ n.opt }}</button></sc-for>
+</div>
+<div class="sv-panel rv-u" style="--d:420ms" id="p15-sv-panel" role="tabpanel" aria-labelledby="{{ needTab }}">
+<div class="sv-media" aria-hidden="true">
+<img class="{{ sv0 }}" src="./assets/p15w-sv-1.webp" alt="" width="1500" height="1000" loading="lazy" decoding="async">
+<img class="{{ sv1 }}" src="./assets/p15w-sv-2.webp" alt="" width="1500" height="1000" loading="lazy" decoding="async">
+<img class="{{ sv2 }}" src="./assets/p15w-sv-3.webp" alt="" width="1500" height="1000" loading="lazy" decoding="async">
+<img class="{{ sv3 }}" src="./assets/p15w-sv-4.webp" alt="" width="1500" height="1000" loading="lazy" decoding="async">
+<img class="{{ sv4 }}" src="./assets/p15w-sv-5.webp" alt="" width="1500" height="1000" loading="lazy" decoding="async">
+</div>
+<div class="sv-body" data-k="{{ nk }}">
+<p class="lab">{{ needKicker }}</p>
+<h3 class="sv-t">{{ needTitle }}</h3>
+<p class="sv-d">{{ needDesc }}</p>
+<div class="sv-links"><sc-for list="{{ needLinks }}" as="l" hint-placeholder-count="2"><a class="pill" href="{{ l.href }}">{{ l.label }}<span class="sr">{{ l.srExt }}</span></a></sc-for></div>
+<a class="btn btn-navy sv-go" href="{{ needHref }}">Vai al servizio<span class="sr"> {{ needKicker }}{{ needSr }}</span><svg class="ic ic-s ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="ag sec" id="agenda" data-bg="p" data-rv="ag" aria-labelledby="p15-ag-h">
+<div class="wrap">
+<div class="sh sh-2">
+<div><p class="lab rv-f">In agenda</p><h2 id="p15-ag-h" class="h2 rv-t">Il mese di Cosmetica Italia, a colpo d’occhio.</h2><p class="ag-lead rv-u" style="--d:260ms">I prossimi appuntamenti, le ultime circolari per gli associati e le notizie in evidenza: tutto sullo stesso piano.</p></div>
+<div class="ag-ph rv-u" style="--d:320ms" aria-hidden="true"><img src="./assets/p15d-ag-1.webp" alt="" width="1200" height="600" loading="lazy" decoding="async"></div>
+</div>
+<div class="ag-g">
+<article class="ag-c rv-u" style="--d:80ms" aria-labelledby="p15-ag-1">
+<div class="ag-h"><h3 id="p15-ag-1">Appuntamenti</h3><span class="ag-n">{{ agNote }}</span></div>
+<div class="cal">
+<div class="cal-hd"><p class="cal-m" aria-live="polite">{{ calLabel }}</p><div class="cal-nv"><button class="cal-b" type="button" disabled="{{ calPrevOff }}" onClick="{{ calPrev }}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg><span class="sr">Mese precedente</span></button><button class="cal-b" type="button" disabled="{{ calNextOff }}" onClick="{{ calNext }}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg><span class="sr">Mese successivo</span></button></div></div>
+<div class="cal-g" role="img" aria-label="{{ calSr }}">
+<span class="cal-w" aria-hidden="true">L</span><span class="cal-w" aria-hidden="true">M</span><span class="cal-w" aria-hidden="true">M</span><span class="cal-w" aria-hidden="true">G</span><span class="cal-w" aria-hidden="true">V</span><span class="cal-w" aria-hidden="true">S</span><span class="cal-w" aria-hidden="true">D</span>
+<sc-for list="{{ calCells }}" as="c" hint-placeholder-count="35"><span class="{{ c.cls }}" aria-hidden="true">{{ c.d }}</span></sc-for>
+</div>
+</div>
+<ol class="lv"><sc-for list="{{ agItems }}" as="a" hint-placeholder-count="3"><li><a class="{{ a.cls }}" href="{{ a.href }}"><span class="dt"><b>{{ a.d }}</b><i>{{ a.m }}</i></span><span><span class="lv-m"><span class="tg">{{ a.type }}</span><span class="{{ a.scls }}">{{ a.st }}</span></span><span class="lv-t">{{ a.title }}<span class="sr">{{ a.sr }}</span></span></span></a></li></sc-for></ol>
+<p class="ag-f"><a class="lk" href="https://www.cosmeticaitalia.it/appuntamenti/elenco-completo/">Calendario completo<span class="lk-c" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></p>
+</article>
+<article class="ag-c rv-u" style="--d:200ms" aria-labelledby="p15-ag-2">
+<div class="ag-h"><h3 id="p15-ag-2">Circolari</h3><span class="ag-n"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Riservate agli associati</span></div>
+<ol class="lv"><sc-for list="{{ ciItems }}" as="c" hint-placeholder-count="5"><li><a class="lv-i" href="{{ c.href }}"><span class="dt"><b>{{ c.d }}</b><i>{{ c.m }}</i></span><span><span class="lv-m"><span class="tg">N. {{ c.num }}</span></span><span class="lv-t">{{ c.title }}</span></span></a></li></sc-for></ol>
+<p class="ag-f"><a class="lk" href="https://www.cosmeticaitalia.it/circolari/">Tutte le circolari<span class="lk-c" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></p>
+</article>
+<article class="ag-c rv-u" style="--d:320ms" aria-labelledby="p15-ag-3">
+<div class="ag-h"><h3 id="p15-ag-3">Notizie e iniziative</h3></div>
+<ol class="lv"><sc-for list="{{ inItems }}" as="c" hint-placeholder-count="5"><li><a class="lv-i" href="{{ c.href }}"><span class="dt"><b>{{ c.d }}</b><i>{{ c.m }}</i></span><span><span class="lv-m"><span class="tg">{{ c.kind }}</span></span><span class="lv-t">{{ c.title }}<span class="sr">{{ c.sr }}</span></span></span></a></li></sc-for></ol>
+<p class="ag-f"><a class="lk" href="https://www.cosmeticaitalia.it/elenco-notizie/">Tutte le notizie<span class="lk-c" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="so" id="socio" data-bg="b" data-rv="so" aria-labelledby="p15-so-h" ref="{{ setSoRef }}">
+<div class="wrap so-in">
+<p class="lab rv-f">Associarsi</p>
+<h2 id="p15-so-h" class="h2 rv-t">C’è posto per la tua impresa.</h2>
+<p class="so-p rv-u" style="--d:300ms" ref="{{ setSpRef }}">Rappresentanza, informazione e servizi per le imprese di tutta la filiera cosmetica: scopri i requisiti e i vantaggi dell’adesione.</p>
+<ul class="so-perks rv-u" style="--d:400ms"><sc-for list="{{ perks }}" as="k" hint-placeholder-count="5"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{ k }}</li></sc-for></ul>
+<div class="rv-u" style="--d:500ms" ref="{{ setCta2Ref }}"><div class="cap"><a class="btn btn-white" href="https://www.cosmeticaitalia.it/diventa-socio/per-quali-ragioni-conviene-associarsi-a-cosmetica-italia/">Diventa socio<svg class="ic ic-s ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a class="cap-l" href="https://www.cosmeticaitalia.it/associazione/Organismi-associativi/imprese-associate/">Le imprese associate</a></div></div>
+</div>
+<div class="so-gel" aria-hidden="true">
+<picture><source media="(max-width:640px)" srcset="./assets/p15d-crema-m.webp"><img class="hx-ph" src="./assets/p15d-crema.webp" alt="" width="2880" height="1000" loading="lazy" decoding="async"></picture>
+<canvas class="hx-cv" ref="{{ setCv2Ref }}"></canvas>
+</div>
+</section>
+</main>
+
+<footer class="ft" data-bg="n" data-rv="ft">
+<div class="wrap">
+<div class="ft-top">
+<div class="rv-u"><img class="ft-logo" src="./assets/36177f9c5a71babc9e46fe5220b0b522.png" alt="Cosmetica Italia — Associazione Nazionale Imprese Cosmetiche" width="1006" height="212" loading="lazy" decoding="async"><p class="ft-about">Cosmetica Italia rappresenta le imprese cosmetiche in Italia e in Europa. Aderisce a Federchimica e a Confindustria.</p><ul class="ft-soc"><li><a class="pill" href="https://www.linkedin.com/company/cosmetica-italia">LinkedIn<span class="sr"> (sito esterno)</span><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a></li><li><a class="pill" href="https://www.instagram.com/associazionecosmeticaitalia/">Instagram<span class="sr"> (sito esterno)</span><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a></li></ul></div>
+<div class="rv-u" style="--d:140ms"><p class="lab">Newsletter</p><h2 class="ft-h">Le novità del settore, nella tua casella.</h2><form class="ft-form" onSubmit="{{ onNews }}"><label class="sr" for="p15-mail">Email per la newsletter</label><input id="p15-mail" type="email" autocomplete="email" placeholder="La tua email"><button class="btn btn-white" type="submit">Iscriviti<svg class="ic ic-s ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></form><sc-if value="{{ newsSent }}" hint-placeholder-val="{{ false }}"><p class="ft-msg" role="status"><span class="demo-tag">Demo</span>Nessuna iscrizione è stata inviata.</p></sc-if></div>
+</div>
+<nav class="ft-map rv-u" style="--d:220ms" aria-label="Mappa del sito"><sc-for list="{{ ftMap }}" as="c" hint-placeholder-count="5"><div class="ft-col"><p class="ft-mh">{{ c.label }}</p><ul><sc-for list="{{ c.links }}" as="l" hint-placeholder-count="5"><li><a href="{{ l.href }}">{{ l.label }}</a></li></sc-for></ul></div></sc-for></nav>
+<div class="ft-base rv-u" style="--d:300ms">
+<ul class="ft-legal"><li><a href="https://www.cosmeticaitalia.it/associazione/privacy/index.html">Privacy policy</a></li><li><a href="https://www.cosmeticaitalia.it/associazione/privacy/cookie/index.html">Cookie policy</a></li><li><a href="https://www.cosmeticaitalia.it/associazione/credits/index.html">Credits</a></li><li><a href="https://www.cosmeticaitalia.it/press-area-r.html">Press Area</a></li></ul>
+<p class="ft-addr">Via Accademia, 33 – 20131 Milano · C.F. 05901970151 · PEC <a href="mailto:cosmetica_italia@pec.it">cosmetica_italia@pec.it</a></p>
+<button class="ft-up" type="button" onClick="{{ toTop }}">Torna su<span class="lk-c" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></span></button>
+</div>
+<p class="ft-note">Prototipo di restyling — Proposta 15, «Materia» · anteprima D «Bianco, con tocchi caldi» · direzione non definitiva · contenuti dal sito pubblico al 17/11/2026 · foto Pexels</p>
+</div>
+</footer>
+</div>
+
+<sc-if value="{{ searchOpen }}" hint-placeholder-val="{{ false }}">
+<button class="scrim" type="button" aria-label="Chiudi la ricerca" onClick="{{ toggleSearch }}"></button>
+<div class="modal" role="dialog" aria-modal="true" aria-label="Cerca nel sito">
+<div class="pal-top"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg><label class="sr" for="p15-q">Cerca circolari, studi, appuntamenti</label><input id="p15-q" type="search" autocomplete="off" placeholder="Cerca circolari, studi, appuntamenti…" value="{{ q }}" onChange="{{ onQ }}" onKeyDown="{{ onPalKey }}" ref="{{ setQRef }}"><button class="mclose" type="button" onClick="{{ toggleSearch }}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg><span class="sr">Chiudi</span></button></div>
+<div class="pal-body">
+<sc-if value="{{ showChips }}" hint-placeholder-val="{{ true }}">
+<p class="pal-h">Ricerche frequenti</p>
+<div class="pal-chips"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="5"><button class="pal-chip" type="button" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div>
+<p class="pal-h">Suggeriti</p>
+<sc-for list="{{ suggested }}" as="r" hint-placeholder-count="4"><a class="pal-row" href="{{ r.href }}"><span class="pal-type">{{ r.type }}</span><span class="pal-t">{{ r.title }}</span><span class="pal-d">{{ r.date }}</span></a></sc-for>
+</sc-if>
+<sc-if value="{{ hasResults }}" hint-placeholder-val="{{ false }}">
+<p class="pal-h" aria-live="polite">{{ resultsLabel }}</p>
+<sc-for list="{{ results }}" as="r" hint-placeholder-count="4"><a class="pal-row" href="{{ r.href }}"><span class="pal-type">{{ r.type }}</span><span class="pal-t">{{ r.title }}</span><span class="pal-d">{{ r.date }}</span></a></sc-for>
+</sc-if>
+<sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}"><p class="pal-h" aria-live="polite">Nessun risultato per «{{ q }}»</p></sc-if>
+</div>
+<div class="pal-foot"><span><span class="demo-tag">Demo</span>{{ indexCount }} contenuti di esempio tratti dal sito attuale</span><span class="kbd">esc</span></div>
+</div>
+</sc-if>
+<sc-if value="{{ loginOpen }}" hint-placeholder-val="{{ false }}">
+<button class="scrim" type="button" aria-label="Chiudi" onClick="{{ toggleLogin }}"></button>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="p15-login-t">
+<div class="login-b">
+<div class="login-hd"><h2 id="p15-login-t">Area riservata</h2><button class="mclose" type="button" onClick="{{ toggleLogin }}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg><span class="sr">Chiudi</span></button></div>
+<p>Circolari, report integrali del Centro Studi e documenti dedicati sono consultabili dopo l’accesso.</p>
+<p class="note"><span class="demo-tag">Prototipo</span>L’accesso non è attivo in questa demo: nessuna credenziale viene richiesta o verificata.</p>
+<div class="login-row"><a class="btn btn-navy" href="https://www.cosmeticaitalia.it/associazione/area-riservata/">Area riservata del sito attuale</a><a class="btn btn-soft" href="https://www.cosmeticaitalia.it/associazione/area-riservata/registrazione/">Registrazione</a></div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6773}}'>
+// Motore delle texture della Proposta 15: un campo di spessore (gel o crema) stampato lungo dei percorsi,
+// spostato dal dito (puntatore) e illuminato come in uno studio. Niente librerie.
+// uso: const g = P15Gel(canvas, { strokes(w,h) -> [{pts, half, seed, pig, ...}], light:[x,y], scale }); g.resize(); g.play(ms)
+function P15Gel(canvas, opt) {
+  const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+  if (!gl) return null;
+  if (!gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float')) return null;
+  gl.getExtension('OES_texture_float_linear');
+  const NOISE = `
+float hash11(float p){p=fract(p*.1031);p*=p+33.33;p*=p+p;return fract(p);}
+float hash21(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
+vec2 hash22(vec2 p){vec3 p3=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));p3+=dot(p3,p3.yzx+33.33);return fract((p3.xx+p3.yz)*p3.zy);}
+float vn1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(hash11(i),hash11(i+1.),f);}
+float fbm1(float x){return vn1(x)*.5+vn1(x*2.03+7.1)*.25+vn1(x*4.01+3.7)*.125+vn1(x*8.07+1.3)*.0625;}
+float vn2(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(hash21(i),hash21(i+vec2(1,0)),f.x),mix(hash21(i+vec2(0,1)),hash21(i+vec2(1,1)),f.x),f.y);}
+`;
+  const VS_STAMP = `#version 300 es
+in vec2 aPos; in vec2 aUV; uniform vec2 uRes; out vec2 vUV;
+void main(){ vUV=aUV; vec2 p=aPos/uRes*2.-1.; gl_Position=vec4(p.x,-p.y,0.,1.); }`;
+  // profilo di una passata di spatola: noce iniziale, cordoni ai lati, onde larghe, coda che si assottiglia
+  const FS_STAMP = `#version 300 es
+precision highp float;
+in vec2 vUV; out vec4 o;
+uniform float uSeed, uProg, uAspect, uPig, uPigSplit, uGain, uTail, uFine, uVeil, uHue, uId;
+${NOISE}
+void main(){
+  float u=vUV.x, v=vUV.y;
+  float Wd = 1. + .16*exp(-pow((u-.06)/.09,2.)) - .10*smoothstep(.2,.75,u) - uTail*pow(smoothstep(.62,1.0,u),1.5);
+  float side = step(0.,v);
+  float eg = 1. + .09*(fbm1(u*4.2+uSeed+side*11.)-.5) + .035*(vn1(u*17.+uSeed*2.+side*5.)-.5);
+  float w = abs(v)/(Wd*eg);
+  float back = max(0.,-u)*uAspect;
+  w = length(vec2(w, back*1.05));
+  float dome = pow(max(0.,1.-pow(w,4.5)), .62);
+  float rid = exp(-pow((w-.76)/.15,2.));
+  float scrape = 1.-.42*exp(-pow(w/.58,2.))*smoothstep(.10,.28,u);
+  float wv = v + .05*(fbm1(u*2.3+uSeed*4.)-.5);
+  float rg = fbm1(wv*2.7+uSeed*3.);
+  float st = (rg-.47)*.68 + (vn1(wv*7.3+uSeed)-.5)*.17 + ((vn1(wv*15.+uSeed*6.)-.5)*.07 + (vn1(wv*29.+uSeed*8.)-.5)*.022)*uFine;
+  float ch = .02*sin(u*23.+4.*fbm1(u*3.1+uSeed)+v*1.3)*smoothstep(.12,.3,u)*(1.-smoothstep(.7,.9,u));
+  float along = mix(.86,.40,smoothstep(.12,.98,u)) + .42*exp(-pow((u-.05)/.08,2.));
+  float tailEnd = .95 + .07*(fbm1(v*1.15+uSeed*7.)-.5) + .035*(rg-.5) - .05*v;
+  float tail = mix(uVeil, 1., pow(1.-smoothstep(tailEnd-.30,tailEnd,u), 1.25)) * (1.-smoothstep(tailEnd-.012,tailEnd+.006,u));
+  float t = (dome*scrape*(.78+st) + rid*.46*(1.+st*.6) + ch*dome) * along * tail;
+  float front = smoothstep(uProg+.004, uProg-.03, u);
+  float bead = exp(-pow((u-uProg+.035)/.04,2.))*.55*(1.-smoothstep(.9,1.02,uProg));
+  t = (t + bead*dome)*front*uGain;
+  // pigmento: 1 gel, 0 crema; uHue sceglie la tinta della crema; con uPigSplit le due materie si incontrano a metà passata
+  float pig = uPig;
+  if (uPigSplit > 0.) { float m = uPigSplit + .05*(fbm1(v*2.1+uSeed*5.)-.5) + .018*sin(v*9.+uSeed); pig = smoothstep(m-.012, m+.012, u); }
+  // prima passata: di che materia è fatta la zona (un po' oltre il bordo, così il colore segue la materia quando il dito la sposta);
+  // seconda passata: lo spessore
+  if (uId > .5) o = vec4(0., pig, uHue, 1.-smoothstep(1.12,1.26,w));
+  else o = vec4(max(t,0.), 0., 0., step(.0006,t));
+}`;
+  const VS_QUAD = `#version 300 es
+in vec2 aPos; out vec2 vUv; void main(){ vUv=aPos*.5+.5; gl_Position=vec4(aPos,0.,1.); }`;
+  // il dito: trascina la materia nella direzione del movimento, scava sotto il polpastrello e la accumula ai lati
+  const FS_SIM = `#version 300 es
+precision highp float;
+in vec2 vUv; out vec4 o;
+uniform sampler2D uPrev, uBase; uniform vec2 uTex; uniform vec2 uP0, uP1; uniform float uRad, uPush, uHeal, uRelax, uKeep;
+float segd(vec2 p, vec2 a, vec2 b, out float h){ vec2 pa=p-a, ba=b-a; h=clamp(dot(pa,ba)/max(dot(ba,ba),1e-4),0.,1.); return length(pa-ba*h); }
+void main(){
+  vec2 p = vUv*uTex; float h; float d = segd(p,uP0,uP1,h);
+  vec2 mv = uP1-uP0; float sp = length(mv);
+  float wgt = exp(-d*d/(uRad*uRad))*uPush*.6;
+  vec2 src = vUv - mv*wgt/uTex;
+  vec4 c = texture(uPrev, src);
+  float t = c.r;
+  float k = clamp(sp/(uRad*.5),0.,1.)*uPush;
+  // sotto il polpastrello resta un velo, ai lati la materia si alza appena
+  float carve = exp(-d*d/(uRad*uRad*.26));
+  float ridge = exp(-pow((d-uRad*.86)/(uRad*.26),2.));
+  float film = min(t, .13 + .05*t);
+  t = mix(t, film, carve*k*.42);
+  t += ridge*.11*k*smoothstep(.04,.3,t)*smoothstep(1.25,.8,t);
+  // la materia è densa: si assesta appena, senza colare
+  vec2 px = 1./uTex;
+  float avg = (texture(uPrev,src+vec2(px.x,0.)).r+texture(uPrev,src-vec2(px.x,0.)).r+texture(uPrev,src+vec2(0.,px.y)).r+texture(uPrev,src-vec2(0.,px.y)).r)*.25;
+  t += (avg-t)*uRelax;
+  vec4 b = texture(uBase, vUv);
+  t = mix(t, b.r, uHeal);
+  float pig = mix(c.g, b.g, uHeal);
+  float hue = mix(c.b, b.b, uHeal);
+  float tk = max(t,0.)*uKeep;
+  o = vec4(tk, pig, hue, step(.0006,tk));
+}`;
+  const FS_SHADE = `#version 300 es
+precision highp float;
+in vec2 vUv; out vec4 o;
+uniform sampler2D uT; uniform vec2 uTex, uCss; uniform float uTime, uTs; uniform vec2 uLight; uniform float uShadow, uDark, uSlope, uTint, uSoft, uCrSp;
+uniform vec3 uG[6]; uniform vec3 uCrS[4]; uniform vec3 uCrM[4]; uniform vec3 uCrL[4]; uniform vec3 uShG[2]; uniform vec3 uShC[2]; uniform vec3 uSpec, uFres, uCrAo, uShD;
+${NOISE}
+float Tl(vec2 uv,float l){ return textureLod(uT,uv,l).r; }
+vec3 rampGel(float t){
+  vec3 c=mix(uG[0],uG[1],smoothstep(.0,.12,t));
+  c=mix(c,uG[2],smoothstep(.10,.26,t));
+  c=mix(c,uG[3],smoothstep(.22,.44,t));
+  c=mix(c,uG[4],smoothstep(.40,.66,t));
+  c=mix(c,uG[5],smoothstep(.70,1.25,t));
+  return c;
+}
+// tinta della crema: quattro colori lungo uHue (0..1)
+vec3 pal4(vec3 a[4], float h){ float x=clamp(h,0.,1.)*3.; float i=min(floor(x),2.); int k=int(i); return mix(a[k],a[k+1],x-i); }
+float lobe(vec2 n, vec2 c, vec2 r){ vec2 d=(n-c)/r; return exp(-dot(d,d)); }
+void main(){
+  vec2 px = 1./uTex; vec2 uv = vUv;
+  vec4 s0 = texture(uT,uv);
+  float t = s0.r, pig = s0.g, hue = s0.b;
+  // rilievo fine: a densità normale si legge un po' più largo, così i riflessi restano linee continue
+  float e=(1.25+uSoft*.9)*uTs, fl=.8+uSoft*1.1;
+  float tx = (Tl(uv+vec2(px.x*e,0.),fl)-Tl(uv-vec2(px.x*e,0.),fl))/(1.+uSoft*.72);
+  float ty = (Tl(uv+vec2(0.,px.y*e),fl)-Tl(uv-vec2(0.,px.y*e),fl))/(1.+uSoft*.72);
+  // pendenza larga: più prese a un livello basso della piramide, così non si vede la griglia dei livelli alti
+  vec2 e2 = px*uTs*5.;
+  float bx = (Tl(uv+vec2(e2.x,0.),1.)-Tl(uv-vec2(e2.x,0.),1.))*.5 + (Tl(uv+vec2(e2.x,e2.y*.7),1.)-Tl(uv+vec2(-e2.x,e2.y*.7),1.))*.25 + (Tl(uv+vec2(e2.x,-e2.y*.7),1.)-Tl(uv+vec2(-e2.x,-e2.y*.7),1.))*.25;
+  float by = (Tl(uv+vec2(0.,e2.y),1.)-Tl(uv-vec2(0.,e2.y),1.))*.5 + (Tl(uv+vec2(e2.x*.7,e2.y),1.)-Tl(uv+vec2(e2.x*.7,-e2.y),1.))*.25 + (Tl(uv+vec2(-e2.x*.7,e2.y),1.)-Tl(uv+vec2(-e2.x*.7,-e2.y),1.))*.25;
+  vec2 g = (vec2(tx,ty)*9. + vec2(bx,by)*4.2)*uSlope;
+  vec3 N = normalize(vec3(-g, 1.));
+  vec2 Ld = normalize(uLight);
+  // spessore sfocato: quattro prese in diagonale, più morbide di un solo livello della piramide
+  vec2 o4 = px*uTs*7.;
+  float soft = (Tl(uv+o4,2.4)+Tl(uv-o4,2.4)+Tl(uv+vec2(o4.x,-o4.y),2.4)+Tl(uv-vec2(o4.x,-o4.y),2.4))*.25;
+  float a = smoothstep(.0,.035,t);
+  // uTint schiarisce il gel: da blu Confindustria ad azzurro
+  float tt = max(t*.9, soft*.72)*mix(1., .44, uTint);
+  float lit = dot(N.xy,uLight);
+  float fres = pow(1.-N.z, 2.4);
+  vec3 R = reflect(vec3(0.,0.,-1.),N);
+  float env = smoothstep(-.25,.85,dot(normalize(R.xy+1e-5),Ld));
+  float k1 = lobe(N.xy, uLight*.34, vec2(.15,.105));
+  // sugli schermi a densità normale i riflessi sottili diventerebbero trattini: lì sono più larghi e più tenui
+  float k2 = lobe(N.xy, uLight*.62, vec2(.07,.05)*(1.+uSoft*.9));
+  float k3 = lobe(N.xy, -uLight*.5+vec2(.1,0.), vec2(.20,.07))*.16;
+  // --- gel blu: il colore viene dallo spessore, la luce lo attraversa ed esce dal lato opposto
+  vec3 gel = rampGel(tt);
+  gel = mix(gel, rampGel(tt*.36)*1.05, clamp(-lit*1.3,0.,1.)*.5);
+  gel *= 1.-clamp(lit*1.2,0.,1.)*.22;
+  gel *= 1.-fres*(1.-env)*.45;
+  float rim = smoothstep(.16,.0,t)*smoothstep(.0,.05,t);
+  gel *= 1.-rim*.25*(1.-env);
+  float k4 = lobe(N.xy, uLight*.47, vec2(.045,.03)*(1.+uSoft*1.2));
+  gel += uSpec*(smoothstep(.34,.9,k1)*.9 + k2*.5*(1.-uSoft*.3) + smoothstep(.25,.85,k4)*.5*(1.-uSoft*.4) + k3) + uFres*fres*env*.34;
+  // --- crema bianca: rilievo pieno, lato in luce bianco e solchi azzurri, lucido appena
+  vec3 Nc = normalize(vec3(-g*1.9, 1.));
+  float dc = dot(Nc, normalize(vec3(uLight*1.2, .52)));
+  float wrap = clamp(dc*.5+.5, 0., 1.);
+  float cav = clamp((soft - t)*2.2, -1., 1.);
+  vec3 cream = mix(pal4(uCrS,hue), pal4(uCrM,hue), smoothstep(.02,.46,wrap));
+  cream = mix(cream, pal4(uCrL,hue), smoothstep(.40,.70,wrap));
+  cream *= 1.-max(cav,0.)*uCrAo;
+  float spc = pow(max(dot(reflect(-normalize(vec3(uLight, .7)), Nc), vec3(0.,0.,1.)), 0.), 26.);
+  cream = min(cream + uSpec*spc*uCrSp, vec3(1.));
+  vec3 col = mix(cream, gel, pig);
+  float aa = mix(smoothstep(.02,.055,t), a, pig);
+  // bollicine d'aria, solo nel gel
+  vec2 bp = uv*uCss/52.; vec2 bi = floor(bp); vec2 bf = fract(bp);
+  vec2 bc = .2+.6*hash22(bi+3.1); float br = mix(.03,.10,pow(hash21(bi+9.7),2.5)); float on = step(.5,hash21(bi+1.3));
+  float bd = length(bf-bc)/br;
+  float bub = on*smoothstep(1.05,.9,bd)*smoothstep(.16,.3,soft)*pig;
+  float ring = smoothstep(.55,1.,bd);
+  col = mix(col, col*(.80+.5*(1.-ring)) + vec3(.9)*smoothstep(.5,.0,length((bf-bc)/br-vec2(-.35,.4)))*.9, bub*.7);
+  // ombra sul piano, dal lato opposto alla luce
+  vec2 so = Ld*px*uTs;
+  vec4 q1 = textureLod(uT, uv+so*10., 2.5);
+  vec4 q2 = textureLod(uT, uv+so*46., 4.4);
+  float s1 = q1.r, s2 = q2.r;
+  // sotto il gel l'ombra prende il suo colore, sotto la crema resta neutra
+  float gq = clamp((q1.g*.6+q2.g*.4)/max(q1.a*.6+q2.a*.4,1e-3), 0., 1.);
+  float shA = clamp(s1*.40 + s2*.34, 0., .6)*uShadow;
+  // sul bianco l'ombra è azzurra e leggera; sui fondi blu è un blu più scuro del fondo
+  float sk = clamp(s1*1.2,0.,1.);
+  vec3 shCol = mix(mix(mix(uShC[0],uShC[1],sk), mix(uShG[0],uShG[1],sk), gq), uShD, uDark);
+  shA *= mix(1., .82, uDark);
+  float gr = (hash21(gl_FragCoord.xy+fract(uTime)*91.)-.5)*.014;
+  vec3 outc = mix(shCol, col+gr, aa);
+  float outa = max(aa, shA*(1.-aa)+aa);
+  o = vec4(outc*outa, outa);
+}`;
+  function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(s)); return null; } return s; }
+  function prog(vs, fs) { const a = sh(gl.VERTEX_SHADER, vs), b = sh(gl.FRAGMENT_SHADER, fs); if (!a || !b) return null; const p = gl.createProgram(); gl.attachShader(p, a); gl.attachShader(p, b); gl.bindAttribLocation(p, 0, 'aPos'); gl.bindAttribLocation(p, 1, 'aUV'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(p)); return null; } const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const inf = gl.getActiveUniform(p, i); u[inf.name.replace(/\[0\]$/, '')] = gl.getUniformLocation(p, inf.name); } return { p, u }; }
+  const pStamp = prog(VS_STAMP, FS_STAMP), pSim = prog(VS_QUAD, FS_SIM), pShade = prog(VS_QUAD, FS_SHADE);
+  if (!pStamp || !pSim || !pShade) return null;
+  // tavolozza: quella di base è il gel blu e la crema bianca; opt.pal ne cambia le voci
+  const PAL = Object.assign({ gel: [[.80, .89, .96], [.584, .757, .871], [.40, .63, .84], [.20, .45, .76], [.122, .349, .631], [.125, .196, .384]], spec: [1, 1, 1], fres: [.86, .94, 1],
+    crS: [[.47, .61, .85]], crM: [[.80, .87, .97]], crL: [[.975, .985, 1]], crAo: [.26, .19, .08], crSp: .30,
+    shG: [[.47, .62, .82], [.21, .33, .60]], shC: null, shD: [.035, .07, .20] }, opt.pal || {});
+  const flat = (a, n) => { const o = []; for (let i = 0; i < n; i++) { const c = a[Math.min(i, a.length - 1)]; o.push(c[0], c[1], c[2]); } return new Float32Array(o); };
+  const PU = { gel: flat(PAL.gel, 6), crS: flat(PAL.crS, 4), crM: flat(PAL.crM, 4), crL: flat(PAL.crL, 4), shG: flat(PAL.shG, 2), shC: flat(PAL.shC || PAL.shG, 2) };
+  const quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const S = { W: 0, H: 0, TW: 0, TH: 0, ts: 1, strokes: [], prog: 0, playing: false, t0: 0, dur: 1400, raf: 0, ptr: null, last: null, lastMove: -1e9, healing: false, dirty: true, light: (opt.light || [-.52, .58]).slice(), lightT: (opt.light || [-.52, .58]).slice(), dead: false, touched: false, onFrame: null };
+  let base = null, simA = null, simB = null;
+  function tex(w, h) {
+    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    // tutti i livelli della piramide esistono da subito: una trama letta prima di generateMipmap sarebbe «incompleta» e darebbe nero
+    gl.texStorage2D(gl.TEXTURE_2D, Math.floor(Math.log2(Math.max(w, h))) + 1, gl.RGBA16F, w, h);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+    const ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+    return ok ? { t, f, w, h } : null;
+  }
+  function drop(x) { if (x) { gl.deleteTexture(x.t); gl.deleteFramebuffer(x.f); } }
+  // curva morbida per i punti dati (Catmull-Rom), più un tratto prima dell'inizio per la testa arrotondata
+  function ribbon(st) {
+    const P = st.pts, n = P.length, out = [];
+    for (let i = 0; i < n - 1; i++) { const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(n - 1, i + 2)];
+      for (let k = 0; k < 36; k++) { const t = k / 36, t2 = t * t, t3 = t2 * t; out.push([.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3), .5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)]); } }
+    out.push(P[n - 1]);
+    const half = st.half, pre = half * 1.3, a = out[0], b = out[1]; const l0 = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; const ex = (a[0] - b[0]) / l0, ey = (a[1] - b[1]) / l0;
+    const head = []; for (let k = 14; k >= 1; k--) head.push([a[0] + ex * pre * k / 14, a[1] + ey * pre * k / 14]);
+    const pts = head.concat(out); const len = [-pre];
+    for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    const tot = len[len.length - 1], d = [];
+    for (let i = 0; i < pts.length; i++) { const q0 = pts[Math.max(0, i - 1)], q1 = pts[Math.min(pts.length - 1, i + 1)]; let tx = q1[0] - q0[0], ty = q1[1] - q0[1]; const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l; const nx = -ty, ny = tx, u = len[i] / tot, hw = half * 1.3;
+      d.push(pts[i][0] + nx * hw, pts[i][1] + ny * hw, u, -1.3, pts[i][0] - nx * hw, pts[i][1] - ny * hw, u, 1.3); }
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(d), gl.STATIC_DRAW);
+    return { buf, n: d.length / 4, asp: tot / half, st };
+  }
+  function stampTo(target, p) {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, target.f); gl.viewport(0, 0, target.w, target.h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.enable(gl.BLEND);
+    gl.useProgram(pStamp.p); const U = pStamp.u;
+    gl.uniform2f(U.uRes, S.W, S.H);
+    S.strokes.forEach((r, i) => {
+      gl.bindBuffer(gl.ARRAY_BUFFER, r.buf); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 16, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 16, 8);
+      const st = r.st, d0 = st.delay || 0, sp = st.span || 1; const pp = Math.max(0, Math.min(1, (p - d0) / sp));
+      gl.uniform1f(U.uSeed, st.seed || 1); gl.uniform1f(U.uAspect, r.asp); const u0 = -1.3 / r.asp - .04; gl.uniform1f(U.uProg, p >= 1 ? 1.08 : u0 + pp * (1.08 - u0));
+      gl.uniform1f(U.uFine, S.dpr >= 1.75 ? 1 : .12); gl.uniform1f(U.uPig, st.pig === undefined ? 1 : st.pig); gl.uniform1f(U.uPigSplit, st.split || 0); gl.uniform1f(U.uGain, st.gain || 1); gl.uniform1f(U.uVeil, st.veil === undefined ? (st.pig === 0 ? .46 : .16) : st.veil); gl.uniform1f(U.uTail, st.tail === undefined ? .4 : st.tail); gl.uniform1f(U.uHue, st.hue || 0);
+      // identità della materia: l'ultima passata vince dove si sovrappone
+      gl.uniform1f(U.uId, 1); gl.colorMask(false, true, true, false); gl.blendEquation(gl.FUNC_ADD); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, r.n);
+      // spessore: resta il più alto
+      gl.uniform1f(U.uId, 0); gl.colorMask(true, false, false, true); gl.blendEquation(gl.MAX); gl.blendFunc(gl.ONE, gl.ONE);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, r.n);
+    });
+    gl.colorMask(true, true, true, true);
+    gl.disable(gl.BLEND); gl.blendEquation(gl.FUNC_ADD); gl.disableVertexAttribArray(1);
+  }
+  function simStep(p0, p1, push, heal) {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, simB.f); gl.viewport(0, 0, S.TW, S.TH);
+    gl.useProgram(pSim.p); const U = pSim.u;
+    gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, simA.t); gl.uniform1i(U.uPrev, 0);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, base.t); gl.uniform1i(U.uBase, 1);
+    gl.uniform2f(U.uTex, S.TW, S.TH); gl.uniform2f(U.uP0, p0[0] * S.ts, (S.H - p0[1]) * S.ts); gl.uniform2f(U.uP1, p1[0] * S.ts, (S.H - p1[1]) * S.ts);
+    gl.uniform1f(U.uRad, (opt.radius || 34) * S.ts); gl.uniform1f(U.uPush, push); gl.uniform1f(U.uHeal, heal); gl.uniform1f(U.uRelax, .035); gl.uniform1f(U.uKeep, 1);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    const x = simA; simA = simB; simB = x;
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, simA.t); gl.generateMipmap(gl.TEXTURE_2D);
+  }
+  function shade(time) {
+    gl.bindTexture(gl.TEXTURE_2D, simA.t); gl.generateMipmap(gl.TEXTURE_2D);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(pShade.p); const U = pShade.u;
+    gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, simA.t); gl.uniform1i(U.uT, 0);
+    gl.uniform2f(U.uTex, S.TW, S.TH); gl.uniform2f(U.uCss, S.W, S.H); gl.uniform1f(U.uTime, time); gl.uniform1f(U.uTs, S.ts);
+    gl.uniform2f(U.uLight, S.light[0], S.light[1]); gl.uniform1f(U.uShadow, opt.shadow === undefined ? 1 : opt.shadow); gl.uniform1f(U.uDark, opt.dark ? 1 : 0); gl.uniform1f(U.uSlope, S.slope || 1); gl.uniform1f(U.uTint, opt.tint || 0); gl.uniform1f(U.uSoft, S.dpr >= 1.75 ? 0 : 1);
+    gl.uniform3fv(U.uG, PU.gel); gl.uniform3fv(U.uCrS, PU.crS); gl.uniform3fv(U.uCrM, PU.crM); gl.uniform3fv(U.uCrL, PU.crL); gl.uniform3fv(U.uShG, PU.shG); gl.uniform3fv(U.uShC, PU.shC);
+    gl.uniform3fv(U.uSpec, PAL.spec); gl.uniform3fv(U.uFres, PAL.fres); gl.uniform3fv(U.uCrAo, PAL.crAo); gl.uniform3fv(U.uShD, PAL.shD); gl.uniform1f(U.uCrSp, PAL.crSp);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  function copyBase() { // sim = base
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, base.f); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, simA.f);
+    gl.blitFramebuffer(0, 0, S.TW, S.TH, 0, 0, S.TW, S.TH, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, null); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null);
+  }
+  function resize(force) {
+    const r = canvas.getBoundingClientRect(); const W = Math.max(2, Math.round(r.width)), H = Math.max(2, Math.round(r.height));
+    const dpr = S.low ? 1 : Math.min(opt.maxDpr || 2, Math.max(window.devicePixelRatio || 1, opt.minDpr || 1));
+    if (!force && W === S.W && H === S.H && dpr === S.dpr) return;
+    S.W = W; S.H = H; S.dpr = dpr;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    // il campo di spessore sta a una scala più bassa dello schermo: basta, e pesa poco
+    let ts = Math.min(dpr, opt.scale || 1.25); const maxPx = opt.maxTex || 2.2e6; if (W * H * ts * ts > maxPx) ts = Math.sqrt(maxPx / (W * H));
+    S.ts = ts; S.TW = Math.round(W * ts); S.TH = Math.round(H * ts);
+    drop(base); drop(simA); drop(simB);
+    base = tex(S.TW, S.TH); simA = tex(S.TW, S.TH); simB = tex(S.TW, S.TH);
+    S.strokes.forEach((x) => gl.deleteBuffer(x.buf));
+    S.strokes = opt.strokes(W, H).map(ribbon);
+    // passate più larghe hanno pendii più dolci: il rilievo va rinforzato in proporzione
+    S.slope = S.strokes.length ? Math.max(.7, Math.min(2.4, S.strokes[0].st.half / 92)) : 1;
+    stampTo(base, 1); gl.bindTexture(gl.TEXTURE_2D, base.t); gl.generateMipmap(gl.TEXTURE_2D);
+    if (S.playing) stampTo(simA, S.prog); else if (S.prog >= 1) copyBase(); else stampTo(simA, S.prog);
+    S.last = null; S.dirty = true; kick();
+  }
+  function frame(now) {
+    S.raf = 0; if (S.dead) return;
+    let again = false;
+    if (S.playing) {
+      if (S.tPrev) { S.fn = (S.fn || 0) + 1; S.ft = (S.ft || 0) + Math.min(100, now - S.tPrev); if (S.fn === 24 && S.ft / 24 > 25 && !S.low) { S.low = true; S.tPrev = 0; resize(true); kick(); return; } }
+      S.tPrev = now;
+      const k = Math.min(1, (now - S.t0) / S.dur); S.prog = k; stampTo(simA, k >= 1 ? 1 : k);
+      if (k >= 1) { S.playing = false; copyBase(); if (S.onDone) { const f = S.onDone; S.onDone = null; f(); } } else again = true;
+      S.dirty = true;
+    } else if (S.prog >= 1) {
+      const idle = now - S.lastMove;
+      if (S.ptr && S.last && (S.ptr[0] !== S.last[0] || S.ptr[1] !== S.last[1])) {
+        // il tratto percorso dal puntatore, a piccoli passi
+        const dx = S.ptr[0] - S.last[0], dy = S.ptr[1] - S.last[1], dist = Math.hypot(dx, dy), n = Math.min(6, Math.max(1, Math.ceil(dist / 14)));
+        for (let i = 0; i < n; i++) simStep([S.last[0] + dx * i / n, S.last[1] + dy * i / n], [S.last[0] + dx * (i + 1) / n, S.last[1] + dy * (i + 1) / n], S.push === undefined ? 1 : S.push, 0);
+        S.last = S.ptr.slice(); S.dirty = true; S.touched = true; again = true;
+      } else if (S.touched && idle > (opt.healAfter || 1600)) {
+        // lasciata in pace, la materia torna piano com'era
+        const h = Math.min(1, (idle - (opt.healAfter || 1600)) / 5200);
+        simStep([-9e3, -9e3], [-9e3, -9e3], 0, .012 + h * .05); S.dirty = true;
+        if (h >= 1) { S.touched = false; copyBase(); } else again = true;
+      } else if (S.touched) again = true;
+    }
+    const lx = S.lightT[0] - S.light[0], ly = S.lightT[1] - S.light[1];
+    if (Math.abs(lx) > .0015 || Math.abs(ly) > .0015) { S.light[0] += lx * .08; S.light[1] += ly * .08; S.dirty = true; again = true; }
+    if (S.dirty) { shade(now / 1000); S.dirty = false; if (S.onFrame) S.onFrame(); }
+    if (again) kick();
+  }
+  function kick() { if (!S.raf && !S.dead && !S.paused) S.raf = requestAnimationFrame(frame); }
+  const api = {
+    resize,
+    // stesura: la spatola passa in dur millisecondi
+    play(dur, done) { S.dur = dur || 1400; S.t0 = performance.now(); S.prog = 0; S.playing = true; S.onDone = done || null; S.tPrev = 0; S.fn = 0; S.ft = 0; kick(); },
+    show() { S.playing = false; S.prog = 1; if (base) { copyBase(); S.dirty = true; kick(); } },
+    hide() { S.playing = false; S.prog = 0; if (simA) { stampTo(simA, 0); S.dirty = true; kick(); } },
+    // puntatore in px CSS rispetto al canvas; push 0..1
+    pointer(x, y, push) { if (S.prog < 1 || S.playing) return; const now = performance.now(); if (!S.last || now - S.lastMove > 220) S.last = [x, y]; S.ptr = [x, y]; S.push = push; S.lastMove = now; kick(); },
+    leave() { S.ptr = null; S.last = null; kick(); },
+    light(x, y) { S.lightT[0] = x; S.lightT[1] = y; kick(); },
+    pause(v) { S.paused = !!v; if (!v) kick(); else if (S.raf) { cancelAnimationFrame(S.raf); S.raf = 0; } },
+    redraw() { S.dirty = true; kick(); },
+    snap() { shade(0); return canvas.toDataURL('image/png'); },
+    busy() { return S.playing || S.touched; },
+    state: S,
+    destroy() { S.dead = true; if (S.raf) cancelAnimationFrame(S.raf); drop(base); drop(simA); drop(simB); S.strokes.forEach((x) => gl.deleteBuffer(x.buf)); const e = gl.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); }
+  };
+  return api;
+}
+
+// Variante: materie, colori e passate dell'apertura e di «Associarsi» (la scrive il build; vuota = gel blu e crema bianca)
+const P15_VAR = {"hvMin":790,"hero":{"strokes":"duo","mats":[[1,0],[0,0.3333333333333333]],"opt":{"pal":{"spec":[1,1,1],"fres":[0.86,0.94,1],"crL":[[1.0,0.985,0.955],[0.965,0.79,0.7],[0.875,0.66,0.49],[0.66,0.45,0.31]],"crM":[[0.955,0.915,0.86],[0.895,0.68,0.585],[0.78,0.56,0.4],[0.56,0.36,0.24]],"crS":[[0.8,0.72,0.64],[0.73,0.48,0.395],[0.6,0.39,0.25],[0.38,0.22,0.14]],"crAo":[0.1,0.15,0.2],"crSp":0.26,"shC":[[0.72,0.62,0.54],[0.42,0.33,0.27]]}}},"cream":{"mats":[[0,0]],"opt":{"pal":{"spec":[1,1,1],"fres":[0.86,0.94,1],"crL":[[1.0,0.985,0.955],[0.965,0.79,0.7],[0.875,0.66,0.49],[0.66,0.45,0.31]],"crM":[[0.955,0.915,0.86],[0.895,0.68,0.585],[0.78,0.56,0.4],[0.56,0.36,0.24]],"crS":[[0.8,0.72,0.64],[0.73,0.48,0.395],[0.6,0.39,0.25],[0.38,0.22,0.14]],"crAo":[0.1,0.15,0.2],"crSp":0.26,"shC":[[0.72,0.62,0.54],[0.42,0.33,0.27]]}}}};
+// Percorsi delle spalmate, in px del riquadro che le ospita; clear = fin dove arrivano i testi (lì la materia non va)
+// M = materie delle passate: [[pigmento (1 gel, 0 crema), tinta della crema 0..1], ...]
+const P15_STROKES = {
+  // la passata di gel dell'apertura e, sotto la sua coda, un piccolo tocco di fondotinta: l'unica nota calda
+  duo(w, h, clear, M) {
+    M = M || [[1, 0], [0, .3333]];
+    const g = P15_STROKES.hero(w, h, clear, [M[0]])[0], P = g.pts, n = P.length, m = w < 700;
+    const top = Math.min(Math.max(clear || 0, 0), h - 150), band = h - top;
+    const dab = (cx, cy, hh) => { const L = hh * 4.5; return { pts: [[cx - L / 2, cy + .04 * L], [cx - L / 6, cy + .05 * L], [cx + L / 6, cy], [cx + L / 2, cy - .1 * L]], half: hh, seed: 6.2, pig: M[1][0], hue: M[1][1], tail: .2, delay: .62, span: .38 }; };
+    if (m) {
+      // telefono: sotto il gel non c'è posto, il tocco sta sopra la testa della passata, a sinistra
+      const hh = Math.min(g.half * .34, (P[0][1] - g.half - top - 26) / 2.45);
+      return hh < 10 ? [g] : [g, dab(.29 * w, top + 14 + hh * 1.5, hh)];
+    }
+    // quanto spazio resta fra il bordo basso del gel e il fondo del riquadro, nel punto del tocco
+    const cx = .742 * w;
+    let i = 0; while (i < n - 2 && P[i + 1][0] < cx) i++;
+    const gy = P[i][1] + (P[i + 1][1] - P[i][1]) * (cx - P[i][0]) / (P[i + 1][0] - P[i][0]);
+    // dove la passata sale ripida il suo bordo basso scende di più: se ne tiene conto con la pendenza
+    const sl = Math.hypot(1, (P[i + 1][1] - P[i][1]) / (P[i + 1][0] - P[i][0]));
+    const lower = gy + g.half * .78 * sl, floor = h - Math.max(50, band * .14);
+    const hh = Math.min(g.half * .33, (floor - lower - 22) / 2.5);
+    return hh < 11 ? [g] : [g, dab(cx, floor - hh * 1.2, hh)];
+  },
+  // tre tocchi in fila: tre materie diverse, o tre toni dello stesso fondotinta
+  trio(w, h, clear, M) {
+    const top = Math.min(Math.max(clear || 0, 0), h - 150), band = h - top, m = w < 700, seeds = [3.7, 5.1, 8.3];
+    M = M || [[0, .3333], [1, 0], [0, 0]];
+    if (m) {
+      // telefono: tre passate parallele e sfalsate, come sul dorso di una mano
+      const half = Math.min(w * .075, band * .112, 34), gap = Math.max(8, half * .36), L = w * .6;
+      const bot = h - Math.max(52, band * .2) - half * 1.08, offs = [.1, .27, .15];
+      return M.map((mt, k) => { const yb = bot - (2 - k) * (2 * half + gap), x0 = offs[k] * w; return { pts: [0, 1 / 3, 2 / 3, 1].map((f, i) => [x0 + f * L, yb - [0, -.02, .03, .1][i] * L * .5]), half, seed: seeds[k], pig: mt[0], hue: mt[1], delay: k * .22, span: .56 }; });
+    }
+    const half = Math.min(w * (w < 1100 ? .056 : .046), band * .205, 78), L = Math.min(w * .215, half * 4.8);
+    const bot = h - Math.max(46, band * .17) - half * 1.08;
+    // i tocchi salgono verso destra; nelle fasce alte la scala è più ripida, ma quello al centro resta sotto i pulsanti
+    const lift = Math.max(0, Math.min(Math.max((band - 2 * half - 110) / 2.2, half * .3), half * 1.5, (bot - half - top - 24) / 2, bot - .12 * L - half - top - 10));
+    return M.map((mt, k) => { const cx = (.2 + .3 * k) * w, yb = bot - k * lift; return { pts: [-.5, -1 / 6, 1 / 6, .5].map((f, i) => [cx + f * L, yb - [0, -.03, .04, .12][i] * L]), half, seed: seeds[k], pig: mt[0], hue: mt[1], delay: k * .22, span: .56 }; });
+  },
+  // apertura: la passata parte in basso a sinistra e sale a destra, accanto ai testi
+  hero(w, h, clear, M) {
+    const top = Math.min(Math.max(clear || 0, 0), h - 150), band = h - top, m = w < 700, tall = band > w * .34;
+    const half = Math.min(m ? w * .135 : tall ? w * .085 : w * .07, band * .29, 112);
+    const bot = h - Math.max(34, band * .12) - half * 1.08;
+    const rise = Math.max(0, Math.min(tall ? band * .5 : top * .5 + band * .2, tall ? half * 3.2 : half * 1.9, bot - (tall ? top + half * 1.25 : half * 1.2)));
+    const X = m ? [.215, .42, .64, .84] : [.165, .31, .5, .7, .845], Y = m ? [.3, 0, .35, 1] : [.22, 0, .12, .5, 1];
+    return [{ pts: X.map((x, i) => [x * w, bot - Y[i] * rise]), half, seed: 3.7, pig: M ? M[0][0] : 1, hue: M ? M[0][1] : 0 }];
+  },
+  // associarsi: crema bianca, da destra a sinistra
+  cream(w, h, clear, M) {
+    const top = Math.min(Math.max(clear || 0, 0), h - 150), band = h - top, m = w < 700;
+    const half = Math.min(m ? w * .13 : w * .068, band * .29, 110);
+    const bot = h - Math.max(m ? 48 : 30, band * .12) - half * 1.08;
+    const rise = Math.max(0, Math.min(m ? band * .42 : top * .5 + band * .2, m ? half * 2.6 : half * 1.9, bot - (m ? top + half * 1.25 : half * 1.2)));
+    const X = m ? [.79, .6, .38, .17] : [.84, .7, .5, .31, .16], Y = m ? [.3, 0, .35, 1] : [.2, 0, .1, .48, 1];
+    return [{ pts: X.map((x, i) => [x * w, bot - Y[i] * rise]), half, seed: 8.3, pig: M ? M[0][0] : 0, hue: M ? M[0][1] : 0 }];
+  }
+};
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: null, menu: false, search: false, login: false, q: '', scrolled: false, need: 0, needWas: -1, nk: 'a', cal: 0, newsSent: false, hint: true };
+    this.qEl = null;
+  }
+  data() {
+    if (this._d) return this._d;
+    const S = 'https://www.cosmeticaitalia.it';
+    const CS = 'P8-CentroStudi.dc.html';
+    this._d = {
+      nav: [
+        { id: 'ass', label: 'L’associazione', intro: 'Chi siamo, come siamo organizzati, notizie e appuntamenti.', links: [['Chi siamo', S + '/associazione/chi-siamo/storia/'], ['Organismi associativi', S + '/associazione/Organismi-associativi/governance/'], ['Imprese associate', S + '/associazione/Organismi-associativi/imprese-associate/'], ['Gruppi', S + '/Gruppi/'], ['Struttura organizzativa', S + '/associazione/struttura-organizzativa-e-operativa/struttura-organizzativa/'], ['Enti correlati', S + '/associazione/enti-correlati/cosmetica-italia-servizi-srl/'], ['Notizie', S + '/elenco-notizie/'], ['Appuntamenti', S + '/appuntamenti/elenco-completo/'], ['Press Area', S + '/press-area-r.html']] },
+        { id: 'set', label: 'Il settore', intro: 'L’industria cosmetica italiana: numeri, filiera e cultura del prodotto.', links: [['La cosmetica italiana', S + '/conoscere-lindustria-cosmetica/La-cosmetica-italiana/'], ['I numeri della cosmetica', CS], ['ABC Cosmetici', S + '/abc-cosmetici/Conoscere-i-cosmetici/cose-un-cosmetico/'], ['Domande e risposte', S + '/abc-cosmetici/qa/'], ['Education', S + '/education/progetto/'], ['Milano Beauty Week', S + '/appuntamenti/milano-beauty-week/']] },
+        { id: 'serv', label: 'Servizi agli associati', intro: 'Assistenza, informazione e strumenti per le imprese associate.', links: [['Tecnico regolatorio', S + '/tecnico-regolatorio/'], ['Circolari', S + '/circolari/'], ['Attività internazionali', S + '/servizi-per-linternazionalizzazione/'], ['Corsi di Cosmetica Italia Servizi', 'https://www.cosmeticaitaliaservizi.it/corsi/'], ['Webinar', S + '/pubblicazioni/webinar/'], ['Information Day', S + '/appuntamenti/information-day/'], ['Cosmoprof', S + '/appuntamenti/cosmoprof/'], ['Newsletter', S + '/newsletter/iscrizione/']] },
+        { id: 'temi', label: 'Temi e posizioni', intro: 'Le priorità dell’associazione e la documentazione di riferimento.', links: [['Sostenibilità', S + '/sostenibilita/cosmetica-italia-per-la-sostenibilita/'], ['Osservatorio sulla sostenibilità', S + '/sostenibilita/osservatorio-sulla-sostenibilita/'], ['Regolamento 1223/2009', S + '/pubblicazioni/documentazione-su-regolamento-1223-2009/'], ['Linee guida', S + '/pubblicazioni/linee-guida/'], ['Quaderni', S + '/pubblicazioni/quaderni/'], ['Statuto e normativa', S + '/associazione/chi-siamo/statuto-e-normativa/']] },
+        { id: 'cs', label: 'Centro Studi', intro: 'Analisi economiche, scenari e studi sul settore.', links: [['Tutte le pubblicazioni', CS], ['Scenario economico 2026', S + '/centro-studi/Scenario-economico-della-cosmetica-2026/'], ['Outlook 2025', S + '/centro-studi/Outlook-2025/'], ['Studi dei partner', CS]] },
+        { id: 'tib', label: 'This is Bellezza', intro: '', href: S + '/thisisbellezza/', links: [] }
+      ],
+      suggested: [
+        { type: 'Circolare', title: '2026/100 · Ultime novità sul PPWR', date: '10/11/2026', href: S + '/circolari/dettaglio/Ultime-novita-sul-PPWR/' },
+        { type: 'Studio', title: 'Scenario economico della cosmetica 2026', date: '16/09/2026', href: CS },
+        { type: 'Webinar', title: 'Finanza agevolata: partecipa a Cosmoprof Worldwide Bologna', date: '19/11/2026', href: S + '/appuntamenti/elenco-completo/' },
+        { type: 'Servizio', title: 'Certificati di libera vendita', date: '', href: S + '/tecnico-regolatorio/clv/' }
+      ],
+      index: [
+        { type: 'Circolare', title: '2026/100 Ultime novità sul PPWR', date: '10/11/2026', k: 'imballaggi packaging', href: S + '/circolari/dettaglio/Ultime-novita-sul-PPWR/' },
+        { type: 'Circolare', title: '2026/99 Normativa Cybersecurity: registrazione e verifiche di coerenza', date: '05/11/2026', k: 'nis', href: S + '/circolari/' },
+        { type: 'Circolare', title: '2026/98 Cosmoprof North America Miami 2027: modalità di partecipazione', date: '28/10/2026', k: 'fiera usa', href: S + '/circolari/' },
+        { type: 'Circolare', title: '2026/97 Cosmoprof India 2026: modalità di partecipazione', date: '22/10/2026', k: 'fiera mumbai', href: S + '/circolari/' },
+        { type: 'Circolare', title: '2026/96 Indonesia: proroga per la certificazione Halal dei cosmetici', date: '19/10/2026', k: 'export', href: S + '/circolari/' },
+        { type: 'Circolare', title: '2026/95 Criticità nell’esportazione verso l’Arabia Saudita', date: '08/10/2026', k: 'export', href: S + '/circolari/' },
+        { type: 'Circolare', title: '2026/94 Greenwashing: FAQ MIMIT sul D.Lgs. 30/2026', date: '07/10/2026', k: 'green claim ambientali', href: S + '/circolari/' },
+        { type: 'Notizia', title: 'Regolamento imballaggi e rifiuti di imballaggio (PPWR): Q&A', date: '11/11/2026', k: 'packaging webinar', href: S + '/elenco-notizie/' },
+        { type: 'Notizia', title: 'Corsi di formazione IAP', date: '12/11/2026', k: 'autodisciplina pubblicitaria', href: S + '/elenco-notizie/' },
+        { type: 'Notizia', title: 'Cosmoprof North America Miami: le opportunità del mercato beauty negli Stati Uniti', date: '06/11/2026', k: 'usa export', href: S + '/elenco-notizie/' },
+        { type: 'Notizia', title: 'Information Day 2026: disponibili i materiali', date: '22/10/2026', k: 'tecnico regolatorio', href: S + '/elenco-notizie/' },
+        { type: 'Notizia', title: 'Webinar EUDR: regolamento prodotti a deforestazione zero', date: '28/10/2026', k: 'deforestazione', href: S + '/elenco-notizie/' },
+        { type: 'Studio', title: 'Scenario economico della cosmetica 2026', date: '16/09/2026', k: 'centro studi report fatturato', href: CS },
+        { type: 'Studio', title: 'Outlook 2025', date: '26/03/2026', k: 'centro studi export', href: CS },
+        { type: 'Studio', title: 'Mappe del beauty contemporaneo', date: '31/03/2026', k: 'consumi trend', href: CS },
+        { type: 'Studio', title: 'L’e-commerce di cosmetica in Italia nel 2025', date: 'marzo 2026', k: 'online consumi', href: CS },
+        { type: 'Studio', title: 'I trend della cosmetica online', date: 'luglio 2026', k: 'e-commerce', href: CS },
+        { type: 'Appuntamento', title: 'Finanza agevolata: partecipa a Cosmoprof Worldwide Bologna con gli incentivi', date: '19/11/2026', k: 'fiera webinar', href: S + '/appuntamenti/elenco-completo/' },
+        { type: 'Appuntamento', title: 'Osservatorio sulla sostenibilità del settore cosmetico in Italia 2026', date: '24/11/2026', k: 'sostenibilita', href: S + '/appuntamenti/elenco-completo/' },
+        { type: 'Appuntamento', title: 'L’economia circolare e la sua declinazione per le aziende cosmetiche', date: '17/12/2026', k: 'sostenibilita circolare', href: S + '/appuntamenti/elenco-completo/' },
+        { type: 'Pagina', title: 'Certificati di libera vendita', date: '', k: 'clv export tecnico regolatorio', href: S + '/tecnico-regolatorio/clv/' },
+        { type: 'Pagina', title: 'Etichettatura ambientale degli imballaggi', date: '', k: 'packaging sostenibilita', href: S + '/etichettatura-ambientale/etichettatura2023/index.html' },
+        { type: 'Pagina', title: 'Perché associarsi a Cosmetica Italia', date: '', k: 'diventa socio adesione', href: S + '/diventa-socio/per-quali-ragioni-conviene-associarsi-a-cosmetica-italia/' },
+        { type: 'Pagina', title: 'Schede Paesi per l’internazionalizzazione', date: '', k: 'export mercati esteri', href: S + '/servizi-per-linternazionalizzazione/paesi/' }
+      ],
+      chips: ['PPWR', 'Greenwashing', 'Cosmoprof', 'Scenario economico', 'Export'],
+      // servizi letti dalla parte di chi li cerca: un bisogno, il servizio che risponde
+      needs: [
+        { verb: 'essere a norma.', opt: 'Essere a norma', kicker: 'Tecnico regolatorio', title: 'Regole chiare, dalla formula all’etichetta', desc: 'Linee guida, documenti e assistenza per applicare il Regolamento 1223/2009 e le norme sul prodotto cosmetico.', href: S + '/tecnico-regolatorio/', links: [['Linee guida', S + '/pubblicazioni/linee-guida/'], ['Certificati di libera vendita', S + '/tecnico-regolatorio/clv/']] },
+        { verb: 'esportare.', opt: 'Esportare', kicker: 'Attività internazionali', title: 'Il made in Italy sui mercati esteri', desc: 'Fiere, missioni e schede Paese per accompagnare le imprese nel mondo, da Cosmoprof ai nuovi mercati.', href: S + '/servizi-per-linternazionalizzazione/', links: [['Schede Paesi', S + '/servizi-per-linternazionalizzazione/paesi/'], ['Cosmoprof', S + '/appuntamenti/cosmoprof/']] },
+        { verb: 'formare le persone.', opt: 'Formare le persone', kicker: 'Formazione', title: 'Competenze che crescono con il settore', desc: 'Corsi, webinar e Information Day, anche con Cosmetica Italia Servizi.', href: 'https://www.cosmeticaitaliaservizi.it/corsi/', links: [['Webinar', S + '/pubblicazioni/webinar/'], ['Information Day', S + '/appuntamenti/information-day/']] },
+        { verb: 'crescere sostenibile.', opt: 'Crescere sostenibile', kicker: 'Sostenibilità', title: 'Una filiera che misura i suoi passi', desc: 'L’Osservatorio di settore, percorsi e strumenti per misurare e migliorare l’impatto dell’impresa.', href: S + '/sostenibilita/osservatorio-sulla-sostenibilita/', links: [['Cosmetica Italia per la sostenibilità', S + '/sostenibilita/cosmetica-italia-per-la-sostenibilita/'], ['Etichettatura ambientale', S + '/etichettatura-ambientale/etichettatura2023/index.html']] },
+        { verb: 'leggere il mercato.', opt: 'Leggere il mercato', kicker: 'Centro Studi', title: 'I numeri per decidere', desc: 'Analisi economiche, scenari e report: i dati del Centro Studi sull’industria e sui consumi.', href: CS, links: [['Scenario economico 2026', S + '/centro-studi/Scenario-economico-della-cosmetica-2026/'], ['Outlook 2025', S + '/centro-studi/Outlook-2025/']] }
+      ],
+      agenda: [
+        { s: '2026-11-19', e: '2026-11-19', type: 'Webinar', title: 'Finanza agevolata: partecipa a Cosmoprof Worldwide Bologna e al suo network internazionale con il sostegno degli incentivi', flag: '', href: S + '/appuntamenti/elenco-completo/' },
+        { s: '2026-11-24', e: '2026-11-24', type: 'Sostenibilità', title: 'Dalle iniziative alle scelte d’impresa – Osservatorio sulla sostenibilità del settore cosmetico in Italia 2026', flag: '', href: S + '/appuntamenti/elenco-completo/' },
+        { s: '2026-12-10', e: '2026-12-12', type: 'Fiera', title: 'Cosmoprof India, Mumbai', flag: '', href: S + '/circolari/dettaglio/Fiera-COSMOPROF-INDIA-2026-iniziative-e-modalita-di-partecipazione/' },
+        { s: '2026-12-17', e: '2026-12-17', type: 'Progetto', title: 'L’economia circolare e la sua declinazione per le aziende cosmetiche', flag: 'Posticipato', href: S + '/appuntamenti/elenco-completo/' },
+        { s: '2027-01-18', e: '2027-01-18', type: 'Corso', title: 'AI@Beauty: come orientarsi in modo pratico tra nuovi strumenti e prompt', flag: '', href: 'https://www.cosmeticaitaliaservizi.it/corsi/' },
+        { s: '2027-01-21', e: '2027-01-21', type: 'Corso', title: 'Basi teoriche della formulazione cosmetica', flag: '', href: 'https://www.cosmeticaitaliaservizi.it/corsi/' },
+        { s: '2027-03-18', e: '2027-03-21', type: 'Fiera', title: 'Cosmoprof Worldwide Bologna 2027', flag: '', href: 'https://www.cosmoprof.com/' }
+      ],
+      circolari: [
+        { num: '2026/100', date: '10/11/2026', title: 'Ultime novità sul PPWR', href: S + '/circolari/dettaglio/Ultime-novita-sul-PPWR/' },
+        { num: '2026/99', date: '05/11/2026', title: 'Normativa Cybersecurity: aggiornamenti su registrazione e verifiche di coerenza', href: S + '/circolari/dettaglio/Normativa-Cybersecurity-aggiornamenti-su-registrazione-e-verifiche-di-coerenza/' },
+        { num: '2026/98', date: '28/10/2026', title: 'Fiera Cosmoprof North America Miami 2027: iniziative e modalità di partecipazione', href: S + '/circolari/dettaglio/Fiera-COSMOPROF-NORTH-AMERICA-MIAMI-2027-iniziative-e-modalita-di-partecipazione/' },
+        { num: '2026/97', date: '22/10/2026', title: 'Fiera Cosmoprof India 2026: iniziative e modalità di partecipazione', href: S + '/circolari/dettaglio/Fiera-COSMOPROF-INDIA-2026-iniziative-e-modalita-di-partecipazione/' },
+        { num: '2026/96', date: '19/10/2026', title: 'Indonesia: proroga per la certificazione Halal dei cosmetici', href: S + '/circolari/' }
+      ],
+      news: [
+        { kind: 'Sostenibilità', date: '24/11/2026', title: 'Osservatorio sulla sostenibilità del settore cosmetico 2026', href: S + '/sostenibilita/osservatorio-sulla-sostenibilita/' },
+        { kind: 'Notizia', date: '12/11/2026', title: 'Corsi di formazione IAP', href: S + '/elenco-notizie/' },
+        { kind: 'Notizia', date: '11/11/2026', title: 'Regolamento imballaggi e rifiuti di imballaggio (PPWR): Q&A', href: S + '/elenco-notizie/Regolamento-imballaggi-e-rifiuti-di-imballaggio-PPWR-QA-00001/' },
+        { kind: 'Notizia', date: '06/11/2026', title: 'Cosmoprof North America Miami: le opportunità del mercato beauty negli Stati Uniti', href: S + '/elenco-notizie/' },
+        { kind: 'Notizia', date: '28/10/2026', title: 'Webinar EUDR: regolamento prodotti a deforestazione zero', href: S + '/elenco-notizie/' }
+      ],
+      perks: ['Rappresentanza in Italia e in Europa', 'Informazione normativa tempestiva', 'Consulenza tecnica ed economica', 'Supporto all’export', 'Servizi a condizioni dedicate']
+    };
+    return this._d;
+  }
+  // pagina viva: finestra di altezza normale e niente «riduci movimento»; nel canvas (finestra molto alta) tutto è fermo e visibile
+  _anim() {
+    if (typeof window === 'undefined' || this._rm) return false;
+    const h = window.innerHeight;
+    return h >= 360 && h <= 1400;
+  }
+  _fit() {
+    const root = this.rootEl;
+    if (!root || typeof window === 'undefined') return;
+    const h = window.innerHeight;
+    // l'apertura riempie la finestra (fino a 1000 px): oltre, si vede già la sezione dopo
+    // sulle finestre alte e strette l'apertura non supera la larghezza: sotto si vede già la sezione dopo
+    const w = root.getBoundingClientRect().width;
+    if (this._anim() && h >= 560) root.style.setProperty('--hv', Math.min(h, 1000, Math.max(Math.round(w * .98), (w < 700 && P15_VAR.hvMin) || 720)) + 'px'); else root.style.removeProperty('--hv');
+    this._gelFit(false);
+    this._frame();
+    if (this._rv && !this._anim()) this._rvOff();
+  }
+  _frame() {
+    this._fr = 0;
+    if (typeof window === 'undefined') return;
+    const sc = window.scrollY > 16;
+    if (sc !== this.state.scrolled) this.setState({ scrolled: sc });
+    const root = this.rootEl;
+    if (!root || !this._morph) return;
+    // il fondo della pagina prende il colore della sezione che ha superato il 58% della finestra
+    const line = window.innerHeight * .58;
+    let cur = this._cur || 'w';
+    for (const el of this._bgEls) { const r = el.getBoundingClientRect(); if (r.top <= line && r.bottom > line) { cur = el.getAttribute('data-bg'); break; } }
+    if (cur !== this._cur) { this._cur = cur; root.setAttribute('data-cur', cur); }
+  }
+  // fin dove arrivano i testi dentro il riquadro della materia
+  _clear(key) {
+    const G = key === 'hero' ? [this.ctaEl, this.cvEl] : [this.cta2El, this.cv2El];
+    if (!G[0] || !G[1]) return 8;
+    // posizioni d'impaginazione, non quelle a schermo: durante l'ingresso i pulsanti sono ancora spostati di qualche pixel
+    const sec = G[1].closest('[data-bg]');
+    const y = (el) => { let t = 0; while (el && el !== sec) { t += el.offsetTop; el = el.offsetParent; } return t; };
+    return Math.max(0, y(G[0]) + G[0].offsetHeight - y(G[1]) + 22);
+  }
+  // i testi sono zona franca: vicino a paragrafo e pulsanti il dito «si alza» e la materia non viene trascinata
+  _push(key, x, y) {
+    const els = key === 'hero' ? [this.ctaEl, this.hpEl] : [this.cta2El, this.spEl];
+    let d = 1e4;
+    for (const el of els) { if (!el) continue; const r = el.firstElementChild && el !== this.hpEl && el !== this.spEl ? el.firstElementChild.getBoundingClientRect() : el.getBoundingClientRect(); const dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom); d = Math.min(d, Math.hypot(dx, dy)); }
+    return Math.max(0, Math.min(1, (d - 26) / 44));
+  }
+  // opzioni del motore per una delle due materie: passate, colori e fondo scuro vengono dalla variante, se c'è
+  _gopt(key, clear, base) {
+    const V = P15_VAR[key] || {}, fn = P15_STROKES[V.strokes || key];
+    return Object.assign({ strokes: (w, h) => fn(w, h, clear(), V.mats) }, base, V.opt || {});
+  }
+  // materia viva: gel nell'apertura, crema in «Associarsi». Se WebGL manca resta l'immagine ferma.
+  _gelOn() {
+    if (this._gels || typeof P15Gel !== 'function') return;
+    this._gels = {};
+    const mk = (key, cv, host, light, dark) => {
+      if (!cv || !host) return;
+      const G = { key, cv, host, clear: 0, light, vis: true };
+      let g = null;
+      try { g = P15Gel(cv, this._gopt(key, () => G.clear, { light, dark, scale: 1.5, minDpr: 2, maxDpr: 2, radius: 38 })); } catch (e) { g = null; }
+      if (!g) return;
+      G.g = g; G.clear = this._clear(key);
+      host.setAttribute('data-gl', '');
+      g.resize(); g.hide();
+      this._gels[key] = G;
+    };
+    mk('hero', this.cvEl, this.hxEl, [-.52, .58]);
+    mk('cream', this.cv2El, this.soEl, [-.5, .6], true);
+    if (window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) for (const k in this._gels) this._gels[k].host.setAttribute('data-fine', '');
+    if (typeof IntersectionObserver !== 'undefined') {
+      this._gio = new IntersectionObserver((l) => l.forEach((x) => { for (const k in this._gels) { const G = this._gels[k]; if (G.host === x.target) { G.vis = x.isIntersecting; G.g.pause(!x.isIntersecting); } } }), { rootMargin: '80px 0px 80px 0px' });
+      for (const k in this._gels) this._gio.observe(this._gels[k].host);
+    }
+  }
+  _gelOff() {
+    if (!this._gels) return;
+    if (this._gio) { this._gio.disconnect(); this._gio = null; }
+    for (const k in this._gels) { const G = this._gels[k]; G.g.destroy(); G.host.removeAttribute('data-gl'); G.host.removeAttribute('data-fine'); }
+    this._gels = null;
+  }
+  _gelFit(force) {
+    if (!this._gels) return;
+    for (const k in this._gels) { const G = this._gels[k]; const c = this._clear(k); const ch = Math.abs(c - G.clear) > 1.5; if (ch) G.clear = c; G.g.resize(force || ch); }
+  }
+  // sui telefoni non c'è un puntatore: un dito invisibile passa sul gel un paio di volte e poi lo lascia in pace
+  _ghost(key, n) {
+    const G = this._gels && this._gels[key];
+    if (!G || !G.vis || this._gh) return;
+    const r = G.g.state.strokes[(n || 0) % (G.g.state.strokes.length || 1)];
+    if (!r) return;
+    const pts = r.st.pts, half = r.st.half, t0 = performance.now(), dur = 1500;
+    const at = (k) => { const x = k * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(x)), f = x - i; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f]; };
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / dur), e = k * k * (3 - 2 * k), p = at(.2 + e * .62);
+      G.g.pointer(p[0], p[1] + Math.sin(e * 7.5) * half * .46, 1);
+      if (k < 1) this._gh = requestAnimationFrame(step); else { this._gh = 0; G.g.leave(); }
+    };
+    this._gh = requestAnimationFrame(step);
+  }
+  // apertura: parte quando i caratteri sono pronti (al massimo dopo 1,2 s); prima il titolo, poi la spatola stende il gel
+  _hxGo() {
+    const hx = this.hxEl;
+    if (!hx) return;
+    let started = false;
+    const go = () => {
+      if (started) return;
+      started = true;
+      clearTimeout(this._hxT);
+      this._hxR = requestAnimationFrame(() => {
+        this._gelFit(true);
+        hx.setAttribute('data-in', '');
+        const G = this._gels && this._gels.hero;
+        if (G) this._hxT = setTimeout(() => G.g.play(1700, () => this._hxDone()), 260);
+      });
+    };
+    this._hxT = setTimeout(go, 1200);
+    const b = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    b.then(go, go);
+  }
+  _hxDone() {
+    if (!window.matchMedia || window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    this._ghT1 = setTimeout(() => this._ghost('hero'), 1300);
+    this._ghT2 = setTimeout(() => this._ghost('hero', 1), 9500);
+  }
+  // ingressi allo scorrimento: un solo osservatore sui blocchi [data-rv], ognuno entra una volta sola
+  _sections() {
+    const root = this.rootEl;
+    if (!root || typeof window === 'undefined') return;
+    const IO = typeof IntersectionObserver !== 'undefined';
+    if (this._anim() && IO) {
+      this._bgEls = Array.prototype.slice.call(root.querySelectorAll('[data-bg]'));
+      this._rvBl = Array.prototype.slice.call(root.querySelectorAll('[data-rv]')).filter((el) => el !== this.hxEl);
+      root.setAttribute('data-rv-on', '');
+      root.setAttribute('data-morph', ''); root.setAttribute('data-cur', 'w'); this._morph = true; this._cur = 'w';
+      this._gelOn();
+      this._hxGo();
+      this._rv = new IntersectionObserver((list) => {
+        list.forEach((x) => { if (x.isIntersecting) this._rvIn(x.target); });
+        // dopo un salto (ancore, «Torna su») i blocchi scavalcati, ormai sopra la finestra, sono già pronti
+        this._rvBl.forEach((b) => { if (!b.hasAttribute('data-in') && b.getBoundingClientRect().bottom <= 0) this._rvIn(b); });
+      }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+      this._rvBl.forEach((el) => this._rv.observe(el));
+      const els = this.cnt || [];
+      for (let i = 0; i < 5; i++) if (els[i]) els[i].textContent = '0';
+      this._frame();
+    } else this._count(-1, true);
+  }
+  _rvIn(el) {
+    if (el.hasAttribute('data-in')) return;
+    el.setAttribute('data-in', '');
+    if (this._rv) this._rv.unobserve(el);
+    const k = el.getAttribute('data-rv');
+    if (k === 'ex') this._count(0);
+    if (k === 'kp') this._count(1);
+    if (k === 'so') { const G = this._gels && this._gels.cream; if (G) this._soT = setTimeout(() => { G.clear = this._clear('cream'); G.g.resize(true); G.g.play(1700); }, 380); }
+  }
+  // finestra diventata molto alta (canvas) o «riduci movimento» attivato dopo il caricamento: tutto visibile e fermo
+  _rvOff() {
+    const root = this.rootEl;
+    if (!this._rv || !root) return;
+    this._rv.disconnect();
+    this._rv = null;
+    root.removeAttribute('data-rv-on'); root.removeAttribute('data-morph'); root.removeAttribute('data-cur');
+    this._morph = false;
+    this._gelOff();
+    this._count(-1, true);
+  }
+  // numeri che contano: gruppo 0 = export, gruppo 1 = gli altri tre; -1 = tutti
+  _count(group, now) {
+    const els = this.cnt || [];
+    const put = (g, k) => {
+      if (g === 0) { if (els[0]) els[0].textContent = String(Math.round(48 * k)); return; }
+      const v = Math.round(181 * k);
+      if (els[1]) els[1].textContent = String(Math.floor(v / 10));
+      if (els[4]) els[4].textContent = String(v % 10);
+      if (els[2]) els[2].textContent = String(Math.round(500 * k));
+      if (els[3]) els[3].textContent = String(Math.round(650 * k));
+    };
+    this._craf = this._craf || [0, 0];
+    (group < 0 ? [0, 1] : [group]).forEach((g) => {
+      if (this._craf[g]) { cancelAnimationFrame(this._craf[g]); this._craf[g] = 0; }
+      if (now || !this._anim()) { put(g, 1); return; }
+      put(g, 0);
+      const t0 = performance.now() + 250;
+      const step = (t) => {
+        const p = Math.min(1, Math.max(0, (t - t0) / 1900));
+        put(g, 1 - Math.pow(1 - p, 3));
+        this._craf[g] = p < 1 ? requestAnimationFrame(step) : 0;
+      };
+      this._craf[g] = requestAnimationFrame(step);
+    });
+  }
+  _need(i, focus) {
+    const s = this.state, n = this.data().needs.length;
+    i = (i + n) % n;
+    if (i !== s.need) this.setState({ needWas: s.need, need: i, nk: s.nk === 'a' ? 'b' : 'a' });
+    if (focus && this.rootEl) { const el = this.rootEl.querySelector('#p15-need-' + i); if (el) el.focus(); }
+  }
+  componentDidMount() {
+    if (typeof window === 'undefined') return;
+    this._rmq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    this._rm = !!(this._rmq && this._rmq.matches);
+    this._rmc = () => { if (this._rmq && this._rmq.matches) { this._rm = true; this._fit(); this._rvOff(); } };
+    if (this._rmq && this._rmq.addEventListener) this._rmq.addEventListener('change', this._rmc);
+    this._fitB = () => this._fit();
+    this._fit();
+    window.addEventListener('resize', this._fitB);
+    this._sc = () => { if (!this._fr) this._fr = requestAnimationFrame(() => this._frame()); };
+    window.addEventListener('scroll', this._sc, { passive: true });
+    this._key = (e) => {
+      if (e.key !== 'Escape') return;
+      const s = this.state;
+      if (s.search || s.login || s.open || s.menu) this.setState({ search: false, login: false, open: null, menu: false });
+    };
+    document.addEventListener('keydown', this._key);
+    this._down = (e) => {
+      if (!(this.state.open || this.state.menu) || !this.topEl) return;
+      if (!this.topEl.contains(e.target)) this.setState({ open: null, menu: false });
+    };
+    document.addEventListener('pointerdown', this._down);
+    // il puntatore è il dito: sposta la materia dove passa e porta con sé la luce dello studio
+    this._pm = (e) => {
+      if (!this._gels || (e.pointerType && e.pointerType === 'touch')) return;
+      const vw = window.innerWidth, vh = window.innerHeight;
+      for (const k in this._gels) {
+        const G = this._gels[k];
+        if (!G.vis) continue;
+        const r = G.cv.getBoundingClientRect();
+        G.g.light(G.light[0] + (e.clientX / vw - .5) * .36, G.light[1] - (e.clientY / vh - .5) * .26);
+        if (e.clientY < r.top - 50 || e.clientY > r.bottom + 50) { if (G.inside) { G.inside = false; G.g.leave(); } continue; }
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        const push = this._push(k, e.clientX, e.clientY);
+        G.inside = true;
+        G.g.pointer(x, y, push);
+        if (k === 'hero' && this.state.hint && push > .6 && !this._hintT) {
+          const st = G.g.state.strokes[0];
+          if (st) { const p = st.st.pts, h = st.st.half; const x0 = Math.min.apply(null, p.map((q) => q[0])) - h, x1 = Math.max.apply(null, p.map((q) => q[0])) + h, y0 = Math.min.apply(null, p.map((q) => q[1])) - h, y1 = Math.max.apply(null, p.map((q) => q[1])) + h;
+            if (x > x0 && x < x1 && y > y0 && y < y1) this._hintT = setTimeout(() => this.setState({ hint: false }), 700); }
+        }
+      }
+    };
+    window.addEventListener('pointermove', this._pm, { passive: true });
+    // caratteri e immagini cambiano le misure: la fascia libera per il gel va ricalcolata
+    if (typeof ResizeObserver !== 'undefined' && this.hxEl) {
+      this._ro = new ResizeObserver(() => { if (this._roF) return; this._roF = requestAnimationFrame(() => { this._roF = 0; this._gelFit(false); }); });
+      this._ro.observe(this.hxEl);
+      if (this.ctaEl) this._ro.observe(this.ctaEl);
+      if (this.soEl) this._ro.observe(this.soEl);
+      if (this.cta2El) this._ro.observe(this.cta2El);
+    }
+    window.__p15 = { Gel: typeof P15Gel === 'function' ? P15Gel : null, strokes: P15_STROKES, clear: (k) => this._clear(k), opt: (k, base) => this._gopt(k, () => this._clear(k), base) };
+    this._sections();
+  }
+  componentWillUnmount() {
+    if (typeof window === 'undefined') return;
+    if (this._sc) window.removeEventListener('scroll', this._sc);
+    if (this._fitB) window.removeEventListener('resize', this._fitB);
+    if (this._pm) window.removeEventListener('pointermove', this._pm);
+    if (this._key) document.removeEventListener('keydown', this._key);
+    if (this._down) document.removeEventListener('pointerdown', this._down);
+    if (this._ro) this._ro.disconnect();
+    [this._roF, this._fr, this._hxR, this._gh].concat(this._craf || []).forEach((x) => { if (x) cancelAnimationFrame(x); });
+    if (this._rv) this._rv.disconnect();
+    [this._hxT, this._hintT, this._soT, this._ghT1, this._ghT2].forEach((x) => { if (x) clearTimeout(x); });
+    this._gelOff();
+    if (this._rmq && this._rmq.removeEventListener) this._rmq.removeEventListener('change', this._rmc);
+  }
+  renderVals() {
+    const s = this.state;
+    const d = this.data();
+    const isExt = (h) => /^https?:/.test(h) && h.indexOf('https://www.cosmeticaitalia.it') !== 0;
+    const lk = (l) => ({ label: l[0], href: l[1], ext: isExt(l[1]), int: !isExt(l[1]), srExt: isExt(l[1]) ? ' (sito esterno)' : '' });
+    const nav = d.nav.map((n) => ({
+      label: n.label, intro: n.intro, href: n.href || '', isLink: !!n.href, hasMenu: !n.href,
+      open: s.open === n.id,
+      expanded: s.open === n.id ? 'true' : 'false',
+      cls: 'navbtn' + (s.open === n.id ? ' is-open' : ''),
+      toggle: () => this.setState({ open: s.open === n.id ? null : n.id, search: false, login: false }),
+      links: n.links.map(lk)
+    }));
+    const norm = (t) => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const words = norm(s.q).split(/\s+/).filter(Boolean);
+    const results = words.length ? d.index.filter((it) => { const h = norm(it.title + ' ' + it.type + ' ' + it.k); return words.every((w) => h.indexOf(w) !== -1); }) : [];
+    const MS = ['GEN', 'FEB', 'MAR', 'APR', 'MAG', 'GIU', 'LUG', 'AGO', 'SET', 'OTT', 'NOV', 'DIC'];
+    const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+    const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    const pd = (x) => { const m = x.split('-'); return new Date(+m[0], +m[1] - 1, +m[2]); };
+    const two = (n) => String(n).padStart(2, '0');
+    // appuntamenti: i prossimi due non ancora finiti
+    const agAll = d.agenda.map((a) => {
+      const st = pd(a.s), en = pd(a.e);
+      const dd = Math.round((st - t0) / 864e5);
+      let rel = st <= t0 && en >= t0 ? 'In corso' : (dd === 1 ? 'Domani' : (dd < 60 ? 'Tra ' + dd + ' giorni' : 'Tra ' + Math.round(dd / 30) + ' mesi'));
+      const one = +st === +en, sm = st.getMonth() === en.getMonth();
+      return { st, end: en, d: one ? two(st.getDate()) : two(st.getDate()) + '–' + two(en.getDate()), m: one || sm ? MS[st.getMonth()] : MS[st.getMonth()] + '–' + MS[en.getMonth()], type: a.type, st2: a.flag || rel, scls: a.flag ? 'fl' : '', title: a.title, href: a.href, sr: isExt(a.href) ? ' (sito esterno)' : '' };
+    });
+    let up = agAll.filter((a) => a.end >= t0);
+    if (!up.length) up = agAll.slice(-2);
+    const agItems = up.slice(0, 2).map((a, i) => ({ cls: 'lv-i' + (i === 0 ? ' is-next' : ''), d: a.d, m: a.m, type: a.type, st: a.st2, scls: a.scls, title: a.title, href: a.href, sr: a.sr }));
+    // il mese a colpo d'occhio: si parte dal mese del prossimo appuntamento e si arriva a quello dell'ultimo in agenda
+    const first = up[0].st, last = agAll[agAll.length - 1].end;
+    const maxOff = Math.max(0, (last.getFullYear() - first.getFullYear()) * 12 + last.getMonth() - first.getMonth());
+    const off = Math.max(0, Math.min(maxOff, s.cal));
+    const m0 = new Date(first.getFullYear(), first.getMonth() + off, 1);
+    const dim = new Date(m0.getFullYear(), m0.getMonth() + 1, 0).getDate();
+    const lead = (m0.getDay() + 6) % 7;
+    const calCells = [];
+    for (let i = 0; i < lead; i++) calCells.push({ cls: 'cal-d', d: '' });
+    const inMonth = [];
+    for (let day = 1; day <= dim; day++) {
+      const dt = new Date(m0.getFullYear(), m0.getMonth(), day), col = (lead + day - 1) % 7;
+      const ev = agAll.find((a) => a.st <= dt && a.end >= dt);
+      let cls = 'cal-d';
+      if (ev) {
+        const L = +dt === +ev.st || col === 0 || day === 1, R = +dt === +ev.end || col === 6 || day === dim;
+        cls += ' is-ev' + (L && R ? '' : L ? ' is-a' : R ? ' is-z' : ' is-m');
+        if (ev === up[0]) cls += ' is-nx';
+        if (inMonth.indexOf(ev) < 0) inMonth.push(ev);
+      }
+      if (+dt === +t0) cls += ' is-today';
+      calCells.push({ cls, d: String(day) });
+    }
+    const calLabel = MESI[m0.getMonth()] + ' ' + m0.getFullYear();
+    const dayTxt = (a) => { const a0 = a.st.getMonth() === m0.getMonth() ? a.st.getDate() : 1, a1 = a.end.getMonth() === m0.getMonth() ? a.end.getDate() : dim; return a0 === a1 ? 'il ' + a0 : 'dal ' + a0 + ' al ' + a1; };
+    const calSr = calLabel + ': ' + (inMonth.length ? inMonth.map((a) => a.title + ' ' + dayTxt(a)).join('; ') : 'nessun appuntamento in agenda') + '.';
+    const dm = (x) => { const p = x.split('/'); return { d: p[0], m: MS[+p[1] - 1] }; };
+    const ciItems = d.circolari.slice(0, 5).map((c) => Object.assign(dm(c.date), { num: c.num, title: c.title, href: c.href }));
+    const inItems = d.news.slice(0, 5).map((c) => Object.assign(dm(c.date), { kind: c.kind, title: c.title, href: c.href, sr: isExt(c.href) ? ' (sito esterno)' : '' }));
+    const nd = d.needs[s.need];
+    const svc = (i) => 'sv-ph' + (i === s.need ? ' is-on' : '') + (i === s.needWas ? ' is-was' : '');
+    return {
+      needs: d.needs.map((n, i) => ({
+        opt: n.opt, tabId: 'p15-need-' + i, sel: i === s.need ? 'true' : 'false', tab: i === s.need ? '0' : '-1',
+        pick: () => this._need(i, false),
+        key: (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); this._need(i + 1, true); } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); this._need(i - 1, true); } }
+      })),
+      nk: s.nk, needVerb: nd.verb, needKicker: nd.kicker, needTitle: nd.title, needDesc: nd.desc, needHref: nd.href, needSr: isExt(nd.href) ? ' (sito esterno)' : '',
+      needTab: 'p15-need-' + s.need,
+      needLinks: nd.links.map((l) => ({ label: l[0], href: l[1], srExt: isExt(l[1]) ? ' (sito esterno)' : '' })),
+      sv0: svc(0), sv1: svc(1), sv2: svc(2), sv3: svc(3), sv4: svc(4),
+      agItems, ciItems, inItems,
+      agNote: 'Aggiornato al ' + t0.getDate() + ' ' + MESI[t0.getMonth()],
+      calCells, calLabel, calSr,
+      calPrevOff: off <= 0, calNextOff: off >= maxOff,
+      calPrev: () => this.setState({ cal: Math.max(0, off - 1) }),
+      calNext: () => this.setState({ cal: Math.min(maxOff, off + 1) }),
+      perks: d.perks,
+      // mappa del sito nel footer: le voci del menu della testata
+      ftMap: d.nav.filter((n) => !n.href).map((n) => { const pick = { ass: [0, 1, 2, 3, 6], set: [0, 1, 2, 4, 5], serv: [0, 1, 2, 4, 5], temi: [0, 1, 2, 3, 4], cs: [0, 1, 2, 3] }[n.id] || [0, 1, 2, 3]; return { label: n.label, links: pick.map((i) => n.links[i]).filter(Boolean).map((l) => ({ label: l[0], href: l[1] })) }; }),
+      newsSent: s.newsSent,
+      onNews: (e) => { e.preventDefault(); this.setState({ newsSent: true }); },
+      toTop: () => { window.scrollTo({ top: 0, behavior: this._rm ? 'auto' : 'smooth' }); },
+      cntRef0: (el) => { this.cnt = this.cnt || []; if (el) this.cnt[0] = el; },
+      cntRef1: (el) => { this.cnt = this.cnt || []; if (el) this.cnt[1] = el; },
+      cntRef2: (el) => { this.cnt = this.cnt || []; if (el) this.cnt[2] = el; },
+      cntRef3: (el) => { this.cnt = this.cnt || []; if (el) this.cnt[3] = el; },
+      cntRef4: (el) => { this.cnt = this.cnt || []; if (el) this.cnt[4] = el; },
+      setRootRef: (el) => { this.rootEl = el; },
+      setTopRef: (el) => { this.topEl = el; },
+      setHxRef: (el) => { this.hxEl = el; },
+      setCtaRef: (el) => { this.ctaEl = el; },
+      setCta2Ref: (el) => { this.cta2El = el; },
+      setHpRef: (el) => { this.hpEl = el; },
+      setSpRef: (el) => { this.spEl = el; },
+      setCvRef: (el) => { this.cvEl = el; },
+      setCv2Ref: (el) => { this.cv2El = el; },
+      setSoRef: (el) => { this.soEl = el; },
+      setQRef: (el) => { this.qEl = el; },
+      nav,
+      topCls: 'top' + (s.scrolled || s.open || s.menu ? ' is-solid' : '') + (s.menu ? ' is-menu' : ''),
+      hintCls: 'hx-hint rv-f' + (s.hint ? '' : ' is-off'),
+      menuExp: s.menu ? 'true' : 'false',
+      menuOpen: s.menu,
+      menuClosed: !s.menu,
+      searchExp: s.search ? 'true' : 'false',
+      loginExp: s.login ? 'true' : 'false',
+      searchOpen: s.search,
+      loginOpen: s.login,
+      toggleMenu: () => this.setState({ menu: !s.menu, open: null }),
+      closeMenu: () => this.setState({ menu: false, open: null }),
+      toggleSearch: () => this.setState({ search: !s.search, login: false, open: null, menu: false }, () => { if (this.state.search && this.qEl) this.qEl.focus(); }),
+      toggleLogin: () => this.setState({ login: !s.login, search: false, open: null, menu: false }),
+      q: s.q,
+      onQ: (e) => this.setState({ q: e.target.value }),
+      onPalKey: (e) => { if (e.key === 'Escape') this.setState({ search: false }); },
+      indexCount: d.index.length,
+      showChips: words.length === 0,
+      chips: d.chips.map((c) => ({ label: c, pick: () => this.setState({ q: c }) })),
+      suggested: d.suggested,
+      results: results.slice(0, 8),
+      hasResults: results.length > 0,
+      noResults: words.length > 0 && results.length === 0,
+      resultsLabel: results.length === 1 ? '1 risultato' : results.length + ' risultati' + (results.length > 8 ? ' (mostrati i primi 8)' : '')
+    };
+  }
+}
+</script>
+</body>
+</html>

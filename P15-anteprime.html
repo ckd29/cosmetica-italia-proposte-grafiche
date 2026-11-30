@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta 15 · Materia — anteprima D, bianco con pochi tocchi caldi</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300..800&amp;display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#EEF0F4;color:#44527C;font:500 17px/1.5 "Urbanist","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1480px;margin:0 auto;padding:0 clamp(16px,3vw,48px)}
+.top{padding:clamp(40px,5vw,76px) 0 clamp(18px,2.2vw,30px)}
+.eye{font-size:12.5px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:#1F59A1}
+h1{margin-top:14px;font-size:clamp(36px,4.6vw,66px);font-weight:300;line-height:1.03;letter-spacing:-.035em;color:#203262}
+.lead{max-width:820px;margin-top:20px;font-size:clamp(18px,1.5vw,21px);line-height:1.5}
+.lead b,.box b{font-weight:700;color:#203262}
+h2{font-size:clamp(26px,2.7vw,40px);font-weight:300;line-height:1.08;letter-spacing:-.03em;color:#203262}
+h3{font-size:21px;font-weight:700;line-height:1.2;letter-spacing:-.01em;color:#203262}
+.sec{padding:clamp(28px,3.4vw,52px) 0}
+.sec > .wrap > h2 + p{max-width:780px;margin-top:10px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.box{padding:clamp(22px,2.4vw,34px);border-radius:28px;background:#fff}
+.box ul,.box ol{display:grid;gap:11px;margin-top:16px}
+.box ul li{position:relative;padding-left:26px}
+.box ul li::before{content:"";position:absolute;left:0;top:.52em;width:14px;height:6px;border-radius:99px;background:#95C1DE;rotate:-9deg}
+.box ol li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start}
+/* il numero: lo stesso segno nell'elenco e sull'immagine */
+.n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#E9A98A;color:#3A2314;font-size:15px;font-weight:800;line-height:1;box-shadow:0 0 0 3px #fff,0 8px 18px -6px rgba(32,50,98,.6)}
+.box .n{box-shadow:none;margin-top:-2px}
+.card{display:flex;flex-direction:column;border-radius:28px;background:#fff;overflow:hidden}
+.card.pick{box-shadow:0 0 0 3px #1F59A1}
+.shot{display:block;background:#DADDE4;line-height:0}
+.shot img{width:100%}
+.cap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:18px 22px 20px}
+.cap p{margin-top:4px;font-size:16px;line-height:1.4}
+.name{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.tag{padding:3px 11px;border-radius:999px;background:#1F59A1;color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.tag.now{background:#E3E6EC;color:#44527C}
+.txt{flex:1 1 300px;min-width:0}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:#203262;color:#fff;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background-color .25s}
+.go:hover{background:#1F59A1}
+.go.soft{background:#E8ECF2;color:#203262}
+.go.soft:hover{background:#D9DFE8}
+.go svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* pagina intera: due colonne, i nomi restano in cima mentre scorri */
+.cols{max-width:1240px}
+.cols .head{position:sticky;top:10px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;padding:10px 10px 10px 20px;border-radius:999px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 14px 30px -20px rgba(32,50,98,.5)}
+.cols .head b{font-size:16.5px;font-weight:700;color:#203262;white-space:nowrap}
+.cols .head .go{min-height:36px;padding:0 14px;font-size:13.5px}
+.page{position:relative;display:block;border-radius:22px;overflow:hidden;background:#DADDE4;line-height:0}
+.page img{width:100%}
+.page .n{position:absolute;translate:-50% -50%;width:34px;height:34px;font-size:17px}
+.phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:640px}
+.phones .shot{border-radius:30px;overflow:hidden}
+.phones p{margin-top:12px;font-size:15.5px;font-weight:700;color:#203262;text-align:center}
+.foot{padding:8px 0 clamp(48px,6vw,90px);font-size:15.5px}
+.foot p{max-width:900px}
+.foot p + p{margin-top:8px}
+code{font:600 14px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#203262}
+@media (max-width:1000px){.cols .head{position:static}}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="wrap">
+<p class="eye">Proposta 15 · Materia · anteprima D</p>
+<h1>Bianco, con pochi tocchi caldi</h1>
+<p class="lead">La pagina pubblicata <b>non è cambiata</b>: queste sono copie complete, da aprire, scorrere e toccare. Qui sotto, per prima, l’agenda che ti sembrava ancora fredda: due proposte.</p>
+</div>
+</header>
+
+<section class="sec">
+<div class="wrap">
+<h2>L’agenda, più calda: due proposte</h2>
+<p>Il fondo resta bianco in entrambe. Cambia solo dove sta la foto: scegli quella che preferisci.</p>
+</div>
+<div class="wrap two" style="margin-top:22px">
+<article class="card">
+<span class="shot"><img src="./assets/p15-ant-ag-0.webp" alt="L’agenda com’era: riquadri bianchi con caselle azzurrine e un calendario blu" width="1360" height="1050"></span>
+<div class="cap"><div class="txt"><div class="name"><h3>Com’era</h3><span class="tag now">Anteprima di prima</span></div><p>Solo bianco, blu e caselle azzurrine: nessuna foto, nessun tono caldo.</p></div></div>
+</article>
+<div class="box">
+<h3>Che cosa cambia, in tutte e due</h3>
+<ul>
+<li><b>Una foto vera</b>, con persone e luce calda: è lei a scaldare la sezione.</li>
+<li><b>Il prossimo appuntamento ha il colore del fondotinta</b>, nel calendario e nell’elenco: è l’unico accento caldo dentro i riquadri.</li>
+<li><b>Meno caselle azzurrine:</b> in circolari e notizie la data è in cifre sottili, senza casella.</li>
+<li>Restano i tre riquadri alla pari, il mese a calendario e gli elenchi com’erano.</li>
+</ul>
+</div>
+<article class="card pick">
+<a class="shot" href="P15-Home-anteprima-d.dc.html#agenda" target="_blank" rel="noopener"><img src="./assets/p15-ant-ag-1.webp" alt="Proposta 1: una foto grande accanto al titolo dell’agenda" width="1360" height="1140"></a>
+<div class="cap"><div class="txt"><div class="name"><h3>1 · Una foto accanto al titolo</h3><span class="tag">La mia scelta</span></div><p>Una sola foto grande apre la sezione; i tre riquadri restano puliti.</p></div><a class="go" href="P15-Home-anteprima-d.dc.html#agenda" target="_blank" rel="noopener">Apri dal vivo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a></div>
+</article>
+<article class="card">
+<a class="shot" href="P15-Home-anteprima-d2.dc.html#agenda" target="_blank" rel="noopener"><img src="./assets/p15-ant-ag-2.webp" alt="Proposta 2: una foto in cima a ciascuno dei tre riquadri dell’agenda" width="1360" height="1170"></a>
+<div class="cap"><div class="txt"><div class="name"><h3>2 · Una foto in ogni riquadro</h3></div><p>Tre foto, una per riquadro: più calda, ma più piena, e ricorda le tre pubblicazioni del Centro Studi.</p></div><a class="go" href="P15-Home-anteprima-d2.dc.html#agenda" target="_blank" rel="noopener">Apri dal vivo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a></div>
+</article>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<h2>La pagina intera</h2>
+<p>A sinistra com’è oggi, a destra l’anteprima (con l’agenda della proposta 1) e i sei punti caldi numerati.</p>
+</div>
+<div class="wrap two" style="margin-top:22px">
+<div class="box">
+<h3>Che cosa ho seguito</h3>
+<ul>
+<li><b>Lo sfondo è sempre bianco.</b> Apertura, servizi e anche l’agenda, che prima era azzurrina.</li>
+<li><b>Il caldo non è un colore della pagina:</b> sta in sei elementi, segnati qui accanto e sull’immagine.</li>
+<li><b>In «Dal Centro Studi» ci sono foto vere</b> al posto delle materie.</li>
+<li>Tutto il resto è com’era: titoli, pulsanti, riquadri azzurrini, sezioni blu, testi e movimento.</li>
+</ul>
+</div>
+<div class="box">
+<h3>Dove sta il caldo</h3>
+<ol>
+<li><span class="n">1</span><span><b>Apertura:</b> un piccolo tocco di fondotinta accanto al gel blu. Si stende e si tocca come il gel.</span></li>
+<li><span class="n">2</span><span><b>Numeri:</b> la barra del 48% dell’export è di fondotinta, sul blu scuro.</span></li>
+<li><span class="n">3</span><span><b>Dal Centro Studi:</b> tre foto vere, una per pubblicazione.</span></li>
+<li><span class="n">4</span><span><b>Servizi:</b> foto a colori, senza laboratorio (cinque, una per bisogno).</span></li>
+<li><span class="n">5</span><span><b>Agenda:</b> una foto vera e il prossimo appuntamento in color fondotinta.</span></li>
+<li><span class="n">6</span><span><b>Chiusura:</b> la crema è avorio invece che bianco freddo.</span></li>
+</ol>
+</div>
+</div>
+<div class="wrap">
+<div class="two cols" style="margin-top:22px">
+<div><div class="head"><b>Oggi</b><a class="go soft" href="P15-Home.dc.html" target="_blank" rel="noopener">Apri</a></div><a class="page" href="P15-Home.dc.html" target="_blank" rel="noopener"><img src="./assets/p15-ant-oggi-pagina.webp" alt="Pagina intera di oggi" width="800" height="3712" loading="lazy"></a></div>
+<div><div class="head"><b>Anteprima D</b><a class="go" href="P15-Home-anteprima-d.dc.html" target="_blank" rel="noopener">Apri dal vivo</a></div><a class="page" href="P15-Home-anteprima-d.dc.html" target="_blank" rel="noopener"><img src="./assets/p15-ant-d-pagina.webp" alt="Pagina intera dell’anteprima D, con i sei punti caldi numerati" width="800" height="3763" loading="lazy"><span class="n" style="left:83.5%;top:11.4%" aria-hidden="true">1</span><span class="n" style="left:69.5%;top:21.2%" aria-hidden="true">2</span><span class="n" style="left:50%;top:31.52%" aria-hidden="true">3</span><span class="n" style="left:55.9%;top:45.92%" aria-hidden="true">4</span><span class="n" style="left:55.6%;top:58.05%" aria-hidden="true">5</span><span class="n" style="left:88.5%;top:83.85%" aria-hidden="true">6</span></a></div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<h2>L’apertura</h2>
+</div>
+<div class="wrap two" style="margin-top:22px">
+<article class="card">
+<a class="shot" href="P15-Home.dc.html" target="_blank" rel="noopener"><img src="./assets/p15-ant-oggi-apertura.webp" alt="Apertura di oggi: pagina bianca con una spalmata di gel blu" width="1440" height="900" loading="lazy"></a>
+<div class="cap"><div class="txt"><div class="name"><h3>Oggi</h3><span class="tag now">Pubblicata</span></div><p>Solo gel blu.</p></div><a class="go soft" href="P15-Home.dc.html" target="_blank" rel="noopener">Apri<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a></div>
+</article>
+<article class="card">
+<a class="shot" href="P15-Home-anteprima-d.dc.html" target="_blank" rel="noopener"><img src="./assets/p15-ant-d-apertura.webp" alt="Anteprima D: lo stesso gel blu con un piccolo tocco di fondotinta sotto la coda" width="1440" height="900" loading="lazy"></a>
+<div class="cap"><div class="txt"><div class="name"><h3>Anteprima D</h3></div><p>Lo stesso gel, con un tocco di fondotinta in basso a destra.</p></div><a class="go" href="P15-Home-anteprima-d.dc.html" target="_blank" rel="noopener">Apri dal vivo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a></div>
+</article>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<h2>Sul telefono</h2>
+<p>Sotto il gel non c’è posto: il tocco caldo sta sopra, a sinistra. Sugli schermi più bassi non compare.</p>
+</div>
+<div class="wrap">
+<div class="phones" style="margin-top:22px">
+<div><span class="shot"><img src="./assets/p15-ant-oggi-telefono.webp" alt="Apertura di oggi sul telefono" width="585" height="1266" loading="lazy"></span><p>Oggi</p></div>
+<div><span class="shot"><img src="./assets/p15-ant-d-telefono.webp" alt="Anteprima D sul telefono" width="585" height="1266" loading="lazy"></span><p>Anteprima D</p></div>
+</div>
+</div>
+</section>
+
+<footer class="foot">
+<div class="wrap">
+<p>Le immagini qui sopra sono catture ferme: dal vivo gel e fondotinta si stendono al caricamento e si spostano sotto il mouse.</p>
+<p>Le anteprime sono file a parte (<code>P15-Home-anteprima-d</code> con la proposta 1 dell’agenda, <code>P15-Home-anteprima-d2</code> con la proposta 2): non sono nell’indice né nel canvas, e si tolgono senza lasciare traccia.</p>
+</div>
+</footer>
+</body>
+</html>
