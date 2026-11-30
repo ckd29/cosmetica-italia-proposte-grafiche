@@ -593,6 +593,42 @@
       "w": 1200,
       "h": 3466,
       "title": "P15 · Scheda di progetto"
+    },
+    {
+      "file": "P16-Home.dc.html",
+      "x": 0,
+      "y": 37950,
+      "w": 1440,
+      "h": 5699,
+      "title": "P16 · In orbita — Homepage desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "P16-Home-mobile.dc.html",
+      "x": 1520,
+      "y": 37950,
+      "w": 390,
+      "h": 3449,
+      "title": "P16 · Homepage mobile 390 (1/2)",
+      "is_interactive": true
+    },
+    {
+      "file": "P16-Home-mobile-2.dc.html",
+      "x": 1990,
+      "y": 37950,
+      "w": 390,
+      "h": 4137,
+      "title": "P16 · Homepage mobile 390 (2/2)",
+      "is_interactive": true
+    },
+    {
+      "file": "P16-Scheda.dc.html",
+      "x": 2460,
+      "y": 37950,
+      "w": 1200,
+      "h": 7178,
+      "title": "P16 · Scheda di progetto"
     }
   ],
   "annotations": [
@@ -711,6 +747,15 @@
       "w": 240,
       "maxW": 3660,
       "text": "Proposta 15 · Materia — bianco e blu di confindustria.it, senza oggetti in posa: sotto il titolo al centro una spalmata di gel blu resa in tempo reale, che si stende al caricamento e si sposta sotto il mouse come sotto un dito; il fondo della pagina cambia colore da una sezione all’altra. Numeri con il gel che misura l’export, servizi in una frase da completare, agenda con il mese a colpo d’occhio e, in chiusura, crema bianca sul blu",
+      "kind": "title1"
+    },
+    {
+      "id": "tP16",
+      "x": 0,
+      "y": 37650,
+      "w": 240,
+      "maxW": 3660,
+      "text": "Proposta 16 · In orbita — blu e bianco di confindustria.it, senza colori caldi aggiunti: il calore lo portano le foto. Nell’apertura dodici foto vere girano in un anello a tre dimensioni intorno al titolo «Tutto quello che ruota intorno alla bellezza»: escono dal centro al caricamento, si trascinano e continuano per inerzia, quelle lontane vanno fuori fuoco (nella tavola la pagina è ferma: il movimento si vede aprendo la homepage). Numeri con la finestra che si apre, agenda in tre riquadri di vetro, servizi con le capsule, chiusura allo specchio, footer con la mappa del sito",
       "kind": "title1"
     }
   ],

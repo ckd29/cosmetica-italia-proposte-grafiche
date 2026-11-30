@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta 16 · Scheda di progetto</title>
+<link rel="icon" href="data:,">
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..600&amp;family=Martian+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+.p16s{width:1200px;box-sizing:border-box;padding-top:24px;background:#fff;color:#46527A;font-family:"Host Grotesk","Helvetica Neue",Arial,sans-serif;font-size:17px;font-weight:400;line-height:1.5;-webkit-font-smoothing:antialiased}
+.p16s *{box-sizing:border-box}
+.p16s h1,.p16s h2,.p16s h3{margin:0;font-weight:300;letter-spacing:-.04em;line-height:1.05;color:#203262}
+.p16s p,.p16s figure{margin:0}
+.p16s ul,.p16s ol{list-style:none;margin:0;padding:0}
+.p16s img{display:block}
+.p16s .lab{display:flex;align-items:center;gap:10px;font-family:"Martian Mono",ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#1F59A1}
+.p16s .lab::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.p16s .hd{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:center;margin:0 24px;padding:48px 40px 48px 48px;border-radius:36px;background:radial-gradient(80% 110% at 78% 40%,#2B478C 0%,#203262 48%,#141D42 100%);color:rgba(255,255,255,.86)}
+.p16s .hd .lab{color:rgba(255,255,255,.78)}
+.p16s .hd h1{margin-top:18px;font-size:64px;color:#fff}
+.p16s .hd p{margin-top:20px;font-size:18px;text-wrap:pretty}
+.p16s .shot{aspect-ratio:16/10;overflow:hidden;border-radius:24px;box-shadow:0 34px 60px -34px rgba(4,8,30,.9),0 0 0 1px rgba(255,255,255,.14)}
+.p16s .shot img{width:100%;height:100%;object-fit:cover}
+.p16s .bd{display:flex;flex-direction:column;gap:64px;padding:60px 52px 40px}
+.p16s h2{margin-top:16px;font-size:44px}
+.p16s .intro{margin-top:16px;max-width:66ch;font-size:18px;text-wrap:pretty}
+.p16s .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.p16s .steps figure{padding:12px 12px 24px;border-radius:30px;background:#F2F5FB}
+.p16s .steps img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:20px}
+.p16s .steps figcaption{padding:18px 12px 0;font-size:16px;line-height:1.45}
+.p16s i.k{display:block;margin-bottom:8px;font-family:"Martian Mono",ui-monospace,Menlo,monospace;font-size:12px;font-style:normal;letter-spacing:.06em;color:#1F59A1}
+.p16s b.t{display:block;margin-bottom:6px;font-size:25px;font-weight:300;letter-spacing:-.03em;line-height:1.12;color:#203262}
+.p16s .sc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 14px;margin-top:28px;padding:38px 34px 32px;border-radius:36px;background:radial-gradient(90% 120% at 50% 30%,#2F6CBC 0%,#1F59A1 22%,#203262 56%,#141D42 100%)}
+.p16s .sc figure{color:#fff}
+.p16s .sc img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:20px;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 24px 40px -22px rgba(5,9,30,.8)}
+.p16s .sc figcaption{display:flex;align-items:baseline;gap:9px;margin-top:12px;font-size:17px;font-weight:300;letter-spacing:-.015em}
+.p16s .sc figcaption i{font-family:"Martian Mono",ui-monospace,Menlo,monospace;font-size:11.5px;font-style:normal;letter-spacing:.06em;color:rgba(255,255,255,.72)}
+.p16s .two{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:52px}
+.p16s .pal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 14px;margin-top:26px}
+.p16s .sw{display:flex;flex-direction:column;gap:3px}
+.p16s .sw i{display:block;height:92px;border-radius:22px}
+.p16s .sw b{margin-top:10px;font-size:18px;font-weight:500;color:#203262}
+.p16s .sw code{font-family:"Martian Mono",ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.04em;color:#5A6589}
+.p16s .sw span{font-size:15px;line-height:1.4}
+.p16s .note{margin-top:18px;font-size:15.5px;color:#46527A;text-wrap:pretty}
+.p16s .fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.p16s .fx li{padding:24px 24px 26px;border-radius:26px;background:#F2F5FB;font-size:16px;line-height:1.45}
+.p16s .fx li:first-child{background:#203262;color:rgba(255,255,255,.88)}
+.p16s .fx li:first-child b.t{color:#fff}
+.p16s .fx li:first-child i.k{color:rgba(255,255,255,.72)}
+.p16s .wide{margin-top:28px;border-radius:28px;overflow:hidden;box-shadow:0 0 0 1px rgba(32,50,98,.08)}
+.p16s .wide img{width:100%;height:auto}
+.p16s .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.p16s .duo figure{border-radius:26px;overflow:hidden;box-shadow:0 0 0 1px rgba(32,50,98,.08)}
+.p16s .duo img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.p16s .tel{display:grid;grid-template-columns:292px minmax(0,1fr);gap:48px;align-items:center;margin-top:28px;padding:30px 48px 30px 30px;border-radius:34px;background:#F2F5FB}
+.p16s .tel figure{border-radius:30px;overflow:hidden;box-shadow:0 30px 50px -36px rgba(20,31,69,.8)}
+.p16s .tel img{width:100%;height:auto}
+.p16s .tel h3{font-size:30px}
+.p16s .tel ul{display:grid;gap:12px;margin-top:18px;font-size:16.5px;line-height:1.45}
+.p16s .tel li,.p16s .keep li{position:relative;padding-left:22px}
+.p16s .tel li::before,.p16s .keep li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:#1F59A1}
+.p16s .ty{margin-top:26px;padding:32px 34px;border-radius:28px;background:#203262}
+.p16s .ty .t{font-size:44px;font-weight:300;line-height:1.04;letter-spacing:-.045em;color:#fff}
+.p16s .ty .m{margin-top:18px;font-family:"Martian Mono",ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.74)}
+.p16s .sz{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;margin-top:18px}
+.p16s .sz span{padding:6px 0;font-size:16px}
+.p16s .sz span:nth-child(odd){font-family:"Martian Mono",ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.04em;color:#1F59A1;white-space:nowrap;padding-top:10px}
+.p16s .ok{display:grid;gap:8px;margin-top:26px}
+.p16s .ok li{position:relative;padding:12px 16px 12px 44px;border-radius:18px;background:#F2F5FB;font-size:16px;line-height:1.45}
+.p16s .ok li::before{content:"";position:absolute;left:18px;top:20px;width:10px;height:5px;border-left:1.6px solid #1F59A1;border-bottom:1.6px solid #1F59A1;transform:rotate(-45deg)}
+.p16s .keep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.p16s .keep>div{padding:28px 30px;border-radius:28px;background:#F2F5FB}
+.p16s .keep>div:first-child{background:#203262;color:rgba(255,255,255,.88)}
+.p16s .keep>div:first-child h3{color:#fff}
+.p16s .keep>div:first-child li::before{background:#fff}
+.p16s .keep h3{font-size:26px;font-weight:300}
+.p16s .keep ul{display:grid;gap:9px;margin-top:16px;font-size:16px;line-height:1.45}
+.p16s .ph{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:22px 12px;margin-top:28px}
+.p16s .ph img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:20px;background:#203262}
+.p16s .ph figcaption{margin-top:10px;font-size:14px;line-height:1.4}
+.p16s .ph figcaption b{display:block;font-size:15.5px;font-weight:500;color:#203262}
+.p16s .ft{margin:0 52px;padding:22px 0 36px;font-size:14.5px;color:#5A6589}
+</style>
+</helmet>
+<div class="p16s">
+<header class="hd">
+<div>
+<p class="lab">Proposta 16 · In orbita</p>
+<h1>Scheda di progetto</h1>
+<p>Una homepage blu e bianca, nei colori di Confindustria, in cui il calore non viene da una tavolozza aggiunta ma dalle fotografie. Nell’apertura dodici foto girano in un anello intorno al titolo: si trascinano, prendono velocità, e quelle lontane vanno fuori fuoco.</p>
+</div>
+<figure class="shot"><img src="./assets/p16-s-apertura.webp" alt="L’apertura della homepage: il titolo «Tutto quello che ruota intorno alla bellezza» al centro di un anello di dodici foto" width="1440" height="900" loading="lazy" decoding="async"></figure>
+</header>
+
+<div class="bd">
+<section>
+<p class="lab">L’idea</p>
+<h2>Il titolo al centro, il settore intorno.</h2>
+<p class="intro">«Tutto quello che ruota intorno alla bellezza» va preso alla lettera: profumi, rossetti, creme, capelli, pelle. Dodici foto girano in un anello inclinato intorno al titolo, come i mondi del settore intorno all’associazione che li rappresenta.</p>
+<div class="steps">
+<figure><img src="./assets/p16-s-ingresso.webp" alt="L’ingresso: le schede escono dal centro del palco e si aprono in orbita" width="1200" height="750" loading="lazy" decoding="async"><figcaption><i class="k">01 · L’INGRESSO</i><b class="t">Le foto escono dal centro</b>Al caricamento le dodici schede partono dal centro del palco e si aprono in orbita girando; il titolo sale da sotto, una riga dopo l’altra.</figcaption></figure>
+<figure><img src="./assets/p16-s-giro.webp" alt="L’anello trascinato con il mouse: un cursore rotondo con la scritta «Trascina»" width="1200" height="750" loading="lazy" decoding="async"><figcaption><i class="k">02 · IL GIRO</i><b class="t">Si trascina, e continua a girare</b>L’anello gira da solo. Con il mouse o con il dito lo si trascina: prende velocità, rallenta e riprende il suo passo. Un cursore rotondo dice che si può fare.</figcaption></figure>
+<figure><img src="./assets/p16-s-numeri.webp" alt="La sezione dei numeri con la grande foto dei vasetti di colore" width="1200" height="750" loading="lazy" decoding="async"><figcaption><i class="k">03 · LA LUCE</i><b class="t">Le foto fanno luce</b>Sul blu le foto portano il colore; sul bianco lasciano sotto di sé un riflesso dei propri toni. Il calore della pagina è tutto qui.</figcaption></figure>
+</div>
+</section>
+
+<section>
+<p class="lab">Le foto</p>
+<h2>Dodici mondi, un solo anello.</h2>
+<div class="sc">
+<figure><img src="./assets/p16-o-01.webp" alt="Un occhio fra i fiori" width="660" height="880" loading="lazy" decoding="async"><figcaption><i>01</i>Viso</figcaption></figure>
+<figure><img src="./assets/p16-o-02.webp" alt="Due rossetti rossi" width="660" height="880" loading="lazy" decoding="async"><figcaption><i>02</i>Rossetti</figcaption></figure>
+<figure><img src="./assets/p16-o-03.webp" alt="Capelli mossi dal vento" width="660" height="880" loading="lazy" decoding="async"><figcaption><i>03</i>Capelli</figcaption></figure>
+<figure><img src="./assets/p16-o-04.webp" alt="Un flacone di profumo su fondo blu" width="660" height="880" loading="lazy" decoding="async"><figcaption><i>04</i>Profumi</figcaption></figure>
+<figure><img src="./assets/p16-o-05.webp" alt="Una crema stesa sulla guancia" width="660" height="880" loading="lazy" decoding="async"><figcaption><i>05</i>Creme</figcaption></figure>
+<figure><img src="./assets/p16-o-06.webp" alt="Due pennelli nella cipria" width="660" height="880" loading="lazy" decoding="async"><figcaption><i>06</i>Ciprie</figcaption></figure>
+<figure><img src="./assets/p16-o-07.webp" alt="Un volto con i capelli ramati" width="660" height="880" loading="lazy" decoding="async"><figcaption><i>07</i>Trucco</figcaption></figure>
+<figure><img src="./assets/p16-o-08.webp" alt="Una mano con le unghie curate" width="660" height="880" loading="lazy" decoding="async"><figcaption><i>08</i>Unghie</figcaption></figure>
+<figure><img src="./assets/p16-o-09.webp" alt="Un volto con il rossetto rosso" width="660" height="880" loading="lazy" decoding="async"><figcaption><i>09</i>Labbra</figcaption></figure>
+<figure><img src="./assets/p16-o-10.webp" alt="Uno spruzzo di profumo" width="660" height="880" loading="lazy" decoding="async"><figcaption><i>10</i>Essenze</figcaption></figure>
+<figure><img src="./assets/p16-o-11.webp" alt="Una nuca con lo chignon" width="660" height="880" loading="lazy" decoding="async"><figcaption><i>11</i>Corpo</figcaption></figure>
+<figure><img src="./assets/p16-o-12.webp" alt="Un volto con le lentiggini e un fiore bianco" width="660" height="880" loading="lazy" decoding="async"><figcaption><i>12</i>Pelle</figcaption></figure>
+</div>
+<p class="note">Ogni scheda porta il nome del suo mondo, che compare quando passa davanti. Le schede vicine passano davanti al titolo, quelle lontane dietro, più scure e fuori fuoco: la profondità è calcolata scheda per scheda, senza librerie.</p>
+<p class="note">I titoli delle sezioni proseguono il discorso: «Nasce in Italia. Arriva nel mondo.» per i numeri, «Accanto a chi la bellezza la produce.» per i servizi, «Nasce nelle imprese. Arriva ogni giorno allo specchio.» per chi vuole associarsi.</p>
+</section>
+
+<section class="two">
+<div>
+<p class="lab">Colore</p>
+<h2>Blu e bianco. Nient’altro.</h2>
+<div class="pal">
+<div class="sw"><i style="background:#203262"></i><b>Blu Confindustria</b><code>#203262</code><span>Palchi, titoli sul bianco, pulsanti.</span></div>
+<div class="sw"><i style="background:#1F59A1"></i><b>Blu</b><code>#1F59A1</code><span>Etichette e segni di stato.</span></div>
+<div class="sw"><i style="background:#141D42"></i><b>Blu profondo</b><code>#141D42</code><span>I bordi dei palchi, per dare profondità.</span></div>
+<div class="sw"><i style="background:#fff;box-shadow:inset 0 0 0 1px rgba(32,50,98,.14)"></i><b>Bianco</b><code>#FFFFFF</code><span>La pagina e i testi sul blu.</span></div>
+<div class="sw"><i style="background:#F2F5FB"></i><b>Bianco velato</b><code>#F2F5FB</code><span>Solo per pulsanti secondari ed etichette.</span></div>
+<div class="sw"><i style="background:#46527A"></i><b>Testo</b><code>#46527A</code><span>Paragrafi sul bianco (7,7:1).</span></div>
+</div>
+</div>
+<div>
+<p class="lab">La luce</p>
+<h2>Il caldo viene dalle foto.</h2>
+<p class="note">Nell’interfaccia non c’è alcun colore caldo: niente sabbia, niente cipria, niente parole colorate. Il caldo sta nelle foto: pelle, rossetti, capelli, fiori.</p>
+<p class="note">Le foto scattate su fondo nero sono state portate al blu notte del palco, così non aprono buchi neri nell’anello.</p>
+<p class="note">Niente gel, liquidi o azzurrini: il blu è quello scuro e opaco di Confindustria, e le foto non sono virate.</p>
+</div>
+</section>
+
+<section>
+<p class="lab">Movimento</p>
+<h2>Che cosa si muove, e quando.</h2>
+<ul class="fx">
+<li><i class="k">APERTURA</i><b class="t">Un anello in tre dimensioni</b>Dodici schede girano intorno al titolo, a circa quaranta secondi a giro, e galleggiano appena. Quelle davanti sono grandi e nitide, quelle dietro piccole e sfocate. C’è il tasto di pausa.</li>
+<li><i class="k">MOUSE</i><b class="t">Si trascina, e risponde</b>Trascinando, l’anello gira con la mano e poi continua per inerzia. Il piano dell’orbita si inclina seguendo il puntatore; la scheda sotto il mouse viene avanti e si schiarisce.</li>
+<li><i class="k">NUMERI</i><b class="t">La finestra si spalanca</b>Entrando nello schermo, la foto dei colori passa da capsula stretta a tutta larghezza; le cifre contano da zero.</li>
+<li><i class="k">SERVIZI</i><b class="t">Finestre che si aprono</b>Al passaggio del mouse la capsula di ogni servizio si allarga in un riquadro e le altre voci si attenuano.</li>
+<li><i class="k">AGENDA</i><b class="t">Vetro sul blu</b>I tre riquadri alla pari salgono uno dopo l’altro; dietro, la luce di una foto.</li>
+<li><i class="k">TESTATA</i><b class="t">Una capsula che cambia tono</b>Di vetro scuro sui palchi blu, bianca sulla pagina: resta sempre in alto.</li>
+</ul>
+<figure class="wide"><img src="./assets/p16-s-servizi.webp" alt="L’elenco dei servizi con la finestra della prima voce aperta al passaggio del mouse" width="1440" height="620" loading="lazy" decoding="async"></figure>
+<div class="duo">
+<figure><img src="./assets/p16-s-agenda.webp" alt="Agenda, circolari e notizie in tre riquadri di vetro su un palco blu" width="1200" height="750" loading="lazy" decoding="async"></figure>
+<figure><img src="./assets/p16-s-chiusura.webp" alt="La chiusura: una donna si mette il rossetto allo specchio, accanto l’invito ad associarsi" width="1200" height="750" loading="lazy" decoding="async"></figure>
+</div>
+</section>
+
+<section>
+<p class="lab">Sul telefono</p>
+<h2>Lo stesso anello, in piedi.</h2>
+<div class="tel">
+<figure><img src="./assets/p16-s-telefono.webp" alt="L’apertura sul telefono: il titolo in alto e l’anello di foto sotto" width="780" height="1688" loading="lazy" decoding="async"></figure>
+<div>
+<h3>Titolo in alto, anello sotto.</h3>
+<ul>
+<li>Titolo e azioni stanno in alto, nel primo schermo; l’anello riempie il resto e le schede davanti escono appena dal bordo.</li>
+<li>Si fa girare con il dito, in orizzontale; in verticale la pagina scorre come sempre.</li>
+<li>I servizi diventano un elenco con la capsula a sinistra; i tre riquadri dell’agenda vanno uno sotto l’altro.</li>
+<li>Il menu si apre in un foglio bianco sotto la capsula della testata.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="two">
+<div>
+<p class="lab">Tipografia</p>
+<h2>Sottile, grande, stretta.</h2>
+<div class="ty"><p class="t">Tutto quello che ruota<br>intorno alla bellezza.</p><p class="m">Host Grotesk 300 · Martian Mono per le etichette</p></div>
+<div class="sz"><span>TITOLO</span><span>81 px a 1440×900, 103 a 1920×1080, 42 sul telefono</span><span>SEZIONI</span><span>da 34 a 62 px, peso 300</span><span>TESTO</span><span>da 15,5 a 17 px; mai sotto i 12 px</span></div>
+</div>
+<div>
+<p class="lab">Qualità</p>
+<h2>Che cosa è stato verificato.</h2>
+<ul class="ok">
+<li>Console senza errori e 60 fotogrammi al secondo: a riposo, in ingresso e mentre si trascina.</li>
+<li>Pagina ferma (tavola alta) o «riduci movimento»: l’anello è fermo, completo e leggibile.</li>
+<li>Apertura provata da 360 a 2560 px di larghezza, anche su finestre basse.</li>
+<li>Il tasto di pausa ferma il giro e il galleggiamento; fuori dallo schermo l’anello si ferma da solo.</li>
+<li>Le due azioni e il tasto di pausa restano sempre cliccabili, anche con le schede che passano.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<p class="lab">Rispetto alle altre proposte</p>
+<h2>Che cosa è nuovo, che cosa è rimasto.</h2>
+<div class="keep">
+<div><h3>Nuovo</h3><ul>
+<li>L’apertura: un anello di dodici foto che gira intorno al titolo, in tre dimensioni, e si trascina.</li>
+<li>Le foto: volti, mani e prodotti da vicino, in luce calda, senza marchi in evidenza.</li>
+<li>La luce delle foto al posto di una tavolozza calda.</li>
+<li>Numeri con la finestra che si apre, servizi con le capsule, chiusura con lo specchio.</li>
+<li>Carattere, testata a capsula, testi di tutti i titoli.</li>
+</ul></div>
+<div><h3>Rimasto, perché già scelto</h3><ul>
+<li>Agenda, circolari e notizie in tre riquadri di vetro alla pari.</li>
+<li>Il footer con la mappa del sito.</li>
+<li>Le due azioni dentro una capsula.</li>
+<li>Nessuna linea di divisione e nessuna parola gigante.</li>
+<li>Menu, contenuti e dati del sito attuale.</li>
+</ul></div>
+</div>
+</section>
+
+<section>
+<p class="lab">Immagini</p>
+<h2>Diciannove foto vere, da Unsplash.</h2>
+<p class="intro">Sono segnaposto con licenza libera: nel sito vero andrebbero sostituite con foto delle imprese associate, tenendo lo stesso taglio (da vicino, luce calda, volti, mani e materiali).</p>
+<div class="ph">
+<figure><img src="./assets/p16-o-01.webp" alt="" width="660" height="880" loading="lazy" decoding="async"><figcaption><b>Viso</b>Daniela Mancheva</figcaption></figure>
+<figure><img src="./assets/p16-o-02.webp" alt="" width="660" height="880" loading="lazy" decoding="async"><figcaption><b>Rossetti</b>Mehmet Ali Turan</figcaption></figure>
+<figure><img src="./assets/p16-o-03.webp" alt="" width="660" height="880" loading="lazy" decoding="async"><figcaption><b>Capelli</b>Brandon Zacharias</figcaption></figure>
+<figure><img src="./assets/p16-o-04.webp" alt="" width="660" height="880" loading="lazy" decoding="async"><figcaption><b>Profumi</b>Davide Zacchello</figcaption></figure>
+<figure><img src="./assets/p16-o-05.webp" alt="" width="660" height="880" loading="lazy" decoding="async"><figcaption><b>Creme</b>Leighann Blackwood</figcaption></figure>
+<figure><img src="./assets/p16-o-06.webp" alt="" width="660" height="880" loading="lazy" decoding="async"><figcaption><b>Ciprie</b>Kate Laine</figcaption></figure>
+<figure><img src="./assets/p16-o-07.webp" alt="" width="660" height="880" loading="lazy" decoding="async"><figcaption><b>Trucco</b>see plus</figcaption></figure>
+<figure><img src="./assets/p16-o-08.webp" alt="" width="660" height="880" loading="lazy" decoding="async"><figcaption><b>Unghie</b>Margarita Yutsaytis</figcaption></figure>
+<figure><img src="./assets/p16-o-09.webp" alt="" width="660" height="880" loading="lazy" decoding="async"><figcaption><b>Labbra</b>Anupam Roy</figcaption></figure>
+<figure><img src="./assets/p16-o-10.webp" alt="" width="660" height="880" loading="lazy" decoding="async"><figcaption><b>Essenze</b>Jayaraj Devaraj</figcaption></figure>
+<figure><img src="./assets/p16-o-11.webp" alt="" width="660" height="880" loading="lazy" decoding="async"><figcaption><b>Corpo</b>jei fernandez</figcaption></figure>
+<figure><img src="./assets/p16-o-12.webp" alt="" width="660" height="880" loading="lazy" decoding="async"><figcaption><b>Pelle</b>Sahand Hoseini</figcaption></figure>
+<figure><img src="./assets/p16-pano.webp" alt="" width="2200" height="900" loading="lazy" decoding="async"><figcaption><b>Colori</b>jason hu</figcaption></figure>
+<figure><img src="./assets/p16-specchio.webp" alt="" width="2200" height="1160" loading="lazy" decoding="async"><figcaption><b>Specchio</b>Daria Gordova</figcaption></figure>
+<figure><img src="./assets/p16-sv-1.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><figcaption><b>Pipetta</b>Fulvio Ciccolo</figcaption></figure>
+<figure><img src="./assets/p16-sv-2.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><figcaption><b>Flacone</b>Fulvio Ciccolo</figcaption></figure>
+<figure><img src="./assets/p16-sv-3.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><figcaption><b>Pennello</b>freestocks</figcaption></figure>
+<figure><img src="./assets/p16-sv-4.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><figcaption><b>Balsamo</b>Trew</figcaption></figure>
+<figure><img src="./assets/p16-sv-5.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><figcaption><b>Sguardo</b>Amanda Dalbjörn</figcaption></figure>
+</div>
+</section>
+</div>
+<p class="ft">Proposta 16 · «In orbita» — prototipo di restyling per Cosmetica Italia · direzione non definitiva · contenuti dal sito pubblico al 17/11/2026</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":7178}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
