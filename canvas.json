@@ -621,6 +621,42 @@
       "w": 1200,
       "h": 4477,
       "title": "P15 · Scheda di progetto"
+    },
+    {
+      "file": "P17-Home.dc.html",
+      "x": 0,
+      "y": 38100,
+      "w": 1440,
+      "h": 6363,
+      "title": "P17 · Tessere — Homepage desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "P17-Home-mobile.dc.html",
+      "x": 1520,
+      "y": 38100,
+      "w": 390,
+      "h": 4706,
+      "title": "P17 · Homepage mobile 390 (1/2)",
+      "is_interactive": true
+    },
+    {
+      "file": "P17-Home-mobile-2.dc.html",
+      "x": 1990,
+      "y": 38100,
+      "w": 390,
+      "h": 4892,
+      "title": "P17 · Homepage mobile 390 (2/2)",
+      "is_interactive": true
+    },
+    {
+      "file": "P17-Scheda.dc.html",
+      "x": 2460,
+      "y": 38100,
+      "w": 1200,
+      "h": 4196,
+      "title": "P17 · Scheda di progetto"
     }
   ],
   "annotations": [
@@ -739,6 +775,15 @@
       "w": 240,
       "maxW": 3660,
       "text": "Proposta 15 · Materia — bianco e blu di confindustria.it, senza oggetti in posa: sotto il titolo al centro una spalmata di gel blu resa in tempo reale, che si stende al caricamento e si sposta sotto il mouse come sotto un dito; il fondo della pagina cambia colore da una sezione all’altra. Sul bianco pochi tocchi caldi: fondotinta accanto al gel e nella barra dell’export, foto vere a colori naturali, agenda a mosaico (sei tessere) con il prossimo appuntamento color fondotinta. Servizi in una frase da completare e, in chiusura, crema avorio sul blu",
+      "kind": "title1"
+    },
+    {
+      "id": "tP17",
+      "x": 0,
+      "y": 37800,
+      "w": 240,
+      "maxW": 3660,
+      "text": "Proposta 17 · Tessere — dal riferimento «OpenBank»: pagina bianca, blu di Confindustria e foto vere dai toni caldi. Nell’apertura, accanto al titolo, quattro tessere arrotondate (due foto e due capsule con il prossimo appuntamento e il fatturato del settore) che si aprono a diaframma da un solo cerchio; le foto cambiano da sole, o con un clic, aprendosi allo stesso modo. Sotto: agenda in tre capsule con il mese a calendario, servizi in cinque capsule che si allargano, numeri in tessere, «In evidenza» con le foto a diaframma in cascata",
       "kind": "title1"
     }
   ],
