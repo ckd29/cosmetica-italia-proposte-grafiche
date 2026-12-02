@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta 11 · Sipario · apertura sul telefono, più effetto</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:#fff}
+body{font-family:Jost,"Helvetica Neue",Arial,sans-serif;color:#1B2A58;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+main{max-width:1440px;margin:0 auto;padding:clamp(24px,3.4vw,52px) clamp(16px,2.6vw,40px) 64px}
+.lab{display:flex;align-items:center;gap:10px;margin:0;font-family:Jost,"Helvetica Neue",Arial,sans-serif;font-size:13px;letter-spacing:.02em;color:#1F59A1}
+.lab::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+h1{margin:14px 0 0;font-family:Jost,"Helvetica Neue",Arial,sans-serif;font-size:clamp(32px,3.6vw,54px);font-weight:300;letter-spacing:-.04em;line-height:1.05;color:#0E1E46;text-wrap:balance}
+.intro{margin:16px 0 0;max-width:78ch;font-size:17px;color:#46527A;text-wrap:pretty}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:26px}
+.bar span{margin-right:6px;font-family:Jost,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:#5A6589}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#F1F5FB}
+.seg button,.again{height:38px;padding:0 16px;border:0;border-radius:999px;background:none;font:inherit;font-size:14.5px;font-weight:500;color:#1B2A58;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#0E1E46;color:#fff}
+.seg button:not([aria-pressed=true]):hover{background:#E3EAF6}
+.again{background:#F1F5FB}
+.again:hover{background:#E3EAF6}
+button:focus-visible,a:focus-visible{outline:2px solid #1F59A1;outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,390px));gap:clamp(18px,3vw,48px);margin-top:clamp(24px,3vw,36px);align-items:start}
+article{display:flex;flex-direction:column;gap:14px;min-width:0}
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:34px}
+h2{margin:0;font-family:Jost,"Helvetica Neue",Arial,sans-serif;font-size:clamp(22px,1.8vw,28px);font-weight:400;letter-spacing:-.03em;line-height:1.1;color:#0E1E46}
+.k{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 9px;border-radius:999px;background:#0E1E46;color:#fff;font-family:Jost,"Helvetica Neue",Arial,sans-serif;font-size:13px}
+.k.o{background:#E8EEF8;color:#1B2A58}
+.tip{padding:4px 10px;border-radius:999px;background:#5B8DFF;color:#06122E;font-family:Jost,"Helvetica Neue",Arial,sans-serif;font-size:11.5px;letter-spacing:.03em;text-transform:uppercase}
+.fr{position:relative;width:100%;max-width:390px;border-radius:30px;overflow:hidden;background:#020A18;box-shadow:0 0 0 1px rgba(14,30,70,.08),0 34px 60px -40px rgba(14,30,70,.7)}
+.fr iframe{position:absolute;left:0;top:0;width:390px;border:0;transform-origin:0 0}
+article p{margin:0;max-width:44ch;color:#46527A;text-wrap:pretty}
+.go{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;height:40px;padding:0 16px;border-radius:999px;background:#F1F5FB;color:#1B2A58;font-size:14.5px;font-weight:500;text-decoration:none;white-space:nowrap}
+.go:hover{background:#E3EAF6}
+.go svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.note{margin-top:28px;max-width:84ch;font-size:15px;color:#5A6589;text-wrap:pretty}
+h3{margin:clamp(48px,6vw,80px) 0 0;font-family:Jost,"Helvetica Neue",Arial,sans-serif;font-size:clamp(26px,2.4vw,36px);font-weight:300;letter-spacing:-.035em;color:#0E1E46}
+.chg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px clamp(24px,4vw,56px);max-width:1120px;margin:22px 0 0;padding:0;list-style:none}
+.chg li{position:relative;padding-left:22px;color:#46527A;text-wrap:pretty}
+.chg li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:#5B8DFF}
+.chg b{font-weight:500;color:#0E1E46}
+.strips{display:grid;gap:clamp(28px,3vw,44px);margin-top:22px}
+.strip{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:clamp(16px,2vw,28px);align-items:start}
+.strip .hd{flex-direction:column;align-items:flex-start;gap:8px}
+.strip img{display:block;width:100%;height:auto}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,390px))}}
+@media (max-width:760px){.chg{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:minmax(0,1fr)}.strip .hd{flex-direction:row;align-items:center}}
+</style>
+</head>
+<body>
+<main>
+<p class="lab">Proposta 11 · Riflessi, sipario · apertura sul telefono</p>
+<h1>Più effetto: oggetto grande, una luce sua e un sipario che si apre.</h1>
+<p class="intro">La D era ordinata ma tranquilla. Nella E e nella F l’ordine resta quello che hai scelto: titolo centrato in alto, oggetto subito visibile, comandi in fondo. Cambia quello che si vede: l’oggetto è molto più grande e la scena ha una luce sua. All’ingresso, solo sul telefono, il titolo compare sul buio e poi un sipario si apre dal centro; «Rivedi l’ingresso» lo fa ripartire.</p>
+
+<div class="bar" role="group" aria-label="Misura dello schermo">
+<span>Schermo</span>
+<div class="seg">
+<button type="button" data-h="664" aria-pressed="true">iPhone con Safari · 390×664</button>
+<button type="button" data-h="844" aria-pressed="false">Telefono a schermo intero · 390×844</button>
+</div>
+<button class="again" type="button">Rivedi l’ingresso</button>
+</div>
+
+<div class="grid">
+<article>
+<div class="hd"><span class="k">E</span><h2>Protagonista</h2><span class="tip">consigliata</span></div>
+<div class="fr"><iframe src="P11-Home-sipario-anteprima-e.dc.html" title="Anteprima E, protagonista, sul telefono" loading="lazy"></iframe></div>
+<p>L’oggetto molto più grande sale dietro il titolo e passa sotto i comandi di vetro. Dietro di lui c’è una luce cobalto forte. A ogni cambio di foto la luce pulsa e dall’oggetto parte un’onda che si allarga.</p>
+<a class="go" href="P11-Home-sipario-anteprima-e.dc.html">Apri da sola<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</article>
+<article>
+<div class="hd"><span class="k">F</span><h2>Riflettore</h2></div>
+<div class="fr"><iframe src="P11-Home-sipario-anteprima-f.dc.html" title="Anteprima F, riflettore, sul telefono" loading="lazy"></iframe></div>
+<p>Stesso oggetto grande, su un palco blu notte. Un fascio di luce scende dall’alto e finisce in una pozza sulla base. Quando il sipario si apre il riflettore si accende; a ogni foto si abbassa e si riaccende, come un cambio di scena.</p>
+<a class="go" href="P11-Home-sipario-anteprima-f.dc.html">Apri da sola<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</article>
+<article>
+<div class="hd"><span class="k o">D</span><h2>Manifesto centrato</h2></div>
+<div class="fr"><iframe src="P11-Home-sipario-anteprima-d.dc.html" title="Anteprima D, manifesto centrato, sul telefono" loading="lazy"></iframe></div>
+<p>Quella di ieri, per confronto: ordinata, ma con l’oggetto più piccolo, la scena più piatta e l’ingresso del desktop.</p>
+</article>
+</div>
+<p class="note">Dentro i riquadri si può scorrere e cliccare (miniature, pausa); l’ingresso si vede meglio con «Rivedi l’ingresso». Sul telefono le foto si cambiano anche trascinando il dito di lato sulla foto. «Apri da sola» va aperto sul telefono: sul computer mostra il desktop, che è uguale alla Sipario.</p>
+
+<h3>Cosa cambia rispetto alla D</h3>
+<ul class="chg">
+<li><b>Oggetto molto più grande:</b> sale dietro l’ultima riga del titolo, che ha un’ombra morbida e resta leggibile, e passa sotto la base di vetro dei comandi.</li>
+<li><b>Ingresso «Il sipario si apre»:</b> il titolo compare sul buio, nella fessura al centro entra la luce, poi i teli si aprono verso i bordi mentre l’oggetto si tuffa nella scena.</li>
+<li><b>Una luce sua:</b> nella E un bagliore cobalto dietro l’oggetto, nella F un riflettore che scende dall’alto.</li>
+<li><b>Cambio di foto che si vede:</b> nella E un’onda di luce parte dall’oggetto, nella F la luce di scena si abbassa e si riaccende.</li>
+<li><b>Galleggia di più:</b> una decina di pixel su e giù, così si vede che è viva anche quando le foto sono ferme.</li>
+<li><b>Il resto come la D:</b> miniature e pulsanti nella base in fondo, foto anche con il dito, paragrafo e card sotto. Il desktop non cambia.</li>
+</ul>
+
+<h3>Le tre foto, a 390×664</h3>
+<div class="strips">
+<div class="strip"><div class="hd"><span class="k">E</span><h2>Protagonista</h2></div><img src="assets/p11-sipario-tel-ant-e.webp" width="1856" height="1021" alt="Anteprima E con le tre foto: cipria, siero, crema" loading="lazy"></div>
+<div class="strip"><div class="hd"><span class="k">F</span><h2>Riflettore</h2></div><img src="assets/p11-sipario-tel-ant-f.webp" width="1856" height="1021" alt="Anteprima F con le tre foto" loading="lazy"></div>
+<div class="strip"><div class="hd"><span class="k o">D</span><h2>Manifesto centrato</h2></div><img src="assets/p11-sipario-tel-ant-d.webp" width="1856" height="1021" alt="Anteprima D con le tre foto" loading="lazy"></div>
+</div>
+</main>
+<script>
+(function () {
+  var H = 664;
+  var frames = [].slice.call(document.querySelectorAll('.fr'));
+  function fit() {
+    frames.forEach(function (f) {
+      var s = f.clientWidth / 390, ifr = f.firstElementChild;
+      ifr.style.height = H + 'px';
+      ifr.style.transform = 'scale(' + s + ')';
+      f.style.height = Math.round(H * s) + 'px';
+    });
+  }
+  [].slice.call(document.querySelectorAll('.seg button')).forEach(function (b, i, all) {
+    b.addEventListener('click', function () {
+      H = +b.getAttribute('data-h');
+      all.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      fit();
+    });
+  });
+  document.querySelector('.again').addEventListener('click', function () {
+    frames.forEach(function (f) { var ifr = f.firstElementChild; ifr.src = ifr.getAttribute('src'); });
+  });
+  fit();
+  window.addEventListener('resize', fit);
+})();
+</script>
+</body>
+</html>
