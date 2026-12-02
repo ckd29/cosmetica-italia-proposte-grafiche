@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta 17 · Scheda di progetto</title>
+<link rel="icon" href="data:,">
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+.p17s{width:1200px;box-sizing:border-box;background:#fff;color:#46536F;font-family:"Figtree","Helvetica Neue",Arial,sans-serif;font-size:16.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.p17s *{box-sizing:border-box}
+.p17s h1,.p17s h2,.p17s h3{margin:0;font-weight:300;letter-spacing:-.035em;line-height:1.06;color:#203262}
+.p17s p{margin:0}
+.p17s ul,.p17s ol{list-style:none;margin:0;padding:0}
+.p17s .lab{display:inline-flex;align-items:center;gap:12px;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#1F59A1}
+.p17s .lab::before{content:"";width:22px;height:2px;border-radius:2px;background:currentColor}
+.p17s .hd{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center;margin:24px 24px 0;padding:46px 40px 46px 48px;border-radius:56px;background:linear-gradient(155deg,#1A4C90 0%,#1F59A1 42%,#2A6FBB 100%);color:rgba(255,255,255,.94)}
+.p17s .hd .lab{color:#D3E6F7}
+.p17s .hd h1{margin-top:18px;font-size:64px;color:#fff}
+.p17s .hd p{margin-top:18px;font-size:17.5px}
+.p17s .hd p b{font-weight:700;color:#fff}
+.p17s .shot{margin:0;aspect-ratio:16/10;overflow:hidden;border-radius:32px;background:#fff;box-shadow:0 30px 60px -30px rgba(10,30,80,.7)}
+.p17s .shot img{display:block;width:100%;height:100%;object-fit:cover}
+.p17s .bd{display:flex;flex-direction:column;gap:56px;padding:56px 52px 40px}
+.p17s h2{margin-top:14px;font-size:40px}
+.p17s .two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px}
+.p17s .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.p17s .steps figure{margin:0;padding:12px 12px 22px;border-radius:36px;background:#F3F6FB}
+.p17s .steps img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:26px}
+.p17s .steps figcaption{padding:16px 12px 0;font-size:15.5px;line-height:1.45}
+.p17s .steps i{display:block;margin-bottom:8px;font-size:12px;font-weight:700;font-style:normal;letter-spacing:.12em;color:#1F59A1}
+.p17s .steps b{display:block;margin-bottom:6px;font-size:23px;font-weight:300;letter-spacing:-.03em;line-height:1.12;color:#203262}
+.p17s .pal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 14px;margin-top:22px}
+.p17s .sw{display:flex;flex-direction:column;gap:3px}
+.p17s .sw i{display:flex;align-items:flex-end;height:92px;padding:12px 16px;border-radius:28px;font-size:12.5px;font-weight:700;font-style:normal;letter-spacing:.03em}
+.p17s .sw b{margin-top:8px;font-size:17px;font-weight:700;color:#203262}
+.p17s .sw code{font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.06em;color:#5E6A87}
+.p17s .sw span{font-size:14.5px;line-height:1.4}
+.p17s .note{margin-top:16px;font-size:14.5px;color:#5E6A87}
+.p17s .fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.p17s .fx li{padding:24px 24px 26px;border-radius:32px;background:#F3F6FB;font-size:15.5px;line-height:1.45}
+.p17s .fx li:first-child{background:#1F59A1;color:rgba(255,255,255,.95)}
+.p17s .fx b{display:block;margin-bottom:6px;font-size:23px;font-weight:300;letter-spacing:-.03em;line-height:1.12;color:#203262}
+.p17s .fx li:first-child b{color:#fff}
+.p17s .fx i{display:block;margin-bottom:12px;font-size:12px;font-weight:700;font-style:normal;letter-spacing:.12em;color:#1F59A1}
+.p17s .fx li:first-child i{color:#fff}
+.p17s .ty{margin-top:22px;padding:30px 32px;border-radius:36px;background:#F3F6FB}
+.p17s .ty .t{font-size:54px;font-weight:300;line-height:1.04;letter-spacing:-.037em;color:#203262}
+.p17s .ty .t em{font-style:normal;color:#1F59A1}
+.p17s .ty .m{margin-top:16px;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#1F59A1}
+.p17s .sc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin-top:18px}
+.p17s .sc span{padding:6px 0;font-size:15.5px}
+.p17s .sc span:nth-child(odd){font-size:13px;font-weight:700;letter-spacing:.03em;color:#1F59A1;white-space:nowrap;padding-top:8px}
+.p17s .ok{display:grid;gap:8px;margin-top:22px}
+.p17s .ok li{position:relative;padding:12px 18px 12px 46px;border-radius:22px;background:#F3F6FB;font-size:15.5px;line-height:1.45}
+.p17s .ok li::before{content:"";position:absolute;left:20px;top:19px;width:10px;height:5px;border-left:1.8px solid #1F59A1;border-bottom:1.8px solid #1F59A1;transform:rotate(-45deg)}
+.p17s .cr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;margin-top:20px;padding:26px 30px;border-radius:32px;background:#F3F6FB;font-size:15px}
+.p17s .cr b{font-weight:700;color:#203262;white-space:nowrap}
+.p17s .ft{margin:0 52px;padding:22px 0 36px;font-size:14px;color:#5E6A87}
+</style>
+</helmet>
+<div class="p17s">
+<header class="hd">
+<div>
+<p class="lab">Proposta 17 · Tessere</p>
+<h1>Scheda di progetto</h1>
+<p>Una homepage <b>bianca</b>, con il <b>blu di Confindustria</b> e <b>foto vere dai toni caldi</b>, costruita sul riferimento «OpenBank»: titolo a sinistra e, a destra, quattro <b>tessere</b> arrotondate, due foto e due capsule. Il movimento riprende quello della sezione «In evidenza» della Proposta 13: le immagini <b>si aprono a diaframma</b>, una dopo l’altra.</p>
+</div>
+<figure class="shot"><img src="./assets/p17-s-apertura.webp" alt="L’apertura della proposta: pagina bianca, titolo sottile a sinistra «Accanto a chi crea la bellezza italiana.» con le ultime parole in blu, pulsante blu «Diventa socio»; a destra quattro tessere: una foto di una donna che si passa un dischetto sul viso, una capsula blu con il prossimo appuntamento, una capsula chiara con il fatturato del settore e una foto di crema bianca su fondo pesca" width="1200" height="750"></figure>
+</header>
+<div class="bd">
+
+<section aria-labelledby="s-idea">
+<p class="lab">L’idea</p>
+<h2 id="s-idea">Quattro tessere accanto al titolo</h2>
+<div class="steps">
+<figure><img src="./assets/p17-s-apertura.webp" alt="" width="1200" height="750"><figcaption><i>01 · IL RIFERIMENTO</i><b>Due foto, due capsule</b>Come nel riferimento: testo a sinistra, a destra una griglia sfalsata di tessere. La capsula blu porta il prossimo appuntamento, quella chiara il fatturato del settore. Pochi elementi: occhiello, titolo, un pulsante, le imprese associate.</figcaption></figure>
+<figure><img src="./assets/p17-s-diaframma.webp" alt="" width="1200" height="750"><figcaption><i>02 · IL DIAFRAMMA</i><b>Si apre da un solo cerchio</b>Al caricamento la griglia nasce da un cerchio al suo centro, che si allarga su tutte e quattro le tessere; dentro, le foto arretrano e poi un riflesso di luce le attraversa.</figcaption></figure>
+<figure><img src="./assets/p17-s-cambio.webp" alt="" width="1200" height="750"><figcaption><i>03 · LE FOTO VIVE</i><b>Cambiano da sole, o con un clic</b>Ogni quattro secondi una tessera cambia foto, aprendosi a diaframma dal centro della griglia; con un clic la foto dopo si apre dal punto toccato. Il mouse sposta le tessere su piani diversi.</figcaption></figure>
+</div>
+</section>
+
+<section aria-labelledby="s-pal">
+<p class="lab">Colore</p>
+<h2 id="s-pal">Bianco, il blu di Confindustria e il caldo nelle foto</h2>
+<div class="pal">
+<div class="sw"><i style="background:#1F59A1;color:#fff">Aa 7,0:1</i><b>Blu</b><code>#1F59A1</code><span>Pulsanti, capsule, etichette, le ultime parole del titolo</span></div>
+<div class="sw"><i style="background:#203262;color:#fff">Aa 12,4:1</i><b>Blu scuro</b><code>#203262</code><span>Titoli e cifre sul bianco</span></div>
+<div class="sw"><i style="background:#fff;color:#203262;box-shadow:inset 0 0 0 1px #E7EDF6">pagina</i><b>Bianco</b><code>#FFFFFF</code><span>Fondo dell’apertura, dei servizi, di «In evidenza»; capsule dell’agenda sulla nebbia</span></div>
+<div class="sw"><i style="background:#F3F6FB;color:#203262">11,5:1</i><b>Nebbia</b><code>#F3F6FB</code><span>Sezioni alterne (agenda, numeri, footer), capsula chiara, pulsanti secondari</span></div>
+<div class="sw"><i style="background:#F4CBB7;color:#203262">blu scuro 8,3:1</i><b>Fondotinta</b><code>#F4CBB7</code><span>I due soli accenti caldi: prossimo appuntamento e tessera delle imprese associate</span></div>
+<div class="sw"><i style="background:#DCE9F7;color:#184A8A">7,1:1</i><b>Ghiaccio</b><code>#DCE9F7</code><span>Giorni con appuntamenti nel calendario</span></div>
+<div class="sw"><i style="background:#46536F;color:#fff">7,7:1 su bianco</i><b>Testo</b><code>#46536F</code><span>Testi da leggere</span></div>
+<div class="sw"><i style="background:#5E6A87;color:#fff">5,4:1 su bianco</i><b>Note</b><code>#5E6A87</code><span>Date, fonti, categorie (5,0:1 sulla nebbia)</span></div>
+</div>
+<p class="note">Blu e blu scuro sono quelli misurati su confindustria.it il 29/11/2026. Niente fondi scuri: il blu compare in pulsanti, capsule e nella tessera di «Diventa socio», sfumato dal #1A4C90 al #2A6FBB. Il caldo non è un colore della pagina: sta nelle foto (pesca, sabbia, pelle) e in due accenti color fondotinta.</p>
+</section>
+
+<section aria-labelledby="s-cal">
+<p class="lab">Immagini</p>
+<h2 id="s-cal">Foto vere, forme morbide</h2>
+<div class="steps">
+<figure><img src="./assets/p17-s-agenda.webp" alt="" width="1200" height="750"><figcaption><i>AGENDA</i><b>Tre capsule alla pari</b>Appuntamenti con il mese a calendario, circolari su blu e notizie in tre capsule alte, come quelle dell’apertura: icona in cima, elenco, freccia in fondo. Il prossimo appuntamento è color fondotinta; accanto al titolo, una foto di persone vere.</figcaption></figure>
+<figure><img src="./assets/p17-s-servizi.webp" alt="" width="1200" height="750"><figcaption><i>SERVIZI</i><b>Cinque capsule che si allargano</b>Ogni servizio è una capsula con la sua foto; quella attiva si apre e mostra titolo, testo e pulsante in un riquadro bianco. Avanza da sola e risponde al mouse.</figcaption></figure>
+<figure><img src="./assets/p17-s-evidenza.webp" alt="" width="1200" height="750"><figcaption><i>IN EVIDENZA</i><b>Archi che si aprono a cascata</b>Quattro foto dalle forme alterne, arrotondate in alto o in basso, entrano a diaframma una dopo l’altra, come nella Proposta 13.</figcaption></figure>
+</div>
+</section>
+
+<section aria-labelledby="s-fx">
+<p class="lab">Movimento</p>
+<h2 id="s-fx">Cosa si muove</h2>
+<ol class="fx">
+<li><i>01 · APERTURA</i><b>La griglia si apre a diaframma</b>Un cerchio nasce al centro delle tessere e le scopre tutte insieme; le righe del titolo salgono, il pulsante si allunga dal suo cerchio, il fatturato conta fino a 18,1.</li>
+<li><i>02 · TESSERE</i><b>Le foto si danno il cambio</b>Tre foto per tessera, a turno ogni 4,2 secondi, con lo stesso diaframma; un clic cambia subito la foto dal punto toccato. Il mouse muove le tessere su piani diversi.</li>
+<li><i>03 · SCORRIMENTO</i><b>Tutto ha una profondità</b>Scorrendo, le tessere si allontanano a velocità diverse e le foto delle sezioni scivolano dentro le loro cornici.</li>
+<li><i>04 · SERVIZI</i><b>Capsule che crescono</b>Le cinque capsule nascono dal loro cerchio una dopo l’altra; quella attiva si allarga mentre la foto scivola di lato e il riquadro bianco sale.</li>
+<li><i>05 · NUMERI</i><b>Cifre che contano</b>Le tessere compaiono in scala, le cifre contano fino al valore e l’anello del 48% si disegna; la foto si apre a diaframma.</li>
+<li><i>06 · SEZIONI</i><b>Ogni blocco ha il suo ingresso</b>Titoli svelati dall’alto, capsule dell’agenda che si allungano dal cerchio dell’icona, con i giorni a onda, foto di «In evidenza» a diaframma in cascata, tessera blu che si allarga da una capsula.</li>
+</ol>
+</section>
+
+<div class="two">
+<section aria-labelledby="s-ty">
+<p class="lab">Tipografia</p>
+<h2 id="s-ty">Figtree, un carattere solo</h2>
+<div class="ty"><p class="t">Accanto a chi crea la <em>bellezza italiana.</em></p><p class="m">Lo stesso carattere per etichette, date e fonti</p></div>
+<div class="sc">
+<span>60 px · 300</span><span>Titolo dell’apertura (a 1440 px; 38 px sul telefono)</span>
+<span>46 px · 300</span><span>Titoli di sezione</span>
+<span>136 px · 300</span><span>Il fatturato nella tessera blu; 56–64 px gli altri numeri</span>
+<span>16–17 px · 400</span><span>Testi da leggere</span>
+<span>12,5 px · 700</span><span>Etichette in maiuscolo, con un trattino davanti</span>
+</div>
+<p class="note">Soglie rispettate: almeno 16 px per i testi da leggere, 12 px per tutto il resto. Misure contenute, pensate per stare bene anche a 1920 px.</p>
+</section>
+<section aria-labelledby="s-ok">
+<p class="lab">Qualità</p>
+<h2 id="s-ok">Verifiche fatte</h2>
+<ul class="ok">
+<li>Niente linee di divisione e niente fondi scuri; sezioni dal bordo dritto, arrotondati solo tessere, riquadri e capsule.</li>
+<li>Telefono: titolo in alto e centrato, pulsante e tessere nella prima schermata (provato a 390×844, 390×664 e 375×548).</li>
+<li>Pagina completa anche ferma: con «riduci movimento», senza script o nel canvas non resta nascosto nulla.</li>
+<li>Contrasti AA: testo 7,7:1, note da 5,0:1, bianco sul blu da 5,1:1 a 8,4:1.</li>
+<li>Console senza errori; 60 fotogrammi al secondo nello scorrimento e nessuno scatto a fine ingresso (Chrome); 1,2 MB di immagini in tutto.</li>
+<li>Menu, ricerca e area riservata funzionanti (dimostrativi), anche da tastiera.</li>
+</ul>
+</section>
+</div>
+
+<section aria-labelledby="s-ph">
+<p class="lab">Fonti</p>
+<h2 id="s-ph">Foto e contenuti</h2>
+<div class="cr">
+<b>Apertura</b><span>Pexels n. 6706873, 9777469, 3762762 (persone) · 14816260, 7256120, 7479480 (materie e prodotti)</span>
+<b>Agenda</b><span>Pexels n. 8067894</span>
+<b>Servizi</b><span>Pexels n. 6801217, 41068902, 7876439, 8761539, 8490221</span>
+<b>Numeri</b><span>Pexels n. 8128064</span>
+<b>In evidenza</b><span>Pexels n. 8166777, 13516790, 17027210, 24709900</span>
+<b>Diventa socio</b><span>Pexels n. 7256060, 3373721</span>
+<b>Tondi accanto al pulsante</b><span>Ritagli di Pexels n. 7256118, 14816260, 8128060</span>
+</div>
+<p class="note">Foto con licenza Pexels (uso libero, anche con modifiche); nessuna è usata in altre proposte. Numeri: Scenario economico 2026, Outlook 2025, Osservatorio TEHA 2026. Appuntamenti, circolari e notizie dal sito pubblico al 17/11/2026.</p>
+</section>
+
+</div>
+<p class="ft">Prototipo di restyling — Proposta 17, «Tessere» · direzione non definitiva</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":4196}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
