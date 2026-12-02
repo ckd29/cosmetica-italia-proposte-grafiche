@@ -563,7 +563,7 @@
       "x": 0,
       "y": 30600,
       "w": 1440,
-      "h": 5909,
+      "h": 5589,
       "title": "P15 · Materia — Homepage desktop",
       "expand": "fill",
       "is_interactive": true
@@ -573,7 +573,7 @@
       "x": 1520,
       "y": 30600,
       "w": 390,
-      "h": 3199,
+      "h": 2934,
       "title": "P15 · Homepage mobile 390 (1/2)",
       "is_interactive": true
     },
@@ -582,7 +582,7 @@
       "x": 1990,
       "y": 30600,
       "w": 390,
-      "h": 5681,
+      "h": 5680,
       "title": "P15 · Homepage mobile 390 (2/2)",
       "is_interactive": true
     },
@@ -591,7 +591,7 @@
       "x": 2460,
       "y": 30600,
       "w": 1200,
-      "h": 4457,
+      "h": 4477,
       "title": "P15 · Scheda di progetto"
     }
   ],
