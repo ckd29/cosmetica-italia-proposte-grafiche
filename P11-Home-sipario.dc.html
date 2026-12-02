@@ -1266,6 +1266,126 @@ body{margin:0;background:#020A18}
   .p11[data-bianca] .fa .cta-cap .btn-blue{padding:0 7px 0 22px}
 }
 /* @@filiera-chiara:fine */
+
+/* @@agenda-bianca:inizio (sessione -d9) */
+/* ================================================================
+   AGENDA «UN PIANO SOLO» (2026-12-02, sessione -d9) — solo nella Sipario con l'apertura bianca
+   L'agenda parlava ancora la lingua della vecchia «Riflessi» (tre riquadri bianchi con l'ombra, cobalto acceso, micro-etichette
+   maiuscole); qui prende quella dell'apertura bianca e della filiera chiara. Scelta dall'utente fra due anteprime («mi piace la 1»),
+   senza la foto accanto al titolo («toglila direttamente»):
+   - testata come quella dei servizi: titolo a sinistra su due righe, testo a destra in basso; la foto non c'è (nella Sipario blu resta);
+   - i tre riquadri diventano un solo piano bianco, piatto, sul foglio chiaro dei servizi, con tre colonne alla pari;
+   - un solo blu (#203262, testi #44527C, etichette #1F59A1) e il «vetro» come velo di quel blu; niente ombre né cobalto acceso;
+   - categorie e mesi scritti come le etichette della filiera (non maiuscoli); date grandi e sottili, tutte sullo stesso asse;
+   - il mese sta direttamente sul piano: i giorni in agenda sono tondi (più giorni di fila si uniscono in una capsula), il prossimo
+     appuntamento è color fondotinta nel calendario e nell'elenco (l'unico accento caldo), «oggi» ha un anello;
+   - passando su un appuntamento i suoi giorni si accendono nel calendario (is-hot, lo mette lo script solo in questa versione);
+   - tablet (721-1024 px): appuntamenti in alto (mese accanto all'elenco), circolari e notizie affiancate sotto;
+     telefono: una colonna, tre circolari e tre notizie (le altre si raggiungono dai link «Tutte…»).
+   Tutto sotto .p11[data-bianca]: la Sipario blu resta identica.
+   ================================================================ */
+@property --agc{syntax:'<color>';inherits:false;initial-value:transparent}
+.p11[data-bianca] .bd{--ink:#203262;--ink2:#44527C;--ink3:rgba(32,50,98,.66);--cobalt:#1F59A1;--cobalt2:#1F59A1;--blue:#1F59A1;--electric:#203262;--electric2:#1F59A1;
+  --fg:var(--ink);--fg2:var(--ink2);--fg3:var(--ink3);--line:rgba(32,50,98,.08);--line2:rgba(32,50,98,.14);--glass:rgba(32,50,98,.055);--glass2:rgba(32,50,98,.1);
+  --ev:#E9EBF0;--nx:#F4CBB7;color:var(--ink)}
+.p11[data-bianca] .bd .lab{color:#1F59A1}
+.p11[data-bianca] .bd .lk{color:var(--ink)}
+.p11[data-bianca] .bd .lk-c{background:var(--glass2)}
+.p11[data-bianca] .bd .lk:hover .lk-c{background:var(--ink);color:#fff}
+
+/* testata: senza foto, titolo a sinistra e testo a destra in basso (come «Quattro servizi, un'unica regia») */
+.p11[data-bianca] .bd .ag-ph{display:none}
+.p11[data-bianca] .bd .ag-sh{grid-template-columns:minmax(0,1fr);gap:0}
+.p11[data-bianca] .bd .ag-hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(420px,36cqi));column-gap:40px;align-items:end}
+.p11[data-bianca] .bd .ag-hd .lab{grid-column:1/-1;justify-self:start}
+.p11[data-bianca] .bd .ag-hd .h2{grid-column:1}
+.p11[data-bianca] .bd .ag-sh .sh-p{grid-column:2;max-width:none;margin-top:0;font-size:16px;line-height:inherit;color:var(--ink2)}
+
+/* il piano: uno solo, bianco e piatto; i tre blocchi sono colonne senza riquadri propri */
+.p11[data-bianca] .bd .ag{--pp:clamp(18px,3.4cqi,52px);--pg:clamp(28px,4.1cqi,62px);max-width:none;gap:0 var(--pg);padding:clamp(26px,3.2cqi,48px) var(--pp) clamp(22px,2.6cqi,38px);border-radius:clamp(26px,2.7cqi,40px);background:#fff}
+.p11[data-bianca] .bd .lv{padding:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+.p11[data-bianca] .bd .lv-h{align-items:baseline;margin-bottom:20px}
+.p11[data-bianca] .bd .lv-h h3{font-size:clamp(26px,2.2cqi,33px);font-weight:300;letter-spacing:-.035em;color:var(--ink)}
+.p11[data-bianca] .bd .lv-h span{font-size:13px;font-weight:500;color:var(--ink2)}
+.p11[data-bianca] .bd .lv-lock{color:var(--ink2)}
+
+/* il mese: direttamente sul piano; frecce tonde di vetro, come la pausa dell'apertura */
+.p11[data-bianca] .bd .cal{margin:2px 0 14px;padding:0;border-radius:0;background:none}
+.p11[data-bianca] .bd .cal-hd{margin-bottom:8px;padding-left:0}
+.p11[data-bianca] .bd .cal-m{font-size:16px;font-weight:600;color:var(--ink)}
+.p11[data-bianca] .bd .cal-b{width:36px;height:36px;background:var(--glass);color:var(--ink);box-shadow:none}
+.p11[data-bianca] .bd .cal-b:hover{background:var(--ink);color:#fff}
+.p11[data-bianca] .bd .cal-b[disabled]{opacity:.4;background:var(--glass);color:var(--ink)}
+.p11[data-bianca] .bd .cal-g{--cd:38px;row-gap:4px}
+.p11[data-bianca] .bd .cal-w{padding:6px 0;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--ink3)}
+.p11[data-bianca] .bd .cal-d{height:var(--cd);font-size:15px;font-weight:500;color:var(--ink2);transition:color .3s,--agc .3s}
+/* giorni in agenda: un tondo; più giorni di fila si uniscono in una capsula con le punte tonde sul primo e sull'ultimo */
+.p11[data-bianca] .bd .cal-d.is-ev{--agc:var(--ev);border-radius:0;color:var(--ink);font-weight:600;background:radial-gradient(circle closest-side,var(--agc) calc(100% - .7px),transparent) center/100% 100% no-repeat}
+.p11[data-bianca] .bd .cal-d.is-ev.is-nx{--agc:var(--nx)}
+.p11[data-bianca] .bd .cal-d.is-ev.is-a{background:radial-gradient(circle closest-side,var(--agc) calc(100% - .7px),transparent) center/100% 100% no-repeat,linear-gradient(90deg,transparent 50%,var(--agc) 50%) center/100% 100% no-repeat}
+.p11[data-bianca] .bd .cal-d.is-ev.is-m{background:linear-gradient(var(--agc),var(--agc)) center/100% 100% no-repeat}
+.p11[data-bianca] .bd .cal-d.is-ev.is-z{background:radial-gradient(circle closest-side,var(--agc) calc(100% - .7px),transparent) center/100% 100% no-repeat,linear-gradient(90deg,var(--agc) 50%,transparent 50%) center/100% 100% no-repeat}
+/* le caselle di una capsula si sovrappongono di un pixel: con le larghezze frazionarie fra l'una e l'altra restava una cucitura chiara */
+.p11[data-bianca] .bd .cal-d.is-ev:is(.is-a,.is-m){margin-right:-1px}
+.p11[data-bianca] .bd .cal-d.is-today:not(.is-ev){border-radius:0;box-shadow:none;color:var(--ink);font-weight:600;background:radial-gradient(circle closest-side,transparent calc(100% - 2.3px),var(--ink) calc(100% - 1.6px),var(--ink) calc(100% - .7px),transparent) center/100% 100% no-repeat}
+.p11[data-bianca] .bd .cal-d.is-ev.is-hot{--agc:var(--ink);color:#fff}
+
+/* elenchi: righe separate dallo spazio; data grande e sottile, mese ed etichetta come le etichette della filiera */
+.p11[data-bianca] .bd .lv-l{gap:2px}
+.p11[data-bianca] .bd .lv-i{grid-template-columns:62px minmax(0,1fr);gap:18px;align-items:start;margin:0 -14px;padding:12px 14px;border-radius:20px}
+.p11[data-bianca] .bd .lv-i:hover{background:var(--glass)}
+.p11[data-bianca] .bd .dt{gap:5px;padding-top:0;color:var(--ink)}
+.p11[data-bianca] .bd .dt b{font-size:clamp(34px,2.85cqi,42px);font-weight:300;letter-spacing:-.045em;line-height:.9}
+.p11[data-bianca] .bd .dt i{font-size:13px;font-weight:500;letter-spacing:0;text-transform:lowercase;color:#1F59A1}
+.p11[data-bianca] .bd .lv-m{gap:2px 12px;margin-bottom:4px}
+.p11[data-bianca] .bd .tg{font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:#1F59A1}
+.p11[data-bianca] .bd .lv-ag .tg{display:inline-block;text-transform:lowercase}
+.p11[data-bianca] .bd .lv-ag .tg::first-letter{text-transform:uppercase}
+.p11[data-bianca] .bd .lv-s{font-size:13px;color:#1F59A1}
+.p11[data-bianca] .bd .lv-s.is-warm{color:#A9573B}
+.p11[data-bianca] .bd .lv-t{font-size:16.5px;line-height:1.36;font-weight:400;color:var(--ink)}
+.p11[data-bianca] .bd .lv-f{margin-top:18px}
+/* appuntamenti: la data in un tassello di vetro, color fondotinta quello del prossimo (come nel calendario) */
+.p11[data-bianca] .bd .lv-ag .lv-i{grid-template-columns:78px minmax(0,1fr);gap:16px;align-items:center}
+.p11[data-bianca] .bd .lv-ag .lv-i:hover{background:none}
+.p11[data-bianca] .bd .lv-ag .dt{gap:3px;width:78px;height:68px;border-radius:22px;background:var(--glass)}
+.p11[data-bianca] .bd .lv-ag .dt b{font-size:23px;font-weight:400;letter-spacing:-.025em;line-height:1}
+.p11[data-bianca] .bd .lv-ag .lv-i:hover .dt{background:var(--glass2)}
+.p11[data-bianca] .bd .lv-ag .lv-i.is-next .dt{background:var(--nx)}
+.p11[data-bianca] .bd .lv-ag .lv-i.is-next .dt i{color:var(--ink)}
+.p11[data-bianca] .bd .lv-ag .lv-i.is-next:hover .dt{background:#EFBCA3}
+
+/* ingresso: niente lastre che si formano né riflessi. Il piano sale, poi testate, mese e voci a cascata (regole di base);
+   i tondi del calendario nascono dal loro centro. Cambiando mese (is-nav) nascono subito, senza aspettare */
+@keyframes p11ag-dot{from{background-size:0% 0%}}
+.p11[data-bianca][data-rv-on] .bd [data-rv="ag"]{animation:p11rv-up 1s var(--rv-e) backwards;animation-play-state:var(--play)}
+.p11[data-bianca][data-rv-on] .bd [data-rv="ag"] .lv{animation:none}
+.p11[data-bianca][data-rv-on] .bd .lv::after{content:none}
+.p11[data-bianca][data-rv-on] .bd .cal-d.is-ev{animation:p11ag-dot .75s cubic-bezier(.2,.75,.2,1) .95s backwards;animation-play-state:var(--play)}
+.p11[data-bianca][data-rv-on] .bd .cal.is-nav .cal-d.is-ev{animation-duration:.5s;animation-delay:0s}
+
+/* tablet e finestre strette (721-1024 px): gli appuntamenti in alto, larghi quanto il piano, con il mese accanto all'elenco;
+   sotto, circolari e notizie affiancate */
+@container site (min-width:721px) and (max-width:1024px){
+  .p11[data-bianca] .bd .ag{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(34px,4.4cqi,46px) var(--pg)}
+  .p11[data-bianca] .bd .lv-ag{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto 1fr;column-gap:var(--pg);align-items:start}
+  .p11[data-bianca] .bd .lv-ag .lv-h{grid-column:1/-1}
+  .p11[data-bianca] .bd .lv-ag .cal{grid-column:1;grid-row:2/span 2;margin:0}
+  .p11[data-bianca] .bd .lv-ag .lv-l{grid-column:2;grid-row:2}
+  .p11[data-bianca] .bd .lv-ag .lv-f{grid-column:2;grid-row:3;align-self:end}
+  .p11[data-bianca] .bd .lv:not(.lv-ag) .lv-l{display:flex}
+}
+/* tablet in verticale e telefono: la testata in colonna */
+@container site (max-width:860px){
+  .p11[data-bianca] .bd .ag-hd{grid-template-columns:minmax(0,1fr)}
+  .p11[data-bianca] .bd .ag-sh .sh-p{grid-column:1;margin-top:16px}
+}
+/* telefono: una colonna; tre circolari e tre notizie, così l'agenda non è più un quarto della pagina */
+@container site (max-width:720px){
+  .p11[data-bianca] .bd .ag{gap:clamp(32px,9cqi,42px) 0}
+  .p11[data-bianca] .bd .lv:not(.lv-ag) .lv-l>li:nth-child(n+4){display:none}
+}
+/* @@agenda-bianca:fine */
 </style>
 </helmet>
 <div class="p11" ref="{{ setRootRef }}">
@@ -1370,14 +1490,14 @@ body{margin:0;background:#020A18}
 <div class="ag" data-rv="ag">
 <article class="lv lv-ag" aria-labelledby="p11-ag-1">
 <div class="lv-h"><h3 id="p11-ag-1">Appuntamenti</h3><span>{{ agNote }}</span></div>
-<div class="cal">
+<div class="{{ calCls }}">
 <div class="cal-hd"><p class="cal-m" aria-live="polite">{{ calLabel }}</p><div class="cal-nv"><button class="cal-b" type="button" disabled="{{ calPrevOff }}" onClick="{{ calPrev }}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg><span class="sr">Mese precedente</span></button><button class="cal-b" type="button" disabled="{{ calNextOff }}" onClick="{{ calNext }}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg><span class="sr">Mese successivo</span></button></div></div>
 <div class="cal-g" role="img" aria-label="{{ calSr }}">
 <span class="cal-w" aria-hidden="true">L</span><span class="cal-w" aria-hidden="true">M</span><span class="cal-w" aria-hidden="true">M</span><span class="cal-w" aria-hidden="true">G</span><span class="cal-w" aria-hidden="true">V</span><span class="cal-w" aria-hidden="true">S</span><span class="cal-w" aria-hidden="true">D</span>
 <sc-for list="{{ calCells }}" as="c" hint-placeholder-count="35"><span class="{{ c.cls }}" aria-hidden="true">{{ c.d }}</span></sc-for>
 </div>
 </div>
-<ol class="lv-l"><sc-for list="{{ agItems }}" as="a" hint-placeholder-count="2"><li><a class="{{ a.cls }}" href="{{ a.href }}"><span class="dt"><b>{{ a.d }}</b><i>{{ a.m }}</i></span><span class="lv-c"><span class="lv-m"><span class="tg">{{ a.type }}</span><span class="{{ a.scls }}">{{ a.st }}</span></span><span class="lv-t">{{ a.title }}<span class="sr">{{ a.sr }}</span></span></span></a></li></sc-for></ol>
+<ol class="lv-l"><sc-for list="{{ agItems }}" as="a" hint-placeholder-count="2"><li><a class="{{ a.cls }}" href="{{ a.href }}" onMouseEnter="{{ a.enter }}" onMouseLeave="{{ a.leave }}" onFocus="{{ a.enter }}" onBlur="{{ a.leave }}"><span class="dt"><b>{{ a.d }}</b><i>{{ a.m }}</i></span><span class="lv-c"><span class="lv-m"><span class="tg">{{ a.type }}</span><span class="{{ a.scls }}">{{ a.st }}</span></span><span class="lv-t">{{ a.title }}<span class="sr">{{ a.sr }}</span></span></span></a></li></sc-for></ol>
 <a class="lk lv-f" href="https://www.cosmeticaitalia.it/appuntamenti/elenco-completo/">Calendario completo<span class="lk-c" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
 </article>
 <article class="lv" aria-labelledby="p11-ag-2">
@@ -1510,7 +1630,7 @@ body{margin:0;background:#020A18}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { open: null, menu: false, search: false, login: false, q: '', scrolled: false, sv: 0, newsSent: false, fa: 3, tone: 'd', cal: 0 };
+    this.state = { open: null, menu: false, search: false, login: false, q: '', scrolled: false, sv: 0, newsSent: false, fa: 3, tone: 'd', cal: 0, calNav: false, hot: -1 };
     this.qEl = null;
   }
   data() {
@@ -2080,7 +2200,11 @@ class Component extends DCLogic {
     });
     let up = agAll.filter((a) => a.end >= t0);
     if (!up.length) up = agAll.slice(-2);
-    const agItems = up.slice(0, 2).map((a, i) => ({ cls: 'lv-i' + (i === 0 ? ' is-next' : ''), d: a.d, m: a.m, type: a.type, st: a.rel, scls: a.scls, title: a.title, href: a.href, sr: (i === 0 ? ', il prossimo appuntamento' : '') + a.sr }));
+    // Sipario bianca (agenda «un piano solo»): passando su un appuntamento, o arrivandoci da tastiera, i suoi giorni si accendono nel calendario
+    const agItems = up.slice(0, 2).map((a, i) => ({ cls: 'lv-i' + (i === 0 ? ' is-next' : ''), d: a.d, m: a.m, type: a.type, st: a.rel, scls: a.scls, title: a.title, href: a.href, sr: (i === 0 ? ', il prossimo appuntamento' : '') + a.sr,
+      enter: () => { if (this._bianca && this.state.hot !== i) this.setState({ hot: i }); },
+      leave: () => { if (this.state.hot === i) this.setState({ hot: -1 }); } }));
+    const hot = this._bianca && s.hot >= 0 ? up[s.hot] : null;
     // il mese a calendario: si parte dal mese del prossimo appuntamento e si arriva a quello dell'ultimo in agenda
     const first = up[0].st, last = agAll[agAll.length - 1].end;
     const maxOff = Math.max(0, (last.getFullYear() - first.getFullYear()) * 12 + last.getMonth() - first.getMonth());
@@ -2099,6 +2223,7 @@ class Component extends DCLogic {
         const L = +dt === +ev.st || col === 0 || day === 1, R = +dt === +ev.end || col === 6 || day === dim;
         cls += ' is-ev' + (L && R ? '' : L ? ' is-a' : R ? ' is-z' : ' is-m');
         if (ev === up[0]) cls += ' is-nx';
+        if (hot && ev === hot) cls += ' is-hot';
         if (inMonth.indexOf(ev) < 0) inMonth.push(ev);
       }
       if (+dt === +t0) cls += ' is-today';
@@ -2124,9 +2249,11 @@ class Component extends DCLogic {
       pubs: d.pubs,
       agItems, ciItems, inItems, agNote: 'Aggiornato al ' + t0.getDate() + ' ' + MESI[t0.getMonth()],
       calCells, calLabel, calSr,
+      // is-nav: dopo il primo cambio di mese i tondi del calendario nascono subito (nella Sipario bianca), senza l'attesa dell'ingresso
+      calCls: 'cal' + (s.calNav ? ' is-nav' : ''),
       calPrevOff: off <= 0, calNextOff: off >= maxOff,
-      calPrev: () => this.setState({ cal: Math.max(0, off - 1) }),
-      calNext: () => this.setState({ cal: Math.min(maxOff, off + 1) }),
+      calPrev: () => this.setState({ cal: Math.max(0, off - 1), calNav: true }),
+      calNext: () => this.setState({ cal: Math.min(maxOff, off + 1), calNav: true }),
       evHref: evUp.href, evTitle: evUp.title, evDate: evDate,
       ciHref: d.circolari[0].href, ciTitle: d.circolari[0].title, ciDate: (() => { const c = d.circolari[0].date.split('/'); return (+c[0]) + ' ' + MS[+c[1] - 1].toLowerCase(); })(),
       perks: d.perks,
