@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta 11 · Riflessi, sipario con apertura bianca — Homepage</title>
+<link rel="icon" href="data:,">
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#fff}</style>
+</helmet>
+<!-- La Sipario con l'apertura bianca: è la stessa pagina (P11-Home-sipario.dc.html), importata; data-pt-avvio dice al motore
+     dell'apertura (assets/puntini-motore.js) di partire dalla versione bianca. Niente da tenere allineato a mano.
+     Lo stesso attributo rende chiara la filiera «Dalla formula al flacone» (fondo bianco) e fa nascere e cambiare i suoi oggetti
+     a puntini, come nell'apertura (assets/puntini-filiera.js): vedi «FILIERA CHIARA» nello stile di P11-Home-sipario.dc.html. -->
+<div data-pt-avvio="bianco">
+<dc-import name="P11-Home-sipario"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

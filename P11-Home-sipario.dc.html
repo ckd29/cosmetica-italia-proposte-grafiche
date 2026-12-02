@@ -14,13 +14,13 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..700&amp;family=Funnel+Sans:wght@300..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#020A18}
 .p11{position:relative;overflow:clip;
   --black:#030407;--night:#020A18;--black2:#07090F;--ink:#0B0F1C;--blue:#1F59A1;--electric:#5B8DFF;--electric2:#8DB0FF;--warm:#F2B27A;--warm2:#FFD9B0;
   --fg:#FFFFFF;--fg2:rgba(255,255,255,.74);--fg3:rgba(255,255,255,.6);--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.2);
-  --display:"Funnel Display","Helvetica Neue",Arial,sans-serif;--sans:"Funnel Sans","Helvetica Neue",Arial,sans-serif;--mono:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --sans:"Jost","Helvetica Neue",Arial,sans-serif;--display:var(--sans);--mono:var(--sans);
   --ease:cubic-bezier(.22,.8,.2,1);
   font-family:var(--sans);font-size:16px;line-height:1.55;color:var(--fg);background:var(--night);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .p11c{container:site/inline-size;position:relative;--gut:clamp(20px,3.3cqi,56px)}
@@ -962,6 +962,224 @@ body{margin:0;background:#020A18}
 .p11 .ft-addr a:hover{color:var(--cobalt2)}
 
 
+/* ================================================================
+   AGENDA «IL MESE A COLPO D'OCCHIO» (2026-12-01)
+   Su richiesta dell'utente l'agenda prende spunto da quella della P15 («Il mese di Cosmetica Italia, a colpo d'occhio»),
+   con i caratteri e i colori della Sipario:
+   - accanto al titolo una foto vera, un incontro in una sala piena di sole (Pexels 35688726), il testo sotto il titolo;
+   - tre riquadri alla pari: appuntamenti con il mese a calendario e i prossimi due, cinque circolari, cinque notizie;
+   - il prossimo appuntamento è color fondotinta nel calendario e nell'elenco: è l'unico accento caldo dei riquadri,
+     insieme a «Riservate agli associati»; gli altri giorni in agenda sono azzurrini;
+   - circolari e notizie hanno la data in cifre sottili, senza casella; le categorie sono micro-etichette in mono, senza pillole.
+   ================================================================ */
+/* testata: a sinistra occhiello, titolo e testo; a destra la foto, larga il doppio dell'altezza */
+.p11 .ag-sh{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:28px clamp(32px,5cqi,84px)}
+.p11 .ag-sh .sh-p{max-width:470px;margin-top:24px;font-size:17px;line-height:1.55;color:var(--ink2)}
+.p11 .ag-ph{position:relative;aspect-ratio:2/1;border-radius:30px;overflow:hidden;background:#E4EBF6;box-shadow:0 0 0 1px rgba(14,30,70,.05),0 44px 70px -50px rgba(14,30,70,.55)}
+.p11 .ag-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+
+/* riquadri: la testata va a capo sulle colonne strette; «Riservate agli associati» col lucchetto, nel tono caldo */
+.p11 .bd .lv-h{flex-wrap:wrap;row-gap:6px}
+.p11 .bd .lv-lock{display:inline-flex;align-items:center;gap:6px;color:var(--warm2)}
+.p11 .bd .lv-lock .ic{width:13px;height:13px}
+
+/* il mese a calendario */
+.p11 .cal{margin:2px 0 8px;padding:14px 14px 10px;border-radius:22px;background:#F4F7FB}
+.p11 .cal-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;padding-left:8px}
+.p11 .cal-m{font-size:15px;font-weight:600;letter-spacing:-.005em;color:var(--ink);text-transform:capitalize}
+.p11 .cal-nv{display:flex;gap:6px}
+.p11 .cal-b{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 6px 16px -10px rgba(14,30,70,.45);transition:background .25s,color .25s}
+.p11 .cal-b:hover{background:var(--ink);color:#fff}
+.p11 .cal-b[disabled]{opacity:.38;cursor:default;background:#fff;color:var(--ink)}
+/* sempre almeno cinque settimane: febbraio 2027 ne ha quattro e, cambiando mese, i tre riquadri si sarebbero accorciati di colpo */
+.p11 .cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(5,var(--cd,32px));grid-auto-rows:var(--cd,32px);row-gap:3px;text-align:center}
+.p11 .cal-w{padding:6px 0 5px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.p11 .cal-d{display:grid;place-items:center;height:var(--cd,32px);font-size:14px;font-weight:500;color:var(--ink2);font-variant-numeric:tabular-nums}
+.p11 .cal-d.is-ev{border-radius:16px;background:#E3ECF9;color:var(--ink);font-weight:600}
+.p11 .cal-d.is-ev.is-nx{background:#F4CBB7}
+.p11 .cal-d.is-a{border-radius:16px 0 0 16px}
+.p11 .cal-d.is-m{border-radius:0}
+.p11 .cal-d.is-z{border-radius:0 16px 16px 0}
+.p11 .cal-d.is-today:not(.is-ev){border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink);font-weight:600}
+
+/* elenchi: righe separate dallo spazio, la data in cifre sottili, la categoria in mono */
+.p11 .bd .lv-l{gap:2px}
+.p11 .bd .lv-i{grid-template-columns:50px minmax(0,1fr);gap:16px;align-items:start;margin:0 -12px;padding:11px 12px;border-radius:18px}
+.p11 .bd .lv-i:hover{background:#F4F7FB}
+.p11 .bd .lv-m{justify-content:flex-start;flex-wrap:wrap;gap:2px 12px;margin-bottom:5px}
+.p11 .bd .tg{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--cobalt)}
+.p11 .bd .lv-s{font-size:11.5px}
+.p11 .bd .lv-t{font-size:15.5px;line-height:1.38;font-weight:450}
+.p11 .bd .dt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding-top:2px;line-height:1;color:var(--ink)}
+.p11 .bd .dt b{font-family:var(--display);font-size:30px;font-weight:300;letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.p11 .bd .dt i{font-family:var(--mono);font-size:11px;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt)}
+/* appuntamenti: la data in un tassello, color fondotinta quello del prossimo come nel calendario */
+.p11 .lv-ag .lv-i{grid-template-columns:72px minmax(0,1fr);align-items:center}
+.p11 .lv-ag .lv-m{justify-content:space-between}
+.p11 .lv-ag .dt{align-items:center;justify-content:center;gap:5px;width:72px;height:64px;padding:0;border-radius:18px;background:#F1F5FB;transition:background .3s}
+.p11 .lv-ag .dt b{font-size:22px;font-weight:400;letter-spacing:-.02em}
+.p11 .lv-ag .lv-i:hover{background:none}
+.p11 .lv-ag .lv-i:hover .dt{background:#E3ECF9}
+.p11 .lv-ag .lv-i.is-next .dt{background:#F4CBB7}
+.p11 .lv-ag .lv-i.is-next .dt i{color:#6B4A3A}
+.p11 .lv-ag .lv-i.is-next:hover .dt{background:#EFBCA3}
+
+/* ingresso: il riquadro della foto sale, poi la foto si scopre dal basso, come un sipario che si alza, e si accende dal chiaro;
+   il calendario arriva dopo la testata del suo riquadro, le voci a cascata (cinque per riquadro).
+   Il ritaglio è sulla foto (niente dentro si muove) e finisce sul bordo dritto: gli angoli li arrotonda il riquadro */
+.p11 .lv-l>li:nth-child(4){--j:3}.p11 .lv-l>li:nth-child(5){--j:4}
+@keyframes p11ag-frame{from{opacity:0;translate:0 calc(var(--rv-k)*28px)}}
+@keyframes p11ag-cur{from{clip-path:inset(100% 0 0 0);filter:var(--rv-lit)}to{clip-path:inset(0 0 0 0);filter:saturate(1) brightness(1)}}
+.p11[data-rv-on] [data-rv="h"] .ag-ph{animation:p11ag-frame .9s var(--rv-e) .12s backwards;animation-play-state:var(--play)}
+.p11[data-rv-on] [data-rv="h"] .ag-ph img{animation:p11ag-cur 1.35s cubic-bezier(.65,.05,.25,1) .3s backwards;animation-play-state:var(--play)}
+.p11[data-rv-on] [data-rv="ag"] .cal{animation:p11rv-up .8s var(--rv-e) calc(.34s + var(--i,0)*.12s*var(--rv-s)) backwards;animation-play-state:var(--play)}
+
+/* tablet in orizzontale e finestre strette (861-1024 px): i riquadri uno sotto l'altro, larghi quanto la pagina, con dentro
+   due colonne (calendario accanto ai due appuntamenti; circolari e notizie su due colonne, in ordine di data dall'alto)
+   così non resta un vuoto a destra. Tablet in verticale e telefono: riquadri larghi al massimo 640 px, foto sotto il testo */
+@container site (max-width:1024px) and (min-width:861px){
+  .p11 .lv-ag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:clamp(28px,3.4cqi,44px);align-items:start}
+  .p11 .lv-ag .lv-h{grid-column:1/-1}
+  .p11 .lv-ag .cal{grid-column:1;grid-row:2/span 2;margin:0}
+  .p11 .lv-ag .lv-l{grid-column:2;grid-row:2}
+  .p11 .lv-ag .lv-f{grid-column:2;grid-row:3;align-self:end}
+  .p11 .bd .lv:not(.lv-ag) .lv-l{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,auto);grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,3.4cqi,44px);align-content:start}
+}
+@container site (max-width:860px){
+  .p11 .bd .ag{max-width:640px}
+}
+@container site (max-width:860px){
+  .p11 .ag-sh{grid-template-columns:minmax(0,1fr);gap:26px}
+  .p11 .ag-sh .sh-p{margin-top:16px;font-size:16px}
+  .p11 .ag-ph{max-width:640px;aspect-ratio:16/9;border-radius:24px}
+}
+@container site (max-width:640px){
+  .p11 .cal{padding:12px 8px 8px;border-radius:20px;--cd:34px}
+  .p11 .cal-hd{padding-left:6px}
+}
+
+
+/* ================================================================
+   FOGLI CON IL BORDO DRITTO (2026-12-01)
+   L'utente: lo scorrimento a fogli gli piace, gli angoli arrotondati no («mi toglie quell'effetto di moderno ed elegante»).
+   - Ogni foglio ha il bordo dritto, a tutta larghezza, come un sipario vero. I fogli restano sovrapposti di --R
+     (altezze, tavole e canvas invariati): cambia solo la forma del bordo.
+   - Sul desktop dal vivo un foglio blu notte, quando il successivo gli sale sopra, si spegne come già fa l'apertura
+     (velo blu notte; --vs lo scrive _cover()). Sui fogli chiari niente velo né ombra: provati, il bianco diventava grigio.
+   - Restano arrotondati gli elementi dentro i fogli: schede dei servizi, riquadri dell'agenda, copertine, pannello del footer.
+   ================================================================ */
+.p11 main>[data-sht]~[data-sht],.p11 .ft[data-sht]{border-radius:0}
+@property --vs{syntax:'<number>';inherits:false;initial-value:0}
+.p11[data-cov] main>[data-sht="d"]:not(.hx)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:min(100%,100vh);z-index:40;pointer-events:none;background:#020A18;--vs:inherit;opacity:calc(var(--vs)*.6);will-change:opacity}
+
+/* ================================================================
+   CARATTERE UNICO: JOST (2026-12-01)
+   All'utente i tre caratteri di prima (Funnel Display per i titoli, Funnel Sans per i testi, DM Mono per un centinaio
+   di etichette) sembravano tanti, e Funnel non piaceva. Ora titoli, testi ed etichette sono tutti in Jost: geometrico
+   alla Futura, sottile nei titoli, con l'aria della profumeria (variabili in cima allo stile, link di Google Fonts con
+   il solo Jost 300..700). Le etichette che erano in mono passano al Jost seminero: il mono, a parità di corpo, è più
+   grande, quindi un punto in più agli occhielli e alle note; maiuscoletti con un po' di spaziatura.
+   Cifre proporzionali: con Jost quelle a larghezza fissa lasciano buchi intorno all'1 («18, 1», «1 0»). I contatori dei
+   numeri tengono fermo il bordo destro mentre corrono (_count nello script), così virgola, % e «mila» non tremano.
+   ================================================================ */
+.p11 .lab{font-size:14px;font-weight:600;letter-spacing:0}
+.p11 .hx-k,.p11 .cv-k,.p11 .ad i,.p11 .pk,.p11 .ft-mh,.p11 .cal-w,.p11 .bd .tg,.p11 .bd .dt i{font-weight:600;letter-spacing:.07em}
+.p11 .hx-d,.p11 .sv-top,.p11 .fa-n,.p11 .fa-k,.p11 .fa-cap,.p11 .nu-src,.p11 .cv-d,.p11 .lv-h span,.p11 .lv-s,.p11 .bd .lv-s,.p11 .lv-n,.p11 .so-perks li,.p11 .demo-tag,.p11 .pal-h,.p11 .pal-type,.p11 .pal-d,.p11 .kbd{font-size:13px;font-weight:500;letter-spacing:0}
+.p11 .nu-v,.p11 .bd .dt b,.p11 .cal-d{font-variant-numeric:proportional-nums}
+/* in «18,1» la virgola di Jost lascia aria prima dell'1: il decimale (secondo contatore dello stesso numero) si avvicina */
+.p11 .nu-v .cnt+.cnt{margin-left:-.12em}
+
+/* ================================================================
+   GIRO DELL'APERTURA A TRE FOTO (2026-12-01)
+   Su richiesta dell'utente la foto 1 (profumo blu nell'acqua) è uscita dal giro: l'apertura parte dal pennello nella cipria
+   lilla, poi siero con contagocce e onda di crema. Lo script conta le foto da solo (.hx-sw e pulsanti [data-k]).
+   Le miniature restano quelle di assets/p11-orizzonte-foto-mini.webp (quattro ritagli in fila, il primo è il profumo):
+   i tre tondi prendono il secondo, il terzo e il quarto.
+   ================================================================ */
+.p11 .hx-nk[data-k="0"] .hx-th{background-position:33.333% 0}
+.p11 .hx-nk[data-k="1"] .hx-th{background-position:66.667% 0}
+.p11 .hx-nk[data-k="2"] .hx-th{background-position:100% 0}
+/* @@puntini:inizio · blocco generato da mksipario.py (sessione -fb): non modificarlo a mano, viene riscritto */
+/* ================================================================
+   APERTURA «A PUNTINI» (2026-12-02, sessione -fb)
+   Al posto delle tre foto c'è un canvas a tutta apertura (.pt > .pt-cv) disegnato da assets/puntini-motore.js: fondale blu con
+   il fascio di luce, oggetto (pennello, profumo, rossetto: assets/puntini-*.webp) e puntini vivi. Il motore si carica da
+   componentDidMount, usa i testi e i pulsanti che ci sono già (.hx-nk, .hx-np) e sta fermo quando la pagina è ferma
+   (senza data-rv-on) o l'apertura è coperta (data-cv). Via velo e fascia dell'ingresso, alone e riquadro delle foto.
+   ================================================================ */
+.p11 .hx{background:#050B26}
+.p11 .hx::before,.p11 .hx .hx-halo,.p11 .hx .hx-obj,.p11 .hx :is(.hx-nt,.hx-bm){display:none!important}
+.p11 .hx .pt{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#09143E,#04091F)}
+/* senza WebGL la scena è ferma e la luce del fascio la fa il CSS */
+.p11 .hx .pt[data-fermo]{background:linear-gradient(116deg,rgba(66,134,255,0) 50%,rgba(66,134,255,.16) 62%,rgba(66,134,255,.4) 73%,rgba(66,134,255,.16) 84%,rgba(66,134,255,0) 96%),linear-gradient(180deg,#0A1642,#040920)}
+.p11 .hx .pt-cv{display:block;width:100%;height:100%}
+.p11 .hx-nav-b [aria-current] .hx-rp{animation:none!important;stroke-dashoffset:var(--ptk,100)!important}
+.p11 .hx-nk .hx-th{background:#14295C center/cover no-repeat}
+.p11 .hx-nk[data-k="0"] .hx-th{background-image:url(./assets/puntini-mini-0.webp);background-position:center}
+.p11 .hx-nk[data-k="1"] .hx-th{background-image:url(./assets/puntini-mini-1.webp);background-position:center}
+.p11 .hx-nk[data-k="2"] .hx-th{background-image:url(./assets/puntini-mini-2.webp);background-position:center}
+@container site (min-width:861px){
+  .p11 .hx .pt{bottom:var(--R)}
+}
+/* ── VERSIONE BIANCA dell'apertura: si apre con ?tema=bianco nell'indirizzo (non c'è un pulsante per passare dall'una
+      all'altra). È fatta come la versione bianca di anteprima-puntini.html: un solo blu (#203262), testo secondario #44527C,
+      etichette #1F59A1, vetro come velo di quel blu, titolo in tinta unica, pulsante blu con la freccia nel tondo bianco,
+      niente riquadri «In evidenza», tondini delle immagini e pausa in basso a sinistra senza capsula.
+      Il motore scrive data-pt-tema sull'apertura e ne cambia il tono (data-sht="l"): la testata passa ai suoi colori chiari. ── */
+.p11 .hx{transition:background-color .6s ease}
+.p11 .hx .pt::before{content:"";position:absolute;inset:0;z-index:0;background:#fff;opacity:0;transition:opacity .6s ease}
+.p11 .hx .pt-cv{position:relative;z-index:1}
+.p11 .hx :is(.h1,.hx-p,.hx-h .lab,.hx-k,.hx-d,.hx-t){transition:color .6s ease}
+.p11 .hx[data-pt-tema="bianco"]{background:#fff;color:var(--ink);
+  --ink:#203262;--ink2:#44527C;--ink3:rgba(32,50,98,.66);--cobalt:#203262;--cobalt2:#2A4183;
+  --blue:#1F59A1;--electric:#203262;--electric2:#1F59A1;
+  --fg:var(--ink);--fg2:var(--ink2);--fg3:var(--ink3);--line:rgba(32,50,98,.08);--line2:rgba(32,50,98,.14);
+  --glass:rgba(32,50,98,.06);--glass2:rgba(32,50,98,.1)}
+.p11 .hx[data-pt-tema="bianco"] .pt::before{opacity:1}
+/* mentre il foglio chiaro sale, l'apertura blu si spegne nel buio; quella bianca sfuma nel bianco (un velo scuro la farebbe grigia) */
+.p11 .hx[data-pt-tema="bianco"][data-live]::after{background:#fff;opacity:calc(var(--hs,0)*.8)}
+/* titolo in tinta unica, come nell'anteprima (sul blu la terza riga ha un riflesso chiaro) */
+.p11 .hx[data-pt-tema="bianco"] .h1 .ln:nth-child(3)>span{color:inherit;background:none}
+/* pulsanti: capsula di vetro, pulsante blu con la freccia in un tondo bianco, «Diventa socio» a testo */
+.p11 .hx[data-pt-tema="bianco"] .hx-cta{background:var(--glass);box-shadow:none}
+.p11 .hx[data-pt-tema="bianco"] .btn-blue{padding:0 7px 0 22px;background:var(--ink);color:#fff;box-shadow:none}
+.p11 .hx[data-pt-tema="bianco"] .btn-blue:hover{background:var(--cobalt2)}
+.p11 .hx .hx-cta .btn-blue .ar{box-sizing:border-box;transition:transform .5s var(--ease),background-color .6s ease,color .6s ease}
+.p11 .hx[data-pt-tema="bianco"] .hx-cta .btn-blue .ar{width:32px;height:32px;padding:8px;border-radius:50%;background:#fff;color:var(--ink)}
+.p11 .hx[data-pt-tema="bianco"] .hx-so{color:var(--ink)}
+.p11 .hx[data-pt-tema="bianco"] .hx-so:hover{background:var(--glass2)}
+/* niente riquadri «In evidenza»; al loro posto, in basso a sinistra, i tondini delle immagini e poi la pausa, senza capsula */
+.p11 .hx[data-pt-tema="bianco"] .hx-ev{display:none}
+.p11[data-rv-on] .hx[data-pt-tema="bianco"] .hx-nav-b{gap:10px;padding:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.p11 .hx[data-pt-tema="bianco"] .hx-nav-b .hx-np{order:1;width:40px;height:40px;margin:0 0 0 6px;background:var(--glass);color:var(--ink);box-shadow:none}
+.p11 .hx[data-pt-tema="bianco"] .hx-nav-b .hx-np:hover{background:var(--glass2);color:var(--ink)}
+.p11 .hx[data-pt-tema="bianco"] .hx-nav-b .hx-np .ic{stroke-width:2.6}
+/* (come nell'anteprima: quelle non in scena più piccole e leggere, un filo chiaro attorno a quella in scena e il tempo che lo percorre) */
+.p11 .hx[data-pt-tema="bianco"] .hx-th{opacity:.62;scale:.82}
+.p11 .hx[data-pt-tema="bianco"] .hx-nk:hover .hx-th{opacity:.9;scale:.88}
+.p11 .hx[data-pt-tema="bianco"] .hx-nk[aria-current] .hx-th{opacity:1;scale:.9}
+.p11 .hx[data-pt-tema="bianco"] .hx-nk[aria-current]{border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(32,50,98,.2)}
+.p11 .hx[data-pt-tema="bianco"] .hx-rp{stroke:var(--ink);stroke-width:1.5}
+@container site (min-width:861px){
+  .p11[data-rv-on] .hx[data-pt-tema="bianco"] .hx-nav-b{right:auto;left:var(--gut);bottom:45px}
+}
+@container site (max-width:860px){
+  .p11[data-rv-on] .hx[data-pt-tema="bianco"] .hx-in>.hx-nav-b{gap:6px;padding:0}
+  .p11 .hx[data-pt-tema="bianco"] .hx-nav-b .hx-np{width:32px;height:32px;margin:0 0 0 4px}
+}
+/* la testata, finché l'apertura è bianca, usa lo stesso blu dell'apertura */
+.p11:has(.hx[data-pt-tema="bianco"]) .top.is-light{--ink:#203262;--ink2:#44527C}
+@container site (max-width:860px){
+  /* telefono: titolo e testo in alto, sotto lo spazio dell'immagine, poi i pulsanti */
+  .p11 .hx-in{padding-top:108px}
+  .p11 .hx-h{display:flex;flex-direction:column}
+  /* lo spazio dell'immagine cresce con l'altezza del telefono: titolo, immagine e pulsanti stanno nella prima schermata */
+  .p11 .hx-p{margin-bottom:clamp(270px,calc(100svh - 552px),470px)}
+  .p11 .hx-cta{margin-top:0}
+  .p11[data-rv-on] .hx-in>.hx-nav-b{order:1;margin:16px 0 0}
+}
+/* @@puntini:fine */
+
 /* ----- SERVIZI: FOTO BILANCIATE (02/12/2026, sessione -50) -----
    Quattro foto, ognuna con un colore che prevale, come «In evidenza» della P17 (richiesta dell'utente: «una con colore che prevale
    il blu, una in cui prevale il rosso, una chiara»): chiara = flacone smerigliato su un piatto di legno (Pexels 11741348),
@@ -989,6 +1207,65 @@ body{margin:0;background:#020A18}
   .p11 .sv-card:not(.is-on) .sv-shade{background:linear-gradient(180deg,rgba(26,24,24,.3) 0%,rgba(26,24,24,.04) 24%,rgba(26,24,24,.26) 52%,rgba(26,24,24,.9) 100%)}
   .p11 .sv-card:not(.is-on) .lab{text-shadow:0 1px 10px rgba(26,24,24,.6)}
 }
+/* @@filiera-chiara:inizio (sessione -32) */
+/* ================================================================
+   FILIERA CHIARA A PUNTINI (2026-12-02, sessione -32) — solo nella Sipario con l'apertura bianca
+   Richiesta dell'utente: «vorrei che fosse chiara quindi niente sfondo scuro» e «animazioni di oggetti non fosse la griglia
+   ma la stessa della hero section con i puntini» (le altre parti scure si toglieranno man mano, partendo da questa).
+   Vale solo quando la pagina è importata da P11-Home-sipario-bianca*.dc.html: lo script, se trova data-pt-avvio="bianco"
+   sopra la pagina, mette data-bianca sulla radice e data-sht="l" sulla filiera (testata chiara, niente velo scuro), e carica
+   assets/puntini-filiera.js. La Sipario blu non cambia: lì .ptf resta spento e la filiera è quella di sempre.
+   - Foglio bianco (#fff: sta fra due fogli #F4F7FB), colori dell'apertura bianca: un solo blu #203262, testo secondario
+     #44527C, etichette #1F59A1, vetro come velo di quel blu, pulsante blu con la freccia nel tondo bianco.
+   - Il palco non ha più render, disegno a griglia né riflesso: c'è un canvas (.ptf > .ptf-cv), più largo del palco, dove
+     il motore disegna l'oggetto del passaggio (assets/puntini-filiera-N.webp: gli still life chiari, con il fondo
+     trasparente e le loro ombre). All'ingresso l'oggetto nasce da un punto in una nuvola di puntini che prende la sua forma;
+     a ogni passaggio esplode nei suoi puntini e si ricompone in quello dopo; sotto il mouse si sgrana. Fermo, è solo la foto:
+     dietro non c'è la nuvola di polvere dell'apertura («non servono le nuvole di background dietro», l'utente, 02/12).
+     Il passaggio in scena è sempre data-s sulla sezione.
+   - Restano le didascalie di vetro e tutto il resto dell'impianto (elenco dei passaggi, scorrimento fermo sul desktop).
+   ================================================================ */
+.p11 .fa .ptf{display:none}
+.p11[data-bianca] .fa{background:#fff;color:var(--ink);
+  --ink:#203262;--ink2:#44527C;--ink3:rgba(32,50,98,.66);--cobalt:#203262;--cobalt2:#2A4183;
+  --blue:#1F59A1;--electric:#203262;--electric2:#1F59A1;
+  --fg:var(--ink);--fg2:var(--ink2);--fg3:var(--ink3);--line:rgba(32,50,98,.08);--line2:rgba(32,50,98,.14);
+  --glass:rgba(32,50,98,.06);--glass2:rgba(32,50,98,.1)}
+.p11[data-bianca]:not([data-live]) .fa{overflow:clip}
+/* elenco dei passaggi: filo e tondini nel blu della pagina */
+.p11[data-bianca] .fa-steps::after{background:var(--ink)}
+.p11[data-bianca] .fa-st::before{background:#fff;border-color:rgba(32,50,98,.36)}
+.p11[data-bianca] .fa-st.is-done::before{background:#8D98B4;border-color:transparent}
+.p11[data-bianca] .fa-st.is-on::before{background:var(--ink);border-color:var(--ink);box-shadow:0 0 0 5px rgba(32,50,98,.1)}
+.p11[data-bianca] .fa-b:hover .fa-w,.p11[data-bianca] .fa-st.is-on .fa-w{color:var(--ink)}
+.p11[data-bianca] .fa-st.is-done .fa-w{color:var(--ink2)}
+/* palco: via render, griglia e riflesso; al loro posto il canvas dei puntini, più largo del palco (in volo i puntini ne escono) */
+.p11[data-bianca] .fa-stage{-webkit-mask-image:none;mask-image:none}
+.p11[data-bianca] .fa-stage img,.p11[data-bianca] .fa-sweep{display:none}
+.p11[data-bianca] .fa .ptf{display:block;position:absolute;z-index:-1;top:-16%;bottom:-16%;left:-34%;right:-36%;pointer-events:none}
+.p11[data-bianca] .fa .ptf-cv{display:block;width:100%;height:100%}
+.p11[data-bianca] .fa-cap{bottom:5%;background:rgba(240,243,249,.78);color:var(--ink2)}
+.p11[data-bianca] .fa-cap::before{background:var(--ink);box-shadow:0 0 0 4px rgba(32,50,98,.12)}
+.p11[data-bianca][data-rv-on] [data-rv="fa-st"] .fa-c1 .fa-cap{animation-delay:1.9s}
+/* azioni: capsula di vetro, pulsante blu con la freccia nel tondo bianco, seconda azione a testo (come nell'apertura bianca) */
+.p11[data-bianca] .fa .cta-cap{background:var(--glass);box-shadow:none}
+.p11[data-bianca] .fa .btn-blue{padding:0 7px 0 22px;background:var(--ink);color:#fff;box-shadow:none}
+.p11[data-bianca] .fa .btn-blue:hover{background:var(--cobalt2)}
+.p11[data-bianca] .fa .btn-blue .ar{box-sizing:border-box;width:32px;height:32px;padding:8px;border-radius:50%;background:#fff;color:var(--ink)}
+.p11[data-bianca] .fa .cta-l{color:var(--ink)}
+.p11[data-bianca] .fa .cta-l:hover{background:var(--glass2)}
+.p11[data-bianca] .fa-skip-c{background:var(--glass2)}
+.p11[data-bianca] .fa-skip:hover{color:var(--ink);background:var(--glass)}
+.p11[data-bianca] .fa-skip:hover .fa-skip-c{background:var(--ink);color:#fff}
+@container site (min-width:1060px) and (max-width:1320px){
+  .p11[data-bianca] .fa-skip-t{background:var(--ink);color:#fff}
+}
+@container site (max-width:860px){
+  /* telefono: il canvas è largo quanto la pagina e poco più alto del palco */
+  .p11[data-bianca] .fa .ptf{top:-12%;bottom:-6%;left:calc(50% - 50cqi);right:auto;width:100cqi}
+  .p11[data-bianca] .fa .cta-cap .btn-blue{padding:0 7px 0 22px}
+}
+/* @@filiera-chiara:fine */
 </style>
 </helmet>
 <div class="p11" ref="{{ setRootRef }}">
@@ -1032,16 +1309,8 @@ body{margin:0;background:#020A18}
 
 <main id="p11-main">
 <section class="hx" data-sht="d" aria-labelledby="p11-h1" ref="{{ setHxRef }}">
-<span class="hx-halo" aria-hidden="true"></span>
-<div class="hx-obj" aria-hidden="true" ref="{{ setObjRef }}">
-<div class="hx-fl">
-<img class="hx-img hx-sw" data-on="" src="./assets/p11-orizzonte-foto-1.webp" alt="" width="1600" height="1800" fetchpriority="high" decoding="async">
-<img class="hx-img hx-sw" data-src="./assets/p11-chiara-foto-4.webp" alt="" width="1600" height="1800" decoding="async">
-<img class="hx-img hx-sw" data-src="./assets/p11-orizzonte-foto-5.webp" alt="" width="1600" height="1800" decoding="async">
-<img class="hx-img hx-sw" data-src="./assets/p11-orizzonte-foto-2.webp" alt="" width="1600" height="1800" decoding="async">
-<span class="hx-gl"><i></i></span>
-</div>
-</div>
+<div class="pt" data-tema="blu" data-fondo="fascio" aria-hidden="true"><canvas class="pt-cv"></canvas></div>
+<div class="hx-obj" aria-hidden="true" ref="{{ setObjRef }}"></div>
 <span class="hx-nt" aria-hidden="true"></span><span class="hx-bm" aria-hidden="true"></span>
 <div class="wrap hx-in">
 <div class="hx-h">
@@ -1053,7 +1322,7 @@ body{margin:0;background:#020A18}
 <a class="hx-so" href="#socio">Diventa socio</a>
 </div>
 </div>
-<div class="hx-nav hx-nav-b" role="group" aria-label="Foto dell’apertura"><button class="hx-np" type="button" aria-label="Metti in pausa le foto" aria-pressed="false"><svg class="ic hx-ip" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11"></path></svg><svg class="ic hx-ig" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6l9.5-5.8z"></path></svg></button><button class="hx-nk" type="button" data-k="0" aria-current="true" aria-label="Foto 1 di 4: profumo nell’acqua"><span class="hx-th"></span><svg class="hx-rg" viewBox="0 0 48 48" aria-hidden="true"><circle class="hx-rp" data-p="" cx="24" cy="24" r="22.5" pathLength="100"></circle></svg></button><button class="hx-nk" type="button" data-k="1" aria-label="Foto 2 di 4: pennello nella cipria lilla"><span class="hx-th"></span><svg class="hx-rg" viewBox="0 0 48 48" aria-hidden="true"><circle class="hx-rp" data-p="" cx="24" cy="24" r="22.5" pathLength="100"></circle></svg></button><button class="hx-nk" type="button" data-k="2" aria-label="Foto 3 di 4: siero con contagocce"><span class="hx-th"></span><svg class="hx-rg" viewBox="0 0 48 48" aria-hidden="true"><circle class="hx-rp" data-p="" cx="24" cy="24" r="22.5" pathLength="100"></circle></svg></button><button class="hx-nk" type="button" data-k="3" aria-label="Foto 4 di 4: onda di crema"><span class="hx-th"></span><svg class="hx-rg" viewBox="0 0 48 48" aria-hidden="true"><circle class="hx-rp" data-p="" cx="24" cy="24" r="22.5" pathLength="100"></circle></svg></button></div>
+<div class="hx-nav hx-nav-b" role="group" aria-label="Immagini dell’apertura"><button class="hx-np" type="button" aria-label="Metti in pausa il cambio delle immagini" aria-pressed="false"><svg class="ic hx-ip" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11"></path></svg><svg class="ic hx-ig" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6l9.5-5.8z"></path></svg></button><button class="hx-nk" type="button" data-k="0" aria-current="true" aria-label="Immagine 1 di 3: pennello nella cipria lilla"><span class="hx-th"></span><svg class="hx-rg" viewBox="0 0 48 48" aria-hidden="true"><circle class="hx-rp" data-p="" cx="24" cy="24" r="22.5" pathLength="100"></circle></svg></button><button class="hx-nk" type="button" data-k="1" aria-label="Immagine 2 di 3: profumo"><span class="hx-th"></span><svg class="hx-rg" viewBox="0 0 48 48" aria-hidden="true"><circle class="hx-rp" data-p="" cx="24" cy="24" r="22.5" pathLength="100"></circle></svg></button><button class="hx-nk" type="button" data-k="2" aria-label="Immagine 3 di 3: rossetto"><span class="hx-th"></span><svg class="hx-rg" viewBox="0 0 48 48" aria-hidden="true"><circle class="hx-rp" data-p="" cx="24" cy="24" r="22.5" pathLength="100"></circle></svg></button></div>
 </div>
 <div class="wrap hx-ev">
 <div class="hx-bar" role="list" aria-label="In evidenza">
@@ -1094,26 +1363,33 @@ body{margin:0;background:#020A18}
 
 <section class="sec bd" aria-labelledby="p11-bd">
 <div class="wrap">
-<div class="sh" data-rv="h">
-<div><p class="lab">In agenda</p><h2 id="p11-bd" class="h2"><span class="w" style="--wi:0">Appuntamenti,</span> <span class="w" style="--wi:1">circolari</span><br><span class="w" style="--wi:2">e</span> <span class="w" style="--wi:3">iniziative</span></h2></div>
-<p class="sh-p">I prossimi eventi, le ultime circolari per gli associati e i progetti in evidenza.</p>
+<div class="sh ag-sh" data-rv="h">
+<div class="ag-hd"><p class="lab">In agenda</p><h2 id="p11-bd" class="h2"><span class="w" style="--wi:0">Appuntamenti,</span> <span class="w" style="--wi:1">circolari</span><br><span class="w" style="--wi:2">e</span> <span class="w" style="--wi:3">iniziative</span></h2><p class="sh-p">Il mese a colpo d’occhio: i prossimi appuntamenti, le ultime circolari per gli associati e le notizie dal settore.</p></div>
+<div class="ag-ph" aria-hidden="true"><img src="./assets/p11-sipario-ag-1.webp" alt="" width="1800" height="1000" loading="lazy" decoding="async"></div>
 </div>
 <div class="ag" data-rv="ag">
-<div class="lv">
-<div class="lv-h"><h3>Appuntamenti</h3><span>{{ agNote }}</span></div>
-<ol class="lv-l"><sc-for list="{{ agItems }}" as="a" hint-placeholder-count="3"><li><a class="lv-i" href="{{ a.href }}"><span class="ad"><b>{{ a.d }}</b><i>{{ a.m }}</i></span><span class="lv-c"><span class="lv-m"><span class="pk">{{ a.type }}</span><span class="{{ a.scls }}">{{ a.st }}</span></span><span class="lv-t">{{ a.title }}<span class="sr">{{ a.sr }}</span></span></span></a></li></sc-for></ol>
+<article class="lv lv-ag" aria-labelledby="p11-ag-1">
+<div class="lv-h"><h3 id="p11-ag-1">Appuntamenti</h3><span>{{ agNote }}</span></div>
+<div class="cal">
+<div class="cal-hd"><p class="cal-m" aria-live="polite">{{ calLabel }}</p><div class="cal-nv"><button class="cal-b" type="button" disabled="{{ calPrevOff }}" onClick="{{ calPrev }}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg><span class="sr">Mese precedente</span></button><button class="cal-b" type="button" disabled="{{ calNextOff }}" onClick="{{ calNext }}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg><span class="sr">Mese successivo</span></button></div></div>
+<div class="cal-g" role="img" aria-label="{{ calSr }}">
+<span class="cal-w" aria-hidden="true">L</span><span class="cal-w" aria-hidden="true">M</span><span class="cal-w" aria-hidden="true">M</span><span class="cal-w" aria-hidden="true">G</span><span class="cal-w" aria-hidden="true">V</span><span class="cal-w" aria-hidden="true">S</span><span class="cal-w" aria-hidden="true">D</span>
+<sc-for list="{{ calCells }}" as="c" hint-placeholder-count="35"><span class="{{ c.cls }}" aria-hidden="true">{{ c.d }}</span></sc-for>
+</div>
+</div>
+<ol class="lv-l"><sc-for list="{{ agItems }}" as="a" hint-placeholder-count="2"><li><a class="{{ a.cls }}" href="{{ a.href }}"><span class="dt"><b>{{ a.d }}</b><i>{{ a.m }}</i></span><span class="lv-c"><span class="lv-m"><span class="tg">{{ a.type }}</span><span class="{{ a.scls }}">{{ a.st }}</span></span><span class="lv-t">{{ a.title }}<span class="sr">{{ a.sr }}</span></span></span></a></li></sc-for></ol>
 <a class="lk lv-f" href="https://www.cosmeticaitalia.it/appuntamenti/elenco-completo/">Calendario completo<span class="lk-c" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
-</div>
-<div class="lv">
-<div class="lv-h"><h3>Circolari</h3><span>Testi per gli associati</span></div>
-<ol class="lv-l"><sc-for list="{{ ciItems }}" as="c" hint-placeholder-count="3"><li><a class="lv-i" href="{{ c.href }}"><span class="ad"><b>{{ c.d }}</b><i>{{ c.m }}</i></span><span class="lv-c"><span class="lv-m"><span class="lv-n">N. {{ c.num }}</span><span class="lv-s is-warm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Riservata</span></span><span class="lv-t">{{ c.title }}</span></span></a></li></sc-for></ol>
+</article>
+<article class="lv" aria-labelledby="p11-ag-2">
+<div class="lv-h"><h3 id="p11-ag-2">Circolari</h3><span class="lv-lock"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Riservate agli associati</span></div>
+<ol class="lv-l"><sc-for list="{{ ciItems }}" as="c" hint-placeholder-count="5"><li><a class="lv-i" href="{{ c.href }}"><span class="dt"><b>{{ c.d }}</b><i>{{ c.m }}</i></span><span class="lv-c"><span class="lv-m"><span class="tg">N. {{ c.num }}</span></span><span class="lv-t">{{ c.title }}</span></span></a></li></sc-for></ol>
 <a class="lk lv-f" href="https://www.cosmeticaitalia.it/circolari/">Tutte le circolari<span class="lk-c" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
-</div>
-<div class="lv">
-<div class="lv-h"><h3>Iniziative</h3></div>
-<ol class="lv-l"><sc-for list="{{ inItems }}" as="c" hint-placeholder-count="3"><li><a class="lv-i" href="{{ c.href }}"><span class="ad"><b>{{ c.d }}</b><i>{{ c.m }}</i></span><span class="lv-c"><span class="lv-m"><span class="pk">{{ c.kind }}</span></span><span class="lv-t">{{ c.title }}<span class="sr">{{ c.sr }}</span></span></span></a></li></sc-for></ol>
+</article>
+<article class="lv" aria-labelledby="p11-ag-3">
+<div class="lv-h"><h3 id="p11-ag-3">Notizie e iniziative</h3></div>
+<ol class="lv-l"><sc-for list="{{ inItems }}" as="c" hint-placeholder-count="5"><li><a class="lv-i" href="{{ c.href }}"><span class="dt"><b>{{ c.d }}</b><i>{{ c.m }}</i></span><span class="lv-c"><span class="lv-m"><span class="tg">{{ c.kind }}</span></span><span class="lv-t">{{ c.title }}<span class="sr">{{ c.sr }}</span></span></span></a></li></sc-for></ol>
 <a class="lk lv-f" href="https://www.cosmeticaitalia.it/elenco-notizie/">Tutte le notizie<span class="lk-c" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
-</div>
+</article>
 </div>
 </div>
 </section>
@@ -1133,6 +1409,7 @@ body{margin:0;background:#020A18}
 </ol>
 <div class="fa-cta" data-rv="cta"><div class="cta-cap"><a class="btn btn-blue" href="https://www.cosmeticaitalia.it/conoscere-lindustria-cosmetica/La-cosmetica-italiana/">La cosmetica italiana<svg class="ic ic-s ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a class="cta-l" href="P8-CentroStudi.dc.html">I numeri del settore</a><button type="button" class="fa-skip" onclick="{{ faSkip }}"><span class="fa-skip-t">Salta la filiera</span><span class="fa-skip-c" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></span></button></div></div>
 <div class="fa-stage" aria-hidden="true" data-rv="fa-st">
+<div class="ptf"><canvas class="ptf-cv"></canvas></div>
 <div class="fa-sc fa-c1"><img class="fa-ln" src="./assets/p11-filiera-s1-linee.webp" alt="" width="1280" height="1440" loading="lazy" decoding="async"><img class="fa-rd" src="./assets/p11-filiera-s1.webp" alt="" width="1280" height="1440" loading="lazy" decoding="async"><span class="fa-cap">01 · in laboratorio, la formula</span></div>
 <div class="fa-sc fa-c2"><img class="fa-ln" src="./assets/p11-filiera-s2-linee.webp" alt="" width="1280" height="1440" loading="lazy" decoding="async"><img class="fa-rd" src="./assets/p11-filiera-s2.webp" alt="" width="1280" height="1440" loading="lazy" decoding="async"><span class="fa-cap">02 · pigmenti, polveri e oli</span></div>
 <div class="fa-sc fa-c3"><img class="fa-ln" src="./assets/p11-filiera-s3-linee.webp" alt="" width="1280" height="1440" loading="lazy" decoding="async"><img class="fa-rd" src="./assets/p11-filiera-s3.webp" alt="" width="1280" height="1440" loading="lazy" decoding="async"><span class="fa-cap">03 · sulla linea di riempimento</span></div>
@@ -1229,11 +1506,11 @@ body{margin:0;background:#020A18}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6753}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7022}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { open: null, menu: false, search: false, login: false, q: '', scrolled: false, sv: 0, newsSent: false, fa: 3, tone: 'd' };
+    this.state = { open: null, menu: false, search: false, login: false, q: '', scrolled: false, sv: 0, newsSent: false, fa: 3, tone: 'd', cal: 0 };
     this.qEl = null;
   }
   data() {
@@ -1316,12 +1593,12 @@ class Component extends DCLogic {
         { num: '2026/97', date: '22/10/2026', title: 'Fiera Cosmoprof India 2026: iniziative e modalità di partecipazione', href: S + '/circolari/dettaglio/Fiera-COSMOPROF-INDIA-2026-iniziative-e-modalita-di-partecipazione/' },
         { num: '2026/96', date: '19/10/2026', title: 'Indonesia: proroga per la certificazione Halal dei cosmetici', href: S + '/circolari/' }
       ],
-      iniziative: [
-        { kind: 'SOSTENIBILITÀ', date: '24 NOV 2026', title: 'Osservatorio sulla sostenibilità del settore cosmetico 2026', href: S + '/sostenibilita/osservatorio-sulla-sostenibilita/' },
-        { kind: 'CENTRO STUDI', date: '16 SET 2026', title: 'Scenario economico della cosmetica 2026', href: S + '/centro-studi/Scenario-economico-della-cosmetica-2026/' },
-        { kind: 'PROGETTO', date: 'IN CORSO', title: 'This is Bellezza: il movimento che racconta il valore del sistema cosmetico italiano', href: S + '/thisisbellezza/' },
-        { kind: 'NOTIZIA', date: '11 NOV 2026', title: 'Regolamento imballaggi e rifiuti di imballaggio (PPWR): Q&A', href: S + '/elenco-notizie/Regolamento-imballaggi-e-rifiuti-di-imballaggio-PPWR-QA-00001/' },
-        { kind: 'FIERA', date: '18-21 MAR 27', title: 'Cosmoprof Worldwide Bologna 2027', href: 'https://www.cosmoprof.com/' }
+      notizie: [
+        { kind: 'Sostenibilità', date: '24/11/2026', title: 'Osservatorio sulla sostenibilità del settore cosmetico 2026', href: S + '/sostenibilita/osservatorio-sulla-sostenibilita/' },
+        { kind: 'Formazione', date: '12/11/2026', title: 'Corsi di formazione IAP', href: S + '/elenco-notizie/' },
+        { kind: 'Packaging', date: '11/11/2026', title: 'Regolamento imballaggi e rifiuti di imballaggio (PPWR): Q&A', href: S + '/elenco-notizie/Regolamento-imballaggi-e-rifiuti-di-imballaggio-PPWR-QA-00001/' },
+        { kind: 'Export', date: '06/11/2026', title: 'Cosmoprof North America Miami: le opportunità del mercato beauty negli Stati Uniti', href: S + '/elenco-notizie/' },
+        { kind: 'Tecnico regolatorio', date: '22/10/2026', title: 'Information Day 2026: disponibili i materiali', href: S + '/elenco-notizie/' }
       ],
       perks: ['Rappresentanza in Italia e in Europa', 'Informazione normativa tempestiva', 'Consulenza tecnica ed economica', 'Supporto all’export', 'Servizi a condizioni dedicate']
     };
@@ -1397,7 +1674,7 @@ class Component extends DCLogic {
       y += h;
       if (on) el.style.setProperty('--st', Math.min(0, hv - h) + 'px'); else el.style.removeProperty('--st');
     });
-    if (!on) this._shts().forEach((el) => el.removeAttribute('data-cv'));
+    if (!on) { this._shts().forEach((el) => { el.removeAttribute('data-cv'); el.style.removeProperty('--vs'); }); this._vs = null; }
   }
   // un foglio è coperto del tutto quando quello dopo ha raggiunto la cima della finestra: non va più disegnato
   _cover() {
@@ -1405,13 +1682,21 @@ class Component extends DCLogic {
     if (!root || !this._liveOn) return;
     const main = root.querySelector('main');
     const sh = this._shts();
+    const hv = window.innerHeight;
     let hxCov = false;
     for (let i = 0; i < sh.length; i++) {
       const el = sh[i], nx = sh[i + 1];
       if (!nx || el.parentNode !== main) continue;
-      const cov = nx.getBoundingClientRect().top <= 0;
+      const t = nx.getBoundingClientRect().top;
+      const cov = t <= 0;
       if (cov !== el.hasAttribute('data-cv')) { if (cov) el.setAttribute('data-cv', ''); else el.removeAttribute('data-cv'); }
       if (i === 0) hxCov = cov;
+      // bordo dritto: un foglio blu notte si spegne mentre il successivo gli sale sopra (l'apertura ha già --hs)
+      if (i > 0 && nx.parentNode === main && el.getAttribute('data-sht') === 'd') {
+        const vs = Math.min(1, Math.max(0, (hv - t) / Math.max(1, hv))).toFixed(3);
+        if (!this._vs) this._vs = new Map();
+        if (this._vs.get(el) !== vs) { this._vs.set(el, vs); el.style.setProperty('--vs', vs); }
+      }
     }
     if (this._sw && this._sw.cov !== hxCov) { this._sw.cov = hxCov; if (this._sw.hold) this._sw.hold(); }
   }
@@ -1429,7 +1714,7 @@ class Component extends DCLogic {
     if (k === this.state.fa) return;
     this.setState({ fa: k });
     const sw = this.faSweep;
-    if (sw && sw.animate && this._anim()) sw.animate([{ opacity: 0, transform: 'translateX(-55%)' }, { opacity: 1, offset: .35 }, { opacity: 0, transform: 'translateX(55%)' }], { duration: 1300, easing: 'cubic-bezier(.22,.8,.2,1)' });
+    if (sw && sw.animate && this._anim() && !this._bianca) sw.animate([{ opacity: 0, transform: 'translateX(-55%)' }, { opacity: 1, offset: .35 }, { opacity: 0, transform: 'translateX(55%)' }], { duration: 1300, easing: 'cubic-bezier(.22,.8,.2,1)' });
   }
   _faFrame() {
     const el = this.flEl;
@@ -1456,11 +1741,11 @@ class Component extends DCLogic {
   }
   // ingresso del palco (ingressi allo scorrimento): la rotazione parte quando il render del primo passaggio si è acceso
   _faEnter() {
-    this._faRvT = setTimeout(() => { this._faOk = true; this._faTick(); }, 1900);
+    this._faRvT = setTimeout(() => { this._faOk = true; this._faTick(); }, this._bianca ? 3400 : 1900);
   }
   _faTick() {
     if (this._fat || this._faUser || !this._faVis || (this._rv && !this._faOk)) return;
-    this._fat = setInterval(() => { if (this._faUser) { clearInterval(this._fat); this._fat = 0; return; } this._faGo(this.state.fa >= 5 ? 1 : this.state.fa + 1, false); }, 2800);
+    this._fat = setInterval(() => { if (this._faUser) { clearInterval(this._fat); this._fat = 0; return; } this._faGo(this.state.fa >= 5 ? 1 : this.state.fa + 1, false); }, this._bianca ? 5200 : 2800);
   }
   // sezioni: comparsa, filiera, contatori, tabellone
   _sections() {
@@ -1486,7 +1771,7 @@ class Component extends DCLogic {
     if (this._rv) {
       // contatori a zero (le cifre sono ancora nascoste): corrono quando entra la riga dei numeri
       if (els[0]) els[0].textContent = '0';
-      if (els[4]) els[4].textContent = '0';
+      if (els[4]) els[4].textContent = '1';
       for (let i = 1; i < 4; i++) if (els[i]) els[i].textContent = '0';
     } else this._count();
   }
@@ -1659,25 +1944,44 @@ class Component extends DCLogic {
     if (this._counted) return;
     this._counted = true;
     const els = this.cnt || [];
-    const tg = [181, 48, 500, 650];
-    const put = (k) => {
-      const v = tg.map((x) => Math.round(x * k));
-      if (els[0]) els[0].textContent = String(Math.floor(v[0] / 10));
-      if (els[4]) els[4].textContent = String(v[0] % 10);
-      for (let i = 1; i < 4; i++) if (els[i]) els[i].textContent = String(v[i]);
-    };
+    // 18,1 · 48 · 500 · 650: corre la parte intera, il decimale di 18,1 resta fermo a 1
+    const tg = [18, 48, 500, 650];
+    if (els[4]) els[4].textContent = '1';
+    const put = (k) => { for (let i = 0; i < 4; i++) if (els[i]) els[i].textContent = String(Math.round(tg[i] * k)); };
     if (!this._anim()) { put(1); return; }
-    put(0);
+    // le cifre di Jost sono proporzionali: perché virgola, % e «mila» non tremino mentre le cifre cambiano, i tre contatori
+    // seguiti da qualcosa tengono il bordo destro dove cade a fine corsa (margine a sinistra, che a fine corsa vale zero)
+    const fix = [els[0], els[1], els[2]].filter(Boolean);
+    // larghezze senza trasformazioni: mentre corrono, le cifre stanno ancora entrando in scala (.94 → 1)
+    const lw = (el) => { const b = el.closest('.nu-v') || el.parentElement; const k = b.offsetWidth ? b.getBoundingClientRect().width / b.offsetWidth : 1; return el.getBoundingClientRect().width / (k || 1); };
+    put(1);
+    const wf = fix.map(lw);
+    const hold = () => fix.forEach((el, j) => {
+      el.style.paddingLeft = ''; el.style.marginLeft = '';
+      const d = wf[j] - lw(el);
+      if (d > .5) el.style.paddingLeft = d + 'px'; else if (d < -.5) el.style.marginLeft = d + 'px';
+    });
+    put(0); hold();
     const t0 = performance.now();
     const step = (t) => {
       const p = Math.min(1, (t - t0) / 1900);
-      put(1 - Math.pow(1 - p, 3));
+      put(1 - Math.pow(1 - p, 3)); hold();
       if (p < 1) this._raf = requestAnimationFrame(step);
     };
     this._raf = requestAnimationFrame(step);
   }
   componentDidMount() {
     if (typeof window === 'undefined') return;
+    // apertura «a puntini»: il motore si carica una volta sola e aspetta da sé il canvas dell'apertura
+    if (!window.__ptLoad) { window.__ptLoad = true; const sc = document.createElement('script'); sc.src = './assets/puntini-motore.js'; sc.async = true; document.body.appendChild(sc); }
+    // Sipario con l'apertura bianca (la pagina è importata dentro un elemento con data-pt-avvio="bianco"): la filiera è chiara e i suoi
+    // oggetti cambiano a puntini come nell'apertura (assets/puntini-filiera.js, che segue data-s della sezione). Vedi «FILIERA CHIARA» nel CSS.
+    this._bianca = !!(this.rootEl && this.rootEl.closest('[data-pt-avvio="bianco"]'));
+    if (this._bianca) {
+      this.rootEl.setAttribute('data-bianca', '');
+      if (this.flEl) this.flEl.setAttribute('data-sht', 'l');
+      if (!window.__ptfLoad) { window.__ptfLoad = true; const sf = document.createElement('script'); sf.src = './assets/puntini-filiera.js'; sf.async = true; document.body.appendChild(sf); }
+    }
     this._rm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     this._rmq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     this._rmc = () => { if (this._rmq && this._rmq.matches) { this._rm = true; this._rvOff(); } };
@@ -1763,22 +2067,48 @@ class Component extends DCLogic {
     // striscia «In evidenza»: il primo appuntamento non ancora finito
     const evUp = d.agenda.find((a) => pd(a.e) >= t0) || d.agenda[d.agenda.length - 1];
     const evDate = (() => { const a = pd(evUp.s), b = pd(evUp.e), m = (x) => MS[x.getMonth()].toLowerCase(); if (+a === +b) return a.getDate() + ' ' + m(a); return a.getMonth() === b.getMonth() ? a.getDate() + '–' + b.getDate() + ' ' + m(b) : a.getDate() + ' ' + m(a) + ' – ' + b.getDate() + ' ' + m(b); })();
-    // agenda: tre riquadri alla pari (prossimi appuntamenti, ultime circolari, iniziative recenti)
+    // agenda «il mese a colpo d'occhio» (come la P15): il mese a calendario con i prossimi due appuntamenti, cinque circolari, cinque notizie
+    const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
     const two = (n) => String(n).padStart(2, '0');
-    const agItems = d.agenda.map((a) => {
+    const agAll = d.agenda.map((a) => {
       const st = pd(a.s), en = pd(a.e);
       const dd = Math.round((st - t0) / 864e5);
       let rel = st <= t0 && en >= t0 ? 'In corso' : (dd === 1 ? 'Domani' : (dd < 60 ? 'Tra ' + dd + ' giorni' : 'Tra ' + Math.round(dd / 30) + ' mesi'));
       if (a.flag) rel = a.flag.charAt(0) + a.flag.slice(1).toLowerCase();
       const one = +st === +en, sm = st.getMonth() === en.getMonth();
-      return { end: en, d: one ? two(st.getDate()) : two(st.getDate()) + '–' + two(en.getDate()), m: one || sm ? MS[st.getMonth()] : MS[st.getMonth()] + '–' + MS[en.getMonth()], type: a.type, st: rel, scls: 'lv-s' + (a.flag ? ' is-warm' : ''), title: a.title, href: a.href, sr: isExt(a.href) ? ' (sito esterno)' : '' };
-    }).filter((a) => a.end >= t0).slice(0, 3);
-    const ciItems = d.circolari.slice(0, 3).map((c) => { const p = c.date.split('/'); return { d: p[0], m: MS[+p[1] - 1], num: c.num, title: c.title, href: c.href }; });
-    const inItems = d.iniziative.map((c) => {
-      const p = c.date.split(' '), mi = MS.indexOf(p[1]);
-      if (p.length !== 3 || mi < 0 || !/^\d+$/.test(p[0]) || !/^\d{4}$/.test(p[2])) return null;
-      return { t: new Date(+p[2], mi, +p[0]), d: two(p[0]), m: p[1], kind: c.kind, title: c.title, href: c.href, sr: isExt(c.href) ? ' (sito esterno)' : '' };
-    }).filter((c) => c && c.t <= t0).sort((a, b) => b.t - a.t).slice(0, 3);
+      return { st, end: en, d: one ? two(st.getDate()) : two(st.getDate()) + '–' + two(en.getDate()), m: one || sm ? MS[st.getMonth()] : MS[st.getMonth()] + '–' + MS[en.getMonth()], type: a.type, rel, scls: 'lv-s' + (a.flag ? ' is-warm' : ''), title: a.title, href: a.href, sr: isExt(a.href) ? ' (sito esterno)' : '' };
+    });
+    let up = agAll.filter((a) => a.end >= t0);
+    if (!up.length) up = agAll.slice(-2);
+    const agItems = up.slice(0, 2).map((a, i) => ({ cls: 'lv-i' + (i === 0 ? ' is-next' : ''), d: a.d, m: a.m, type: a.type, st: a.rel, scls: a.scls, title: a.title, href: a.href, sr: (i === 0 ? ', il prossimo appuntamento' : '') + a.sr }));
+    // il mese a calendario: si parte dal mese del prossimo appuntamento e si arriva a quello dell'ultimo in agenda
+    const first = up[0].st, last = agAll[agAll.length - 1].end;
+    const maxOff = Math.max(0, (last.getFullYear() - first.getFullYear()) * 12 + last.getMonth() - first.getMonth());
+    const off = Math.max(0, Math.min(maxOff, s.cal || 0));
+    const m0 = new Date(first.getFullYear(), first.getMonth() + off, 1);
+    const dim = new Date(m0.getFullYear(), m0.getMonth() + 1, 0).getDate();
+    const lead = (m0.getDay() + 6) % 7;
+    const calCells = [];
+    for (let i = 0; i < lead; i++) calCells.push({ cls: 'cal-d', d: '' });
+    const inMonth = [];
+    for (let day = 1; day <= dim; day++) {
+      const dt = new Date(m0.getFullYear(), m0.getMonth(), day), col = (lead + day - 1) % 7;
+      const ev = agAll.find((a) => a.st <= dt && a.end >= dt);
+      let cls = 'cal-d';
+      if (ev) {
+        const L = +dt === +ev.st || col === 0 || day === 1, R = +dt === +ev.end || col === 6 || day === dim;
+        cls += ' is-ev' + (L && R ? '' : L ? ' is-a' : R ? ' is-z' : ' is-m');
+        if (ev === up[0]) cls += ' is-nx';
+        if (inMonth.indexOf(ev) < 0) inMonth.push(ev);
+      }
+      if (+dt === +t0) cls += ' is-today';
+      calCells.push({ cls, d: String(day) });
+    }
+    const calLabel = MESI[m0.getMonth()] + ' ' + m0.getFullYear();
+    const dayTxt = (a) => { const a0 = a.st.getMonth() === m0.getMonth() ? a.st.getDate() : 1, a1 = a.end.getMonth() === m0.getMonth() ? a.end.getDate() : dim; return a0 === a1 ? 'il ' + a0 : 'dal ' + a0 + ' al ' + a1; };
+    const calSr = calLabel + ': ' + (inMonth.length ? inMonth.map((a) => a.title + ' ' + dayTxt(a)).join('; ') : 'nessun appuntamento in agenda') + '.';
+    const ciItems = d.circolari.slice(0, 5).map((c) => { const p = c.date.split('/'); return { d: p[0], m: MS[+p[1] - 1], num: c.num, title: c.title, href: c.href }; });
+    const inItems = d.notizie.map((c) => { const p = c.date.split('/'); return { t: new Date(+p[2], +p[1] - 1, +p[0]), d: p[0], m: MS[+p[1] - 1], kind: c.kind, title: c.title, href: c.href, sr: isExt(c.href) ? ' (sito esterno)' : '' }; }).sort((a, b) => b.t - a.t).slice(0, 5);
     return {
       svcs: d.services.map((v, i) => ({
         cls: 'sv-card' + (i === s.sv ? ' is-on' : ''), exp: i === s.sv ? 'true' : 'false',
@@ -1792,7 +2122,11 @@ class Component extends DCLogic {
       faSkip: () => { const n = this.flEl && this.flEl.nextElementSibling; if (n) n.scrollIntoView({ behavior: this._rm ? 'auto' : 'smooth', block: 'start' }); },
       setFaSweep: (el) => { this.faSweep = el; },
       pubs: d.pubs,
-      agItems, ciItems, inItems, agNote: 'Aggiornato al ' + t0.getDate() + ' ' + MS[t0.getMonth()].toLowerCase(),
+      agItems, ciItems, inItems, agNote: 'Aggiornato al ' + t0.getDate() + ' ' + MESI[t0.getMonth()],
+      calCells, calLabel, calSr,
+      calPrevOff: off <= 0, calNextOff: off >= maxOff,
+      calPrev: () => this.setState({ cal: Math.max(0, off - 1) }),
+      calNext: () => this.setState({ cal: Math.min(maxOff, off + 1) }),
       evHref: evUp.href, evTitle: evUp.title, evDate: evDate,
       ciHref: d.circolari[0].href, ciTitle: d.circolari[0].title, ciDate: (() => { const c = d.circolari[0].date.split('/'); return (+c[0]) + ' ' + MS[+c[1] - 1].toLowerCase(); })(),
       perks: d.perks,

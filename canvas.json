@@ -499,7 +499,7 @@
       "x": 8200,
       "y": 29800,
       "w": 1440,
-      "h": 6753,
+      "h": 7022,
       "title": "P11 · Riflessi — Homepage «Sipario»: il chiaroscuro rifatto, con le sezioni a fogli sovrapposti",
       "expand": "fill",
       "is_interactive": true
@@ -509,7 +509,7 @@
       "x": 9720,
       "y": 29800,
       "w": 390,
-      "h": 5541,
+      "h": 6109,
       "title": "P11 · Sipario — Homepage mobile 390 (1/2)",
       "is_interactive": true
     },
@@ -518,8 +518,36 @@
       "x": 10190,
       "y": 29800,
       "w": 390,
-      "h": 3850,
+      "h": 3830,
       "title": "P11 · Sipario — Homepage mobile 390 (2/2)",
+      "is_interactive": true
+    },
+    {
+      "file": "P11-Home-sipario-bianca.dc.html",
+      "x": 10700,
+      "y": 29800,
+      "w": 1440,
+      "h": 7021,
+      "title": "P11 · Riflessi — Homepage «Sipario» con l'apertura bianca a puntini",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "P11-Home-sipario-bianca-mobile.dc.html",
+      "x": 12220,
+      "y": 29800,
+      "w": 390,
+      "h": 5925,
+      "title": "P11 · Sipario, apertura bianca — Homepage mobile 390 (1/2)",
+      "is_interactive": true
+    },
+    {
+      "file": "P11-Home-sipario-bianca-mobile-2.dc.html",
+      "x": 12690,
+      "y": 29800,
+      "w": 390,
+      "h": 3830,
+      "title": "P11 · Sipario, apertura bianca — Homepage mobile 390 (2/2)",
       "is_interactive": true
     },
     {
@@ -692,7 +720,7 @@
       "y": 29500,
       "w": 240,
       "maxW": 2380,
-      "text": "Proposta 11 · Riflessi — «Sipario»: il chiaroscuro rifatto da cima a fondo. Le sezioni sono fogli con gli angoli arrotondati che scorrono uno sopra l’altro (dal vivo ogni foglio resta fermo mentre il successivo lo copre); apertura blu notte con le foto vere: titolo più sottile, il flacone si tuffa in scena, galleggia e prende un riflesso di luce a ogni foto; servizi con quattro foto vere nitide; agenda e circolari subito dopo i servizi, con le date in tasselli; filiera e palco blu notte, numeri e footer chiari",
+      "text": "Proposta 11 · Riflessi — «Sipario»: il chiaroscuro rifatto da cima a fondo. Le sezioni sono fogli dal bordo dritto, a tutta larghezza, che scorrono uno sopra l’altro (dal vivo ogni foglio resta fermo mentre il successivo lo copre); apertura blu notte con le foto vere: titolo più sottile, il flacone si tuffa in scena, galleggia e prende un riflesso di luce a ogni foto; servizi con quattro foto vere nitide; agenda subito dopo i servizi, come «Il mese a colpo d’occhio» della P15: una foto vera accanto al titolo, il mese a calendario con il prossimo appuntamento color fondotinta, cinque circolari e cinque notizie; filiera e palco blu notte, numeri e footer chiari; un carattere solo, Jost, per titoli, testi ed etichette",
       "kind": "title1"
     },
     {
