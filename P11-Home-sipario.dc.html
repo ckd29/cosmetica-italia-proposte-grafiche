@@ -961,6 +961,34 @@ body{margin:0;background:#020A18}
 .p11 .ft-addr a{text-decoration:none;font-weight:500;transition:color .25s}
 .p11 .ft-addr a:hover{color:var(--cobalt2)}
 
+
+/* ----- SERVIZI: FOTO BILANCIATE (02/12/2026, sessione -50) -----
+   Quattro foto, ognuna con un colore che prevale, come «In evidenza» della P17 (richiesta dell'utente: «una con colore che prevale
+   il blu, una in cui prevale il rosso, una chiara»): chiara = flacone smerigliato su un piatto di legno (Pexels 11741348),
+   blu = l'ala di un aereo con le nuvole sotto (35398973), calda = truccatrice e ragazza (6954834), rossa = melograni su un piatto
+   bianco (6956386, parte alta e angolo dei testi appena scuriti per il numerino); assets/p11-sipario-svf-1…4. Scelte dall'utente fra due proposte
+   per colore («le alternative mi piacciono di più»: scartati pampas, cielo pieno e petali di rosa).
+   Prima erano tutte calde (svc, «non intendevo tutte così calde») e prima ancora tutte fredde (sv, ancora usate dalla P14).
+   Il velo sotto i testi è un grigio scuro neutro: né blu notte, che virava le foto in blu, né bruno, che le virava in seppia.
+   La capsula in alto scurisce quello che ha dietro, così si legge anche sulle foto chiare; sul telefono il testo parte a un terzo
+   della scheda e il velo scende prima. */
+.p11 .sv-card{background:#1A1818}
+.p11 .sv-img{background-color:#1A1818}
+.p11 .sv-shade{background:linear-gradient(180deg,rgba(26,24,24,.3) 0%,rgba(26,24,24,0) 18%,rgba(26,24,24,.16) 42%,rgba(26,24,24,.6) 64%,rgba(26,24,24,.88) 100%)}
+.p11 .sv-card .lab{text-shadow:0 1px 10px rgba(26,24,24,.55)}
+.p11 .sv-top{color:rgba(255,255,255,.96);text-shadow:0 1px 3px rgba(26,24,24,.6),0 0 16px rgba(26,24,24,.55)}
+.p11 .sv-card .sv-k{background:rgba(26,24,24,.38);-webkit-backdrop-filter:blur(12px) brightness(.72);backdrop-filter:blur(12px) brightness(.72)}
+.p11 .sv-card .pill{background:rgba(26,24,24,.3)}
+.p11 .sv-card .pill:hover{background:rgba(255,255,255,.14)}
+@container site (max-width:860px){
+  .p11 .sv-shade{background:linear-gradient(180deg,rgba(26,24,24,.3) 0%,rgba(26,24,24,0) 13%,rgba(26,24,24,.56) 29%,rgba(26,24,24,.78) 44%,rgba(26,24,24,.86) 62%,rgba(26,24,24,.9) 100%)}
+}
+@container site (min-width:861px){
+  .p11 .sv-card:not(.is-on) .sv-img{filter:brightness(.86)}
+  .p11 .sv-card:not(.is-on):hover .sv-img{filter:brightness(.97)}
+  .p11 .sv-card:not(.is-on) .sv-shade{background:linear-gradient(180deg,rgba(26,24,24,.3) 0%,rgba(26,24,24,.04) 24%,rgba(26,24,24,.26) 52%,rgba(26,24,24,.9) 100%)}
+  .p11 .sv-card:not(.is-on) .lab{text-shadow:0 1px 10px rgba(26,24,24,.6)}
+}
 </style>
 </helmet>
 <div class="p11" ref="{{ setRootRef }}">
@@ -1255,10 +1283,10 @@ class Component extends DCLogic {
       ],
       chips: ['PPWR', 'Greenwashing', 'Cosmoprof', 'Scenario economico', 'Export'],
       services: [
-        { pill: 'Regolamento 1223/2009', kicker: 'Tecnico regolatorio', title: 'Norme chiare, prodotti sicuri', desc: 'Linee guida, documenti e assistenza per applicare le regole sul prodotto cosmetico, dalla formula all’etichetta.', img: './assets/p11-sipario-sv-1.webp', pos: '72% 46%', href: S + '/tecnico-regolatorio/', links: [['Linee guida', S + '/pubblicazioni/linee-guida/'], ['Certificati di libera vendita', S + '/tecnico-regolatorio/clv/']] },
-        { pill: 'Cosmoprof nel mondo', kicker: 'Attività internazionali', title: 'Il made in Italy sui mercati esteri', desc: 'Fiere, missioni e schede Paese per accompagnare le imprese che esportano.', img: './assets/p11-sipario-sv-2.webp', pos: '50% 48%', href: S + '/servizi-per-linternazionalizzazione/', links: [['Schede Paesi', S + '/servizi-per-linternazionalizzazione/paesi/'], ['Cosmoprof', S + '/appuntamenti/cosmoprof/']] },
-        { pill: 'Corsi e webinar', kicker: 'Formazione', title: 'Competenze che crescono', desc: 'Corsi, webinar e Information Day, anche con Cosmetica Italia Servizi.', img: './assets/p11-sipario-sv-3.webp', pos: '53% 30%', href: 'https://www.cosmeticaitaliaservizi.it/corsi/', links: [['Webinar', S + '/pubblicazioni/webinar/'], ['Information Day', S + '/appuntamenti/information-day/']] },
-        { pill: 'Osservatorio 2026', kicker: 'Sostenibilità', title: 'Una filiera più sostenibile', desc: 'L’Osservatorio di settore, percorsi e strumenti per misurare e migliorare.', img: './assets/p11-sipario-sv-4.webp', pos: '50% 52%', href: S + '/sostenibilita/osservatorio-sulla-sostenibilita/', links: [['Cosmetica Italia per la sostenibilità', S + '/sostenibilita/cosmetica-italia-per-la-sostenibilita/']] }
+        { pill: 'Regolamento 1223/2009', kicker: 'Tecnico regolatorio', title: 'Norme chiare, prodotti sicuri', desc: 'Linee guida, documenti e assistenza per applicare le regole sul prodotto cosmetico, dalla formula all’etichetta.', img: './assets/p11-sipario-svf-1.webp', pos: '60% 50%', href: S + '/tecnico-regolatorio/', links: [['Linee guida', S + '/pubblicazioni/linee-guida/'], ['Certificati di libera vendita', S + '/tecnico-regolatorio/clv/']] },
+        { pill: 'Cosmoprof nel mondo', kicker: 'Attività internazionali', title: 'Il made in Italy sui mercati esteri', desc: 'Fiere, missioni e schede Paese per accompagnare le imprese che esportano.', img: './assets/p11-sipario-svf-2.webp', pos: '70% 40%', href: S + '/servizi-per-linternazionalizzazione/', links: [['Schede Paesi', S + '/servizi-per-linternazionalizzazione/paesi/'], ['Cosmoprof', S + '/appuntamenti/cosmoprof/']] },
+        { pill: 'Corsi e webinar', kicker: 'Formazione', title: 'Competenze che crescono', desc: 'Corsi, webinar e Information Day, anche con Cosmetica Italia Servizi.', img: './assets/p11-sipario-svf-3.webp', pos: '30% 30%', href: 'https://www.cosmeticaitaliaservizi.it/corsi/', links: [['Webinar', S + '/pubblicazioni/webinar/'], ['Information Day', S + '/appuntamenti/information-day/']] },
+        { pill: 'Osservatorio 2026', kicker: 'Sostenibilità', title: 'Una filiera più sostenibile', desc: 'L’Osservatorio di settore, percorsi e strumenti per misurare e migliorare.', img: './assets/p11-sipario-svf-4.webp', pos: '50% 45%', href: S + '/sostenibilita/osservatorio-sulla-sostenibilita/', links: [['Cosmetica Italia per la sostenibilità', S + '/sostenibilita/cosmetica-italia-per-la-sostenibilita/']] }
       ],
       filiera: [
         { word: 'Formula', kicker: 'Ricerca e sviluppo', text: 'Nei laboratori delle imprese e dei terzisti nascono le formule, tra sicurezza ed efficacia.', img: './assets/65683df1f1317b0bd63b731fec7bdf25.jpg', pos: '58% 46%', tag: 'la formula: succo e crema', hx: 54.0, hy: 67.3, call: 'La crema e il succo: formule nate in laboratorio', side: 'r' },
