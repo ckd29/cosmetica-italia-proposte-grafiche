@@ -221,43 +221,128 @@ body{margin:0;background:#fff}
 .p15 .sv-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .p15 .sv-go{margin-top:30px}
 
-/* ===== agenda: tre riquadri alla pari, con il mese a colpo d'occhio ===== */
-.p15 .ag-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(40px,4.6cqi,68px)}
-.p15 .ag-c{display:flex;flex-direction:column;padding:30px 30px 26px;border-radius:36px;background:#fff;box-shadow:0 40px 70px -54px rgba(32,50,98,.45);--fg:#203262;--fg2:#44527C;--fg3:#65719A;--lab:#1F59A1;--soft:rgba(32,50,98,.06);--soft2:rgba(32,50,98,.11);--bg:#fff;color:var(--fg2)}
-.p15 .ag-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+/* ===== agenda: un mosaico di sei tessere su tre colonne (mese a calendario e appuntamenti, ultima circolare e circolari, notizie e foto) ===== */
+/* testata senza foto (la foto è una tessera); a destra la data dell'ultimo aggiornamento */
+.p15 .ag .sh-2{grid-template-columns:minmax(0,1fr) auto;gap:24px clamp(28px,4cqi,64px)}
+.p15 .ag-lead{max-width:500px;margin-top:24px;font-size:18px;line-height:1.55}
+.p15 .ag-upd{display:inline-flex;align-items:center;gap:11px;min-height:44px;padding:0 20px 0 17px;border-radius:999px;background:var(--soft);font-size:15px;font-weight:600;color:var(--fg);white-space:nowrap}
+.p15 .ag-upd i{position:relative;flex:none;width:8px;height:8px;border-radius:50%;background:var(--lab)}
+.p15 .ag-upd i::after{content:"";position:absolute;inset:-5px;border-radius:50%;background:var(--lab);opacity:.2}
+.p15 .mo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(40px,4.6cqi,68px)}
+.p15 .mo-c{display:flex;flex-direction:column;gap:20px;min-width:0}
+/* le tessere bianche restano bianche anche quando il fondo della pagina cambia colore */
+.p15 .mo-t{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:36px;background:#fff;box-shadow:0 0 0 1px rgba(32,50,98,.07),0 36px 70px -46px rgba(32,50,98,.42);--fg:#203262;--fg2:#44527C;--fg3:#65719A;--lab:#1F59A1;--soft:rgba(32,50,98,.06);--soft2:rgba(32,50,98,.11);--bg:#fff;--focus:#1F59A1;color:var(--fg2);text-decoration:none}
+.p15 .mo-ls{flex:1 1 auto;padding:30px 30px 26px}
+.p15 .mo-c:nth-child(3) > .mo-ls{flex:none}
+.p15 .mo-ls.is-flush{padding-top:20px}
+.p15 .ag-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;min-height:38px}
 .p15 .ag-h h3{font-size:27px;font-weight:400;letter-spacing:-.025em}
-.p15 .ag-n{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--fg3);white-space:nowrap}
+.p15 .ag-n{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 12px 0 10px;border-radius:999px;background:var(--soft);font-size:12.5px;font-weight:700;color:var(--fg2);white-space:nowrap}
 .p15 .ag-n .ic{width:14px;height:14px;stroke-width:2}
-.p15 .cal{margin-top:20px;padding:16px 16px 14px;border-radius:26px;background:var(--paper)}
-.p15 .cal-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding-left:8px}
-.p15 .cal-m{font-size:15px;font-weight:700;color:var(--fg);text-transform:capitalize}
+/* tessera del mese: i giorni di un appuntamento si uniscono in una capsula */
+.p15 .mo-cal{padding:30px 30px 28px}
 .p15 .cal-nv{display:flex;gap:4px}
-.p15 .cal-b{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:var(--fg);cursor:pointer;transition:background-color .25s}
-.p15 .cal-b:hover{background:var(--mist)}
-.p15 .cal-b[disabled]{opacity:.35;cursor:default}
-.p15 .cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:2px;text-align:center}
-.p15 .cal-w{padding:6px 0 4px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3)}
-.p15 .cal-d{display:grid;place-items:center;height:34px;font-size:14px;font-weight:600;color:var(--fg2);font-variant-numeric:tabular-nums}
-.p15 .cal-d.is-ev{background:var(--blue);color:#fff;font-weight:700;border-radius:17px}
-.p15 .cal-d.is-a{border-radius:17px 0 0 17px}
+.p15 .cal-b{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:var(--soft);color:var(--fg);cursor:pointer;transition:background-color .25s}
+.p15 .cal-b:hover{background:var(--soft2)}
+.p15 .cal-b[disabled]{background:var(--soft);opacity:.4;cursor:default}
+.p15 .cal-m{margin-top:18px;font-size:15px;font-weight:700;color:var(--fg);text-transform:capitalize}
+.p15 .cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(5,38px);row-gap:6px;margin-top:8px;text-align:center}
+.p15 .cal-w{padding:6px 0 4px;font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3)}
+.p15 .cal-d{position:relative;z-index:0;display:grid;place-items:center;height:38px;border-radius:19px;font-size:14.5px;font-weight:600;color:var(--fg2);font-variant-numeric:tabular-nums}
+.p15 .cal-d.is-ev{color:var(--navy);font-weight:700}
+.p15 .cal-d.is-ev::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#DCE7F4}
+.p15 .cal-d.is-ev.is-nx::before{background:#F4CBB7}
+.p15 .cal-d.is-a{border-radius:19px 0 0 19px}
 .p15 .cal-d.is-m{border-radius:0}
-.p15 .cal-d.is-z{border-radius:0 17px 17px 0}
-.p15 .cal-d.is-today:not(.is-ev){box-shadow:inset 0 0 0 1.5px var(--blue);border-radius:17px;color:var(--blue);font-weight:700}
-.p15 .lv{display:grid;gap:2px;margin-top:14px}
-.p15 .lv-i{display:grid;grid-template-columns:58px minmax(0,1fr);gap:16px;align-items:center;margin:0 -10px;padding:9px 10px;border-radius:24px;text-decoration:none;color:var(--fg2);transition:background-color .3s}
+.p15 .cal-d.is-z{border-radius:0 19px 19px 0}
+.p15 .cal-d.is-today:not(.is-ev){box-shadow:inset 0 0 0 1.5px var(--navy);color:var(--navy);font-weight:700}
+.p15 .cal-lg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:auto;padding-top:18px;font-size:13px;font-weight:600;color:var(--fg3)}
+.p15 .cal-lg span{display:inline-flex;align-items:center;gap:8px}
+.p15 .cal-lg i{width:10px;height:10px;border-radius:50%;background:#DCE7F4}
+.p15 .cal-lg .is-nx{background:#F4CBB7}
+/* elenchi. Le date stanno in colonna: tutte nella stessa casella, con le cifre sullo stesso asse; quella del prossimo appuntamento ha solo il fondotinta dietro */
+.p15 .lv{display:grid;gap:2px;margin-top:12px}
+.p15 .mo-ls.is-flush .lv{margin-top:0}
+.p15 .lv-i{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center;margin:0 -10px;padding:9px 10px;border-radius:24px;text-decoration:none;color:var(--fg2);transition:background-color .3s}
 .p15 .lv-i:hover{background:var(--paper)}
-.p15 .dt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:58px;height:58px;border-radius:19px;background:var(--mist);color:var(--fg)}
-.p15 .dt b{font-size:19px;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.p15 .dt i{font-style:normal;font-size:10.5px;font-weight:700;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3)}
-.p15 .lv-i.is-next .dt{background:var(--blue);color:#fff}
-.p15 .lv-i.is-next .dt i{color:rgba(255,255,255,.82)}
+.p15 .dt{align-self:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:58px;height:58px;border-radius:19px;color:var(--fg)}
+.p15 .dt b{font-size:30px;font-weight:400;line-height:.86;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.p15 .dt i{font-style:normal;font-size:12px;font-weight:700;line-height:1;letter-spacing:.12em;text-indent:.12em;text-transform:uppercase;color:var(--fg3)}
+.p15 .lv-i.is-next{background:#FCF0E9}
+.p15 .lv-i.is-next:hover{background:#FAE7DC}
+.p15 .lv-i.is-next .dt{background:#F4CBB7;color:var(--navy)}
+.p15 .lv-i.is-next .dt i{color:#5B4636}
 .p15 .lv-m{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--fg3)}
-.p15 .lv-m .tg{color:var(--blue);letter-spacing:.12em;text-transform:uppercase;font-size:11.5px}
+.p15 .lv-m .tg{color:var(--blue);letter-spacing:.12em;text-transform:uppercase;font-size:12px}
 .p15 .lv-m .fl{padding:1px 8px;border-radius:999px;background:#FBEAD9;color:#8A4A12}
-.p15 .lv-m .lk-ic{display:inline-flex;align-items:center;gap:5px}
-.p15 .lv-m .ic{width:13px;height:13px;stroke-width:2.1}
+.p15 .lv-m .cd{padding:1px 8px;border-radius:999px;background:#fff;color:var(--navy)}
 .p15 .lv-t{display:block;margin-top:3px;font-size:16.5px;font-weight:600;line-height:1.28;color:var(--fg)}
 .p15 .ag-f{margin-top:auto;padding-top:22px}
+/* tessera blu: l'ultima circolare, con il numero in grande */
+.p15 .mo-blue{flex:none;min-height:262px;padding:28px 30px;overflow:hidden;isolation:isolate;background:radial-gradient(120% 150% at 100% 0%,rgba(255,255,255,.13) 0%,rgba(255,255,255,0) 56%),linear-gradient(135deg,#1F59A1 0%,#2867B2 58%,#2F74C0 100%);box-shadow:0 36px 60px -40px rgba(31,89,161,.85);--fg:#fff;--fg2:rgba(255,255,255,.9);--fg3:rgba(255,255,255,.78);color:#fff;transition:transform .5s var(--ease)}
+.p15 .mo-blue:hover{transform:translateY(-4px)}
+.p15 .mo-blue::before,.p15 .mo-blue::after{content:"";position:absolute;z-index:-1;border-radius:999px;rotate:-9deg;pointer-events:none}
+.p15 .mo-blue::before{right:-90px;top:14px;width:340px;height:100px;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.17) 100%)}
+.p15 .mo-blue::after{right:-60px;top:134px;width:220px;height:46px;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.11) 100%)}
+.p15 .mb-k{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.94)}
+.p15 .mb-k i{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--blue)}
+.p15 .mb-k .ic{width:18px;height:18px;stroke-width:2}
+.p15 .mb-n{display:block;margin-top:auto;padding-top:26px;font-size:66px;font-weight:200;line-height:.9;letter-spacing:-.05em;color:#fff}
+.p15 .mb-t{display:block;max-width:calc(100% - 62px);margin-top:14px;font-size:19px;font-weight:600;line-height:1.3;color:#fff}
+.p15 .mb-d{display:block;margin-top:5px;font-size:14px;font-weight:600;color:rgba(255,255,255,.9)}
+.p15 .mb-go{position:absolute;right:26px;bottom:26px;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--blue);transition:translate .45s var(--ease)}
+.p15 .mo-blue:hover .mb-go{translate:4px 0}
+/* tessera con la foto vera: l'invito a entrare nell'area riservata */
+.p15 .mo-ph{flex:1 1 252px;min-height:252px;overflow:hidden;background:#EDE3DA}
+.p15 .mo-ph img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:56% 35%}
+.p15 .mo-ent{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:0 10px 0 24px;border:0;border-radius:999px;background:#fff;font-size:16px;font-weight:700;color:var(--navy);text-align:left;cursor:pointer;box-shadow:0 16px 30px -18px rgba(8,16,48,.55)}
+.p15 .mo-ent .lk-c{background:var(--blue);color:#fff}
+.p15 .mo-ent:hover .lk-c{background:var(--navy);color:#fff;translate:4px 0}
+/* ingressi del mosaico (solo pagina viva): ogni tessera entra quando arriva nello schermo; dentro seguono righe, segni del calendario, numero e foto */
+.p15[data-rv-on] .mo-t{transition:opacity .9s var(--ease) var(--d,0ms),translate 1.2s var(--ease) var(--d,0ms),transform .5s var(--ease)}
+.p15[data-rv-on] .mo-t:not([data-in]){opacity:0;translate:0 48px;transition:none}
+.p15[data-rv-on] .mo-t .lv > li{transition:opacity .8s var(--ease) calc(var(--d,0ms) + 240ms + var(--i,0)*90ms),translate 1s var(--ease) calc(var(--d,0ms) + 240ms + var(--i,0)*90ms)}
+.p15[data-rv-on] .mo-t:not([data-in]) .lv > li{opacity:0;translate:0 20px;transition:none}
+.p15 .lv > li:nth-child(2){--i:1}.p15 .lv > li:nth-child(3){--i:2}.p15 .lv > li:nth-child(4){--i:3}.p15 .lv > li:nth-child(5){--i:4}
+/* il fondotinta si stende sui giorni dell'appuntamento, da sinistra a destra */
+.p15[data-rv-on] .mo-cal .cal-d.is-ev::before{clip-path:inset(0 0 0 0);transition:clip-path .16s linear calc(var(--d,0ms) + 480ms + var(--c,0)*160ms)}
+.p15[data-rv-on] .mo-cal:not([data-in]) .cal-d.is-ev::before{clip-path:inset(0 100% 0 0);transition:none}
+.p15 .cal-d:nth-child(7n+2){--c:1}.p15 .cal-d:nth-child(7n+3){--c:2}.p15 .cal-d:nth-child(7n+4){--c:3}.p15 .cal-d:nth-child(7n+5){--c:4}.p15 .cal-d:nth-child(7n+6){--c:5}.p15 .cal-d:nth-child(7n){--c:6}
+.p15[data-rv-on] .mo-blue::before,.p15[data-rv-on] .mo-blue::after{transition:translate 1.6s var(--ease) calc(var(--d,0ms) + 160ms),opacity 1.1s var(--ease) calc(var(--d,0ms) + 160ms)}
+.p15[data-rv-on] .mo-blue:not([data-in])::before,.p15[data-rv-on] .mo-blue:not([data-in])::after{opacity:0;translate:-90px 14px;transition:none}
+.p15[data-rv-on] .mo-blue .mb-go{transition:translate .45s var(--ease),scale .7s var(--ease) calc(var(--d,0ms) + 720ms),opacity .5s var(--ease) calc(var(--d,0ms) + 720ms)}
+.p15[data-rv-on] .mo-blue:not([data-in]) .mb-go{scale:.4;opacity:0;transition:none}
+.p15[data-rv-on] .mo-ph[data-in] img{animation:p15-wipe 1.3s cubic-bezier(.3,.7,.2,1) calc(var(--d,0ms) + 140ms) backwards}
+.p15[data-rv-on] .mo-ph .mo-ent{transition:opacity .8s var(--ease) calc(var(--d,0ms) + 760ms),translate 1s var(--ease) calc(var(--d,0ms) + 760ms)}
+.p15[data-rv-on] .mo-ph:not([data-in]) .mo-ent{opacity:0;translate:0 16px;transition:none}
+/* misure intermedie: due colonne, con notizie e foto affiancate sotto */
+@container site (max-width:1180px){
+  .p15 .mo{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .p15 .mo-c:nth-child(3){grid-column:1/-1;flex-direction:row}
+  .p15 .mo-c:nth-child(3) > .mo-t{flex:1 1 0}
+  .p15 .mo-c:nth-child(3) > .mo-ph{min-height:300px}
+}
+@container site (max-width:1000px){
+  .p15 .ag .sh-2{grid-template-columns:minmax(0,1fr)}
+  .p15 .ag-upd{justify-self:start}
+}
+/* telefono: una tessera sotto l'altra */
+@container site (max-width:760px){
+  .p15 .mo{grid-template-columns:minmax(0,1fr)}
+  .p15 .mo-c:nth-child(3){flex-direction:column}
+  .p15 .mo-c:nth-child(3) > .mo-t{flex:1 1 auto}
+  .p15 .mo-c:nth-child(3) > .mo-ph{flex:none;height:250px;min-height:0}
+}
+@container site (max-width:640px){
+  .p15 .ag-lead{font-size:17px;margin-top:18px}
+  .p15 .mo,.p15 .mo-c{gap:16px}
+  .p15 .mo-t{border-radius:32px}
+  .p15 .mo-ls{padding:24px 22px 22px}
+  .p15 .mo-ls.is-flush{padding-top:16px}
+  .p15 .mo-cal{padding:24px 22px 22px}
+  .p15 .mo-blue{padding:24px 24px 24px}
+  .p15 .lv-i{margin:0 -6px;padding:9px 6px;gap:12px}
+}
 
 /* ===== associarsi: testo sul blu e, sotto, una spalmata di crema bianca ===== */
 .p15 .so{overflow:clip;padding:clamp(88px,9.6cqi,150px) 0 0;--focus:#fff}
@@ -360,7 +445,6 @@ body{margin:0;background:#fff}
   .p15 .ex-t{max-width:520px}
   .p15 .sv-panel{grid-template-columns:1fr;min-height:0}
   .p15 .sv-media{min-height:0;aspect-ratio:16/10}
-  .p15 .ag-g{grid-template-columns:minmax(0,1fr);max-width:640px}
   .p15 .ft-top{grid-template-columns:1fr}
   .p15 .ft-map{grid-template-columns:repeat(3,minmax(0,1fr))}
   .p15 .pb-g{grid-template-columns:1fr}
@@ -400,7 +484,6 @@ body{margin:0;background:#fff}
   .p15 .sv-panel{border-radius:32px}
   .p15 .sv-body{padding:28px 24px 30px}
   .p15 .sv-d{font-size:17px}
-  .p15 .ag-c{padding:24px 22px 22px;border-radius:32px}
   .p15 .so .h2{font-size:clamp(38px,11cqi,48px)}
   .p15 .so-p{font-size:17.5px}
   .p15 .so-perks{flex-direction:column;align-items:center;gap:10px}
@@ -420,8 +503,6 @@ body{margin:0;background:#fff}
   .p15 *,.p15 *::before,.p15 *::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
 }
 /* ===== tocchi caldi (30/11/2026): il fondo resta sempre bianco; il caldo sta in pochi elementi (tocco dell'apertura, barra dell'export, foto vere, prossimo appuntamento, crema avorio) ===== */
-/* agenda sul bianco: i tre riquadri restano bianchi e si staccano con l'ombra */
-.p15 .ag-c{box-shadow:0 0 0 1px rgba(32,50,98,.07),0 36px 70px -46px rgba(32,50,98,.42)}
 /* la barra dell'export è di fondotinta: il segno della legenda prende il suo colore */
 .p15 .ex-lg span:first-child::before{background:#EFC2AA}
 /* pubblicazioni: foto vere al posto delle materie */
@@ -431,25 +512,93 @@ body{margin:0;background:#fff}
 /* sulle finestre strette il tocco caldo arriva dove sta l'invito «Tocca con mano»: lì l'invito non compare */
 @container site (max-width:1150px){.p15 .hx[data-gl][data-fine] .hx-hint{display:none}}
 
-/* agenda: meno caselle azzurrine. Circolari e notizie hanno la data in cifre sottili, senza casella */
-.p15 .ag-c + .ag-c .dt{align-items:flex-start;justify-content:flex-start;gap:5px;width:58px;height:auto;padding-top:2px;border-radius:0;background:none}
-.p15 .ag-c + .ag-c .dt b{font-size:30px;font-weight:400;letter-spacing:-.035em;line-height:.9}
-.p15 .ag-c + .ag-c .dt i{font-size:11px;letter-spacing:.12em}
-.p15 .ag-c + .ag-c .lv-i{align-items:start;grid-template-columns:50px minmax(0,1fr);padding-top:11px;padding-bottom:11px}
-/* il prossimo appuntamento ha il colore del fondotinta, nel calendario e nell'elenco: è l'unico accento caldo dei riquadri */
-.p15 .cal-d.is-ev{background:#DCE7F4;color:var(--navy)}
-.p15 .cal-d.is-ev.is-nx{background:#F4CBB7}
-.p15 .lv-i.is-next .dt{background:#F4CBB7;color:var(--navy)}
-.p15 .lv-i.is-next .dt i{color:#5B4636}
-.p15 .cal-d.is-today:not(.is-ev){box-shadow:inset 0 0 0 1.5px var(--navy);color:var(--navy)}
-
-/* accanto al titolo dell'agenda una foto vera: persone a un incontro */
-.p15 .ag .sh-2{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:28px clamp(32px,5cqi,84px)}
-.p15 .ag-lead{max-width:480px;margin-top:24px;font-size:18px;line-height:1.55}
-.p15 .ag-ph{display:block;aspect-ratio:2/1;border-radius:36px;overflow:hidden;background:#E9EEF5}
-.p15 .ag-ph img{display:block;width:100%;height:100%;object-fit:cover}
-@container site (max-width:1000px){.p15 .ag .sh-2{grid-template-columns:1fr}.p15 .ag-ph{aspect-ratio:16/9;max-width:640px}}
-@container site (max-width:640px){.p15 .ag-ph{border-radius:28px}.p15 .ag-lead{font-size:17px;margin-top:18px}}
+/* ===== il settore, versione compatta (02/12/2026): quattro numeri su una riga, il vetrino piccolo sotto il 48%,
+   pubblicazioni in una riga di solo testo; il blu prende profondità con la luce (e, nella «g», con il vetro) ===== */
+.p15 .nu.sec{padding:clamp(56px,5.2cqi,84px) 0 clamp(44px,4cqi,64px)}
+.p15 .nu-k > :not(.nu-lt){position:relative;z-index:1}
+.p15 .nu-lt{position:absolute;inset:0;z-index:0;pointer-events:none;transition:opacity .9s var(--ease);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 76%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 76%,transparent 100%);
+  background:radial-gradient(52% 85% at 14% 34%,rgba(76,136,210,.40) 0%,rgba(42,107,184,.17) 42%,rgba(42,107,184,0) 76%),
+             radial-gradient(46% 70% at 82% 62%,rgba(42,107,184,.26) 0%,rgba(42,107,184,0) 72%)}
+.p15[data-morph]:not([data-cur="n"]) .nu-lt{opacity:0}
+.p15 .nk-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 48px;flex-wrap:wrap}
+.p15 .nk .h2{margin-top:14px;font-size:clamp(30px,2.8cqi,40px)}
+.p15 .nk-go{padding-bottom:2px}
+/* i quattro numeri: righe condivise (subgrid), così titoli e fonti stanno in fila anche se il primo ha il vetrino */
+.p15 .nk-kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,auto);gap:0 clamp(24px,2.8cqi,44px);margin:clamp(30px,3cqi,46px) 0 0;padding:0;list-style:none}
+.p15 .nk-kp > li{display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start}
+.p15 .nk-kp .fig{font-size:clamp(54px,5.4cqi,78px)}
+.p15 .nk-vt{display:block;margin-top:14px;width:min(100%,250px)}
+.p15 .nk-vt .ex-track{aspect-ratio:742/132}
+.p15 .nk-kp .kp-l{margin-top:16px;font-size:17px}
+.p15 .nk-m .kp-d{margin-top:4px;font-size:15px}
+.p15 .nk-m .src{margin-top:6px}
+/* pubblicazioni: una riga sola, solo testo */
+.p15 .nk-pb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.3fr);gap:20px clamp(24px,2.8cqi,44px);align-items:start;margin-top:clamp(36px,3.4cqi,52px)}
+.p15 .nk-pl h3{font-size:clamp(20px,1.7cqi,24px)}
+.p15 .nk-pl .lk{margin-top:12px;font-size:15px}
+.p15 .nk-pl .lk-c{width:34px;height:34px}
+.p15 .nk-pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px clamp(24px,2.8cqi,44px);margin:0;padding:0;list-style:none}
+.p15 .pq{display:flex;flex-direction:column;gap:6px;margin:-12px -16px;padding:12px 16px;border-radius:22px;text-decoration:none;color:var(--fg2);transition:background-color .4s}
+.p15 .pq:hover{background:var(--soft)}
+.p15 .pq .cv-k{font-size:11.5px}
+.p15 .pq-t{font-size:16px;font-weight:600;line-height:1.3;color:var(--fg);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.p15 .pq-d{font-size:13.5px;font-weight:600;color:var(--fg3)}
+/* luce e vetro: i quattro numeri su lastre di vetro che lasciano passare la luce, sfocata */
+.p15 .nu-g .nk-kp{gap:0 clamp(12px,1.3cqi,18px)}
+.p15 .nu-g .nk-kp > li{padding:24px 26px 22px;border-radius:28px;background:linear-gradient(165deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,.045) 55%,rgba(255,255,255,.03) 100%);-webkit-backdrop-filter:blur(24px) saturate(1.25);backdrop-filter:blur(24px) saturate(1.25);box-shadow:0 36px 64px -44px rgba(6,12,32,.8)}
+.p15 .nu-g .nk-vt .ex-track{background:rgba(255,255,255,.1)}
+/* sotto i numeri: senza pubblicazioni (i due link accanto al titolo) */
+.p15 .nk-2{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+/* tre pubblicazioni su lastre di vetro, con le foto */
+.p15 .nk-pc{margin-top:clamp(36px,3.4cqi,52px)}
+.p15 .nk-pc .pb-h{margin-bottom:16px}
+.p15 .nk-pc .pb-h h3{font-size:clamp(20px,1.7cqi,24px)}
+.p15 .nk-pcr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.3cqi,18px);margin:0;padding:0;list-style:none}
+.p15 .pc{display:grid;grid-template-columns:clamp(76px,6.2cqi,92px) minmax(0,1fr);gap:18px;align-items:center;height:100%;padding:12px 20px 12px 12px;border-radius:26px;text-decoration:none;color:var(--fg2);background:linear-gradient(165deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.04) 60%,rgba(255,255,255,.03) 100%);-webkit-backdrop-filter:blur(24px) saturate(1.25);backdrop-filter:blur(24px) saturate(1.25);box-shadow:0 30px 56px -42px rgba(6,12,32,.8);transition:background-color .4s}
+.p15 .pc:hover{background-color:rgba(255,255,255,.05)}
+.p15 .pc-ph{display:block;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:#2A3C70}
+.p15 .pc-ph img{display:block;width:100%;height:100%;object-fit:cover;transition:scale 1.2s var(--ease)}
+.p15 .pc:hover .pc-ph img{scale:1.07}
+.p15 .pc-b{display:flex;flex-direction:column;gap:6px;min-width:0}
+.p15 .pc .cv-k{font-size:11.5px}
+/* una pubblicazione in evidenza, su una lastra lunga quanto la riga dei numeri */
+.p15 .nk-ev{margin-top:clamp(14px,1.4cqi,20px)}
+.p15 .ev{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;padding:14px 32px 14px 14px;border-radius:28px;background:linear-gradient(165deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,.045) 55%,rgba(255,255,255,.03) 100%);-webkit-backdrop-filter:blur(24px) saturate(1.25);backdrop-filter:blur(24px) saturate(1.25);box-shadow:0 36px 64px -44px rgba(6,12,32,.8)}
+.p15 .ev-a{display:grid;grid-template-columns:clamp(150px,13cqi,200px) minmax(0,1fr);gap:clamp(20px,2.2cqi,32px);align-items:center;text-decoration:none;color:var(--fg)}
+.p15 .ev-ph{display:block;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#2A3C70}
+.p15 .ev-ph img{display:block;width:100%;height:100%;object-fit:cover;transition:scale 1.2s var(--ease)}
+.p15 .ev-a:hover .ev-ph img{scale:1.06}
+.p15 .ev-b{display:flex;flex-direction:column;gap:8px;min-width:0}
+.p15 .ev .cv-k{font-size:11.5px}
+.p15 .ev-t{font-size:clamp(22px,2cqi,28px);font-weight:300;line-height:1.15;letter-spacing:-.02em}
+.p15 .ev-a:hover .lk-c{background:#fff;color:#203262;translate:4px 0}
+.p15 .ev-all{font-size:15px}
+@container site (max-width:1000px){
+  .p15 .nk-pcr{grid-template-columns:1fr}
+  .p15 .ev,.p15 .ev-a{grid-template-columns:1fr}
+}
+@container site (max-width:1000px){
+  /* due numeri per riga: le righe restano condivise (otto), la seconda coppia di lastre scende di un poco */
+  .p15 .nk-kp{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(8,auto);row-gap:0}
+  .p15 .nk-kp > li:nth-child(n+3){margin-top:clamp(10px,1.6cqi,16px)}
+  .p15 .nk-pb,.p15 .nk-pr{grid-template-columns:1fr}
+}
+@container site (max-width:640px){
+  .p15 .nk .h2{font-size:clamp(28px,8.2cqi,34px)}
+  .p15 .nk-h{gap:18px}
+  .p15 .nk-kp{margin-top:28px}
+  .p15 .nu-g .nk-kp > li{padding:16px;border-radius:22px}
+  .p15 .nk-kp .fig{font-size:clamp(40px,12.4cqi,48px)}
+  .p15 .nk-vt{margin-top:10px}
+  .p15 .nk-kp .kp-l{margin-top:12px;font-size:15px;line-height:1.3}
+  .p15 .nk-m .kp-d{font-size:13.5px;line-height:1.4}
+  .p15 .nk-m .src{font-size:12px;line-height:1.35}
+  .p15 .nk-pc{margin-top:36px}
+  .p15 .nk-pc .pb-h{flex-wrap:wrap;gap:8px 20px}
+  .p15 .pc{grid-template-columns:72px minmax(0,1fr);gap:14px;padding:10px 16px 10px 10px;border-radius:22px}
+  .p15 .pc-ph{border-radius:14px}
+}
 </style>
 </helmet>
 <div class="p15" ref="{{ setRootRef }}">
@@ -502,36 +651,27 @@ body{margin:0;background:#fff}
 <p class="{{ hintCls }}" aria-hidden="true" style="--d:2600ms"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"></circle><path d="M12 5.2a6.8 6.8 0 1 0 6.8 6.8"></path><path d="M12 1.6A10.4 10.4 0 0 1 22.4 12" opacity=".45"></path></svg>Tocca con mano</p>
 </section>
 
-<section class="nu sec" id="settore" data-bg="n" data-rv="nu" aria-labelledby="p15-nu-h">
+<section class="nu sec nu-k nk nu-g" id="settore" data-bg="n" data-rv="nu" aria-labelledby="p15-nu-h">
+<div class="nu-lt" aria-hidden="true"></div>
 <div class="wrap">
-<div class="sh sh-2">
+<div class="nk-h">
 <div><p class="lab rv-f">Il settore</p><h2 id="p15-nu-h" class="h2 rv-t">Quasi metà della bellezza italiana prende la via del mondo.</h2></div>
-<div class="sh-p rv-u" style="--d:260ms"><p>Stime e dati del Centro Studi sull’industria cosmetica italiana, aggiornati con i report di marzo e settembre.</p><a class="lk" href="P8-CentroStudi.dc.html">Tutti i numeri del settore<span class="lk-c" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></div>
+<div class="nk-go rv-u" style="--d:220ms"><a class="lk" href="P8-CentroStudi.dc.html">Tutti i numeri del settore<span class="lk-c" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></div>
 </div>
-<div class="ex" data-rv="ex">
-<div class="rv-u">
-<p class="fig"><span class="sr">48%</span><b aria-hidden="true" ref="{{ cntRef0 }}">48</b><i aria-hidden="true">%</i></p>
-<p class="ex-t">del fatturato dell’industria cosmetica italiana arriva dall’export.</p>
-<p class="src">Fonte: Outlook 2025</p>
-</div>
-<div class="ex-bar" role="img" aria-label="Su 100 euro di fatturato, 48 arrivano dall’export e 52 dal mercato interno.">
-<div class="ex-track"><img class="ex-gel" src="./assets/p15d-bar.webp" alt="" width="784" height="424" loading="lazy" decoding="async"></div>
-<p class="ex-lg rv-f" style="--d:900ms" aria-hidden="true"><span>Export · 48%</span><span>Mercato interno · 52%</span></p>
-</div>
-</div>
-<ul class="kp" data-rv="kp">
-<li class="rv-u"><p class="fig"><span class="sr">18,1 miliardi di euro</span><b aria-hidden="true"><span ref="{{ cntRef1 }}">18</span>,<span ref="{{ cntRef4 }}">1</span></b><i aria-hidden="true">mld €</i></p><p class="kp-l">Fatturato dell’industria</p><p class="kp-d">Stima per il 2026</p><p class="src">Fonte: Scenario economico 2026</p></li>
-<li class="rv-u" style="--d:120ms"><p class="fig"><span class="sr">500mila</span><b aria-hidden="true" ref="{{ cntRef2 }}">500</b><i aria-hidden="true">mila</i></p><p class="kp-l">Lavoratori lungo la filiera</p><p class="kp-d">Di cui 105mila diretti</p><p class="src">Fonte: Osservatorio TEHA 2026</p></li>
-<li class="rv-u" style="--d:240ms"><p class="fig"><span class="sr">circa 650</span><b aria-hidden="true">~<span ref="{{ cntRef3 }}">650</span></b></p><p class="kp-l">Imprese associate</p><p class="kp-d">Dalle multinazionali alle PMI</p><p class="src">Fonte: cosmeticaitalia.it</p></li>
+<ul class="kp nk-kp" data-rv="kp">
+<li class="rv-u" data-rv="ex"><p class="fig"><span class="sr">48%</span><b aria-hidden="true" ref="{{ cntRef0 }}">48</b><i aria-hidden="true">%</i></p><div class="nk-vt" role="img" aria-label="Su 100 euro di fatturato, 48 arrivano dall’export e 52 dal mercato interno."><div class="ex-track"><img class="ex-gel" src="./assets/p15d-bar.webp" alt="" width="784" height="424" loading="lazy" decoding="async"></div></div><p class="kp-l">Export sul fatturato</p><div class="nk-m"><p class="kp-d">Il fatturato che arriva dall’estero</p><p class="src">Fonte: Outlook 2025</p></div></li>
+<li class="rv-u" style="--d:100ms"><p class="fig"><span class="sr">18,1 miliardi di euro</span><b aria-hidden="true"><span ref="{{ cntRef1 }}">18</span>,<span ref="{{ cntRef4 }}">1</span></b><i aria-hidden="true">mld €</i></p><span class="nk-vt" aria-hidden="true"></span><p class="kp-l">Fatturato dell’industria</p><div class="nk-m"><p class="kp-d">Stima per il 2026</p><p class="src">Fonte: Scenario economico 2026</p></div></li>
+<li class="rv-u" style="--d:200ms"><p class="fig"><span class="sr">500mila</span><b aria-hidden="true" ref="{{ cntRef2 }}">500</b><i aria-hidden="true">mila</i></p><span class="nk-vt" aria-hidden="true"></span><p class="kp-l">Lavoratori lungo la filiera</p><div class="nk-m"><p class="kp-d">Di cui 105mila diretti</p><p class="src">Fonte: Osservatorio TEHA 2026</p></div></li>
+<li class="rv-u" style="--d:300ms"><p class="fig"><span class="sr">circa 650</span><b aria-hidden="true">~<span ref="{{ cntRef3 }}">650</span></b></p><span class="nk-vt" aria-hidden="true"></span><p class="kp-l">Imprese associate</p><div class="nk-m"><p class="kp-d">Dalle multinazionali alle PMI</p><p class="src">Fonte: cosmeticaitalia.it</p></div></li>
 </ul>
-<div class="pb" data-rv="pb">
+</div>
+<div class="wrap nk-pc" data-rv="pb">
 <div class="pb-h rv-u"><h3>Dal Centro Studi</h3><a class="lk" href="P8-CentroStudi.dc.html">Tutte le pubblicazioni<span class="lk-c" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></div>
-<ul class="pb-g">
-<li class="rv-u" style="--d:80ms"><a class="cv" href="https://www.cosmeticaitalia.it/centro-studi/Scenario-economico-della-cosmetica-2026/"><span class="cv-art"><img src="./assets/p15d-cv-1.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></span><span class="cv-b"><span class="cv-k">Centro Studi</span><span class="cv-t">Scenario economico della cosmetica 2026</span><span class="cv-f"><span>16 settembre 2026</span><span class="cv-go" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span></span></a></li>
-<li class="rv-u" style="--d:200ms"><a class="cv" href="https://www.cosmeticaitalia.it/centro-studi/Per-far-crescere-lItalia-fronteggiare-gli-shock-internazionali-e-rafforzare-le-imprese-ottobre-2026/"><span class="cv-art"><img src="./assets/p15d-cv-2.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></span><span class="cv-b"><span class="cv-k">Confindustria</span><span class="cv-t">Fronteggiare gli shock internazionali e rafforzare le imprese</span><span class="cv-f"><span>Ottobre 2026</span><span class="cv-go" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span></span></a></li>
-<li class="rv-u" style="--d:320ms"><a class="cv" href="https://www.cosmeticaitalia.it/centro-studi/Gi-Group-La-cosmetica-italiana-evoluzioni-del-settore-e-nuove-leve-per-attrarre-i-talenti-di-oggi-e-di-domani/"><span class="cv-art"><img src="./assets/p15d-cv-3.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></span><span class="cv-b"><span class="cv-k">Gi Group</span><span class="cv-t">Evoluzioni del settore e nuove leve per attrarre i talenti di oggi e di domani</span><span class="cv-f"><span>Ottobre 2026</span><span class="cv-go" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span></span></a></li>
+<ul class="nk-pcr">
+<li class="rv-u" style="--d:80ms"><a class="pc" href="https://www.cosmeticaitalia.it/centro-studi/Scenario-economico-della-cosmetica-2026/"><span class="pc-ph"><img src="./assets/p15d-cv-1.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></span><span class="pc-b"><span class="cv-k">Centro Studi</span><span class="pq-t">Scenario economico della cosmetica 2026</span><span class="pq-d">16 settembre 2026</span></span></a></li>
+<li class="rv-u" style="--d:160ms"><a class="pc" href="https://www.cosmeticaitalia.it/centro-studi/Per-far-crescere-lItalia-fronteggiare-gli-shock-internazionali-e-rafforzare-le-imprese-ottobre-2026/"><span class="pc-ph"><img src="./assets/p15d-cv-2.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></span><span class="pc-b"><span class="cv-k">Confindustria</span><span class="pq-t">Fronteggiare gli shock internazionali e rafforzare le imprese</span><span class="pq-d">Ottobre 2026</span></span></a></li>
+<li class="rv-u" style="--d:240ms"><a class="pc" href="https://www.cosmeticaitalia.it/centro-studi/Gi-Group-La-cosmetica-italiana-evoluzioni-del-settore-e-nuove-leve-per-attrarre-i-talenti-di-oggi-e-di-domani/"><span class="pc-ph"><img src="./assets/p15d-cv-3.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></span><span class="pc-b"><span class="cv-k">Gi Group</span><span class="pq-t">Evoluzioni del settore e nuove leve per attrarre i talenti di oggi e di domani</span><span class="pq-d">Ottobre 2026</span></span></a></li>
 </ul>
-</div>
 </div>
 </section>
 
@@ -564,32 +704,50 @@ body{margin:0;background:#fff}
 <section class="ag sec" id="agenda" data-bg="p" data-rv="ag" aria-labelledby="p15-ag-h">
 <div class="wrap">
 <div class="sh sh-2">
-<div><p class="lab rv-f">In agenda</p><h2 id="p15-ag-h" class="h2 rv-t">Il mese di Cosmetica Italia, a colpo d’occhio.</h2><p class="ag-lead rv-u" style="--d:260ms">I prossimi appuntamenti, le ultime circolari per gli associati e le notizie in evidenza: tutto sullo stesso piano.</p></div>
-<div class="ag-ph rv-u" style="--d:320ms" aria-hidden="true"><img src="./assets/p15d-ag-1.webp" alt="" width="1200" height="600" loading="lazy" decoding="async"></div>
+<div><p class="lab rv-f">In agenda</p><h2 id="p15-ag-h" class="h2 rv-t">Il mese di Cosmetica Italia, a colpo d’occhio.</h2><p class="ag-lead rv-u" style="--d:260ms">I prossimi appuntamenti, le ultime circolari per gli associati e le notizie in evidenza, in un’unica bacheca.</p></div>
+<p class="ag-upd rv-u" style="--d:340ms"><i aria-hidden="true"></i>{{ agNote }}</p>
 </div>
-<div class="ag-g">
-<article class="ag-c rv-u" style="--d:80ms" aria-labelledby="p15-ag-1">
-<div class="ag-h"><h3 id="p15-ag-1">Appuntamenti</h3><span class="ag-n">{{ agNote }}</span></div>
-<div class="cal">
-<div class="cal-hd"><p class="cal-m" aria-live="polite">{{ calLabel }}</p><div class="cal-nv"><button class="cal-b" type="button" disabled="{{ calPrevOff }}" onClick="{{ calPrev }}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg><span class="sr">Mese precedente</span></button><button class="cal-b" type="button" disabled="{{ calNextOff }}" onClick="{{ calNext }}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg><span class="sr">Mese successivo</span></button></div></div>
+<div class="mo">
+<div class="mo-c">
+<article class="mo-t mo-cal" data-rv="mo" aria-labelledby="p15-ag-1">
+<div class="ag-h"><h3 id="p15-ag-1">Appuntamenti</h3><div class="cal-nv"><button class="cal-b" type="button" disabled="{{ calPrevOff }}" onClick="{{ calPrev }}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg><span class="sr">Mese precedente</span></button><button class="cal-b" type="button" disabled="{{ calNextOff }}" onClick="{{ calNext }}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg><span class="sr">Mese successivo</span></button></div></div>
+<p class="cal-m" aria-live="polite">{{ calLabel }}</p>
 <div class="cal-g" role="img" aria-label="{{ calSr }}">
 <span class="cal-w" aria-hidden="true">L</span><span class="cal-w" aria-hidden="true">M</span><span class="cal-w" aria-hidden="true">M</span><span class="cal-w" aria-hidden="true">G</span><span class="cal-w" aria-hidden="true">V</span><span class="cal-w" aria-hidden="true">S</span><span class="cal-w" aria-hidden="true">D</span>
 <sc-for list="{{ calCells }}" as="c" hint-placeholder-count="35"><span class="{{ c.cls }}" aria-hidden="true">{{ c.d }}</span></sc-for>
 </div>
-</div>
-<ol class="lv"><sc-for list="{{ agItems }}" as="a" hint-placeholder-count="3"><li><a class="{{ a.cls }}" href="{{ a.href }}"><span class="dt"><b>{{ a.d }}</b><i>{{ a.m }}</i></span><span><span class="lv-m"><span class="tg">{{ a.type }}</span><span class="{{ a.scls }}">{{ a.st }}</span></span><span class="lv-t">{{ a.title }}<span class="sr">{{ a.sr }}</span></span></span></a></li></sc-for></ol>
-<p class="ag-f"><a class="lk" href="https://www.cosmeticaitalia.it/appuntamenti/elenco-completo/">Calendario completo<span class="lk-c" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></p>
+<p class="cal-lg" aria-hidden="true"><span><i class="is-nx"></i>Prossimo appuntamento</span><span><i></i>Altre date</span></p>
 </article>
-<article class="ag-c rv-u" style="--d:200ms" aria-labelledby="p15-ag-2">
+<div class="mo-t mo-ls is-flush" data-rv="mo">
+<ol class="lv" aria-label="Prossimi appuntamenti"><sc-for list="{{ agItems }}" as="a" hint-placeholder-count="3"><li><a class="{{ a.cls }}" href="{{ a.href }}"><span class="dt"><b>{{ a.d }}</b><i>{{ a.m }}</i></span><span><span class="lv-m"><span class="tg">{{ a.type }}</span><sc-if value="{{ a.wh }}" hint-placeholder-val="{{ false }}"><span>{{ a.wh }}</span></sc-if><span class="{{ a.scls }}">{{ a.st }}</span></span><span class="lv-t">{{ a.title }}<span class="sr">{{ a.sr }}</span></span></span></a></li></sc-for></ol>
+<p class="ag-f"><a class="lk" href="https://www.cosmeticaitalia.it/appuntamenti/elenco-completo/">Calendario completo<span class="lk-c" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></p>
+</div>
+</div>
+<div class="mo-c">
+<a class="mo-t mo-blue" data-rv="mo" style="--d:110ms" href="{{ ci0Href }}">
+<span class="mb-k"><i aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></i>Ultima circolare</span>
+<span class="mb-n rv-t" style="--d:420ms">{{ ci0Num }}</span>
+<span class="mb-t">{{ ci0Title }}</span>
+<span class="mb-d">{{ ci0When }}</span>
+<span class="mb-go" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+<article class="mo-t mo-ls" data-rv="mo" aria-labelledby="p15-ag-2">
 <div class="ag-h"><h3 id="p15-ag-2">Circolari</h3><span class="ag-n"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Riservate agli associati</span></div>
-<ol class="lv"><sc-for list="{{ ciItems }}" as="c" hint-placeholder-count="5"><li><a class="lv-i" href="{{ c.href }}"><span class="dt"><b>{{ c.d }}</b><i>{{ c.m }}</i></span><span><span class="lv-m"><span class="tg">N. {{ c.num }}</span></span><span class="lv-t">{{ c.title }}</span></span></a></li></sc-for></ol>
+<ol class="lv"><sc-for list="{{ ciItems }}" as="c" hint-placeholder-count="4"><li><a class="lv-i" href="{{ c.href }}"><span class="dt"><b>{{ c.d }}</b><i>{{ c.m }}</i></span><span><span class="lv-m"><span class="tg">N. {{ c.num }}</span></span><span class="lv-t">{{ c.title }}</span></span></a></li></sc-for></ol>
 <p class="ag-f"><a class="lk" href="https://www.cosmeticaitalia.it/circolari/">Tutte le circolari<span class="lk-c" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></p>
 </article>
-<article class="ag-c rv-u" style="--d:320ms" aria-labelledby="p15-ag-3">
+</div>
+<div class="mo-c">
+<article class="mo-t mo-ls" data-rv="mo" style="--d:220ms" aria-labelledby="p15-ag-3">
 <div class="ag-h"><h3 id="p15-ag-3">Notizie e iniziative</h3></div>
-<ol class="lv"><sc-for list="{{ inItems }}" as="c" hint-placeholder-count="5"><li><a class="lv-i" href="{{ c.href }}"><span class="dt"><b>{{ c.d }}</b><i>{{ c.m }}</i></span><span><span class="lv-m"><span class="tg">{{ c.kind }}</span></span><span class="lv-t">{{ c.title }}<span class="sr">{{ c.sr }}</span></span></span></a></li></sc-for></ol>
+<ol class="lv"><sc-for list="{{ inItems }}" as="c" hint-placeholder-count="4"><li><a class="lv-i" href="{{ c.href }}"><span class="dt"><b>{{ c.d }}</b><i>{{ c.m }}</i></span><span><span class="lv-m"><span class="tg">{{ c.kind }}</span></span><span class="lv-t">{{ c.title }}<span class="sr">{{ c.sr }}</span></span></span></a></li></sc-for></ol>
 <p class="ag-f"><a class="lk" href="https://www.cosmeticaitalia.it/elenco-notizie/">Tutte le notizie<span class="lk-c" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></p>
 </article>
+<div class="mo-t mo-ph" data-rv="mo">
+<img src="./assets/p15m-ag.webp" alt="" width="1160" height="817" loading="lazy" decoding="async">
+<button class="mo-ent" type="button" aria-haspopup="dialog" aria-expanded="{{ loginExp }}" onClick="{{ toggleLogin }}">Entra nell’area riservata<span class="lk-c" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button>
+</div>
+</div>
 </div>
 </div>
 </section>
@@ -659,7 +817,7 @@ body{margin:0;background:#fff}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6773}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5909}}'>
 // Motore delle texture della Proposta 15: un campo di spessore (gel o crema) stampato lungo dei percorsi,
 // spostato dal dito (puntatore) e illuminato come in uno studio. Niente librerie.
 // uso: const g = P15Gel(canvas, { strokes(w,h) -> [{pts, half, seed, pig, ...}], light:[x,y], scale }); g.resize(); g.play(ms)
@@ -1419,17 +1577,17 @@ class Component extends DCLogic {
     const t0 = new Date(); t0.setHours(0, 0, 0, 0);
     const pd = (x) => { const m = x.split('-'); return new Date(+m[0], +m[1] - 1, +m[2]); };
     const two = (n) => String(n).padStart(2, '0');
-    // appuntamenti: i prossimi due non ancora finiti
+    // appuntamenti: i prossimi tre non ancora finiti; nella casella il giorno d'inizio, l'intervallo (se dura più giorni) accanto al tipo
     const agAll = d.agenda.map((a) => {
       const st = pd(a.s), en = pd(a.e);
       const dd = Math.round((st - t0) / 864e5);
       let rel = st <= t0 && en >= t0 ? 'In corso' : (dd === 1 ? 'Domani' : (dd < 60 ? 'Tra ' + dd + ' giorni' : 'Tra ' + Math.round(dd / 30) + ' mesi'));
       const one = +st === +en, sm = st.getMonth() === en.getMonth();
-      return { st, end: en, d: one ? two(st.getDate()) : two(st.getDate()) + '–' + two(en.getDate()), m: one || sm ? MS[st.getMonth()] : MS[st.getMonth()] + '–' + MS[en.getMonth()], type: a.type, st2: a.flag || rel, scls: a.flag ? 'fl' : '', title: a.title, href: a.href, sr: isExt(a.href) ? ' (sito esterno)' : '' };
+      return { st, end: en, d: two(st.getDate()), m: MS[st.getMonth()], wh: one ? '' : (sm ? st.getDate() + '–' + en.getDate() + ' ' + MESI[st.getMonth()] : st.getDate() + ' ' + MESI[st.getMonth()].slice(0, 3) + ' – ' + en.getDate() + ' ' + MESI[en.getMonth()].slice(0, 3)), type: a.type, st2: a.flag || rel, scls: a.flag ? 'fl' : '', title: a.title, href: a.href, sr: isExt(a.href) ? ' (sito esterno)' : '' };
     });
     let up = agAll.filter((a) => a.end >= t0);
     if (!up.length) up = agAll.slice(-2);
-    const agItems = up.slice(0, 2).map((a, i) => ({ cls: 'lv-i' + (i === 0 ? ' is-next' : ''), d: a.d, m: a.m, type: a.type, st: a.st2, scls: a.scls, title: a.title, href: a.href, sr: a.sr }));
+    const agItems = up.slice(0, 3).map((a, i) => ({ cls: 'lv-i' + (i === 0 ? ' is-next' : ''), d: a.d, m: a.m, wh: a.wh, type: a.type, st: a.st2, scls: a.scls || (i === 0 ? 'cd' : ''), title: a.title, href: a.href, sr: a.sr }));
     // il mese a colpo d'occhio: si parte dal mese del prossimo appuntamento e si arriva a quello dell'ultimo in agenda
     const first = up[0].st, last = agAll[agAll.length - 1].end;
     const maxOff = Math.max(0, (last.getFullYear() - first.getFullYear()) * 12 + last.getMonth() - first.getMonth());
@@ -1457,8 +1615,10 @@ class Component extends DCLogic {
     const dayTxt = (a) => { const a0 = a.st.getMonth() === m0.getMonth() ? a.st.getDate() : 1, a1 = a.end.getMonth() === m0.getMonth() ? a.end.getDate() : dim; return a0 === a1 ? 'il ' + a0 : 'dal ' + a0 + ' al ' + a1; };
     const calSr = calLabel + ': ' + (inMonth.length ? inMonth.map((a) => a.title + ' ' + dayTxt(a)).join('; ') : 'nessun appuntamento in agenda') + '.';
     const dm = (x) => { const p = x.split('/'); return { d: p[0], m: MS[+p[1] - 1] }; };
-    const ciItems = d.circolari.slice(0, 5).map((c) => Object.assign(dm(c.date), { num: c.num, title: c.title, href: c.href }));
-    const inItems = d.news.slice(0, 5).map((c) => Object.assign(dm(c.date), { kind: c.kind, title: c.title, href: c.href, sr: isExt(c.href) ? ' (sito esterno)' : '' }));
+    // l'ultima circolare ha la sua tessera; nell'elenco le quattro precedenti
+    const ci0 = d.circolari[0], ci0p = ci0.date.split('/');
+    const ciItems = d.circolari.slice(1, 5).map((c) => Object.assign(dm(c.date), { num: c.num, title: c.title, href: c.href }));
+    const inItems = d.news.slice(0, 4).map((c) => Object.assign(dm(c.date), { kind: c.kind, title: c.title, href: c.href, sr: isExt(c.href) ? ' (sito esterno)' : '' }));
     const nd = d.needs[s.need];
     const svc = (i) => 'sv-ph' + (i === s.need ? ' is-on' : '') + (i === s.needWas ? ' is-was' : '');
     return {
@@ -1472,6 +1632,7 @@ class Component extends DCLogic {
       needLinks: nd.links.map((l) => ({ label: l[0], href: l[1], srExt: isExt(l[1]) ? ' (sito esterno)' : '' })),
       sv0: svc(0), sv1: svc(1), sv2: svc(2), sv3: svc(3), sv4: svc(4),
       agItems, ciItems, inItems,
+      ci0Num: ci0.num, ci0Title: ci0.title, ci0Href: ci0.href, ci0When: (+ci0p[0]) + ' ' + MESI[+ci0p[1] - 1] + ' ' + ci0p[2],
       agNote: 'Aggiornato al ' + t0.getDate() + ' ' + MESI[t0.getMonth()],
       calCells, calLabel, calSr,
       calPrevOff: off <= 0, calNextOff: off >= maxOff,
