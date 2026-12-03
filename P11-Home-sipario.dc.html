@@ -1549,6 +1549,74 @@ body{margin:0;background:#020A18}
 .p11[data-bianca] .fa-steps>.lf{position:absolute;left:-46px;top:-48px;margin:0;padding:0;list-style:none;pointer-events:none}
 .p11[data-bianca] .fa-steps>.lf>canvas{display:block}
 /* @@linea-filiera:fine */
+
+/* @@impresa-bianca:inizio (sessione -8d) */
+/* ================================================================
+   «QUESTO SPAZIO ASPETTA LA TUA IMPRESA» SCRITTO A PUNTINI (2026-12-03, sessione -8d) — solo nella Sipario con l'apertura bianca
+   Richiesta dell'utente: «deve essere coerente con il resto della pagina, moderna ed elegante, fammi 3 proposte. l'unica cosa
+   non deve essere scuro quindi niente sfondo scuro»; fra le tre anteprime ha scelto la terza («procedi con la 3»).
+   - Foglio bianco come l'apertura e la filiera: un solo blu #203262, testi #44527C, etichetta #1F59A1; via il fascio di luce
+     e il palco. Lo script mette data-sht="l" sul foglio (testata chiara, niente velo scuro).
+   - Tutto al centro, titolo più grande. La seconda riga sta in una capsula di vetro (.so-cap > .so-w, con i tre .w della
+     pagina) e la scrivono i puntini: assets/puntini-impresa.js, che lo script carica solo se la pagina si anima e che mette
+     data-imd sul titolo. All'ingresso la capsula si apre e la parola nasce da un punto in una nuvola; ogni 4-5 s esplode e se
+     ne ricompone un'altra (la tua impresa, il tuo marchio, il tuo laboratorio, la tua formula), in volo con le tinte delle
+     polveri; la capsula segue la larghezza della parola. Senza il motore (pagina ferma, «riduci movimento», niente WebGL2)
+     resta «la tua impresa», con l'ingresso delle altre parole del titolo.
+   - Azioni in una capsula di vetro (pulsante blu con la freccia nel tondo bianco, seconda azione a testo), vantaggi in riga
+     con il puntino nei colori delle polveri.
+   La Sipario blu non cambia: lì .so-cap e .so-w non hanno stile e il motore non si carica.
+   ================================================================ */
+.p11[data-bianca] .so{background:#fff;color:var(--ink);padding:clamp(104px,8.8cqi,144px) 0 calc(clamp(72px,6cqi,100px) + var(--R));
+  --ink:#203262;--ink2:#44527C;--ink3:rgba(32,50,98,.66);--cobalt:#203262;--cobalt2:#2A4183;
+  --blue:#1F59A1;--electric:#203262;--electric2:#1F59A1;
+  --fg:var(--ink);--fg2:var(--ink2);--fg3:var(--ink3);--line:rgba(32,50,98,.08);--line2:rgba(32,50,98,.14);
+  --glass:rgba(32,50,98,.06);--glass2:rgba(32,50,98,.1)}
+.p11[data-bianca] .so :is(.so-beam,.so-stage){display:none}
+.p11[data-bianca] .so .lab{color:#1F59A1}
+/* il titolo occupa tutta la riga: il canvas dei puntini, appeso a lui, non cambia misura quando la capsula si allarga */
+.p11[data-bianca] .so .so-t{position:relative;align-self:stretch;max-width:none;margin-top:22px;font-size:clamp(46px,5.4cqi,86px);line-height:1.05;color:var(--ink)}
+.p11[data-bianca] .so .so-cap{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;width:fit-content;height:1.32em;margin:.12em auto 0;padding:0 .52em;border-radius:999px;white-space:nowrap;transition:width .95s cubic-bezier(.65,0,.25,1)}
+/* il vetro della capsula sta in un livello suo: si apre all'ingresso senza muovere la parola (i puntini la trovano al suo posto) */
+.p11[data-bianca] .so .so-cap::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--glass)}
+.p11[data-bianca] .so .so-w{display:block;white-space:nowrap;line-height:1;padding-bottom:.04em}
+.p11[data-bianca] .so .so-p{margin-top:26px;max-width:560px;color:var(--ink2);text-wrap:pretty}
+/* azioni: capsula di vetro, come nell'apertura e nella filiera */
+.p11[data-bianca] .so .so-cta{flex-wrap:nowrap;align-items:center;gap:2px;width:fit-content;max-width:100%;margin-top:34px;padding:5px;border-radius:999px;background:var(--glass)}
+.p11[data-bianca] .so .so-cta .btn{min-height:44px}
+.p11[data-bianca] .so .btn-blue{padding:0 7px 0 22px;background:var(--ink);color:#fff;box-shadow:none}
+.p11[data-bianca] .so .btn-blue:hover{background:var(--cobalt2);box-shadow:none}
+.p11[data-bianca] .so .btn-blue .ar{box-sizing:border-box;width:32px;height:32px;padding:8px;border-radius:50%;background:#fff;color:var(--ink)}
+.p11[data-bianca] .so .btn-line{padding:0 22px 0 16px;border:0;background:none;color:var(--ink);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.p11[data-bianca] .so .btn-line:hover{background:var(--glass2)}
+/* vantaggi: testo quieto, il puntino nei colori delle polveri dell'apertura */
+.p11[data-bianca] .so .so-perks{gap:10px 26px;margin-top:clamp(40px,3.8cqi,58px)}
+.p11[data-bianca] .so .so-perks li{font-size:14px;font-weight:500;color:var(--ink2)}
+.p11[data-bianca] .so .so-perks li::before{width:6px;height:6px;background:var(--pk,#E69978)}
+.p11[data-bianca] .so .so-perks li:nth-child(1){--pk:#8C69CC}
+.p11[data-bianca] .so .so-perks li:nth-child(2){--pk:#D07FA2}
+.p11[data-bianca] .so .so-perks li:nth-child(3){--pk:#C2406A}
+.p11[data-bianca] .so .so-perks li:nth-child(4){--pk:#E69978}
+.p11[data-bianca] .so .so-perks li:nth-child(5){--pk:#4580DB}
+/* il canvas dei puntini: più alto del titolo (la nuvola dell'ingresso e dei cambi ha spazio); i puntini in volo restano comunque
+   nella fascia della capsula */
+.p11[data-bianca] .so .pti-cv{position:absolute;z-index:3;display:block;left:-24px;top:-150px;width:calc(100% + 48px);height:calc(100% + 290px);pointer-events:none}
+/* con il motore la parola arriva dai puntini (lo script ne guida l'opacità) e le sue tre parole non hanno l'ingresso delle altre;
+   mentre misura le parole, la capsula non scorre */
+.p11[data-bianca] .so .so-t[data-imd] .so-w{opacity:0}
+.p11[data-bianca] .so .so-t[data-imd] .so-cap .w{animation:none}
+.p11[data-bianca] .so .so-t[data-imd-meas] .so-cap{transition:none}
+/* ingresso: si apre il vetro della capsula */
+.p11[data-bianca][data-rv-on] [data-rv="so-c"] .so-cap::before{animation:pti-cap 1.15s var(--rv-e) .28s backwards;animation-play-state:var(--play)}
+@keyframes pti-cap{from{opacity:0;scale:.82} }
+@container site (max-width:640px){
+  /* telefono: il titolo va su più righe, la capsula resta su una («il tuo laboratorio» compreso); azioni una sotto l'altra */
+  .p11[data-bianca] .so .so-t{font-size:clamp(30px,9.2cqi,46px)}
+  .p11[data-bianca] .so .so-cta{flex-direction:column;align-items:stretch;width:100%;border-radius:28px}
+  .p11[data-bianca] .so .so-cta .btn{justify-content:space-between}
+  .p11[data-bianca] .so .so-cta .btn-line{justify-content:center}
+}
+/* @@impresa-bianca:fine */
 </style>
 </helmet>
 <div class="p11" ref="{{ setRootRef }}">
@@ -1728,7 +1796,7 @@ body{margin:0;background:#020A18}
 <span class="so-beam" aria-hidden="true"></span>
 <div class="wrap so-c" data-rv="so-c">
 <p class="lab">Associarsi</p>
-<h2 id="p11-so" class="h2 so-t"><span class="w" style="--wi:0">Questo</span> <span class="w" style="--wi:1">spazio</span> <span class="w" style="--wi:2">aspetta</span> <span class="w" style="--wi:3">la</span> <span class="w" style="--wi:4">tua</span> <span class="w" style="--wi:5">impresa</span></h2>
+<h2 id="p11-so" class="h2 so-t"><span class="w" style="--wi:0">Questo</span> <span class="w" style="--wi:1">spazio</span> <span class="w" style="--wi:2">aspetta</span> <span class="so-cap"><span class="so-w"><span class="w" style="--wi:3">la</span> <span class="w" style="--wi:4">tua</span> <span class="w" style="--wi:5">impresa</span></span></span></h2>
 <p class="so-p">Rappresentanza, informazione e servizi per le imprese di tutta la filiera cosmetica: scopri i requisiti e i vantaggi dell’adesione.</p>
 <div class="so-cta"><a class="btn btn-blue" href="https://www.cosmeticaitalia.it/diventa-socio/per-quali-ragioni-conviene-associarsi-a-cosmetica-italia/">Diventa socio<svg class="ic ic-s ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a class="btn btn-line" href="https://www.cosmeticaitalia.it/associazione/Organismi-associativi/imprese-associate/">Le imprese associate</a></div>
 <div class="so-stage" aria-hidden="true"><span class="so-floor"></span><span class="so-pool"></span></div>
@@ -2261,6 +2329,17 @@ class Component extends DCLogic {
     // Sipario con l'apertura bianca (la pagina è importata dentro un elemento con data-pt-avvio="bianco"): la filiera è chiara e i suoi
     // oggetti cambiano a puntini come nell'apertura (assets/puntini-filiera.js, che segue data-s della sezione). Vedi «FILIERA CHIARA» nel CSS.
     this._bianca = !!(this.rootEl && this.rootEl.closest('[data-pt-avvio="bianco"]'));
+    // apertura bianca fin dal primo disegno: gli attributi che il motore scriverebbe solo quando parte (tema dell'apertura,
+    // tono della testata, tema del canvas) si mettono subito, prima che il browser disegni, così non si vede il blu di partenza
+    // né la dissolvenza di .6s verso il bianco. Stessa regola del motore (assets/puntini-motore.js, boot): ?tema=bianco,
+    // oppure pagina importata dentro data-pt-avvio="bianco" se l'indirizzo non chiede ?tema=blu.
+    const qt = new URLSearchParams(location.search).get('tema');
+    if (this.hxEl && (qt === 'bianco' || (qt !== 'blu' && this._bianca))) {
+      const pt = this.hxEl.querySelector('.pt');
+      if (pt) pt.setAttribute('data-tema', 'bianco');
+      this.hxEl.setAttribute('data-pt-tema', 'bianco');
+      this.hxEl.setAttribute('data-sht', 'l');
+    }
     if (this._bianca) {
       this.rootEl.setAttribute('data-bianca', '');
       if (this.flEl) this.flEl.setAttribute('data-sht', 'l');
@@ -2290,6 +2369,17 @@ class Component extends DCLogic {
       // della sezione e l'orologio dell'oggetto (window.__ptf). Vedi «LINEA DEI PASSAGGI A PUNTINI» (blocco @@linea-filiera) nel CSS.
       // Si carica sempre nella bianca: a pagina ferma o con «riduci movimento» disegna la linea senza muoverla.
       if (!window.__pflLoad) { window.__pflLoad = true; const sl = document.createElement('script'); sl.src = './assets/puntini-linea.js'; sl.async = true; document.body.appendChild(sl); }
+      // «Questo spazio aspetta la tua impresa» scritto a puntini (sessione -8d): il foglio è chiaro (data-sht="l": testata chiara, niente
+      // velo scuro) e la seconda riga del titolo, nella capsula di vetro, la scrivono i puntini (assets/puntini-impresa.js), che ogni
+      // 4-5 s la cambiano: la tua impresa, il tuo marchio, il tuo laboratorio, la tua formula. Il motore si carica solo se la pagina
+      // si anima (come _anim: finestra alta fra 360 e 1400, senza «riduci movimento»); altrimenti resta «la tua impresa».
+      // Vedi «QUESTO SPAZIO ASPETTA LA TUA IMPRESA SCRITTO A PUNTINI» (blocco @@impresa-bianca) nel CSS.
+      const soEl = this.rootEl.querySelector('main > .so'), soh = window.innerHeight;
+      if (soEl) soEl.setAttribute('data-sht', 'l');
+      if (soEl && !window.__ptiLoad && soh >= 360 && soh <= 1400 && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        window.__ptiLoad = true;
+        const si = document.createElement('script'); si.src = './assets/puntini-impresa.js'; si.async = true; document.body.appendChild(si);
+      }
     }
     this._rm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     this._rmq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
