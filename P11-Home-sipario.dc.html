@@ -1462,8 +1462,10 @@ body{margin:0;background:#020A18}
    - Tre fotografie vere 4:5, una per colore e tutte visibili: mappamondo sul blu, ritratto sul beige, rossetti sul rosa
      (Pexels 7634981, 8147439, 7256145). Sotto ognuna, direttamente sul foglio: etichetta e data (14 px, non maiuscole, come
      nel resto della pagina), freccia nel cerchio e titolo sottile. Colori della pagina bianca: #203262, #44527C, #1F59A1.
-   - Schermi larghi, dal vivo: le tre copertine nascono insieme dai puntini, ognuna dal suo punto e con la sua polvere (blu,
-     fondotinta, rosa), poi prendono forma; sotto il mouse la foto torna puntini (non sul ritratto). Le disegna un canvas
+   - Schermi larghi, dal vivo: le tre copertine nascono insieme dai puntini con l'ingresso «si posa» (sessione -ad, 03/12/2026:
+     «non mi piace animazione iniziale a nuvola, vorrei mantenere i puntini [...] tipo la forma della card»): niente punto e
+     niente nuvola, i puntini compaiono un po' alla volta già dentro la forma di ogni card, nel suo colore (blu, fondotinta,
+     rosa), poi si posano e la foto va a fuoco; sotto il mouse la foto torna puntini (non sul ritratto). Le disegna un canvas
      (.ptp > .ptp-cv) largo quanto la finestra, dietro i testi; il palco (.ptp-st) è la fila delle copertine. Motore:
      assets/puntini-pubblicazioni.js, che lo script carica (solo se la pagina si anima) mettendo data-ptp sul blocco. Pagina
      ferma, «riduci movimento», motore assente o senza WebGL2: restano le foto (.cv::before).
@@ -2347,7 +2349,9 @@ class Component extends DCLogic {
       // «Ultime pubblicazioni» (sessione -45): sugli schermi larghi le tre copertine nascono dai puntini (assets/puntini-pubblicazioni.js).
       // data-ptp sul blocco dice al CSS che il motore c'è; se lo script non arriva, data-ko sul canvas e restano le foto.
       // Una scena sola, la fila delle tre copertine (2880×1142, spazi trasparenti): tri = distanza fra i centri in altezze della
-      // fila (ogni copertina nasce dal suo punto, con la sua tinta), nohv = il ritratto, che sotto il mouse non si sgrana.
+      // fila (ogni copertina ha la sua card e la sua tinta: lì dentro nascono e si posano i suoi puntini), nohv = il ritratto,
+      // che sotto il mouse non si sgrana. Ingresso «si posa» (sessione -ad): i suoi valori stanno nel motore (pn, pv, pr, pc, pq…);
+      // erp ed eam qui sotto servono solo alla nuvola di prima, che torna con ?pb-forma=0.
       // Vedi «ULTIME PUBBLICAZIONI A TRE COPERTINE» (blocco @@pubblicazioni-bianca) nel CSS.
       // Il motore si carica solo se la pagina si anima (come _anim: finestra alta fra 360 e 1400, senza «riduci movimento»).
       const pbs = this.rootEl.querySelector('.nu-pubs'), pbh = window.innerHeight;

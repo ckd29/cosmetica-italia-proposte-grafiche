@@ -1,10 +1,14 @@
-/* Pubblicazioni «a puntini» (Sipario con l'apertura bianca, anteprime della sessione -45, 03/12/2026).
+/* Pubblicazioni «a puntini» (Sipario con l'apertura bianca: sessione -45, 03/12/2026; ingresso «si posa»: sessione -ad, 03/12/2026).
    È il motore della filiera (assets/puntini-filiera.js, sessione -32; a sua volta quello dell'apertura, sessioni -fb e -38)
-   con nomi suoi (.ptp, window.__ptp): stesso ingresso (i puntini nascono da un punto, si aprono in una nuvola, poi prendono
-   forma), stessi cambi (la copertina esplode nei suoi puntini e si ricompone in quella dopo), stesso mouse (sotto il puntatore
-   la foto lascia il posto ai suoi puntini). Di diverso: le scene e i punti d'aggancio li dà la pagina (window.__ptpCfg);
-   in volo i puntini tengono i colori della foto; se la scena è la fila di tre copertine (tri) ogni copertina nasce dal suo punto.
-   Si rigenera con tools/mkmotore.py dal motore della filiera: non modificarlo a mano. */
+   con nomi suoi (.ptp, window.__ptp) e un ingresso suo, «si posa»: niente punto e niente nuvola, i puntini nascono un po' alla
+   volta già dentro la forma della copertina, sparsi su tutta la card e poco lontano dal loro posto, poi si posano e, posandosi,
+   prendono i colori della foto (l'utente: «non mi piace animazione iniziale a nuvola, vorrei mantenere i puntini [...] tipo la
+   forma della card»; con ?pb-forma=0 torna la nuvola della filiera). Stessi cambi (la copertina esplode nei suoi puntini e si
+   ricompone in quella dopo), stesso mouse (sotto il puntatore la foto lascia il posto ai suoi puntini). Di diverso ancora: le
+   scene e i punti d'aggancio li dà la pagina (window.__ptpCfg); in volo i puntini tengono i colori della foto; se la scena è la
+   fila di tre copertine (tri) ogni copertina ha la sua card e la sua tinta.
+   Si rigenera con tools/mkmotore.py dal motore della filiera com'era al commit 9022c8b (git show 9022c8b:assets/puntini-filiera.js;
+   quello di oggi ha in più i colori per scena, che qui non servono): non modificarlo a mano. */
 (function () {
   'use strict';
   if (window.__ptpBoot) return;
@@ -79,7 +83,20 @@
     hwl: num('hwl', .2),          // … e gli altri si avvicinano appena alla tinta dell'oggetto (qui gli oggetti hanno più colori)
     hd: num('hd', .028),          // quanto seguono il movimento del puntatore
     fd: num('fd', 0),             // in volo i colori chiari diventano più pieni (0 = come la filiera)
-    px: num('px', 1)              // quanto la scena segue appena il puntatore (0 = ferma)
+    px: num('px', 1),             // quanto la scena segue appena il puntatore (0 = ferma)
+    // l'ingresso «si posa» (forma = 1; con 0 torna la nuvola della filiera, con i valori e… qui sopra): i puntini nascono già
+    // dentro la forma della card, un po' alla volta, poco lontano dal loro posto; poi si posano e prendono i colori della foto
+    forma: num('forma', 1),
+    pn: num('pn', .36),           // … per quanto continuano a nascere puntini (in parti dell'ingresso): prima pochi, poi sempre di più
+    pv: num('pv', .5),            // … quanto ci mette ognuno a posarsi, da quando nasce
+    pst: num('pst', .06),         // … di quanto si posano prima quelli in basso
+    pr: num('pr', .14),           // … quanto lontano dal suo posto nasce ognuno, in altezze della card
+    pu: num('pu', 0),             // … e quanto a caso nella card (0 = vicino al suo posto, 1 = ovunque nella card)
+    pam: num('pam', .1),          // … quanto lo muovono le correnti mentre si posa
+    psz: num('psz', .35),         // … quanto crescono i puntini in volo
+    pal: num('pal', .72),         // … opacità in volo
+    pc: num('pc', .3),            // … da che punto del volo prendono i colori della foto (0–1)
+    pq: num('pq', .24)            // … in quanto arriva la foto sotto i puntini che si posano (i vuoti fra loro si riempiono di foto, non di bianco)
   };
 
   const VS = `#version 300 es
@@ -90,9 +107,9 @@ layout(location=2) in vec2 aHB;
 layout(location=3) in vec4 aCB;
 layout(location=4) in vec4 aR;
 uniform vec2 uRes, uC, uSrcA, uPar;
-uniform float uS, uT, uP, uIn, uPt, uPo, uDpr, uLive, uQA, uQB, uEf, uHt, uNt, uTri, uFd, uGr;
+uniform float uS, uT, uP, uIn, uPt, uPo, uDpr, uLive, uQA, uQB, uEf, uHt, uNt, uTri, uFd, uGr, uMo, uPc;
 uniform float uBurst, uSwirl, uTurb, uMag0, uMagP, uScat, uDelR, uDelS, uSV, uFq;
-uniform vec4 uEo, uEq, uEc, uGt, uHv, uHp, uHw, uBd;
+uniform vec4 uEo, uEq, uEc, uGt, uHv, uHp, uHw, uBd, uCd, uPq, uPw;
 uniform vec2 uEm, uEv, uHl;
 uniform vec3 uEa, uTa, uTb, uTc;
 uniform sampler2D uField;
@@ -135,6 +152,16 @@ void main(){
   float g1 = 1. - (1. - x1) * (1. - x1) * (1. - x1);
   float x2 = clamp((uIn - uEo.z - dl * uEq.x) / uEq.y, 0., 1.);
   float g2 = x2 * x2 * x2 * (x2 * (x2 * 6. - 15.) + 10.);
+  // ── ingresso «si posa» (uMo = 1): niente punto e niente nuvola. I puntini nascono un po' alla volta (prima pochi, poi sempre
+  //    di più) già dentro la forma della copertina, sparsi su tutta la card e poco lontano dal loro posto; ognuno, appena nato,
+  //    comincia a posarsi (quelli in basso appena prima) e posandosi prende i colori della foto. g1 = 1: si parte da wp, qui sotto
+  if (uMo > .5) {
+    tb = uPq.x * sqrt(rA);
+    x1 = clamp((uIn - tb) / uEo.y, 0., 1.);
+    g1 = 1.;
+    x2 = clamp((uIn - tb - clamp(.5 - aHA.y, 0., 1.) * uPq.z) / uPq.y, 0., 1.);
+    g2 = x2 * x2 * x2 * (x2 * (x2 * 6. - 15.) + 10.);
+  }
   float bin = max(0., sin(PI * (.5 * g1 + .5 * g2)));
   float bch = sin(PI * e);
   float burst = max(bch, bin);
@@ -147,6 +174,17 @@ void main(){
   vec2 src = uSrcA;
   if (uTri > 0.) src.x += (clamp(floor(aHA.x / uTri + 1.5), 0., 2.) - 1.) * uTri;
   vec2 wp = src + vec2(cos(ang), sin(ang) * .86) * rad;
+  if (uMo > .5) {
+    // dove nasce: poco lontano dal suo posto (pr), o anche più a caso nella card (pu). Se esce da un lato della card rientra a
+    // specchio: la forma resta quella della copertina e sui bordi i puntini non si addensano
+    float kc = uTri > 0. ? clamp(floor(aHA.x / uTri + 1.5), 0., 2.) : 1.;
+    vec2 cc = uCd.xy + vec2((kc - 1.) * uTri, 0.), lo = cc - uCd.zw, hi = cc + uCd.zw;
+    float a2 = fract(rA * 71.3 + rC * 19.7) * 6.2832, r2 = uPq.w * sqrt(fract(rB * 41.9 + rD * 83.1));
+    vec2 q = mix(aHA + vec2(cos(a2), sin(a2)) * r2, mix(lo, hi, vec2(fract(rC * 61.7 + rE * 7.3), fract(rD * 29.1 + rF * 53.9))), uPw.x);
+    q = mix(q, 2. * lo - q, 1. - step(lo, q));
+    q = mix(q, 2. * hi - q, step(hi, q));
+    wp = q;
+  }
   vec2 base = mix(mix(mix(src, wp, g1), aHA, g2), aHB, e);
   float se = smoothstep(.15, .85, e);
   float w = mix(dA, dB, se);
@@ -157,9 +195,10 @@ void main(){
   if (uHv.w > 0.) hz = uHv.w * (1. - smoothstep(uHv.z * uHw.w, uHv.z, length(uC + aHA * uS + uPar - uHv.xy))) * oA * (1. - smoothstep(0., .08, burst));
   float m = uMag0 + (1. - uMag0) * pow(rB, uMagP);
   vec2 f = flow(base * 2.3 + vec2(rB, rC) * 3., uT * .5 + rD * 6.);
-  vec2 p = rot(burst * uSwirl * mix(1., uEm.y, en) * (.35 + .65 * m)) * base;
-  p += cloud(base, m, uT * .22) * uBurst * mix(1., uEm.x, en) * burst + (vec2(rC, rD) - .5) * uScat * burst;
-  p.y -= burst * .05 * rD;
+  float pe = uMo * en;                                          // 1 = si sta posando: niente giro, poche correnti
+  vec2 p = rot(burst * uSwirl * mix(1., uEm.y, en) * (1. - pe) * (.35 + .65 * m)) * base;
+  p += cloud(base, m, uT * .22) * uBurst * mix(1., mix(uEm.x, uPw.y, uMo), en) * burst + (vec2(rC, rD) - .5) * uScat * burst * (1. - .8 * pe);
+  p.y -= burst * .05 * rD * (1. - pe);
   // (sgranato dal puntatore: ognuno si scosta dal suo posto in una direzione a caso, pochi vanno più lontano; poi ondeggia
   //  con i vicini e per conto suo, e segue appena il movimento del puntatore. Nessuna spinta dal centro: non si apre un vuoto)
   float hfd = 1.;
@@ -190,7 +229,7 @@ void main(){
   float sC = uPt * (1. - uSV * .5 + uSV * rC * rC * 1.6) * mix(.7, 1., w) * (1. + big * 1.9);
   float size = mix(sC, uPo, ob);
   size *= 1. + hz * (uHp.w * (.1 + 1.5 * rC * rC) + big * 1.5);
-  size += uPt * fly * (rC * 1.3 + abs(dep) * 2.6) * mix(1., uEv.y, en);
+  size += uPt * fly * (rC * 1.3 + abs(dep) * 2.6) * mix(1., mix(uEv.y, uPw.z, uMo), en);
   float aCl = smoothstep(0., .05, w) * mix(.62, .96, w) * (1. - big * .5);
   float aA = mix(aCl, (1. - pow(1. - dA, .6)) * max(1. - uQA, hz), oA), aB = mix(aCl, (1. - pow(1. - dB, .6)) * (1. - uQB), oB);
   float a = mix(aA, aB, se);
@@ -200,14 +239,14 @@ void main(){
   // I puntini delle parti chiare dell'oggetto (ombre, riflessi, porcellana bianca) restano leggeri anche in volo:
   // sul bianco sarebbero dei tondini bianchi sopra gli altri
   float wo = mix(1., smoothstep(0., .55, w), ob);
-  a = mix(a, mix(.92 * wo, min(.96, uEv.x * (.45 + 1.1 * rC)) * mix(step(.004, w), wo, ob), en), smoothstep(.12, .5, burst));
+  a = mix(a, mix(.92 * wo, min(.96, mix(uEv.x, uPw.w, uMo) * (.45 + 1.1 * rC)) * mix(step(.004, w), wo, ob), en), smoothstep(.12, .5, burst));
   a *= 1. - .68 * abs(dep) * smoothstep(.2, 1., fly);
   a *= smoothstep(0., .12, x1);
   a *= 1. - .42 * mf;
   size *= 1. + .3 * mf * rC;
   vec3 col = mix(aCA.rgb, aCB.rgb, smoothstep(.0, .16, e - (.30 + .30 * rC)));
   // all'ingresso i puntini in volo hanno la tinta dell'oggetto: prendono i colori della foto atterrando
-  float tf = (1. - smoothstep(.883, .99, g2)) * uEc.a * oA;
+  float tf = (1. - smoothstep(mix(.883, uPc, uMo), .99, g2)) * uEc.a * oA;
   vec3 tnt = uEc.rgb;
   if (uTri > 0.) { float kk = clamp(floor(aHA.x / uTri + 1.5), 0., 2.); tnt = kk < .5 ? uTa : (kk < 1.5 ? uTb : uTc); }
   col = mix(col, tnt * (.70 + .66 * rB) + step(.9, rC) * .16, tf);
@@ -706,7 +745,7 @@ void main(){
       const parx = this.par.x * dpr * live, pary = this.par.y * dpr * live;
       // la foto dell'oggetto lascia il posto ai suoi puntini all'inizio del cambio e torna alla fine;
       // all'ingresso arriva quando i puntini che la compongono sono al loro posto (eoe = a che punto lo sono tutti)
-      const ein = inn < 1, eoe = Math.min(.98, PAR.etc + .5 * PAR.est + PAR.ed2), qI = ein ? sstep(eoe - PAR.eoq, eoe, inn) : 1;
+      const ein = inn < 1, eoe = PAR.forma > .5 ? Math.min(.98, PAR.pn + .5 * PAR.pst + PAR.pv) : Math.min(.98, PAR.etc + .5 * PAR.est + PAR.ed2), qI = ein ? sstep(eoe - (PAR.forma > .5 ? PAR.pq : PAR.eoq), eoe, inn) : 1;
       const qA = (B === A ? 1 : 1 - sstep(0, .05, p)) * qI, qB = B === A ? 1 : sstep(.9, 1, p);
       // il punto da cui nascono i puntini all'ingresso (durante un cambio passa da quello di una scena a quello dell'altra)
       const mixp = sstep(.2, .8, p);
@@ -741,6 +780,11 @@ void main(){
       gl.uniform1f(u.uNt, PAR.nt);
       gl.uniform1f(u.uTri, sA.tri || 0);
       gl.uniform1f(u.uFd, PAR.fd);
+      // l'ingresso «si posa»: la card (centro della copertina di mezzo e mezze misure, in altezze del palco) e i suoi tempi
+      gl.uniform1f(u.uMo, PAR.forma > .5 ? 1 : 0); gl.uniform1f(u.uPc, PAR.pc);
+      { const k = sA.s, rw = (sA.r[2] - sA.r[0]) * k, rh = (sA.r[3] - sA.r[1]) * k, cw = sA.tri ? rw - 2 * sA.tri : rw;
+        gl.uniform4f(u.uCd, ((sA.r[0] + sA.r[2]) / 2 - sA.a[0]) * k, ((sA.r[1] + sA.r[3]) / 2 - sA.a[1]) * k, cw / 2, rh / 2); }
+      gl.uniform4f(u.uPq, PAR.pn, PAR.pv, PAR.pst, PAR.pr); gl.uniform4f(u.uPw, PAR.pu, PAR.pam, PAR.psz, PAR.pal);
       if (sA.tints) { const T3 = sA.tints; gl.uniform3f(u.uTa, T3[0][0], T3[0][1], T3[0][2]); gl.uniform3f(u.uTb, T3[1][0], T3[1][1], T3[1][2]); gl.uniform3f(u.uTc, T3[2][0], T3[2][1], T3[2][2]); }
       // il puntatore sopra l'oggetto (fermo con «riduci movimento»; D.hv = [x, y, quanto] per le catture ripetibili)
       const HV = this.hv, hvs = Math.hypot(HV.vx, HV.vy), hvk = hvs > 0 ? Math.min(1, 900 / hvs) * PAR.hd / L.fh : 0;
