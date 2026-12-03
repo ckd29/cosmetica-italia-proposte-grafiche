@@ -1208,6 +1208,8 @@ body{margin:0;background:#020A18}
   .p11 .sv-card:not(.is-on) .lab{text-shadow:0 1px 10px rgba(26,24,24,.6)}
 }
 /* @@filiera-chiara:inizio (sessione -32) */
+/* NOTA 03/12: da qui in giù i blocchi della bianca (.p11[data-bianca], @@…-bianca) non si usano più in questo file: la Sipario bianca
+   è un file a sé, P11-Home-sipario-bianca.dc.html, e le sue modifiche si fanno lì. Restano solo per non toccare la Sipario blu. */
 /* ================================================================
    FILIERA CHIARA A PUNTINI (2026-12-02, sessione -32) — solo nella Sipario con l'apertura bianca
    Richiesta dell'utente: «vorrei che fosse chiara quindi niente sfondo scuro» e «animazioni di oggetti non fosse la griglia
@@ -2330,6 +2332,7 @@ class Component extends DCLogic {
     if (!window.__ptLoad) { window.__ptLoad = true; const sc = document.createElement('script'); sc.src = './assets/puntini-motore.js'; sc.async = true; document.body.appendChild(sc); }
     // Sipario con l'apertura bianca (la pagina è importata dentro un elemento con data-pt-avvio="bianco"): la filiera è chiara e i suoi
     // oggetti cambiano a puntini come nell'apertura (assets/puntini-filiera.js, che segue data-s della sezione). Vedi «FILIERA CHIARA» nel CSS.
+    // dal 03/12 la Sipario bianca è un file a sé (P11-Home-sipario-bianca.dc.html): qui _bianca resta falso e i rami bianchi non servono più
     this._bianca = !!(this.rootEl && this.rootEl.closest('[data-pt-avvio="bianco"]'));
     // apertura bianca fin dal primo disegno: gli attributi che il motore scriverebbe solo quando parte (tema dell'apertura,
     // tono della testata, tema del canvas) si mettono subito, prima che il browser disegni, così non si vede il blu di partenza
