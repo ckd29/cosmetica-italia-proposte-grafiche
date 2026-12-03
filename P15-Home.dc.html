@@ -242,8 +242,8 @@ body{margin:0;background:#fff}
 .p15 .ag-upd i::after{content:"";position:absolute;inset:-5px;border-radius:50%;background:var(--lab);opacity:.2}
 .p15 .mo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(40px,4.6cqi,68px)}
 .p15 .mo-c{display:flex;flex-direction:column;gap:20px;min-width:0}
-/* le tessere bianche restano bianche anche quando il fondo della pagina cambia colore */
-.p15 .mo-t{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:36px;background:#fff;box-shadow:0 0 0 1px rgba(32,50,98,.07),0 36px 70px -46px rgba(32,50,98,.42);--fg:#203262;--fg2:#44527C;--fg3:#65719A;--lab:#1F59A1;--soft:rgba(32,50,98,.06);--soft2:rgba(32,50,98,.11);--bg:#fff;--focus:#1F59A1;color:var(--fg2);text-decoration:none}
+/* le tessere bianche restano bianche anche quando il fondo della pagina cambia colore. Niente anello intorno: il bordo è un alone che sfuma, come l'ombra del menu (03/12/2026) */
+.p15 .mo-t{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:36px;background:#fff;box-shadow:0 4px 24px -4px rgba(32,50,98,.1),0 36px 70px -46px rgba(32,50,98,.42);--fg:#203262;--fg2:#44527C;--fg3:#65719A;--lab:#1F59A1;--soft:rgba(32,50,98,.06);--soft2:rgba(32,50,98,.11);--bg:#fff;--focus:#1F59A1;color:var(--fg2);text-decoration:none}
 .p15 .mo-ls{flex:1 1 auto;padding:30px 30px 26px}
 .p15 .mo-c:nth-child(3) > .mo-ls{flex:none}
 .p15 .mo-ls.is-flush{padding-top:20px}
