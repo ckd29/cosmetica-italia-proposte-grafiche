@@ -2265,17 +2265,6 @@ class Component extends DCLogic {
       this.rootEl.setAttribute('data-bianca', '');
       if (this.flEl) this.flEl.setAttribute('data-sht', 'l');
       if (!window.__ptfLoad) { window.__ptfLoad = true; const sf = document.createElement('script'); sf.src = './assets/puntini-filiera.js'; sf.async = true; document.body.appendChild(sf); }
-      // Linea dei passaggi della filiera a puntini (sessione -2d): la disegna e la anima assets/puntini-linea.js, che segue data-s
-      // della sezione e l'orologio dell'oggetto (window.__ptf). Vedi «LINEA DEI PASSAGGI A PUNTINI» (blocco @@linea-filiera) nel CSS.
-      // Si carica sempre nella bianca: a pagina ferma o con «riduci movimento» disegna la linea senza muoverla.
-      if (!window.__pflLoad) { window.__pflLoad = true; const sl = document.createElement('script'); sl.src = './assets/puntini-linea.js'; sl.async = true; document.body.appendChild(sl); }
-    }
-    this._rm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    this._rmq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-    this._rmc = () => { if (this._rmq && this._rmq.matches) { this._rm = true; this._rvOff(); } };
-    if (this._rmq && this._rmq.addEventListener) this._rmq.addEventListener('change', this._rmc);
-    this._fit = () => {
-      const h = window.innerHeight;
       // «Ultime pubblicazioni» (sessione -45): sugli schermi larghi le tre copertine nascono dai puntini (assets/puntini-pubblicazioni.js).
       // data-ptp sul blocco dice al CSS che il motore c'è; se lo script non arriva, data-ko sul canvas e restano le foto.
       // Una scena sola, la fila delle tre copertine (2880×1142, spazi trasparenti): tri = distanza fra i centri in altezze della
@@ -2297,6 +2286,17 @@ class Component extends DCLogic {
         sp.onerror = () => { const r = pbs.querySelector('.ptp'); if (r) r.setAttribute('data-ko', ''); };
         document.body.appendChild(sp);
       }
+      // Linea dei passaggi della filiera a puntini (sessione -2d): la disegna e la anima assets/puntini-linea.js, che segue data-s
+      // della sezione e l'orologio dell'oggetto (window.__ptf). Vedi «LINEA DEI PASSAGGI A PUNTINI» (blocco @@linea-filiera) nel CSS.
+      // Si carica sempre nella bianca: a pagina ferma o con «riduci movimento» disegna la linea senza muoverla.
+      if (!window.__pflLoad) { window.__pflLoad = true; const sl = document.createElement('script'); sl.src = './assets/puntini-linea.js'; sl.async = true; document.body.appendChild(sl); }
+    }
+    this._rm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    this._rmq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    this._rmc = () => { if (this._rmq && this._rmq.matches) { this._rm = true; this._rvOff(); } };
+    if (this._rmq && this._rmq.addEventListener) this._rmq.addEventListener('change', this._rmc);
+    this._fit = () => {
+      const h = window.innerHeight;
       [this.hxEl, this.rootEl].forEach((el) => { if (!el) return; if (h >= 560 && h <= 1400) el.style.setProperty('--hv', h + 'px'); else el.style.removeProperty('--hv'); });
       this._live();
       this._stick();
