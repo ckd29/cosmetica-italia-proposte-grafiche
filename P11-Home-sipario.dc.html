@@ -1387,6 +1387,22 @@ body{margin:0;background:#020A18}
 }
 /* @@agenda-bianca:fine */
 
+/* @@menu-bianca:inizio (sessione -21) */
+/* =====================================================================================================================
+   TESTATA ALLO SCORRIMENTO (03/12/2026), solo nella Sipario con l'apertura bianca (.p11[data-bianca]).
+   Richiesta: «non mi piace la linea che c'è sotto, devi farla come P17-Home […] che ha solo ombra».
+   - Via la linea in fondo alla testata (.top-led: il filo da 1 px con la barra d'avanzamento blu): non si disegna più.
+   - Sui fogli chiari la testata scorsa è quella della P17: bianco al 90% sopra la sfocatura e una sola ombra morbida
+     sotto, nel blu della pagina (#203262) invece del grigio. Prima era un vetro azzurrino (#F7FAFE al 78%) con il filo.
+   - Sul foglio scuro («Questo spazio aspetta la tua impresa») resta il vetro blu notte, senza filo, con un'ombra scura.
+   L'ombra sta su .top-bg, che compare in dissolvenza quando si scorre o si apre un menu: in cima alla pagina non c'è.
+   La Sipario blu non cambia: tutto sotto .p11[data-bianca].
+   ===================================================================================================================== */
+.p11[data-bianca] .top-led{display:none}
+.p11[data-bianca] .top-bg{box-shadow:0 14px 34px -26px rgba(0,0,0,.6);transition:opacity .45s,background-color .45s,box-shadow .45s}
+.p11[data-bianca] .top.is-light .top-bg{background:rgba(255,255,255,.9);box-shadow:0 14px 34px -26px rgba(32,50,98,.45)}
+/* @@menu-bianca:fine */
+
 /* @@numeri-bianca:inizio (sessione -2e) */
 /* =====================================================================================================================
    «IL SETTORE IN QUATTRO NUMERI» SU UN PIANO SOLO (03/12/2026, sessione -2e), solo nella Sipario con l'apertura bianca.
