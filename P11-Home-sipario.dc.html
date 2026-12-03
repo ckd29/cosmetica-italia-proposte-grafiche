@@ -1453,6 +1453,85 @@ body{margin:0;background:#020A18}
 }
 /* @@numeri-bianca:fine */
 
+/* @@pubblicazioni-bianca:inizio (sessione -45) */
+/* =====================================================================================================================
+   «ULTIME PUBBLICAZIONI» A TRE COPERTINE (03/12/2026, sessione -45), solo nella Sipario con l'apertura bianca.
+   Richiesta: «deve essere coerente con il resto della pagina, moderna ed elegante»; fra tre anteprime l'utente ha scelto la 2,
+   «Tre copertine» («procedi con consigliata»).
+   - Via le copertine a sfumatura della vecchia «Riflessi»: ombra, riflesso sotto, lampo di luce, alone azzurro dietro.
+   - Tre fotografie vere 4:5, una per colore e tutte visibili: mappamondo sul blu, ritratto sul beige, rossetti sul rosa
+     (Pexels 7634981, 8147439, 7256145). Sotto ognuna, direttamente sul foglio: etichetta e data (14 px, non maiuscole, come
+     nel resto della pagina), freccia nel cerchio e titolo sottile. Colori della pagina bianca: #203262, #44527C, #1F59A1.
+   - Schermi larghi, dal vivo: le tre copertine nascono insieme dai puntini, ognuna dal suo punto e con la sua polvere (blu,
+     fondotinta, rosa), poi prendono forma; sotto il mouse la foto torna puntini (non sul ritratto). Le disegna un canvas
+     (.ptp > .ptp-cv) largo quanto la finestra, dietro i testi; il palco (.ptp-st) è la fila delle copertine. Motore:
+     assets/puntini-pubblicazioni.js, che lo script carica (solo se la pagina si anima) mettendo data-ptp sul blocco. Pagina
+     ferma, «riduci movimento», motore assente o senza WebGL2: restano le foto (.cv::before).
+   - Finestre basse: il blocco si stringe, al centro, e i titoli con lui, perché copertine e titoli stiano sotto la testata
+     (a 1280×720 il blocco è alto 587).
+   - Telefono e tablet in verticale (fino a 860): un elenco, la copertina piccola a sinistra e i testi a destra; niente puntini.
+   La Sipario blu non cambia: palco e canvas lì sono spenti.
+   ===================================================================================================================== */
+.p11 .nu-pubs :is(.ptp,.ptp-st){display:none}
+.p11[data-bianca] .nu-pubs{--ink:#203262;--ink2:#44527C;--ink3:rgba(32,50,98,.66);--glass:rgba(32,50,98,.06);--glass2:rgba(32,50,98,.1);color:var(--ink)}
+.p11[data-bianca] .nu-pubs::after{content:none}
+.p11[data-bianca] .nu-pubs .nu-pubs-h h3{color:var(--ink)}
+.p11[data-bianca] .nu-pubs .lk{color:var(--ink)}
+.p11[data-bianca] .nu-pubs .lk-c{background:var(--glass2)}
+.p11[data-bianca] .nu-pubs .lk:hover .lk-c{background:var(--ink);color:#fff}
+.p11[data-bianca] .nu-pubs .cv-row{padding-bottom:0}
+.p11[data-bianca] .nu-pubs .cv-row li .cv{position:relative;isolation:auto;display:grid;align-items:center;height:auto;padding:0;border-radius:0;overflow:visible;color:var(--ink);background:none;box-shadow:none;-webkit-box-reflect:initial;transform:none;transition:none}
+.p11[data-bianca] .nu-pubs .cv-row li .cv::after{content:none}
+.p11[data-bianca] .nu-pubs .cv-row li .cv-f{display:contents}
+.p11[data-bianca] .nu-pubs .cv-row li .cv-k{font-family:inherit;font-size:14px;font-weight:600;line-height:1.35;letter-spacing:0;text-transform:none;white-space:nowrap;color:#1F59A1}
+.p11[data-bianca] .nu-pubs .cv-row li .cv-d{font-family:inherit;font-size:14px;font-weight:500;line-height:1.35;letter-spacing:0;white-space:nowrap;color:var(--ink2)}
+.p11[data-bianca] .nu-pubs .cv-row li .cv-t{margin:0;font-weight:300;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+.p11[data-bianca] .nu-pubs .cv-row li .cv-go{position:relative;width:40px;height:40px;background:var(--glass2);color:var(--ink);box-shadow:none;transition:background .3s,color .3s,transform .5s var(--ease)}
+.p11[data-bianca] .nu-pubs .cv-row li .cv:hover .cv-go{background:var(--ink);color:#fff;transform:rotate(-45deg)}
+/* la foto della copertina (gli angoli sono quelli dell'immagine che il motore sgrana) */
+.p11[data-bianca] .nu-pubs .cv-row li .cv::before{content:"";position:static;inset:auto;z-index:auto;display:block;width:100%;aspect-ratio:4/5;border-radius:6.5%/5.2%;background:var(--pc) var(--pf) center/cover no-repeat;transition:none}
+.p11[data-bianca] .nu-pubs .cv-row li:nth-child(1) .cv{--pc:#57788E;--pf:url(./assets/p11-sipario-pb-1.webp)}
+.p11[data-bianca] .nu-pubs .cv-row li:nth-child(2) .cv{--pc:#BEAB9E;--pf:url(./assets/p11-sipario-pb-2.webp)}
+.p11[data-bianca] .nu-pubs .cv-row li:nth-child(3) .cv{--pc:#D9BCC3;--pf:url(./assets/p11-sipario-pb-3.webp)}
+/* ingresso: il titolo della sezione sale come prima; le copertine nascono dai puntini (le fa il motore) e i testi sotto salgono
+   mentre le foto prendono forma. Senza motore (telefono) le foto compaiono in dissolvenza; i tempi cambiano con le variabili */
+.p11[data-bianca][data-rv-on] [data-rv="pubs"] .cv-row li .cv{animation:none}
+.p11[data-bianca][data-rv-on] [data-rv="pubs"] .cv-row li :is(.cv-k,.cv-d,.cv-go,.cv-t){animation:p11rv-up .8s var(--rv-e) calc(var(--pbd,1.1s) + var(--i,0)*.09s*var(--rv-s)) backwards;animation-play-state:var(--play)}
+.p11[data-bianca][data-rv-on] [data-rv="pubs"] .cv-row li .cv::before{animation:p11rv-fade 1s var(--rv-e) calc(var(--pbf,.1s) + var(--i,0)*.1s*var(--rv-s)) backwards;animation-play-state:var(--play)}
+/* schermi larghi e tablet: tre copertine in fila, i testi sotto */
+@container site (min-width:861px){
+  .p11[data-bianca] .nu-pubs{display:grid;grid-template-columns:minmax(0,1fr);max-width:max(600px,calc((100vh - 340px)*2.52));margin-left:auto;margin-right:auto}
+  .p11[data-bianca] .nu-pubs:is(:not([data-ptp]),:has(.ptp[data-ko],.ptp[data-fermo])){--pbd:.35s}
+  .p11[data-bianca] .nu-pubs .nu-pubs-h{grid-area:1/1}
+  .p11[data-bianca] .nu-pubs .cv-row{grid-area:2/1;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 2.396%}
+  /* il palco ha le misure dell'immagine sgranata dal motore (2880×1142: copertine 4:5, spazi del 2,4%) */
+  .p11[data-bianca] .nu-pubs .ptp-st{display:block;grid-area:2/1;align-self:start;aspect-ratio:2880/1142;pointer-events:none}
+  .p11[data-bianca][data-rv-on] .nu-pubs[data-ptp]:not(:has(.ptp[data-ko],.ptp[data-fermo])) .ptp{display:block;position:absolute;z-index:-1;left:calc((100% - 100cqi)/2);right:calc((100% - 100cqi)/2);top:-64px;bottom:-64px;pointer-events:none}
+  .p11[data-bianca] .nu-pubs .ptp-cv{display:block;width:100%;height:100%}
+  .p11[data-bianca][data-rv-on] .nu-pubs[data-ptp]:not(:has(.ptp[data-ko],.ptp[data-fermo])) .cv-row li .cv::before{background:none}
+  .p11[data-bianca] .nu-pubs .cv-row li .cv{grid-template-columns:auto auto minmax(0,1fr) auto}
+  .p11[data-bianca] .nu-pubs .cv-row li .cv::before{grid-area:1/1/2/-1}
+  .p11[data-bianca] .nu-pubs .cv-row li :is(.cv-k,.cv-d,.cv-go){margin-top:clamp(14px,1.35cqi,20px)}
+  .p11[data-bianca] .nu-pubs .cv-row li .cv-k{grid-area:2/1}
+  .p11[data-bianca] .nu-pubs .cv-row li .cv-d{grid-area:2/2}
+  .p11[data-bianca] .nu-pubs .cv-row li .cv-d::before{content:"·";margin:0 .55em;color:var(--ink3)}
+  .p11[data-bianca] .nu-pubs .cv-row li .cv-go{grid-area:2/4}
+  .p11[data-bianca] .nu-pubs .cv-row li .cv-t{grid-area:3/1/4/-1;margin-top:clamp(4px,.5cqi,8px);max-width:95%;font-size:max(20px,min(clamp(22px,1.95cqi,29px),calc((100vh - 340px)*.0525)));line-height:1.16}
+}
+/* telefono: elenco, la copertina piccola a sinistra; al posto della striscia che scorre di lato */
+@container site (max-width:860px){
+  .p11[data-bianca] .nu-pubs{--pbd:.2s;--pbf:.05s}
+  .p11[data-bianca] .nu-pubs .cv-row{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-auto-columns:auto;gap:clamp(22px,3.4cqi,30px);overflow:visible;scroll-snap-type:none;margin:0;padding:0}
+  .p11[data-bianca] .nu-pubs .cv-row>li{scroll-snap-align:none}
+  .p11[data-bianca] .nu-pubs .cv-row li .cv{grid-template-columns:clamp(96px,28cqi,168px) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);align-items:start;column-gap:clamp(16px,2.6cqi,24px)}
+  .p11[data-bianca] .nu-pubs .cv-row li .cv::before{grid-area:1/1/4/2;border-radius:16px}
+  .p11[data-bianca] .nu-pubs .cv-row li .cv-k{grid-area:1/2;margin-top:4px}
+  .p11[data-bianca] .nu-pubs .cv-row li .cv-d{grid-area:2/2;margin-top:2px}
+  .p11[data-bianca] .nu-pubs .cv-row li .cv-t{grid-area:3/2;margin-top:8px;font-size:clamp(20px,2.9cqi,24px);line-height:1.22}
+  .p11[data-bianca] .nu-pubs .cv-row li .cv-go{display:none}
+}
+/* @@pubblicazioni-bianca:fine */
+
 /* @@linea-filiera:inizio (sessione -2d) */
 /* ================================================================
    LINEA DEI PASSAGGI A PUNTINI (2026-12-03, sessione -2d) — solo nella Sipario con l'apertura bianca
@@ -1640,6 +1719,7 @@ body{margin:0;background:#020A18}
 <div class="nu-pubs" data-rv="pubs">
 <div class="nu-pubs-h"><h3>Ultime pubblicazioni</h3><a class="lk" href="P8-CentroStudi.dc.html">Tutte le pubblicazioni<span class="lk-c" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></div>
 <ul class="cv-row"><sc-for list="{{ pubs }}" as="p" hint-placeholder-count="3"><li><a class="cv" href="{{ p.href }}"><span class="cv-k">{{ p.kind }}</span><span class="cv-t">{{ p.title }}</span><span class="cv-f"><span class="cv-d">{{ p.date }}</span><span class="cv-go" aria-hidden="true"><svg class="ic ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span></a></li></sc-for></ul>
+<div class="ptp-st" aria-hidden="true"></div><div class="ptp" aria-hidden="true"><canvas class="ptp-cv"></canvas></div>
 </div>
 </div>
 </section>
@@ -2196,6 +2276,27 @@ class Component extends DCLogic {
     if (this._rmq && this._rmq.addEventListener) this._rmq.addEventListener('change', this._rmc);
     this._fit = () => {
       const h = window.innerHeight;
+      // «Ultime pubblicazioni» (sessione -45): sugli schermi larghi le tre copertine nascono dai puntini (assets/puntini-pubblicazioni.js).
+      // data-ptp sul blocco dice al CSS che il motore c'è; se lo script non arriva, data-ko sul canvas e restano le foto.
+      // Una scena sola, la fila delle tre copertine (2880×1142, spazi trasparenti): tri = distanza fra i centri in altezze della
+      // fila (ogni copertina nasce dal suo punto, con la sua tinta), nohv = il ritratto, che sotto il mouse non si sgrana.
+      // Vedi «ULTIME PUBBLICAZIONI A TRE COPERTINE» (blocco @@pubblicazioni-bianca) nel CSS.
+      // Il motore si carica solo se la pagina si anima (come _anim: finestra alta fra 360 e 1400, senza «riduci movimento»).
+      const pbs = this.rootEl.querySelector('.nu-pubs'), pbh = window.innerHeight;
+      const pbm = pbh >= 360 && pbh <= 1400 && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (pbs && pbm && !window.__ptpLoad && this.rootEl.getBoundingClientRect().width > 860) {
+        window.__ptpLoad = true;
+        const T = [[.27, .47, .66], [.84, .66, .56], [.85, .44, .57]];
+        window.__ptpCfg = {
+          scenes: [{ id: 'tre', obj: { src: './assets/puntini-pubblicazioni-tre.webp', r: [0, 0, 2.52189, 1] }, o: [1.260945, .5], a: [1.260945, .5], s: 1, tint: T[0], tints: T, tri: .86077, sample: 1260, nohv: [[.335, .665]] }],
+          cfg: { bounds: '.nu', gateY: '.nu-pubs-h h3, .nu-pubs-h .lk' },
+          par: { edge: 30, maxn: 200000, px: 0, erp: .19, eam: .3, egy: 40, fd: .3, hk: .9, hwk: .2 }
+        };
+        pbs.setAttribute('data-ptp', '');
+        const sp = document.createElement('script'); sp.src = './assets/puntini-pubblicazioni.js'; sp.async = true;
+        sp.onerror = () => { const r = pbs.querySelector('.ptp'); if (r) r.setAttribute('data-ko', ''); };
+        document.body.appendChild(sp);
+      }
       [this.hxEl, this.rootEl].forEach((el) => { if (!el) return; if (h >= 560 && h <= 1400) el.style.setProperty('--hv', h + 'px'); else el.style.removeProperty('--hv'); });
       this._live();
       this._stick();
