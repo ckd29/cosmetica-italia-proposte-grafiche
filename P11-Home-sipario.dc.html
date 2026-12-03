@@ -1436,6 +1436,24 @@ body{margin:0;background:#020A18}
   .p11[data-bianca] .nu-dd b{font-size:16px}
 }
 /* @@numeri-bianca:fine */
+
+/* @@linea-filiera:inizio (sessione -2d) */
+/* ================================================================
+   LINEA DEI PASSAGGI A PUNTINI (2026-12-03, sessione -2d) — solo nella Sipario con l'apertura bianca
+   Richiesta dell'utente: modificare la linea verticale della filiera «in modo che sia coerente con il resto della pagina,
+   rimanendo comunque elegante moderna e con effetto wow»; fra tre proposte ha scelto «Filo di puntini» (03/12).
+   Al posto del filo sottile con i tondini cerchiati, una colonna di puntini, la materia degli oggetti, disegnata su un canvas
+   da assets/puntini-linea.js (lo carica lo script solo nella bianca, insieme a puntini-filiera.js): il canvas sta in un
+   li.lf aggiunto in fondo all'elenco, in posizione assoluta, quindi l'elenco non cambia altezza. Il tondo pieno è il
+   passaggio in scena; i puntini già percorsi sono blu, gli altri chiari, e sul desktop il confine segue la rotella. Al
+   cambio il tondo si sgrana nella sua polvere, che corre lungo il filo e si ricompone nel nuovo passaggio insieme
+   all'oggetto; all'ingresso nasce da un punto come gli oggetti; vicino al mouse i puntini si scostano. Pagina ferma o
+   «riduci movimento»: disegno fermo. Filo e tondini di prima spariscono solo quando il canvas c'è (:has).
+   ================================================================ */
+.p11[data-bianca] .fa-steps:has(>.lf)::before,.p11[data-bianca] .fa-steps:has(>.lf)::after,.p11[data-bianca] .fa-steps:has(>.lf)>.fa-st::before{content:none}
+.p11[data-bianca] .fa-steps>.lf{position:absolute;left:-46px;top:-48px;margin:0;padding:0;list-style:none;pointer-events:none}
+.p11[data-bianca] .fa-steps>.lf>canvas{display:block}
+/* @@linea-filiera:fine */
 </style>
 </helmet>
 <div class="p11" ref="{{ setRootRef }}">
@@ -2151,6 +2169,10 @@ class Component extends DCLogic {
       this.rootEl.setAttribute('data-bianca', '');
       if (this.flEl) this.flEl.setAttribute('data-sht', 'l');
       if (!window.__ptfLoad) { window.__ptfLoad = true; const sf = document.createElement('script'); sf.src = './assets/puntini-filiera.js'; sf.async = true; document.body.appendChild(sf); }
+      // Linea dei passaggi della filiera a puntini (sessione -2d): la disegna e la anima assets/puntini-linea.js, che segue data-s
+      // della sezione e l'orologio dell'oggetto (window.__ptf). Vedi «LINEA DEI PASSAGGI A PUNTINI» (blocco @@linea-filiera) nel CSS.
+      // Si carica sempre nella bianca: a pagina ferma o con «riduci movimento» disegna la linea senza muoverla.
+      if (!window.__pflLoad) { window.__pflLoad = true; const sl = document.createElement('script'); sl.src = './assets/puntini-linea.js'; sl.async = true; document.body.appendChild(sl); }
     }
     this._rm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     this._rmq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
