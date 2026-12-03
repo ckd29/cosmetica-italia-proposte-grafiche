@@ -7,13 +7,17 @@
    quelli dell'oggetto e si vedono quando vola; il passaggio in scena lo decide la pagina (data-s sulla sezione: scorrimento,
    clic, giro lento), non un giro suo; la figura è il palco della filiera; le immagini si caricano quando la sezione si avvicina.
    Ha nomi suoi (.ptf, window.__ptf): i due motori stanno nella stessa pagina.
+   03/12/2026 (sessione -5d): ogni scena può avere i suoi colori dei puntini in volo. All'ingresso vanno da e1 a e2 (senza, sono
+   la tinta più scura e più chiara, come prima); nei cambi i grigi dell'oggetto prendono n1 e n2 (senza, il blu di prima) e,
+   con nw, li prendono anche i colori freddi.
+   La «Formula» ha il liquido rosso e i puntini lampone delle polveri del rossetto dell'apertura.
    Si rigenera con tools/mkfiliera.py (scene e immagini): non modificarlo a mano. */
 (function () {
   'use strict';
   if (window.__ptfBoot) return;
   window.__ptfBoot = true;
 
-  const PT_SCENES = [{"id": "formula", "obj": {"src": "./assets/puntini-filiera-1.webp", "srcS": "./assets/puntini-filiera-1-s.webp", "r": [0.05764, 0.22292, 0.86319, 0.93958]}, "o": [0.42, 0.47], "a": [0.44444, 0.5], "s": 1, "tint": [0.1333, 0.4314, 0.8549]}, {"id": "ingredienti", "obj": {"src": "./assets/puntini-filiera-2.webp", "srcS": "./assets/puntini-filiera-2-s.webp", "r": [0.00833, 0.40139, 0.87361, 0.74931]}, "o": [0.44, 0.52], "a": [0.44444, 0.5], "s": 1, "tint": [0.2745, 0.3608, 0.8314]}, {"id": "produzione", "obj": {"src": "./assets/puntini-filiera-3.webp", "srcS": "./assets/puntini-filiera-3-s.webp", "r": [0.07222, 0.00556, 0.80417, 0.78542]}, "o": [0.445, 0.48], "a": [0.44444, 0.5], "s": 1, "tint": [0.3294, 0.6118, 0.9176]}, {"id": "packaging", "obj": {"src": "./assets/puntini-filiera-4.webp", "srcS": "./assets/puntini-filiera-4-s.webp", "r": [0.08125, 0.10278, 0.77153, 0.88125]}, "o": [0.44, 0.45], "a": [0.44444, 0.5], "s": 1, "tint": [0.1098, 0.3451, 0.7451]}, {"id": "mondo", "obj": {"src": "./assets/puntini-filiera-5.webp", "srcS": "./assets/puntini-filiera-5-s.webp", "r": [0.05486, 0.2, 0.83681, 0.925]}, "o": [0.44, 0.5], "a": [0.44444, 0.5], "s": 1, "tint": [0.6902, 0.5176, 0.3216]}];
+  const PT_SCENES = [{"id": "formula", "obj": {"src": "./assets/puntini-filiera-1.webp", "srcS": "./assets/puntini-filiera-1-s.webp", "r": [0.05139, 0.22292, 0.86111, 0.94514]}, "o": [0.42, 0.47], "a": [0.44444, 0.5], "s": 1, "tint": [0.7843, 0.2824, 0.4196], "e1": [0.5686, 0.1176, 0.2471], "e2": [0.9608, 0.3804, 0.5412], "n1": [0.6196, 0.0941, 0.251], "n2": [1.0, 0.8, 0.8588], "nw": 1}, {"id": "ingredienti", "obj": {"src": "./assets/puntini-filiera-2.webp", "srcS": "./assets/puntini-filiera-2-s.webp", "r": [0.08333, 0.19826, 0.77847, 0.85521]}, "o": [0.452, 0.6153], "a": [0.44444, 0.5], "s": 1, "tint": [0.6118, 0.502, 0.7686], "e1": [0.4392, 0.2745, 0.6275], "e2": [0.7451, 0.651, 0.8392], "n1": [0.3765, 0.3059, 0.6275], "n2": [0.8863, 0.8471, 0.9725]}, {"id": "produzione", "obj": {"src": "./assets/puntini-filiera-3.webp", "srcS": "./assets/puntini-filiera-3-s.webp", "r": [0.07222, 0.00556, 0.80417, 0.78542]}, "o": [0.445, 0.48], "a": [0.44444, 0.5], "s": 1, "tint": [0.3294, 0.6118, 0.9176]}, {"id": "packaging", "obj": {"src": "./assets/puntini-filiera-4.webp", "srcS": "./assets/puntini-filiera-4-s.webp", "r": [0.08125, 0.10278, 0.77153, 0.88125]}, "o": [0.44, 0.45], "a": [0.44444, 0.5], "s": 1, "tint": [0.1098, 0.3451, 0.7451]}, {"id": "mondo", "obj": {"src": "./assets/puntini-filiera-5.webp", "srcS": "./assets/puntini-filiera-5-s.webp", "r": [0.05486, 0.2, 0.83681, 0.925]}, "o": [0.44, 0.5], "a": [0.44444, 0.5], "s": 1, "tint": [0.6902, 0.5176, 0.3216]}];
   // dove vive: scope = la sezione (da lei arrivano mouse, passaggio in scena e «coperta»), root = il riquadro del canvas dentro il
   // palco, stage = il palco (la figura è alta quanto lui), site = il contenitore da cui dipende la versione telefono,
   // live = [selettore, attributo] che dice quando la pagina è «dal vivo» (senza, tutto fermo e composto),
@@ -51,7 +55,7 @@
     egx: num('egx', 90),          // in quanti px i puntini in volo si diradano prima dei testi (schermi larghi)
     egy: num('egy', 70),          // … e sotto il titolo (telefono)
     edge: num('edge', 56),        // in quanti px i puntini svaniscono prima dei bordi (della finestra, della testata, del canvas)
-    nt: num('nt', .6),            // in volo i grigi dell'oggetto (vetro, porcellana, ombre) prendono un filo di blu
+    nt: num('nt', .6),            // in volo i grigi dell'oggetto (vetro, porcellana, ombre) prendono un filo di colore (blu, o quello della scena)
     burst: num('burst', .31),     // ampiezza della nuvola nel cambio
     swirl: num('swirl', .50),     // rotazione della nuvola
     turb: num('turb', .58),       // quanto la nuvola segue le correnti (0 = solo verso l'esterno)
@@ -89,11 +93,11 @@ layout(location=2) in vec2 aHB;
 layout(location=3) in vec4 aCB;
 layout(location=4) in vec4 aR;
 uniform vec2 uRes, uC, uSrcA, uPar;
-uniform float uS, uT, uP, uIn, uPt, uPo, uDpr, uLive, uQA, uQB, uEf, uHt, uNt;
+uniform float uS, uT, uP, uIn, uPt, uPo, uDpr, uLive, uQA, uQB, uEf, uHt, uNt, uNw;
 uniform float uBurst, uSwirl, uTurb, uMag0, uMagP, uScat, uDelR, uDelS, uSV, uFq;
 uniform vec4 uEo, uEq, uEc, uGt, uHv, uHp, uHw, uBd;
 uniform vec2 uEm, uEv, uHl;
-uniform vec3 uEa;
+uniform vec3 uEa, uE1, uE2, uN1, uN2;
 uniform sampler2D uField;
 out vec4 vC;
 out float vK;
@@ -203,12 +207,15 @@ void main(){
   a *= 1. - .42 * mf;
   size *= 1. + .3 * mf * rC;
   vec3 col = mix(aCA.rgb, aCB.rgb, smoothstep(.0, .16, e - (.30 + .30 * rC)));
-  // all'ingresso i puntini in volo hanno la tinta dell'oggetto: prendono i colori della foto atterrando
+  // all'ingresso i puntini in volo hanno la tinta dell'oggetto (da uE1 a uE2, ognuno un poco più scuro o più chiaro):
+  // prendono i colori della foto atterrando
   float tf = (1. - smoothstep(.883, .99, g2)) * uEc.a * oA;
-  col = mix(col, uEc.rgb * (.70 + .66 * rB) + step(.9, rC) * .16, tf);
-  // in volo i grigi dell'oggetto (vetro, porcellana, ombre) prendono un filo di blu: sul bianco una nuvola grigia sembra fumo
+  col = mix(col, mix(uE1, uE2, rB) + step(.9, rC) * .16, tf);
+  // in volo i grigi dell'oggetto (vetro, porcellana, ombre) prendono un filo di colore (uN1 gli scuri, uN2 i chiari: di solito
+  // il blu della pagina): sul bianco una nuvola grigia sembra fumo. Con uNw lo prendono anche i colori freddi (il vetro azzurro
+  // della «Formula», che ha la nuvola lampone): restano com'erano solo i rossi
   float nmx = max(col.r, max(col.g, col.b)), nmn = min(col.r, min(col.g, col.b));
-  col = mix(col, mix(vec3(.125, .196, .384), vec3(.74, .84, .98), smoothstep(.15, .9, nmx)), (1. - smoothstep(.05, .2, nmx - nmn)) * ob * smoothstep(.1, .45, burst) * uNt);
+  col = mix(col, mix(uN1, uN2, smoothstep(.15, .9, nmx)), mix(1. - smoothstep(.05, .2, nmx - nmn), 1. - smoothstep(.05, .2, col.r - max(col.g, col.b)), uNw) * ob * smoothstep(.1, .45, burst) * uNt);
   // (sgranato dal puntatore: isolati sul bianco i neri sembrerebbero pepe e i chiari si perderebbero: i primi diventano
   //  nuvola scura, gli altri si avvicinano al suo colore)
   if (hz > 0.) {
@@ -318,6 +325,10 @@ void main(){
       for (let n = 0; n < PT_SCENES.length; n++) {
         const it = PT_SCENES[n];
         const s = { id: it.id, r: it.obj.r, o: it.o, a: it.a, s: it.s || 1, tint: it.tint };
+        // i colori dei puntini in volo: all'ingresso da e1 a e2 (senza, la tinta più scura e più chiara), nei cambi i grigi
+        // prendono n1 (gli scuri) e n2 (i chiari): senza, il blu della pagina
+        s.e1 = it.e1 || it.tint.map((v) => v * .70); s.e2 = it.e2 || it.tint.map((v) => v * 1.36);
+        s.n1 = it.n1 || [.125, .196, .384]; s.n2 = it.n2 || [.74, .84, .98]; s.nw = it.nw || 0;
         // la foto intera va alla scheda grafica; da una copia ridotta si prendono i puntini e la sagoma (per il mouse)
         const oim = await all[n];
         s.oim = oim;
@@ -721,6 +732,11 @@ void main(){
       gl.uniform4f(u.uEq, PAR.est, PAR.ed2, PAR.erp, PAR.ero);
       gl.uniform2f(u.uEm, PAR.eam, PAR.esw); gl.uniform2f(u.uEv, PAR.eal, PAR.esz); gl.uniform3f(u.uEa, PAR.ea1, PAR.ea2, PAR.erx);
       gl.uniform4f(u.uEc, tE[0], tE[1], tE[2], ein ? PAR.eot : 0);
+      gl.uniform3f(u.uE1, sA.e1[0], sA.e1[1], sA.e1[2]); gl.uniform3f(u.uE2, sA.e2[0], sA.e2[1], sA.e2[2]);
+      // (nei cambi il colore dei grigi passa da quello della scena che parte a quello della scena che arriva)
+      const nk = B === A ? 0 : sstep(.3, .62, p), nm = (a, b, i) => a[i] + (b[i] - a[i]) * nk;
+      gl.uniform3f(u.uN1, nm(sA.n1, sB.n1, 0), nm(sA.n1, sB.n1, 1), nm(sA.n1, sB.n1, 2)); gl.uniform3f(u.uN2, nm(sA.n2, sB.n2, 0), nm(sA.n2, sB.n2, 1), nm(sA.n2, sB.n2, 2));
+      gl.uniform1f(u.uNw, sA.nw + (sB.nw - sA.nw) * nk);
       const Gt = this.gate || { x: -1, y: -1 };
       gl.uniform4f(u.uGt, Gt.x >= 0 ? Gt.x * dpr : -1, Gt.y >= 0 ? Gt.y * dpr : -1, PAR.egx * dpr, PAR.egy * dpr);
       gl.uniform1f(u.uEf, PAR.edge * dpr);
