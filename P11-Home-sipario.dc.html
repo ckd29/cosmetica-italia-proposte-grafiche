@@ -1386,6 +1386,56 @@ body{margin:0;background:#020A18}
   .p11[data-bianca] .bd .lv:not(.lv-ag) .lv-l>li:nth-child(n+4){display:none}
 }
 /* @@agenda-bianca:fine */
+
+/* @@numeri-bianca:inizio (sessione -2e) */
+/* =====================================================================================================================
+   «IL SETTORE IN QUATTRO NUMERI» SU UN PIANO SOLO (03/12/2026, sessione -2e), solo nella Sipario con l'apertura bianca.
+   I numeri parlavano ancora la lingua della vecchia «Riflessi»: cifre cromate con sfumatura e riflesso, alone azzurro dietro,
+   inchiostro quasi nero e cobalto acceso, ingresso a lampo cromato. Scelta dell'utente fra le anteprime: «Cifre a puntini»
+   senza i puntini («lasciamo solo scorrimento normale senza animazione puntini […] tanto effetto wow ce l'abbiamo nelle altre
+   sezioni»):
+   - le quattro cifre stanno alla pari su un solo piano bianco, piatto, con le misure del piano dell'agenda;
+   - cifre sottili e piatte nel blu della pagina (#203262), unità piccole scritte come le etichette (#1F59A1), testi #44527C;
+     niente sfumatura né riflesso;
+   - dal fondo del foglio va via l'alone azzurro dietro le cifre: resta il chiaro #F4F7FB. «Ultime pubblicazioni», nello
+     stesso foglio, non cambia (colori, copertine e il loro alone sono suoi);
+   - ingresso: sale il piano, le cifre salgono da sotto la loro riga mentre i contatori corrono (_count, come prima), poi le
+     didascalie. Pagina ferma e «riduci movimento»: cifre già al loro posto, col valore finale;
+   - tablet (fino a 1180 px): due cifre per riga; telefono (fino a 640 px): due per riga, più piccole, piano più stretto;
+     le unità non scendono sotto i 12 px.
+   La Sipario blu resta identica: tutto sotto .p11[data-bianca].
+   ===================================================================================================================== */
+.p11[data-bianca] .nu{background:#F4F7FB}
+.p11[data-bianca] .nu :is(.sh,.nu-row){--ink:#203262;--ink2:#44527C;--ink3:rgba(32,50,98,.72);--glass:rgba(32,50,98,.06);--glass2:rgba(32,50,98,.1);color:var(--ink)}
+.p11[data-bianca] .nu .sh .lab{color:#1F59A1}
+.p11[data-bianca] .nu .sh .sh-p{color:var(--ink2)}
+.p11[data-bianca] .nu .sh .lk{color:var(--ink)}
+.p11[data-bianca] .nu .sh .lk-c{background:var(--glass2)}
+.p11[data-bianca] .nu .sh .lk:hover .lk-c{background:var(--ink);color:#fff}
+/* il piano: bianco pieno, piatto, angoli come l'agenda; dentro, le quattro cifre alla pari */
+.p11[data-bianca] .nu-row{--nf:clamp(74px,7.2cqi,108px);gap:0 clamp(24px,2.6cqi,40px);padding:clamp(36px,3.7cqi,56px) clamp(30px,3.4cqi,52px) clamp(32px,3.2cqi,48px);border-radius:clamp(26px,2.7cqi,40px);background:#fff}
+.p11[data-bianca] .nu-v{height:auto;font-size:var(--nf);line-height:.86;letter-spacing:-.05em;color:var(--ink);background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-box-reflect:initial}
+.p11[data-bianca] .nu-v small{margin-left:.5em;font-size:max(12px,.185em);font-weight:500;letter-spacing:0;color:#1F59A1}
+.p11[data-bianca] .nu-dd{margin-top:clamp(18px,1.8cqi,28px);font-size:16px;line-height:1.45;color:var(--ink2)}
+.p11[data-bianca] .nu-dd b{margin-bottom:3px;font-size:17px;font-weight:500;color:var(--ink)}
+.p11[data-bianca] .nu-src{margin-top:10px;color:var(--ink3)}
+/* ingresso: niente lampo cromato; sale il piano, le cifre salgono da sotto la loro riga (il dt le ritaglia) mentre i contatori corrono */
+.p11[data-bianca][data-rv-on] [data-rv="nu"]{animation:p11rv-up 1s var(--rv-e) backwards;animation-play-state:var(--play)}
+.p11[data-bianca][data-rv-on] [data-rv="nu"] .nu-it>dt{padding-bottom:calc(var(--nf)*.16);margin-bottom:calc(var(--nf)*-.16);overflow:clip;animation:none}
+.p11[data-bianca][data-rv-on] [data-rv="nu"] .nu-v{animation:p11nu-sale 1.15s cubic-bezier(.16,.8,.2,1) calc(.18s + var(--i,0)*.1s*var(--rv-s)) backwards;animation-play-state:var(--play)}
+.p11[data-bianca][data-rv-on] [data-rv="nu"] .nu-dd{animation:p11rv-up .8s var(--rv-e) calc(.52s + var(--i,0)*.1s*var(--rv-s)) backwards;animation-play-state:var(--play)}
+@keyframes p11nu-sale{from{translate:0 112%}}
+/* tablet: due cifre per riga */
+@container site (max-width:1180px){
+  .p11[data-bianca] .nu-row{--nf:clamp(60px,7.2cqi,92px);row-gap:clamp(40px,4.6cqi,52px)}
+}
+/* telefono: due per riga, cifre più piccole, piano più stretto */
+@container site (max-width:640px){
+  .p11[data-bianca] .nu-row{--nf:clamp(38px,12.4cqi,60px);gap:34px 16px;padding:28px 20px 26px;border-radius:26px}
+  .p11[data-bianca] .nu-dd{margin-top:14px;font-size:15px}
+  .p11[data-bianca] .nu-dd b{font-size:16px}
+}
+/* @@numeri-bianca:fine */
 </style>
 </helmet>
 <div class="p11" ref="{{ setRootRef }}">
