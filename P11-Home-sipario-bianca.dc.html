@@ -1619,6 +1619,17 @@ html,body{margin:0;background:#fff}
   .p11[data-bianca] .so .so-cta .btn-line{justify-content:center}
 }
 /* @@impresa-bianca:fine */
+
+/* ================================================================
+   APERTURA BIANCA · le ombre (04/12/2026): l'apertura chiara non è più piatta, senza sfumature e senza forme nuove.
+   Oggetto e granelli fanno ombra sul fondo (le disegna il motore, valori in window.__PT_PAR); pulsanti e comandi sono bianchi
+   e in rilievo, con l'alone nel blu della pagina. È l'apertura di P11-Home-sipario-bianca-puntino.dc.html senza il disco:
+   i valori delle ombre e queste regole sono gli stessi nelle due pagine, e vanno cambiati in tutte e due.
+   ================================================================ */
+.p11 .hx[data-pt-tema="bianco"] .hx-cta{background:#fff;box-shadow:0 4px 24px -4px rgba(32,50,98,.12),0 30px 60px -34px rgba(32,50,98,.45)}
+.p11 .hx[data-pt-tema="bianco"] .hx-cta .btn-blue{box-shadow:0 12px 24px -14px rgba(32,50,98,.75)}
+.p11 .hx[data-pt-tema="bianco"] .hx-nav-b .hx-np{background:#fff;box-shadow:0 4px 18px -4px rgba(32,50,98,.16),0 16px 28px -18px rgba(32,50,98,.45)}
+.p11 .hx[data-pt-tema="bianco"] .hx-nav-b .hx-th{box-shadow:0 10px 18px -10px rgba(32,50,98,.6)}
 </style>
 </helmet>
 <!-- SIPARIO BIANCA, PAGINA A SÉ (dal 2026-12-03, sessione -73)
@@ -2337,7 +2348,20 @@ class Component extends DCLogic {
   componentDidMount() {
     if (typeof window === 'undefined') return;
     // apertura «a puntini»: il motore si carica una volta sola e aspetta da sé il canvas dell'apertura
-    if (!window.__ptLoad) { window.__ptLoad = true; const sc = document.createElement('script'); sc.src = './assets/puntini-motore.js'; sc.async = true; document.body.appendChild(sc); }
+    if (!window.__ptLoad) {
+      window.__ptLoad = true;
+      // le ombre dell'apertura bianca (il motore legge i valori da qui; le misure sono in altezze della foto). Vedi «APERTURA BIANCA» nel CSS.
+      // Gli stessi valori stanno in P11-Home-sipario-bianca-puntino.dc.html, che in più ha il disco.
+      window.__PT_PAR = {
+        scena: 1, wm: 0, wp: 0, wr: 0, wl: 0, wd: 0,   // della scena bianca del motore si accendono solo le ombre
+        wcr: .125, wcg: .196, wcu: .384,               // … nel blu della pagina (#203262)
+        wsh: .31, wsb: .03, wsx: .036, wsy: .042,      // l'ombra larga e morbida dell'oggetto: quanto, sfocatura, spostamento
+        wc: .36, wcb: .007, wcx: .008, wcy: .01,       // l'ombra stretta di contatto
+        wsl: .2,                                       // la luce segue appena il puntatore: le ombre si spostano dalla parte opposta
+        wg: .5, wgx: .0045, wgy: .0055, wgk: .6        // una piccola ombra sotto ogni granello, nel suo colore scurito
+      };
+      const sc = document.createElement('script'); sc.src = './assets/puntini-motore.js'; sc.async = true; document.body.appendChild(sc);
+    }
     // Sipario con l'apertura bianca (la pagina è importata dentro un elemento con data-pt-avvio="bianco"): la filiera è chiara e i suoi
     // oggetti cambiano a puntini come nell'apertura (assets/puntini-filiera.js, che segue data-s della sezione). Vedi «FILIERA CHIARA» nel CSS.
     this._bianca = !!(this.rootEl && this.rootEl.closest('[data-pt-avvio="bianco"]'));
