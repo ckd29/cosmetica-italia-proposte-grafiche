@@ -1,7 +1,10 @@
 /* Apertura «a puntini». L'oggetto è una foto vera; dietro di lui c'è una nuvola di puntini (la cipria della foto),
    e sono i puntini a essere vivi: all'ingresso nascono da un punto, si aprono in una nuvola e compongono insieme l'oggetto e la sua cipria;
    il mouse li sposta, e a ogni cambio esplodono insieme all'oggetto, cambiano colore e si ricompongono dietro l'oggetto
-   successivo. Quando il puntatore passa sopra l'oggetto, lì intorno la foto lascia il posto ai suoi puntini. Le posizioni le calcola la scheda grafica (WebGL2). */
+   successivo. Quando il puntatore passa sopra l'oggetto, lì intorno la foto lascia il posto ai suoi puntini. Le posizioni le calcola la scheda grafica (WebGL2).
+   Sul bianco la pagina può accendere le ombre (window.__PT_PAR: scena, wsh, wc, wg…): l'ombra dell'oggetto la proiettano i suoi puntini, dove stanno
+   in quell'istante, quindi arriva e se ne va con loro; in volo puntini e granelli non fanno ombra. E può mettere una forma dietro il canvas
+   (.pt-disco, valori in __PT_PAR.disco) che nasce dal punto dei puntini e prende il colore dell'oggetto. Senza quei valori disegna come prima. */
 (function () {
   'use strict';
 
@@ -12,7 +15,9 @@
   const CFG = {"scope": ".hx", "wait": true, "live": [".p11", "data-rv-on"], "hide": "data-cv", "ring": 100, "ringVar": "--ptk", "tone": ["data-sht", "d", "l"], "sel": {"root": ".hx .pt", "hero": "", "cv": ".pt-cv", "txt": ".hx-p", "cta": ".hx-cta", "lines": ".h1 .ln>span, .hx-p", "oc": ".hx-h .lab", "th": ".hx-nk", "pa": ".hx-np", "sw": ""}};
   const SEL = Object.assign({ root: '.pt', hero: '.pt-hero', cv: '.pt-cv', txt: '.pt-txt', cta: '.pt-cta', lines: '.pt-h1 .ln>span, .pt-p', oc: '.pt-oc', th: '.pt-th', pa: '.pt-pa', sw: '.pt-sw button' }, CFG.sel || {});
   const Q = new URLSearchParams(location.search);
-  const num = (k, d) => (Q.has(k) && isFinite(+Q.get(k)) ? +Q.get(k) : d);
+  // la pagina può dare i suoi valori di partenza in window.__PT_PAR (l'apertura bianca della Sipario accende così ombre e disco); l'indirizzo vince comunque
+  const PG = window.__PT_PAR || {};
+  const num = (k, d) => (Q.has(k) && isFinite(+Q.get(k)) ? +Q.get(k) : (typeof PG[k] === 'number' ? PG[k] : d));
 
   // ── valori regolabili (anche dall'indirizzo, per le prove) ──
   const PAR = {
@@ -80,6 +85,28 @@
     wp: num('wp', .22),           // lo sbuffo di cipria dietro la testa dell'oggetto
     wsh: num('wsh', .17),         // ombra morbida dell'oggetto sul fondo
     wsx: num('wsx', -.030), wsy: num('wsy', .040),   // … spostata dalla parte opposta alla luce (in altezze della foto)
+    wsb: num('wsb', .034),        // … quanto è sfocata (in altezze della foto)
+    wsl: num('wsl', 0),           // … quanto la luce segue il puntatore (le ombre si spostano dalla parte opposta)
+    wc: num('wc', 0),             // seconda ombra, stretta e vicina all'oggetto (ombra di contatto)
+    wcb: num('wcb', .008), wcx: num('wcx', .010), wcy: num('wcy', .012),
+    wcr: num('wcr', .20), wcg: num('wcg', .22), wcu: num('wcu', .42),   // colore delle ombre
+    wsi: num('wsi', .58), wsj: num('wsj', .90),   // ingresso: da quando a quando cresce l'ombra dell'oggetto (in parti dell'ingresso): finisce con la foto, niente in coda
+    wsd: num('wsd', .12),         // … di quanto arriva dopo l'ombra di contatto
+    wso: num('wso', .30),         // cambio: entro quando si dirada l'ombra dell'oggetto che se ne va (in parti del cambio)
+    wsq: num('wsq', .66),         // … e da quando cresce quella dell'oggetto che arriva
+    wsp: num('wsp', 1),           // l'ombra dell'oggetto la proiettano i suoi puntini (0 = la sagoma sfocata, con i tempi qui sopra)
+    wsn: num('wsn', 1),           // … quanto vale l'interno dell'oggetto (1 = come la sagoma di prima, misurato)
+    wm2: num('wm2', .5), wm0: num('wm0', .4),   // … quanto sono morbide: ombra larga (1 = più stretta) e ombra di contatto (1 = più stretta)
+    wsf: num('wsf', 1),           // … quanto si alleggerisce l'ombra di un puntino mentre vola (per puntino: torna mentre atterra)
+    wsg: num('wsg', 2),           // … con che curva torna (più alto = più tardi, più vicino all'arrivo)
+    wsk: num('wsk', 1),           // … l'oggetto copre la propria ombra: fra i suoi puntini non se ne vede (0 = si vede)
+    wm3: num('wm3', .55), wm4: num('wm4', 1.05),   // … da che densità di puntini l'oggetto copre
+    wsz: num('wsz', 1),           // … quanto si alleggerisce sotto il puntatore, dove l'oggetto si sgrana (0 = resta piena)
+    wg: num('wg', 0),             // ombra dei granelli (0–1)
+    wgx: num('wgx', .004), wgy: num('wgy', .005), wgz: num('wgz', 1),   // … spostamento (in altezze della foto) e quanto cambia con l'altezza del granello
+    wgs: num('wgs', 1.9),         // … quanto è morbido il bordo
+    wgk: num('wgk', 0),           // … quanto prende il colore del granello, scurito (0 = il colore delle ombre)
+    wgf: num('wgf', 1),           // … quanto si alleggerisce mentre il granello vola (torna mentre atterra)
     wr: num('wr', .26),           // la luce del fondo bianco gira attorno ai bordi dell'oggetto
     wl: num('wl', .03),           // … e alza appena i suoi neri
     wd: num('wd', 1),             // i granelli fuori fuoco: più grandi, morbidi e leggeri
@@ -143,6 +170,9 @@ uniform vec4 uHl;
 uniform vec2 uEm, uEv;
 uniform vec3 uEa;
 uniform vec4 uHv, uHp, uHw;
+uniform vec4 uSh;
+uniform vec3 uShC;
+uniform float uShK;
 uniform sampler2D uField;
 out vec4 vC;
 out float vK;
@@ -333,10 +363,29 @@ void main(){
     a *= mix(1., .30 + 1.9 * dot(lights((px - uLc) / uS), uW) * uOn + 1.6 * uMl.z * exp(-dot(dq, dq) / .045), uDk);
     dep = rD; big = 0.;
   }
+  // (ombre sul bianco) i puntini dell'oggetto proiettano l'ombra grande: qui si disegnano da soli, pieni e bianchi, nel foglio che poi viene sfocato.
+  // Non conta la foto (che a riposo li nasconde): conta dove sono in questo momento
+  // quanto sta in alto il puntino: in volo (cambio), oppure nato e non ancora atterrato (ingresso). Fa ombra solo vicino al piano:
+  // niente ombra nel punto in cui nasce la nuvola, nessuna mentre vola, torna mentre atterra
+  float hgt = max(max(bch, cos(PI * .5 * g2) * uEo.w), k);
+  if (uSh.z < 0.) {
+    float cA = oA * (1. - pow(1. - dA, .6)), cB = oB * (1. - pow(1. - dB, .6));
+    a = mix(cA, cB, se) * mix(smoothstep(0., .06, il), smoothstep(0., .12, x1), uEo.w) * (ff * ff * (3. - 2. * ff));
+    // sotto il puntatore l'oggetto si sgrana (una parte dei puntini si spegne, gli altri vanno e vengono): l'ombra si alleggerisce con loro
+    a *= mix(1., (1. - smoothstep(.1, .6, hz) * smoothstep(uHp.z - .05, uHp.z + .05, fract(rC * 91.7 + rA * 29.3))) * hfd, ${PAR.wsz.toFixed(3)});
+    a *= mix(1., gt, (1. - smoothstep(.8, 1., g2)) * uEo.w);
+    if (mote) a = 0.;
+    // rosso = quanto pesa nell'ombra (in volo il puntino sta in alto: la sua ombra torna mentre atterra); verde = c'è (serve a coprire l'ombra sotto l'oggetto)
+    size = uPo; col = vec3(mix(1., pow(1. - min(hgt, 1.), ${PAR.wsg.toFixed(3)}), uSh.w), 1., 0.); dep = 0.; big = 0.; df = 0.; hz = 0.;
+  }
+  // (ombre sul bianco) l'ombra dei granelli: lo stesso puntino, spostato (di più se sta più in alto) e a tinta piena
+  // (in volo un granello sta in alto e la sua ombra si perde: torna mentre atterra. I puntini dell'oggetto non ne hanno: la loro ombra è quella dell'oggetto)
+  if (uSh.z > 0.) { px += uSh.xy * mix(1., .35 + 1.3 * rD, uSh.w); col = mix(uShC, col * .34, uShK); a *= uSh.z * (1. - ob) * mix(1., pow(1. - min(hgt, 1.), 2.), ${PAR.wgf.toFixed(3)}); }
   // (la stessa scena si disegna anche in piccolo, per ricavarne l'alone di luce)
   size *= uPS;
 
   float soft = 1.25 + (abs(dep) * .22 + big * .3 + df * .34) * size;
+  if (uSh.z > 0.) soft *= ${PAR.wgs.toFixed(3)};
   if (size < 1.7) { a *= size * size / 2.89; size = 1.7; }
   vC = vec4(col, a * uGk * mix(1., mix(uGo, 1., hz * uHl.y * .7), ob));
   vK = (size + 1.) / soft;
@@ -540,6 +589,30 @@ void main(){
   o = max(m + vec4(vec3(hash(gl_FragCoord.xy, 4.) - .5), hash(gl_FragCoord.xy, 5.) - .5) / 255., 0.);
 }`;
 
+  // (ombre sul bianco) l'ombra dell'oggetto dai suoi puntini: i fogli sfocati, spostati e tinti. Larga = fogli 2 e 3, di contatto = fogli 0 e 1
+  const WF = `#version 300 es
+precision highp float;
+uniform sampler2D u0, u1, u2, u3, uR;
+uniform vec2 uRes;
+uniform vec4 uOf, uAm, uMx, uMk;
+uniform vec3 uCol;
+in vec2 vUv;
+out vec4 o;
+${HASH}
+// lineare finché i puntini sono fitti come nella foto, poi si ferma: un mucchio di puntini non fa un'ombra più scura dell'oggetto
+float lim(float x){ x = max(x, 0.); return x / pow(1. + pow(x, 8.), .125); }
+void main(){
+  vec2 a = vUv - uOf.xy / uRes * vec2(1., -1.), b = vUv - uOf.zw / uRes * vec2(1., -1.);
+  float sl = (texture(u2, a).r * uMx.x + texture(u3, a).r * uMx.y) * uAm.z;
+  float sc = (texture(u0, b).r * uMx.z + texture(u1, b).r * uMx.w) * uAm.z;
+  float x = 1. - (1. - lim(sl) * uAm.x) * (1. - lim(sc) * uAm.y);
+  // l'oggetto copre la propria ombra: dove stanno i suoi puntini (anche prima che arrivi la foto) non se ne vede
+  x *= 1. - uMk.z * smoothstep(uMk.x, uMk.y, texture(uR, vUv).g * uAm.z);
+  // un filo di grana, solo dove c'è ombra: senza, una sfumatura così larga farebbe le bande
+  vec4 n = vec4(vec3(hash(gl_FragCoord.xy, 6.) - .5), hash(gl_FragCoord.xy, 7.) - .5) / 255. * min(1., x * 60.);
+  o = max(vec4(uCol * x, x) + n, 0.);
+}`;
+
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const eOut = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
   const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -563,10 +636,11 @@ void main(){
       this.flat = root.getAttribute('data-fondo') === 'piatto';
       this.bg = Math.max(0, FONDI.indexOf(root.getAttribute('data-fondo'))); this.bgTo = this.bg;
       this.bgw = [0, 0, 0]; this.bgw[this.bg] = 1;
+      this.lsh = { x: 0, y: 0 };
       this.lean = { x: 0, y: 0 };
       this.ml = { x: 0, y: 0, a: 0 };
       this.hv = { x: 0, y: 0, a: 0, vx: 0, vy: 0, hold: 0, lx: -9999, ly: 0 };
-      this.G = null;
+      this.G = null; this.G2 = null;
       this.rm = false;
       this.ms = { x: -9999, y: -9999, px: -9999, py: -9999, vx: 0, vy: 0, on: false, inside: false, ui: false, last: 0, imp: 0 };
       this.par = { x: 0, y: 0 };
@@ -615,17 +689,21 @@ void main(){
           s.opxW = { w: ow, h: oh, d: x.getImageData(0, 0, ow, oh).data };
         }
         s.tw = oim.naturalWidth;
-        s.shw = this.mkShadow(oim, s);
+        // (la sagoma sfocata serve solo se l'ombra non la proiettano i puntini: altrimenti non si calcola)
+        const sil = !(PAR.wsp > 0 && (PAR.wsh > 0 || PAR.wc > 0));
+        s.shw = sil ? this.mkShadow(oim, s, PAR.wsb) : null;
+        s.shw2 = sil && PAR.wc > 0 ? this.mkShadow(oim, s, PAR.wcb) : null;
         sc.push(s);
       }
       this.sc = sc;
     }
 
     // l'ombra morbida dell'oggetto (versione bianca): la sua sagoma in piccolo, sfocata con tre medie mobili (quasi una gaussiana)
-    mkShadow(im, s) {
+    mkShadow(im, s, blur) {
+      blur = blur || .034;
       const rw = (s.r[2] - s.r[0]) * s.s, rh = (s.r[3] - s.r[1]) * s.s;
-      const SW = 72, SH = Math.max(8, Math.min(320, Math.round(SW * rh / rw)));
-      const rb = Math.max(1, Math.round(.034 / rw * SW * .85)), P = rb * 3 + 2;         // sfocatura larga (il 3,4% dell'altezza della foto): un'ombra d'ambiente, non il bordo di un adesivo
+      const SW = clamp(Math.round(8.2 * rw / (blur * .85)), 72, 300), SH = Math.max(8, Math.min(1500, Math.round(SW * rh / rw)));
+      const rb = Math.max(1, Math.round(blur / rw * SW * .85)), P = rb * 3 + 2;         // sfocatura larga (il 3,4% dell'altezza della foto): un'ombra d'ambiente, non il bordo di un adesivo
       const w = SW + P * 2, h = SH + P * 2;
       const c = document.createElement('canvas'); c.width = w; c.height = h;
       const x = c.getContext('2d', { willReadFrequently: true });
@@ -664,13 +742,13 @@ void main(){
         for (let i = 0; i < n; i++) { const inf = gl.getActiveUniform(p, i); u[inf.name] = gl.getUniformLocation(p, inf.name); }
         return { p: p, u: u };
       };
-      try { this.P = prog(VS, FS); this.Qp = prog(QV, QF); this.Bp = prog(TV, BF); this.Kp = prog(TV, KF); this.Cp = prog(TV, CF); this.Mp = prog(TV, MF); this.Sp = prog(QV, SF); } catch (e) { if (window.console) console.warn('Puntini: ' + e.message); return false; }
+      try { this.P = prog(VS, FS); this.Qp = prog(QV, QF); this.Bp = prog(TV, BF); this.Kp = prog(TV, KF); this.Cp = prog(TV, CF); this.Mp = prog(TV, MF); this.Sp = prog(QV, SF); this.Wp = prog(TV, WF); } catch (e) { if (window.console) console.warn('Puntini: ' + e.message); return false; }
       gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
       this.gl = gl;
       // l'alone si calcola su immagini piccole: a mezzi toni fini se la scheda lo permette, altrimenti a 8 bit
       const hf = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float');
       this.gfmt = hf ? { i: gl.RGBA16F, t: gl.HALF_FLOAT, k: 1 } : { i: gl.RGBA8, t: gl.UNSIGNED_BYTE, k: .5 };
-      this.G = null;
+      this.G = null; this.G2 = null;
       this.bufT = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.bufT); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       this.bufR = gl.createBuffer();
       this.bufQ = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.bufQ); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
@@ -695,11 +773,15 @@ void main(){
       // le ombre degli oggetti
       gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
       this.sc.forEach((s) => {
-        const S = s.shw; s.shT = gl.createTexture();
-        gl.bindTexture(gl.TEXTURE_2D, s.shT);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, S.w, S.h, 0, gl.RED, gl.UNSIGNED_BYTE, S.d);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        const up = (S) => {
+          const tx = gl.createTexture();
+          gl.bindTexture(gl.TEXTURE_2D, tx);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, S.w, S.h, 0, gl.RED, gl.UNSIGNED_BYTE, S.d);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          return tx;
+        };
+        s.shT = s.shw ? up(s.shw) : null; s.shT2 = s.shw2 ? up(s.shw2) : null;
       });
       gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
       if (!this._ev) {
@@ -710,6 +792,27 @@ void main(){
       return true;
     }
 
+    // ── i fogli dell'ombra dell'oggetto (solo bianco, con le ombre accese): gli stessi cinque dell'alone, a parte
+    shInit(W, H) {
+      const gl = this.gl, g = this.G; this.G = this.G2 || null;
+      gl.activeTexture(gl.TEXTURE7);
+      if (this.G2 && this.G2.raw) { gl.deleteTexture(this.G2.raw.t); gl.deleteFramebuffer(this.G2.raw.f); }
+      this.glowInit(W, H);
+      const G = this.G2 = this.G, L = this.L; this.G = g;
+      // il foglio non sfocato: dice dove sta l'oggetto in questo momento, per coprire la sua ombra
+      { const t = gl.createTexture(), f = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texImage2D(gl.TEXTURE_2D, 0, this.gfmt.i, G.lv[0].w, G.lv[0].h, 0, gl.RGBA, this.gfmt.t, null);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        G.raw = { t: t, f: f }; }
+      // quanto vale nel foglio l'interno dell'oggetto a riposo (puntini fitti come la foto, a nido d'ape): serve a riportarlo a 1
+      const st = this.opitch * L.fh * L.dpr * 1.55 * G.ps, sz = Math.max(st, 1.7), al = st < 1.7 ? st * st / 2.89 : 1;
+      const vK = (sz + 1) / 1.25, r0 = Math.max(0, .5 - 1 / vK);
+      const I = 2 * Math.PI * (r0 * r0 / 2 + vK * (1 / 48 - .25 * r0 * r0 + r0 * r0 * r0 / 3));
+      const op = this.opitch * L.fh * L.dpr * G.ps;
+      G.c0 = Math.max(.05, this.gfmt.k * al * (sz + 1) * (sz + 1) * I * 1.1547 / (op * op));
+    }
     // ── alone di luce dei granelli (solo versione blu): cinque immagini sempre più piccole, due per misura
     glowInit(W, H) {
       const gl = this.gl, L = this.L;
@@ -1113,6 +1216,9 @@ void main(){
       this.par.y += (-ty * L.fh * .006 - this.par.y) * Math.min(1, dt * 3.2);
       this.lean.x += (tx - this.lean.x) * Math.min(1, dt * 2.2);
       this.lean.y += (ty - this.lean.y) * Math.min(1, dt * 2.2);
+      // (ombre sul bianco) la luce delle ombre segue il puntatore da subito, non solo a ingresso finito: a oggetto composto la sua ombra è già al suo posto
+      { const sx = m.x > -9000 ? clamp((m.x / L.W - .5) * 2, -1, 1) : 0, sy = m.x > -9000 ? clamp((m.y / L.H - .5) * 2, -1, 1) : 0, sk = Math.min(1, dt * 2.2);
+        this.lsh.x += (sx - this.lsh.x) * sk; this.lsh.y += (sy - this.lsh.y) * sk; }
       // la luce del puntatore: lo segue con un filo di ritardo, si accende quando entra nell'apertura e si spegne quando esce
       const ML = this.ml, inside = m.inside && this.entered && m.x > -9000;
       if (inside && ML.a < .02) { ML.x = m.x; ML.y = m.y; }
@@ -1247,20 +1353,29 @@ void main(){
         gl.bindBuffer(gl.ARRAY_BUFFER, this.bufQ); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
       };
       // l'ombra dell'oggetto sul fondo (solo versione bianca): è più lontana, quindi segue meno il puntatore
-      const shadow = (s, q) => {
-        if (q <= .001 || !s.shT) return;
-        const v = this.Sp.u, S = s.shw, fd = fadeOf(s);
-        gl.useProgram(this.Sp.p); quadAttr();
-        gl.uniform2f(v.uRes, W, H);
-        gl.uniform2f(v.uC, (cx + ((1 - oe) * .2 * s.ent[0] + PAR.wsx) * L.fh) * dpr, (cy + ((1 - oe) * .2 * s.ent[1] + PAR.wsy) * L.fh) * dpr);
-        gl.uniform2f(v.uPar, parx * .6, pary * .6);
-        gl.uniform1f(v.uS, L.fh * dpr);
-        gl.uniform4f(v.uRect, (s.r[0] - s.a[0]) * s.s - S.px, (s.r[1] - s.a[1]) * s.s - S.py, (s.r[2] - s.a[0]) * s.s + S.px, (s.r[3] - s.a[1]) * s.s + S.py);
-        gl.uniform2f(v.uFade, fd[0], fd[1]);
-        gl.uniform1f(v.uQ, q * Math.min(1, oe * 1.6) * shd);
-        gl.uniform3f(v.uCol, .20, .22, .42);
-        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, s.shT); gl.uniform1i(v.uTex, 1);
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      const shadow = (s, q, qc) => {
+        if ((q <= .001 && qc <= .001) || !s.shT) return;
+        const fd = fadeOf(s), qq = q * Math.min(1, oe * 1.6) * wh, qqc = qc * Math.min(1, oe * 1.6) * wh;
+        // la luce segue appena il puntatore: le ombre si spostano dalla parte opposta
+        const lx = PAR.wsl * this.lsh.x * live, ly = PAR.wsl * this.lsh.y * live * .7;
+        const off = (x, y) => { const h = Math.hypot(x, y); return [x - lx * h, y - ly * h]; };
+        const soft = (T, S, o, amt) => {
+          if (!T || amt <= .001) return;
+          const v = this.Sp.u;
+          gl.useProgram(this.Sp.p); quadAttr();
+          gl.uniform2f(v.uRes, W, H);
+          gl.uniform2f(v.uC, (cx + ((1 - oe) * .2 * s.ent[0] + o[0]) * L.fh) * dpr, (cy + ((1 - oe) * .2 * s.ent[1] + o[1]) * L.fh) * dpr);
+          gl.uniform2f(v.uPar, parx * .6, pary * .6);
+          gl.uniform1f(v.uS, L.fh * dpr);
+          gl.uniform4f(v.uRect, (s.r[0] - s.a[0]) * s.s - S.px, (s.r[1] - s.a[1]) * s.s - S.py, (s.r[2] - s.a[0]) * s.s + S.px, (s.r[3] - s.a[1]) * s.s + S.py);
+          gl.uniform2f(v.uFade, fd[0], fd[1]);
+          gl.uniform1f(v.uQ, amt);
+          gl.uniform3f(v.uCol, PAR.wcr, PAR.wcg, PAR.wcu);
+          gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, T); gl.uniform1i(v.uTex, 1);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        };
+        soft(s.shT, s.shw, off(PAR.wsx, PAR.wsy), qq * PAR.wsh);
+        soft(s.shT2, s.shw2, off(PAR.wcx, PAR.wcy), qqc * PAR.wc);
       };
       const quad = (s, q) => {
         if (q <= .001) return;
@@ -1321,6 +1436,29 @@ void main(){
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       }
 
+      // 0b · (solo bianco, con le ombre accese) i puntini dell'oggetto proiettano l'ombra grande: si disegnano da soli in un foglio piccolo, poi sfocato quattro volte
+      const castOn = wh > .001 && PAR.wsp > 0 && (PAR.wsh > 0 || PAR.wc > 0);
+      if (castOn) {
+        if (!this.G2 || this.G2.W !== W || this.G2.H !== H || this.G2.fh !== L.fh) this.shInit(W, H);
+        const lv = this.G2.lv;
+        gl.bindFramebuffer(gl.FRAMEBUFFER, this.G2.raw.f); gl.viewport(0, 0, lv[0].w, lv[0].h); gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.useProgram(P.p); gl.uniform1f(u.uPS, this.G2.ps); gl.uniform1f(u.uGk, this.gfmt.k); gl.uniform4f(u.uSh, 0, 0, -1, PAR.wsf);
+        gl.blendFunc(gl.ONE, gl.ONE);
+        points(nBack, this.nF);
+        gl.useProgram(P.p); gl.uniform1f(u.uPS, 1); gl.uniform1f(u.uGk, 1); gl.uniform4f(u.uSh, 0, 0, 0, 0);
+        gl.disable(gl.BLEND);
+        const K = this.Kp;
+        gl.useProgram(K.p); gl.activeTexture(gl.TEXTURE2); gl.uniform1i(K.u.uTex, 2);
+        for (let k = 0; k < 4; k++) {
+          const l = lv[k];
+          gl.viewport(0, 0, l.w, l.h);
+          gl.bindFramebuffer(gl.FRAMEBUFFER, l.fb); gl.bindTexture(gl.TEXTURE_2D, k ? lv[k - 1].ta : this.G2.raw.t); gl.uniform2f(K.u.uD, 1 / l.w, 0); tri();
+          gl.bindFramebuffer(gl.FRAMEBUFFER, l.fa); gl.bindTexture(gl.TEXTURE_2D, l.tb); gl.uniform2f(K.u.uD, 0, 1 / l.h); tri();
+        }
+        gl.enable(gl.BLEND);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      }
+
       gl.viewport(0, 0, W, H); gl.clear(gl.COLOR_BUFFER_BIT);
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       // 1 · (solo blu) il fondale con la sua luce
@@ -1347,7 +1485,38 @@ void main(){
         gl.uniform1f(c.uK, PAR.wmk); gl.uniform1f(c.uPale, PAR.wmp); gl.uniform1f(c.uAmt, amt);
         tri();
       };
-      if (shd > .001) { shadow(sA, qA); if (B !== A) shadow(sB, qB); }
+      if (wh > .001 && PAR.wg > 0) {
+        const lx = PAR.wsl * this.lsh.x * live, ly = PAR.wsl * this.lsh.y * live * .7, hh = Math.hypot(PAR.wgx, PAR.wgy);
+        gl.useProgram(P.p);
+        gl.uniform4f(u.uSh, (PAR.wgx - lx * hh) * L.fh * dpr, (PAR.wgy - ly * hh) * L.fh * dpr, wh * PAR.wg, PAR.wgz);
+        gl.uniform3f(u.uShC, PAR.wcr, PAR.wcg, PAR.wcu); gl.uniform1f(u.uShK, PAR.wgk);
+        points(0, nBack); points(nBack, this.nF);
+        gl.useProgram(P.p); gl.uniform4f(u.uSh, 0, 0, 0, 0);
+      }
+      if (castOn) {
+        // l'ombra dai puntini: i fogli sfocati, spostati (la luce segue appena il puntatore; l'ombra è più lontana, segue meno il mouse) e tinti
+        const v = this.Wp.u, lv = this.G2.lv;
+        const lx = PAR.wsl * this.lsh.x * live, ly = PAR.wsl * this.lsh.y * live * .7;
+        const off = (x, y) => { const h = Math.hypot(x, y); return [(x - lx * h) * L.fh * dpr - parx * .4, (y - ly * h) * L.fh * dpr - pary * .4]; };
+        const o1 = off(PAR.wsx, PAR.wsy), o2 = off(PAR.wcx, PAR.wcy);
+        gl.useProgram(this.Wp.p);
+        for (let j = 0; j < 4; j++) { gl.activeTexture(gl.TEXTURE2 + j); gl.bindTexture(gl.TEXTURE_2D, lv[j].ta); gl.uniform1i(v['u' + j], 2 + j); }
+        gl.uniform2f(v.uRes, W, H);
+        gl.uniform4f(v.uOf, o1[0], o1[1], o2[0], o2[1]);
+        gl.uniform4f(v.uAm, wh * PAR.wsh * PAR.wsn, wh * PAR.wc * PAR.wsn, 1 / this.G2.c0, 0);
+        gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, this.G2.raw.t); gl.uniform1i(v.uR, 6);
+        gl.uniform4f(v.uMk, PAR.wm3, PAR.wm4, PAR.wsk, 0);
+        gl.uniform4f(v.uMx, PAR.wm2, 1 - PAR.wm2, PAR.wm0, 1 - PAR.wm0);
+        gl.uniform3f(v.uCol, PAR.wcr, PAR.wcg, PAR.wcu);
+        tri();
+      } else if (wh > .001 && (PAR.wsh > 0 || PAR.wc > 0)) {
+        // l'ombra non segue la foto (che compare in un attimo sopra i suoi puntini): cresce mentre i puntini prendono posto e si dirada mentre si staccano
+        const shI = (d) => (ein ? sstep(PAR.wsi + d, PAR.wsj + d * .15, inn) : 1);
+        const shO = (k) => (B === A ? 1 : 1 - sstep(.04 * k, PAR.wso * k, p));
+        const shN = (d) => (B === A ? 1 : sstep(PAR.wsq + d, .95 + d * .3, p));
+        shadow(sA, shI(0) * shO(1), shI(PAR.wsd) * shO(.7));
+        if (B !== A) shadow(sB, shN(0), shN(PAR.wsd));
+      }
       if (mist > .001) fog(mist * (1 - PAR.wmf), wh * PAR.wp * (1 - pulse) * sstep(.12, .7, inn));
       // 2 · pulviscolo e puntini dietro l'oggetto
       points(0, nBack);
@@ -1369,6 +1538,8 @@ void main(){
         tri();
         gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       }
+      // per le forme dietro il canvas (il disco): dove sta il punto da cui nasce la cipria, e a che punto sono ingresso e cambio
+      if (this.onDraw) this.onDraw({ x: cx + (sxA + (sxB - sxA) * mixp) * L.fh, y: cy0 + (syA + (syB - syA) * mixp) * L.fh, cx: cx, cy: cy0, fh: L.fh, W: L.W, H: L.H, A: A, B: B, p: p, inn: inn, tm: tm, px: this.par.x * live, py: this.par.y * live, tall: L.tall });
     }
 
     // ── senza WebGL2: la scena composta, ferma, disegnata una volta
@@ -1388,6 +1559,8 @@ void main(){
       dots(this.M, this.M + this.nB);
       x.drawImage(this.theme > .5 && s.oimW ? s.oimW : s.oim, (pl.cx + (s.r[0] - s.a[0]) * s.s * L.fh) * dpr, (pl.cy + (s.r[1] - s.a[1]) * s.s * L.fh) * dpr, (s.r[2] - s.r[0]) * s.s * L.fh * dpr, (s.r[3] - s.r[1]) * s.s * L.fh * dpr);
       dots(this.M + this.nB, this.N);
+      // le forme dietro il canvas (il disco) ci sono anche qui, ferme al loro posto
+      if (this.onDraw) this.onDraw({ x: pl.cx + (s.o[0] - s.a[0]) * s.s * L.fh, y: pl.cy + (s.o[1] - s.a[1]) * s.s * L.fh, cx: pl.cx, cy: pl.cy, fh: L.fh, W: L.W, H: L.H, A: this.cur, B: this.cur, p: 0, inn: 1, tm: 0, px: 0, py: 0, tall: L.tall });
     }
   }
 
@@ -1402,6 +1575,32 @@ void main(){
     const eng = new Puntini(root);
     const scope = eng.scope;
     window.__pt = eng; eng.PAR = PAR;
+    (function () {
+      const disco = root.querySelector('.pt-disco');
+      if (!disco) return;
+      const DC = PG.disco || {}, cols = DC.col || [], lerp = (a, b, k) => a + (b - a) * k, df = (v, d) => (v == null ? d : v);
+      let last = '';
+      eng.onDraw = (o) => {
+        const T = (o.tall && DC.t) || {}, dv = (k, d) => df(T[k], df(DC[k], d));   // sul telefono (apertura stretta) il disco può avere misure sue: disco.t
+        const d = o.fh * dv('d', .6), e = sstep(df(DC.e0, .05), df(DC.e1, .7), o.inn);
+        const k = e * (1 - df(DC.b, .08) * Math.sin(Math.PI * sstep(.05, .95, o.p)));
+        const pk = df(DC.par, .35);
+        const bx = o.x + o.px * pk, by = o.y + o.py * pk;   // il punto da cui nasce la cipria
+        let x = bx + dv('x', 0) * o.fh; const y = by + dv('y', 0) * o.fh;
+        // … e può restare dentro i lati dello schermo (disco.t.m = margine in px), crescendo comunque dal punto della cipria (disco.t.g)
+        const mg = dv('m', -1); if (mg >= 0 && d + 2 * mg <= o.W) x = clamp(x, d / 2 + mg, o.W - d / 2 - mg);
+        const og = dv('g', 0) ? (bx - x + d / 2).toFixed(1) + 'px ' + (by - y + d / 2).toFixed(1) + 'px' : '';
+        const ca = cols[o.A] || [230, 222, 248], cb = cols[o.B] || ca;
+        const c = [0, 1, 2].map((i) => Math.round(lerp(ca[i], cb[i], o.tm)));
+        const st = 'translate3d(' + (x - d / 2).toFixed(2) + 'px,' + (y - d / 2).toFixed(2) + 'px,0) scale(' + k.toFixed(4) + ')';
+        const key = st + c.join() + d.toFixed(1) + og;
+        if (key === last) return; last = key;
+        disco.style.width = disco.style.height = d.toFixed(1) + 'px';
+        disco.style.transformOrigin = og;
+        disco.style.transform = st;
+        disco.style.backgroundColor = 'rgb(' + c.join(',') + ')';
+      };
+    })();
     const dots = Array.prototype.slice.call(scope.querySelectorAll(SEL.th));
     const pauseB = scope.querySelector(SEL.pa);
     const sw = SEL.sw ? Array.prototype.slice.call(scope.querySelectorAll(SEL.sw)) : [];
