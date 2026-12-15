@@ -2073,6 +2073,24 @@ body{margin:0}
 .p8.hx-11.hx .hero{--fs:var(--hv,900px)}
 }
 
+/* =====================================================================================================================
+   11 · TESTO ALLINEATO ALLA COLONNA DEI NUMERI (15/12/2026; l'utente: «la parte sinistra secondo me non posizionata al
+   meglio, secondo me c'è troppo spazio vuoto sopra», poi «procedi» sulla proposta, utente/aperture-spazio-sopra-misure.jpg)
+   Prima il blocco del testo era centrato in verticale su tutta l'apertura, più i 40 px di margine della v1.2: a 1440×900
+   restavano 188 px fra la testata e l'occhiello e 156 sotto i temi, e la colonna dei numeri partiva 59 px più in alto.
+   Ora l'occhiello parte alla riga della cima della colonna (--fs − 77 --q, dove sta anche l'angolo della lastra chiara):
+   testo e colonna sono alti quasi uguali, quindi finiscono quasi alla stessa riga, con la persona in mezzo.
+   Come: due spazi vuoti sopra e sotto il blocco si dividono a metà l'altezza libera (cioè il testo centrato di prima), ma
+   quello sopra non va oltre quella riga; il resto passa sotto. Nelle finestre alte e strette, dove la colonna scende sotto
+   il centro, il limite non scatta e il testo resta centrato com'era. Telefono e tablet non cambiano.
+   ===================================================================================================================== */
+@media (min-width:1081px){
+.p8.hx-11 .hero .h-main{flex-direction:column;align-items:stretch}
+.p8.hx-11 .hero .h-main::before,.p8.hx-11 .hero .h-main::after{content:"";flex:1 1 0;min-height:0}
+.p8.hx-11 .hero .h-main::before{max-height:max(0px,calc(var(--fs) - 77 * var(--q) - var(--shh) - 40px))}
+.p8.hx-11 .hero .h-in{flex:none}
+}
+
 
 /* ===== BOZZETTI 13 (14/12/2026): la «1 · Nel riquadro» con i quattro numeri dentro la prima schermata =====
    Le pagine hanno anche la classe hx-1: riquadro, titolo e foto sono quelli della 1. La foto arriva fino al bordo
@@ -2125,8 +2143,13 @@ body{margin:0}
 .p8.hx-13a.hx-d .hero .in-more{gap:12px;padding:16px 18px;border-radius:16px;background:#fff;color:#203262!important;font-weight:700;line-height:1.35;box-shadow:none}
 .p8.hx-13a.hx-d .hero .in-more .go{width:34px;height:34px;background:#203262;color:#fff}
 
-/* 13b: il testo resta dov'è nella 1; le quattro card stanno sulla foto, dal margine destro; il link dei numeri è
-   nella prima schermata, sulla stessa riga delle card, al margine sinistro, scritto com'è nella 1 (testo e freccia) */
+/* 13b: le quattro card stanno sulla foto, dal margine destro; il link dei numeri è nella prima schermata, sulla stessa
+   riga delle card, al margine sinistro, scritto com'è nella 1 (testo e freccia).
+   Il testo si centra nello spazio sopra la fila, come nella 13a (15/12/2026; l'utente: «la parte sinistra secondo me non
+   posizionata al meglio, secondo me c'è troppo spazio vuoto sopra», poi «procedi»). Prima restava dov'è nella 1, centrato
+   su tutta l'apertura (tranne nelle finestre alte meno di 760 px): a 1440×900 c'erano 200 px fra la testata e l'occhiello
+   e le parole dei temi stavano a 8 px dalla prima card; ora il testo sale di 95 px e sta dove sta nella 13a. */
+.p8.hx-13b .hero .h-main{padding-bottom:calc(var(--kb0) + var(--kh))}
 .p8.hx-13b .hero .h-ins{grid-template-columns:minmax(250px,1fr) repeat(4,minmax(0,258px))}
 .p8.hx-13b .hero .in-more{grid-column:1;grid-row:1;align-self:end;justify-self:start;justify-content:flex-start;font-size:16px;text-align:left}
 /* la scatola del testo stretta sulla prima riga («Tutti i numeri della»: 8,73em), così la freccia gli sta accanto */
@@ -2164,14 +2187,14 @@ body{margin:0}
 .p8.hx-13.hx-l2.hx-d .h-bg{background:radial-gradient(ellipse 44% 66% at 72% 38%,rgba(52,112,192,.78) 0%,rgba(40,96,176,.42) 40%,rgba(31,89,161,0) 76%),linear-gradient(180deg,#143079 0%,#112A69 38%,#0E2053 70%,#0B1638 100%)}
 .p8.hx-13.hx-l3.hx-d .h-bg{background:radial-gradient(ellipse 22% 36% at 72% 34%,rgba(123,178,214,.26) 0%,rgba(123,178,214,0) 100%),radial-gradient(ellipse 46% 70% at 72% 38%,rgba(52,112,192,.85) 0%,rgba(40,96,176,.5) 40%,rgba(31,89,161,0) 78%),linear-gradient(180deg,#163586 0%,#132E74 38%,#10245C 70%,#0C1940 100%)}
 }
-/* schermi bassi (portatili con la finestra alta meno di 760 px): testo più raccolto e centrato nello spazio sopra la fila */
+/* schermi bassi (portatili con la finestra alta meno di 760 px): testo più raccolto. Che stia nello spazio sopra la fila
+   lo dicono le regole della 13a e della 13b più su, a tutte le altezze (la 13b qui fino al 15/12) */
 @media (min-width:1081px) and (max-height:760px){
 .p8.hx-13 .hero .h-in{padding-top:8px}
 .p8.hx-13 .hvt{gap:12px;margin-top:20px}
 .p8.hx-13 .hvt-b{width:46px;height:46px}
 .p8.hx-13 .h-lead{margin-top:14px}
 .p8.hx-13 .h-ctas{margin-top:22px}
-.p8.hx-13b .hero .h-main{padding-bottom:calc(var(--kb0) + var(--kh))}
 }
 
 /* ===== 13 · TELEFONO E TABLET (prova del 15/12/2026, classe hx-tm) =====

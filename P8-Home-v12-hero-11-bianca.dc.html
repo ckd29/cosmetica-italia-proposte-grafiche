@@ -2072,6 +2072,24 @@ body{margin:0}
 .p8.hx-11 .hero{min-height:var(--hv,0px)}
 .p8.hx-11.hx .hero{--fs:var(--hv,900px)}
 }
+
+/* =====================================================================================================================
+   11 · TESTO ALLINEATO ALLA COLONNA DEI NUMERI (15/12/2026; l'utente: «la parte sinistra secondo me non posizionata al
+   meglio, secondo me c'è troppo spazio vuoto sopra», poi «procedi» sulla proposta, utente/aperture-spazio-sopra-misure.jpg)
+   Prima il blocco del testo era centrato in verticale su tutta l'apertura, più i 40 px di margine della v1.2: a 1440×900
+   restavano 188 px fra la testata e l'occhiello e 156 sotto i temi, e la colonna dei numeri partiva 59 px più in alto.
+   Ora l'occhiello parte alla riga della cima della colonna (--fs − 77 --q, dove sta anche l'angolo della lastra chiara):
+   testo e colonna sono alti quasi uguali, quindi finiscono quasi alla stessa riga, con la persona in mezzo.
+   Come: due spazi vuoti sopra e sotto il blocco si dividono a metà l'altezza libera (cioè il testo centrato di prima), ma
+   quello sopra non va oltre quella riga; il resto passa sotto. Nelle finestre alte e strette, dove la colonna scende sotto
+   il centro, il limite non scatta e il testo resta centrato com'era. Telefono e tablet non cambiano.
+   ===================================================================================================================== */
+@media (min-width:1081px){
+.p8.hx-11 .hero .h-main{flex-direction:column;align-items:stretch}
+.p8.hx-11 .hero .h-main::before,.p8.hx-11 .hero .h-main::after{content:"";flex:1 1 0;min-height:0}
+.p8.hx-11 .hero .h-main::before{max-height:max(0px,calc(var(--fs) - 77 * var(--q) - var(--shh) - 40px))}
+.p8.hx-11 .hero .h-in{flex:none}
+}
 </style>
 </helmet>
 <div class="p8 p8n p8t hx hx-11 hx-w">
