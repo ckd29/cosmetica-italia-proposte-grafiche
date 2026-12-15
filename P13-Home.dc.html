@@ -1686,5 +1686,17 @@ class Component extends DCLogic {
   }
 }
 </script>
+<!-- Chatbot Owlise: fuori da <x-dc>, quindi non entra nelle tavole che importano questa pagina -->
+<style>
+/* con la ricerca o l'area riservata aperte il pulsante della chat si nasconde */
+body:has(.p13 .scrim) #owlise-chat-container{display:none!important}
+</style>
+<script src="https://app.owlise.it/owlise-embed.js"></script>
+<script>
+  OwliseChat.init({
+    apiKey: 'owlise_288574507b216480b61922d5c3b1b905fee0a50445f2a0a4e625c31d0e51b645',
+    apiUrl: 'https://app.owlise.it'
+  });
+</script>
 </body>
 </html>
