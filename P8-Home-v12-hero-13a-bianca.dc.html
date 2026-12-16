@@ -3203,6 +3203,52 @@ html .zs .s-sv-top,html .zs .s-sv-card .s-lab,html .zs .s-sv-card:not(.s-is-on) 
 /* Footer: niente ombra sotto «Iscriviti» */
 html .zm .m-btn-white{box-shadow:none}
 /* @@ombre:fine */
+/* @@apertura:inizio — PARTE SINISTRA DELL'APERTURA RITARATA PER JOST (16/12/2026, generato da apertura.py: non modificarlo qui)
+   L'utente: «In "lastre" e "Nel riquadro" c'è qualcosa che non mi convince nella parte sinistra della hero section, sembra
+   meno armonioso rispetto a cosa c'era prima» (su Azure, 55dced6, in Plus Jakarta Sans), «senza cambiare font family».
+   Il 16/12 l'apertura è passata a Jost tenendo corpi, interlinee e spazi pensati per Jakarta, e i pulsanti sono finiti nella
+   capsula della Sipario (54 px invece di 43). Jost ha lettere più strette e la x più bassa: a parità di corpo il titolo era
+   largo 464 px invece di 530 (a 1440×900) e il testo sembrava più piccolo e più chiaro, così la capsula pesava più del titolo
+   e gli spazi (32, 20, 31 e 32 px fra un elemento e l'altro) sembravano larghi. Qui la parte sinistra è ritarata su Jost,
+   sempre in Jost e solo da 1081 px (telefono e tablet non cambiano):
+   - titolo: corpo +10% (Lastre 7,48 --q invece di 6,8; Nel riquadro 8,8% dell'altezza invece di 8%, da 60 a 98 px invece
+     che da 58 a 90), spaziatura -.04em, spazio normale fra le parole (con +.04em le parole si staccavano), interlinea ,98 come
+     nella Sipario, rientro ottico (le aste di «La» e «italiana» sul filo del testo sotto); nella Lastre il titolo resta dentro
+     --tl: in Jost la riga più lunga è 7,51 volte il corpo, il limite usa 7,75;
+   - testo: 17 px a schermo come nella Sipario e nelle descrizioni delle sezioni sotto, di cui prende anche il colore #44527C
+     (prima 16 px e #4A5880), interlinea 1,5 e 25em, così va a capo come su Azure, su tre righe; nella Lastre, nelle finestre
+     strette (sotto i 1270 px circa), il corpo scende con --tl quel tanto che basta per restare su tre righe;
+   - ritmo: gli spazi fra gli inchiostri, a 1440×900 e a schermo, diventano 26, 18, 26 e 28 px nella Lastre (occhiello-titolo,
+     titolo-testo, testo-capsula, capsula-temi) e 24, 18, 26 e 30 in Nel riquadro, come su Azure (33, 18, 25 e 27); nella
+     Lastre il blocco torna nella fascia della colonna dei numeri e non scende più di oggi sotto il suo fondo;
+   - temi: le parole a 15,2 px a schermo invece di 14,4.
+   Nelle finestre basse di Nel riquadro (fino a 760 px) gli spazi restano raccolti come prima; sotto i 640 px (un portatile
+   1366×768 con la barra dei preferiti, o 1280×720) titolo e spazi si stringono ancora, senza scatti: prima, sotto i 620 px,
+   la riga dei temi finiva sotto la prima card dei numeri. Pulsanti, occhiello, foto, numeri e ingressi non cambiano. */
+@media (min-width:1081px){
+.p8.hx-11 .hero{--tf:min(clamp(60px,calc(7.48 * var(--q)),106px),max(52px,calc(var(--tl) / 7.75)))}
+.p8.hx-13 .h-title{font-size:clamp(60px,calc(var(--hv,900px) * .088),98px)}
+.p8:is(.hx-11,.hx-13) .h-title{margin-top:18px;margin-left:-.055em;letter-spacing:-.04em;word-spacing:0;line-height:.98}
+.p8:is(.hx-11,.hx-13) .h-lead{margin-top:20px;max-width:25em;font-size:21.25px;line-height:1.5}
+.p8.hx-11 .h-lead{max-width:min(25em,var(--tl));font-size:clamp(18px,calc(var(--tl) / 22.4),21.25px)}
+.p8:is(.hx-11,.hx-13).hx-w .h-lead{color:#44527C}
+.p8:is(.hx-11,.hx-13).hx-d .h-lead{color:rgba(255,255,255,.86)}
+.p8:is(.hx-11,.hx-13) .h-ctas{margin-top:22px}
+.p8:is(.hx-11,.hx-13) .hvt{margin-top:34px}
+.p8.hx-11 .hvt-w,.p8.hx-13.hx-tg .hvt-w{font-size:19px}
+}
+@media (min-width:1081px) and (max-height:760px){
+.p8.hx-13 .h-lead{margin-top:14px}
+.p8.hx-13 .h-ctas{margin-top:20px}
+.p8.hx-13 .hvt{margin-top:24px}
+}
+/* sotto i 640 px di altezza: da 640 a 600 px il titolo passa da 60 a 54 px e gli spazi si stringono in proporzione (continui a 640) */
+@media (min-width:1081px) and (max-height:639px){
+.p8.hx-13 .h-title{margin-top:clamp(10px,calc(var(--hv,900px) * .125 - 62px),18px);font-size:clamp(50px,calc(var(--hv,900px) * .15 - 36px),60px)}
+.p8.hx-13 .h-ctas{margin-top:clamp(14px,calc(var(--hv,900px) * .075 - 28px),20px)}
+.p8.hx-13 .hvt{margin-top:clamp(12px,calc(var(--hv,900px) * .2 - 104px),24px)}
+}
+/* @@apertura:fine */
 </style>
 </helmet>
 <div class="p8 p8n p8t hx hx-1 hx-13 hx-13a hx-kc hx-f1 hx-l2 hx-tm hx-tp hx-in hx-i2 hx-xl hx-fq hx-tg hx-w">
