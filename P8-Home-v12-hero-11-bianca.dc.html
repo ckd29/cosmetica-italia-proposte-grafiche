@@ -12,13 +12,12 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..800&amp;display=swap" rel="stylesheet">
 <style>
 /* @@sezioni:p8 — lo stile della P8 v1.2 nel livello p8: le sezioni portate, fuori dal livello, vincono sempre sulle sue regole generiche */
 @layer p8{
 body{margin:0}
-.p8{container:site/inline-size;position:relative;font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif;font-size:16.5px;line-height:1.6;color:#40403F;background:#FFFFFF;-webkit-font-smoothing:antialiased;overflow:clip}
+.p8{container:site/inline-size;position:relative;font-family:"Jost","Helvetica Neue",Arial,sans-serif;font-size:16.5px;line-height:1.6;color:#40403F;background:#FFFFFF;-webkit-font-smoothing:antialiased;overflow:clip}
 .p8 *{box-sizing:border-box}
 .p8 a{color:#1F59A1;text-underline-offset:3px}
 .p8 a:hover{color:#1F2951}
@@ -2164,6 +2163,17 @@ body{margin:0}
 /* e sta nella colonna dei servizi: stessi margini (nella P15 la colonna era più stretta, 1380 px con margini del 4,4%) */
 .p8 .zl1 .zm .m-wrap{max-width:1600px;padding-left:clamp(20px,3.3cqi,56px);padding-right:clamp(20px,3.3cqi,56px)}
 
+/* ----- un carattere solo: Jost (16/12/2026). Alla richiesta «Unifica i caratteri» l'utente ha scelto, fra due anteprime,
+   la A «tutto in Jost»: la P8 v1.2 era in Plus Jakarta Sans, ora apertura, «In evidenza» e «Associarsi» sono in Jost come
+   testata, agenda, servizi e footer. sezioni.py cambia il carattere della radice .p8 nel livello p8, toglie il link di
+   Jakarta e chiede a Google Fonts Jost 300..800 («In evidenza» e «Associarsi» usano l'800); corpi, pesi e spaziature
+   restano quelli di prima. Cifre: le cifre di Jost sono proporzionali; a larghezza fissa (come le voleva la P8 nei numeri
+   dell'apertura e la P15 nelle date) lasciano buchi intorno all'1 («18, 1», «1 1»). Quindi proporzionali, come nella
+   Sipario, e nei numeri dell'apertura il decimale di «18,1» più vicino alla virgola (_zPut nello script). ----- */
+.p8 .hero .num{font-variant-numeric:proportional-nums}
+.p8 .hero .num .zdec{margin-left:-.12em}
+.p8 .zm :is(.m-cal-d,.m-dt b){font-variant-numeric:proportional-nums}
+
 /* ----- servizi: stile copiato dalla Sipario bianca (extract.py), classi con s- ----- */
 .zs *,.zs *::before,.zs *::after{box-sizing:border-box}
 .zs a{color:inherit;text-underline-offset:3px}
@@ -2509,6 +2519,32 @@ body{margin:0}
 }
 @keyframes p15-wipe{from{clip-path:polygon(0 0,0 0,-22% 100%,0 100%)}to{clip-path:polygon(0 0,122% 0,100% 100%,0 100%)}}
 /* @@sezioni:fine */
+/* @@larghezze:inizio — UNA COLONNA SOLA PER LE SEZIONI SOTTO L'APERTURA (16/12/2026)
+   L'utente: «dobbiamo uniformare la larghezza delle sezioni … calendario e servizi sono troppo larghe (poco spazio ai
+   lati) mentre … in evidenza e associarsi troppo strette (troppo spazio ai lati) … in modo che venga bello pulito».
+   Prima, a 1440 px: agenda e servizi larghi 1344 px con 48 px ai lati, «In evidenza» e «Associarsi» 972 px con 234 px,
+   footer 1254 px con 93 px. Ora agenda, servizi, «In evidenza», «Associarsi» e footer hanno gli stessi bordi a schermo:
+   - da 1081 px: colonna di 1280 px con almeno l'8% della finestra per lato (a 1280 px larga 1076, a 1440 1210, da 1524
+     in su 1280; a 1920 restano 320 px per lato); da 2400 px, dove la pagina è al 100%, cresce di un quarto come il resto;
+   - sotto 1081 px (tablet e telefono): i margini della testata, clamp(20px, 3,3%, 56px), che agenda e servizi avevano già.
+   I bordi valgono a schermo nei due mondi della pagina: dentro .zw (agenda, servizi, footer) le misure sono 1:1
+   (zoom ,8 × 1,25), nella P8 («In evidenza», «Associarsi») sono ×0,8. Per questo i margini sono in cqi (percentuali del
+   contenitore, uguali a schermo nei due casi) e il tetto è di 1600 px della P8, cioè 1600 / 1,25 = 1280 px dentro .zw
+   (--lg-z è lo zoom di .zw rispetto alla P8: le stesse soglie di sezioni.py).
+   Servizi: nella colonna più stretta le card chiuse scendevano da 208 a 186 px (a 1440) e i titoli andavano su 4 righe;
+   la card aperta ora cresce 2,6 volte invece di 3,3, così le chiuse restano larghe come prima (210 px a 1440). */
+.p8 .zw{--lg-z:1}
+@media (min-width:1081px){.p8 .zw{--lg-z:1.25}}
+@media (min-width:2400px){.p8.hx-11 .zw{--lg-z:1}}
+.p8 .evs .wrap,.p8 .so8 .wrap,.p8 .zft .m-wrap{padding-left:clamp(20px,3.3cqi,56px);padding-right:clamp(20px,3.3cqi,56px)}
+@media (min-width:1081px){
+.p8 .zl1 .zm .m-wrap,.p8 .zft .m-wrap,.p8 .zs .s-wrap{width:100%;max-width:none;margin-left:auto;margin-right:auto;
+  padding-left:max(8cqi,(100cqi - 1600px / var(--lg-z)) / 2);padding-right:max(8cqi,(100cqi - 1600px / var(--lg-z)) / 2)}
+.p8 .evs .wrap,.p8 .so8 .wrap{width:100%;max-width:none;margin-left:auto;margin-right:auto;
+  padding-left:max(8cqi,(100cqi - 1600px) / 2);padding-right:max(8cqi,(100cqi - 1600px) / 2)}
+.p8 .zs .s-sv-card.s-is-on{flex-grow:2.6}
+}
+/* @@larghezze:fine */
 </style>
 </helmet>
 <div class="p8 p8n p8t hx hx-11 hx-w">
@@ -2611,7 +2647,7 @@ body{margin:0}
 <div class="wrap h-ins">
 <h2 class="sr">Gli insight del settore</h2>
 <dl class="ins">
-<div class="in-c"><dt><span class="sr">18,1 miliardi di euro</span><span class="num" aria-hidden="true"><span class="cnt" ref="{{ cntRef0 }}">18,1</span><small>mld €</small></span></dt><dd>fatturato dell’industria cosmetica, stima 2026<span class="in-src">Centro Studi, Scenario economico 2026</span></dd></div>
+<div class="in-c"><dt><span class="sr">18,1 miliardi di euro</span><span class="num" aria-hidden="true"><span class="cnt" ref="{{ cntRef0 }}">18,<span class="zdec">1</span></span><small>mld €</small></span></dt><dd>fatturato dell’industria cosmetica, stima 2026<span class="in-src">Centro Studi, Scenario economico 2026</span></dd></div>
 <div class="in-c"><dt><span class="sr">48 per cento</span><span class="num" aria-hidden="true"><span class="cnt" ref="{{ cntRef1 }}">48</span><small>%</small></span></dt><dd>quota dell’export sul fatturato, 2025<span class="in-src">Centro Studi, Outlook 2025</span></dd></div>
 <div class="in-c"><dt><span class="sr">500mila</span><span class="num" aria-hidden="true"><span class="cnt" ref="{{ cntRef2 }}">500</span><small>mila</small></span></dt><dd>lavoratori lungo la filiera, di cui 105mila diretti<span class="in-src">Osservatorio TEHA 2026 per Cosmetica Italia</span></dd></div>
 <div class="in-c"><dt><span class="sr">circa 650</span><span class="num" aria-hidden="true"><span class="tilde">~</span><span class="cnt" ref="{{ cntRef3 }}">650</span></span></dt><dd>imprese associate, dalle multinazionali alle PMI<span class="in-src">cosmeticaitalia.it, «Chi siamo»</span></dd></div>
@@ -2782,7 +2818,7 @@ body{margin:0}
 <!-- @@sezioni:fine -->
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5251}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5353}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -2862,7 +2898,7 @@ class Component extends DCLogic {
     const els = this.cnt || [];
     const tg = [[18.1, 1], [48, 0], [500, 0], [650, 0]];
     const fmt = (v, d) => (d ? v.toFixed(d).replace('.', ',') : String(Math.round(v)));
-    els.forEach((el, i) => { if (el && tg[i]) el.textContent = fmt(0, tg[i][1]); });
+    els.forEach((el, i) => { if (el && tg[i]) this._zPut(el, fmt(0, tg[i][1]), fmt(tg[i][0], tg[i][1])); });
     let gone = false, raf = 0, io = null;
     const go = () => {
       if (gone) return; gone = true;
@@ -2874,7 +2910,7 @@ class Component extends DCLogic {
         const step = (t) => {
           const p = Math.min(1, (t - t0) / 1600);
           const e = 1 - Math.pow(1 - p, 3);
-          els.forEach((el, i) => { if (el && tg[i]) el.textContent = fmt(tg[i][0] * e, tg[i][1]); });
+          els.forEach((el, i) => { if (el && tg[i]) this._zPut(el, fmt(tg[i][0] * e, tg[i][1]), fmt(tg[i][0], tg[i][1])); });
           if (p < 1) raf = requestAnimationFrame(step);
         };
         raf = requestAnimationFrame(step);
@@ -3256,8 +3292,50 @@ class Component extends DCLogic {
     document.addEventListener('keydown', this._zKey, true);
     document.addEventListener('pointerdown', this._zPtr, true);
   }
+  // numeri dell'apertura in Jost (16/12/2026, un carattere solo): i quattro contatori della P8 scrivono da qui (sezioni.py
+  // fa passare da _zPut, con il valore finale, le loro scritture del testo). Come nella Sipario:
+  // - il decimale di «18,1» sta in uno span .zdec che lo avvicina alla virgola;
+  // - le cifre di Jost sono proporzionali e cambiano larghezza mentre corrono: i numeri seguiti da un'unità («mld €», «%»,
+  //   «mila») tengono il bordo destro dove cade a fine corsa, con un margine a sinistra misurato su una copia nascosta del
+  //   valore finale (_zHold); a fine corsa il margine vale zero. Le misure prese prima che arrivi Jost sarebbero del
+  //   carattere di riserva: a ogni carattere caricato si rifanno.
+  _zTxt(e, v) {
+    const k = v.indexOf(',');
+    e.textContent = k < 0 ? v : v.slice(0, k + 1);
+    if (k < 0) return;
+    const d = document.createElement('span');
+    d.className = 'zdec';
+    d.textContent = v.slice(k + 1);
+    e.appendChild(d);
+  }
+  _zPut(el, t, fin) {
+    if (!el) return;
+    this._zTxt(el, t);
+    el._zV = [t, fin];
+    this._zHold(el);
+    if (!this._zFl && document.fonts && document.fonts.addEventListener) {
+      this._zFl = () => (this.cnt || []).forEach((e) => { if (e && e._zV) this._zHold(e); });
+      document.fonts.addEventListener('loadingdone', this._zFl);
+    }
+  }
+  _zHold(el) {
+    const [t, fin] = el._zV;
+    el.style.paddingLeft = '';
+    el.style.marginLeft = '';
+    if (t === fin || !el.nextElementSibling || !el.parentNode || !el.isConnected || typeof getComputedStyle !== 'function') return;
+    const g = el.cloneNode(false);
+    this._zTxt(g, fin);
+    g.setAttribute('aria-hidden', 'true');
+    g.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;pointer-events:none';
+    el.parentNode.appendChild(g);
+    const dw = parseFloat(getComputedStyle(g).width) - parseFloat(getComputedStyle(el).width);
+    g.remove();
+    if (dw > .05) el.style.paddingLeft = dw + 'px';
+    else if (dw < -.05) el.style.marginLeft = dw + 'px';
+  }
   _zStop() {
     if (this._zFit) window.removeEventListener('resize', this._zFit);
+    if (this._zFl && document.fonts && document.fonts.removeEventListener) document.fonts.removeEventListener('loadingdone', this._zFl);
     if (this._zSc) window.removeEventListener('scroll', this._zSc);
     if (this._zFoc) document.removeEventListener('focusin', this._zFoc);
     if (this._zKey) document.removeEventListener('keydown', this._zKey, true);
@@ -3366,13 +3444,13 @@ class Component extends DCLogic {
     if (!els.length) return;
     const tg = [[18.1, 1], [48, 0], [500, 0], [650, 0]];
     const fmt = (v, d) => (d ? v.toFixed(d).replace('.', ',') : String(Math.round(v)));
-    els.forEach((el, i) => { if (el && tg[i]) el.textContent = fmt(0, tg[i][1]); });
+    els.forEach((el, i) => { if (el && tg[i]) this._zPut(el, fmt(0, tg[i][1]), fmt(tg[i][0], tg[i][1])); });
     this._to = setTimeout(() => {
       const t0 = performance.now();
       const step = (t) => {
         const p = Math.min(1, (t - t0) / 1700);
         const e = 1 - Math.pow(1 - p, 3);
-        els.forEach((el, i) => { if (el && tg[i]) el.textContent = fmt(tg[i][0] * e, tg[i][1]); });
+        els.forEach((el, i) => { if (el && tg[i]) this._zPut(el, fmt(tg[i][0] * e, tg[i][1]), fmt(tg[i][0], tg[i][1])); });
         if (p < 1) this._raf = requestAnimationFrame(step);
       };
       this._raf = requestAnimationFrame(step);
