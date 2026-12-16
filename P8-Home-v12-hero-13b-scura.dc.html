@@ -3173,6 +3173,36 @@ body{margin:0}
 .p8 .zf3 .evs{background:transparent}
 .p8 .zft{z-index:6}
 /* @@fogli:fine */
+/* @@ombre:inizio — OMBRE (16/12/2026). Scelta dell'utente: «procedi con consigliata», cioè la prova A «Come il menu».
+   Via le ombre profonde. Restano: un alone morbido sulle card bianche su fondo bianco (versioni bianche, anche su telefono e
+   tablet) e l'ombra della testata quando la pagina scorre. Nelle versioni blu nessuna ombra.
+   Fuori dal livello p8, quindi vince sulle sue regole; nelle sezioni i selettori hanno «html» davanti per vincere sulle regole
+   delle parti portate. Lo mette ombre.py (cosmetica-italia-strumenti-hero/ombre): si può rilanciare, sostituisce il blocco. */
+.p8{--ombra-morbida:0 4px 24px -4px rgba(32,50,98,.1)}
+/* Apertura «Lastre»: niente ombra sotto le lastre e intorno alla persona */
+.p8.hx-11 .hv11-s .a,.p8.hx-11 .hv11-s .b{--ssa:none;--ssb:none}
+.p8.hx-11 .hvs{filter:none}
+/* colonna dei numeri (computer) e lastra dei numeri (telefono): alone morbido nella bianca, niente nella blu */
+.p8.hx-11.hx-w .hero .h-ins{--gs:var(--ombra-morbida);--gs2:var(--ombra-morbida)}
+.p8.hx-11.hx-d .hero .h-ins{--gs:none;--gs2:none}
+/* Apertura «Nel riquadro»: card dei numeri con l'alone morbido nella bianca (computer, telefono e tablet), niente nella blu */
+.p8.hx-13.hx-w{--ksh:var(--ombra-morbida)}
+.p8.hx-13.hx-d{--ksh:none}
+/* Telefono e tablet: capsula dei temi e capsula dei pulsanti sopra la foto */
+.p8.hx-w .hvt{--caps:var(--ombra-morbida)}
+.p8.hx-d .hvt{--caps:none}
+@media (max-width:1080px){html .p8.hx-w .hero .h-ctas{box-shadow:var(--ombra-morbida)}html .p8.hx-d .hero .h-ctas{box-shadow:none}}
+@media (min-width:641px) and (max-width:1080px) and (min-aspect-ratio:5/4){html .p8.hx-w .hero .h-ctas{box-shadow:none}}
+/* Agenda: nessuna ombra, né sotto le card né sotto «Ultima circolare» e «Entra nell'area riservata» */
+html .zm .m-mo-t,html .zm .m-mo-blue,html .zm .m-mo-ent{box-shadow:none}
+/* Servizi: niente ombra sotto le foto né dietro le scritte */
+html .zs .s-sv-card{box-shadow:none}
+html .zs .s-sv-top,html .zs .s-sv-card .s-lab,html .zs .s-sv-card:not(.s-is-on) .s-lab{text-shadow:none}
+/* In evidenza: niente ombra sotto le foto, nemmeno al passaggio del mouse */
+.p8 .evd-card,.p8 .evd-card:hover{box-shadow:none}
+/* Footer: niente ombra sotto «Iscriviti» */
+html .zm .m-btn-white{box-shadow:none}
+/* @@ombre:fine */
 </style>
 </helmet>
 <div class="p8 p8n p8t hx hx-1 hx-13 hx-13b hx-kc hx-f1 hx-l2 hx-tm hx-tp hx-in hx-i2 hx-xl hx-fq hx-tg hx-d">
