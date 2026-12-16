@@ -2547,17 +2547,20 @@ body{margin:0}
 }
 /* @@sezioni:p8-fine */
 /* @@sezioni:inizio — SEZIONI SOTTO L'APERTURA E SCORRIMENTO A FOGLI (16/12/2026, generato da sezioni.py: non modificarlo qui)
-   Richiesta: scorrimento come P11-Home-sipario-bianca; dopo l'apertura i servizi della Sipario bianca e subito dopo
-   l'agenda della P15 (un foglio, come servizi e agenda nella Sipario); poi «In evidenza» e «Associarsi» della P8 v1.2,
-   uguali (un foglio bianco); footer della P15 con Instagram, LinkedIn e Facebook.
+   Richiesta: scorrimento come P11-Home-sipario-bianca; dopo l'apertura l'agenda della P15 e subito dopo i servizi della
+   Sipario bianca (prima il calendario, poi i servizi); poi «In evidenza» e «Associarsi» della P8 v1.2, uguali; footer
+   della P15 con Instagram, LinkedIn e Facebook.
    - Lo stile della P8 sta tutto nel livello p8 (@layer, sopra): le regole delle sezioni portate, fuori dal livello,
      vincono sempre sulle sue regole generiche (a, a:hover, h1-h3…). Le classi delle sezioni portate hanno un prefisso
      (s- dalla Sipario, m- dalla P15): nessuna regola della P8 le tocca, e viceversa.
    - Le sezioni portate restano al 100% anche dove la P8 è all'80% (zoom 1,25 dentro lo zoom ,8), come nelle pagine
      originali; ognuna è un contenitore «site» largo quanto la pagina, così cqi e container query funzionano come là.
-   - Fogli (solo desktop dal vivo, data-cov sulla radice, --st per foglio: _zStick): l'apertura resta ferma e il foglio
-     chiaro le sale sopra mentre lei sfuma (--hs: testo, foto e velo); il foglio dei servizi e dell'agenda resta fermo
-     quando il suo fondo arriva in fondo alla finestra e il foglio bianco gli sale sopra. Il footer arriva normale.
+   - Fogli (solo desktop dal vivo, data-cov sulla radice, --st per foglio: _zStick): l'apertura resta ferma e il primo
+     foglio le sale sopra mentre lei sfuma (--hs: testo, foto e velo); ogni foglio resta fermo quando il suo fondo arriva
+     in fondo alla finestra e il successivo gli sale sopra. Dal 16/12 un foglio per sezione: zf1 agenda, zf2 servizi,
+     zf3 In evidenza, zf4 Associarsi (fondi alternati e z-index nel blocco @@fogli, in fondo allo stile); zl1 (agenda e
+     servizi) e zl2 (In evidenza e Associarsi) restano come gruppi, le regole qui sotto valgono per i gruppi. Il footer
+     arriva normale.
      Bordi dritti, niente ombre né veli sui fogli chiari. Altrove (telefono, tablet, finestre basse o altissime,
      «riduci movimento») i fogli scorrono come una pagina normale. */
 
@@ -2599,7 +2602,7 @@ body{margin:0}
   font-family:var(--sans);font-size:17px;font-weight:500;font-style:normal;line-height:1.55;letter-spacing:normal;word-spacing:normal;
   text-transform:none;text-align:start;white-space:normal;font-variant-numeric:normal;font-feature-settings:normal;text-wrap:wrap;
   color:var(--fg2);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-/* l'agenda sta sul foglio dei servizi (come nella Sipario): il suo fondo bianco lascia vedere quello del foglio */
+/* l'agenda sta su un foglio chiaro (come nella Sipario): il suo fondo bianco lascia vedere quello del foglio */
 .p8 .zl1 .zm [data-bg]{background:transparent}
 /* e sta nella colonna dei servizi: stessi margini (nella P15 la colonna era più stretta, 1380 px con margini del 4,4%) */
 .p8 .zl1 .zm .m-wrap{max-width:1600px;padding-left:clamp(20px,3.3cqi,56px);padding-right:clamp(20px,3.3cqi,56px)}
@@ -2986,6 +2989,190 @@ body{margin:0}
 .p8 .zs .s-sv-card.s-is-on{flex-grow:2.6}
 }
 /* @@larghezze:fine */
+/* @@testate:inizio — SEZIONI COERENTI: STESSA TESTATA, STESSI DETTAGLI (16/12/2026, testate.css via sezioni.py)
+   L'utente: «dobbiamo uniformare le sezioni e renderlo un po tutto coerente, ad esempio titolo e descrizione di ogni
+   sezione sono fatte in maniera diversa … i sottotitoli in alto sopra il titolo sono diversi … Devi fare tutto coerente
+   mantenendo come focus principale che deve ovviamente stare bene e armonioso».
+   Prima, a 1440 px: quattro occhielli diversi (pennellata della P15 nell'agenda, testo semplice della Sipario nei servizi,
+   righetta della v1.2 in «In evidenza» e «Associarsi»), titoli da 68, 56, 42 e 40 px, due in grassetto 800 con una parte
+   in blu, descrizioni da 16 a 18 px in tre colori e in due posizioni, spazi diversi in ogni sezione.
+   Ora una testata sola, presa dall'apertura:
+   - occhiello come quello dell'apertura: maiuscoletto Jost 12 px 700, spaziatura .12em, blu #1F59A1, con un puntino
+     fermo da 7 px (nell'apertura il puntino pulsa; qui resta fermo); nel footer azzurro #95C1DE;
+   - titolo Jost 300 blu notte #203262, clamp(36px, 3,9%, 60px), interlinea 1,04, spaziatura -.035em, senza parole colorate
+     e senza punto finale (come il titolo dell'apertura);
+   - descrizione Jost 400 17 px, interlinea 1,6, #44527C; nelle sezioni a tutta larghezza (agenda, servizi, In evidenza) sta a
+     destra del titolo, in una colonna di 440 px allineata in basso, con sotto la nota o il link della sezione; in
+     «Associarsi», dove a destra c'è l'orbita, sta sotto il titolo; su tablet e telefono sempre sotto il titolo;
+   - spazi: occhiello-titolo 22 px, testata-contenuto clamp(40px, 4%, 60px), ogni sezione clamp(72px, 7,5%, 112px) sopra e sotto.
+   E dentro le sezioni: titoli delle card senza grassetto (In evidenza come i servizi), card grandi con raggio 30 px,
+   capsule e pulsanti senza contorno, pulsanti e link in Jost 600, frecce → come nell'apertura, maiuscoletti con la stessa
+   spaziatura. Non cambiano colori di fondo, foto, contenuti delle card, ingressi né scorrimento.
+   Poi (16/12, scelta dell'utente) i pulsanti dell'apertura e di «Associarsi» nella capsula di vetro della Sipario bianca:
+   è l'unica parte di questo blocco che tocca l'apertura.
+   Due mondi: dentro .zw (agenda, servizi, footer) i valori qui sotto sono quelli a schermo; nella P8 («In evidenza»,
+   «Associarsi», zoom ,8 da 1081 px) i px si moltiplicano per --hz, che vale quanto lo zoom di .zw rispetto alla P8
+   (1,25 da 1081 px; 1 sotto, e nella 11 da 2400 px): a schermo le due parti hanno le stesse misure. Le percentuali (cqi)
+   sono già uguali a schermo nei due mondi. Le regole della P8 stanno nel livello p8, quindi queste, fuori dal livello,
+   vincono sempre; il colore bianco del link di «In evidenza» è !important nel livello e si cambia con -webkit-text-fill-color. */
+.p8{--hz:1}
+@media (min-width:1081px){.p8{--hz:1.25}}
+@media (min-width:2400px){.p8.hx-11{--hz:1}}
+
+/* ----- occhiello ----- */
+/* blocco a sé (flex, largo quanto il testo): niente riga del contenitore, il cui interlinea cambia fra i due mondi */
+.p8 .zm .m-lab,.p8 .zs .s-sh .s-lab{display:flex;width:fit-content;align-items:center;gap:12px;font-family:inherit;font-size:12px;font-weight:700;line-height:1.3;letter-spacing:.12em;text-transform:uppercase}
+.p8 .zs .s-sh .s-lab{color:#1F59A1}
+.p8 :is(.evs,.so8) .eyebrow{display:flex;width:fit-content;gap:calc(12px * var(--hz));font-size:calc(12px * var(--hz));font-weight:700;line-height:1.3;letter-spacing:.12em;color:#1F59A1}
+.p8 .zm .m-lab::before,.p8 .zs .s-sh .s-lab::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:currentColor;rotate:none;translate:0 -.5px}
+.p8 :is(.evs,.so8) .eyebrow::before{flex:none;width:calc(7px * var(--hz));height:calc(7px * var(--hz));border-radius:50%;background:currentColor;translate:0 calc(-.5px * var(--hz))}
+
+/* ----- titolo ----- */
+.p8 .zm .m-ag .m-h2,.p8 .zs .s-sh .s-h2{margin-top:22px;max-width:14em;font-size:clamp(36px,3.9cqi,60px);font-weight:300;line-height:1.04;letter-spacing:-.035em;color:#203262}
+.p8 :is(.evh,.so8-txt) h2{margin-top:calc(22px * var(--hz));max-width:14em;font-size:clamp(calc(36px * var(--hz)),3.9cqi,calc(60px * var(--hz)));font-weight:300;line-height:1.04;letter-spacing:-.035em;color:#203262}
+.p8 :is(.evh-hl,.so8-hl){padding-bottom:0;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit;-webkit-text-fill-color:currentColor}
+
+/* ----- descrizione ----- */
+.p8 .zm .m-ag .m-ag-lead,.p8 .zs .s-sh .s-sh-p{max-width:none;margin:0;font-size:17px;font-weight:400;line-height:1.6;color:#44527C}
+.p8 :is(.evh-r p,.so8-lead){font-size:calc(17px * var(--hz));font-weight:400;line-height:1.6;color:#44527C}
+.p8 .evh-r p{max-width:none}
+.p8 .so8-lead{margin-top:calc(24px * var(--hz));max-width:26em}
+
+/* ----- testata a due colonne: titolo a sinistra, descrizione (e nota o link) a destra, allineate in basso ----- */
+.p8 .zm .m-ag .m-sh-2,.p8 .zs .s-sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:0 clamp(32px,5cqi,96px);align-items:end}
+.p8 .evs .evh{grid-template-columns:minmax(0,1fr) minmax(0,calc(440px * var(--hz)));gap:0 clamp(calc(32px * var(--hz)),5cqi,calc(96px * var(--hz)));align-items:end;padding-bottom:0;border-bottom:0}
+.p8 .zm .m-sh-r{display:flex;flex-direction:column;align-items:flex-start;gap:22px;min-width:0}
+.p8 .zm .m-sh-r .m-ag-upd{justify-self:auto}
+.p8 .evh-r{gap:calc(22px * var(--hz))}
+
+/* ----- spazi: testata-contenuto e sezioni ----- */
+.p8 .zm .m-ag .m-mo{margin-top:clamp(40px,4cqi,60px)}
+.p8 .zs .s-sh{margin-bottom:clamp(40px,4cqi,60px)}
+.p8 .evs .evh{margin-bottom:clamp(calc(40px * var(--hz)),4cqi,calc(60px * var(--hz)))}
+.p8 .zm .m-ag.m-sec,.p8 .zs .s-sec.s-sv{padding:clamp(72px,7.5cqi,112px) 0}
+.p8 :is(.evs,.so8).sec{padding:clamp(calc(72px * var(--hz)),7.5cqi,calc(112px * var(--hz))) 0}
+
+/* ----- link della testata di «In evidenza»: come «Tutte le notizie» nell'agenda (testo e cerchio con la freccia) ----- */
+.p8 .evh-r .pill-navy{height:auto;gap:calc(12px * var(--hz));padding:0;background:none;-webkit-text-fill-color:#203262;font-size:calc(16px * var(--hz));font-weight:600;line-height:1.3}
+.p8 .evh-r .pill-navy:hover{background:none}
+.p8 .evh-r .pill-navy .go{width:calc(38px * var(--hz));height:calc(38px * var(--hz));background:rgba(32,50,98,.11);color:#203262;transition:background-color .3s,color .3s,transform .45s cubic-bezier(.22,.8,.2,1)}
+.p8 .evh-r .pill-navy:hover .go{background:#203262;color:#fff;transform:translateX(calc(4px * var(--hz)))}
+.p8 .evh-r .pill-navy .go .ic{width:calc(16px * var(--hz));height:calc(16px * var(--hz))}
+
+/* ----- pulsanti dell'apertura e di «Associarsi»: la capsula di vetro della Sipario bianca -----
+   L'utente (16/12): «per i pulsanti pensavo di farli come quelli della hero di P11-Home-sipario-bianca … più moderni e
+   coerenti», poi «via anche ad associarsi». Una capsula di vetro con dentro il pulsante pieno blu notte, con la freccia
+   in un tondo bianco, e la seconda azione a testo («Diventa socio», «Imprese associate»), come l'apertura e «Associarsi»
+   della Sipario bianca: pulsanti da 44 px in una capsula da 54, Jost 500 15 px. Nelle aperture blu i colori si
+   invertono. Fino a 1080 px i pulsanti dell'apertura stanno sopra la foto (non nei tablet orizzontali): lì il vetro è
+   pieno, come quello del vecchio «Diventa socio». Sul telefono la capsula dell'apertura va da margine a margine con il
+   pulsante che si allarga, come nella Sipario; in «Associarsi» le due azioni vanno una sotto l'altra. */
+.p8 :is(.hero .h-ctas,.so8 .so8-cta){display:flex;flex-wrap:nowrap;align-items:center;gap:calc(2px * var(--hz));width:fit-content;max-width:100%;padding:calc(5px * var(--hz));border-radius:999px;background:rgba(32,50,98,.06);box-shadow:none}
+.p8 .so8 .so8-cta{margin-top:calc(32px * var(--hz))}
+.p8 :is(.hero .h-ctas .btn,.so8 .so8-cta>a){display:inline-flex;align-items:center;flex:none;min-height:calc(44px * var(--hz));height:auto;margin:0;border:0;border-radius:999px;font-family:inherit;font-size:calc(15px * var(--hz));font-weight:500;line-height:1.2;letter-spacing:-.005em;white-space:nowrap;text-decoration:none;box-shadow:none;translate:none;transition:background-color .3s,color .3s}
+/* pulsante pieno: blu notte, freccia nel tondo bianco */
+.p8 :is(.hero .h-ctas .btn-white,.so8 .so8-btn){justify-content:space-between;gap:calc(10px * var(--hz));padding:0 calc(7px * var(--hz)) 0 calc(22px * var(--hz));background:#203262;-webkit-text-fill-color:#fff}
+.p8 :is(.hero .h-ctas .btn-white,.so8 .so8-btn):hover{background:#2A4183;box-shadow:none;translate:none}
+.p8 :is(.hero .h-ctas .btn-white,.so8 .so8-btn) .go{flex:none;width:calc(32px * var(--hz));height:calc(32px * var(--hz));margin:0;border-radius:50%;background:#fff;color:#203262;-webkit-text-fill-color:currentColor;transition:transform .5s cubic-bezier(.22,.8,.2,1)}
+.p8 :is(.hero .h-ctas .btn-white,.so8 .so8-btn) .go .ic{width:calc(16px * var(--hz));height:calc(16px * var(--hz))}
+.p8 :is(.hero .h-ctas .btn-white,.so8 .so8-btn):hover .go{transform:translateX(calc(3px * var(--hz)))}
+/* seconda azione a testo */
+.p8 :is(.hero .h-ctas .btn-glass,.so8 .gpill){justify-content:center;padding:0 calc(22px * var(--hz)) 0 calc(16px * var(--hz));background:transparent;-webkit-text-fill-color:#203262;-webkit-backdrop-filter:none;backdrop-filter:none}
+.p8 :is(.hero .h-ctas .btn-glass,.so8 .gpill):hover{background:rgba(32,50,98,.1);box-shadow:none}
+/* aperture blu: pulsante bianco con il tondo blu notte, seconda azione bianca */
+.p8.hx-d .hero .h-ctas{background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+.p8.hx-d .hero .h-ctas .btn-white{background:#fff;-webkit-text-fill-color:#203262}
+.p8.hx-d .hero .h-ctas .btn-white:hover{background:#E8EEFF}
+.p8.hx-d .hero .h-ctas .btn-white .go{background:#203262;color:#fff}
+.p8.hx-d .hero .h-ctas .btn-glass{-webkit-text-fill-color:#fff}
+.p8.hx-d .hero .h-ctas .btn-glass:hover{background:rgba(255,255,255,.12)}
+/* fino a 1080 px sopra la foto: vetro pieno */
+@media (max-width:1080px){
+.p8.hx-w .hero .h-ctas{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 14px 30px -18px rgba(32,50,98,.45)}
+.p8.hx-d .hero .h-ctas{background:rgba(13,28,78,.55);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 14px 30px -18px rgba(2,8,34,.7)}
+}
+/* tablet orizzontali: sotto il testo, vetro leggero come su desktop */
+@media (min-width:641px) and (max-width:1080px) and (min-aspect-ratio:5/4){
+.p8.hx-w .hero .h-ctas{background:rgba(32,50,98,.06);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.p8.hx-d .hero .h-ctas{background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);box-shadow:none}
+}
+/* telefono: capsula dell'apertura da margine a margine, il pulsante pieno si allarga (come nella Sipario) */
+@media (max-width:640px){
+.p8 .hero .h-ctas{justify-self:stretch;width:auto}
+.p8 .hero .h-ctas .btn-white{flex:1 1 auto}
+.p8 .hero .h-ctas .btn-glass{padding:0 18px 0 14px}
+}
+/* telefoni stretti (sotto 360 px): la riga a 15 px non ci sta più, si stringe a 14 px */
+@media (max-width:359px){
+.p8 .hero .h-ctas .btn{font-size:14px}
+.p8 .hero .h-ctas .btn-white{gap:8px;padding:0 6px 0 16px}
+.p8 .hero .h-ctas .btn-glass{padding:0 12px 0 10px}
+}
+.p8 .so8-n{font-weight:600}
+
+/* ----- card ----- */
+.p8 .zm .m-mo-t{border-radius:30px}
+.p8 .evd-card{border-radius:calc(30px * var(--hz))}
+/* titoli delle card di «In evidenza» come quelli dei servizi: peso 400, stessa misura della card aperta e di quelle chiuse */
+.p8 .evd-t{font-size:clamp(calc(22px * var(--hz)),1.75cqi,calc(30px * var(--hz)));font-weight:400;line-height:1.12;letter-spacing:-.02em}
+.p8 .evd-big .evd-t{font-size:clamp(calc(28px * var(--hz)),2.6cqi,calc(42px * var(--hz)));line-height:1.06;letter-spacing:-.025em}
+.p8 .evd-date{font-size:calc(14px * var(--hz));font-weight:600;color:rgba(255,255,255,.9)}
+.p8 .evd-d{font-size:calc(16px * var(--hz));color:rgba(255,255,255,.84)}
+/* capsule sulle foto: maiuscoletto 12 px, velo scuro, senza contorno (In evidenza e servizi) */
+.p8 :is(.evd-chip,.evd-badge){height:calc(30px * var(--hz));padding:0 calc(13px * var(--hz));border:0;font-size:calc(12px * var(--hz));font-weight:700;letter-spacing:.1em}
+.p8 .evd-chip{background:rgba(12,13,18,.32)}
+.p8 .zs .s-sv-card .s-sv-k{border:0;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+/* pulsante bianco nelle card: testo e cerchio blu notte con la freccia, in In evidenza e nei servizi */
+.p8 .evd-go{height:calc(42px * var(--hz));font-size:calc(14px * var(--hz));font-weight:600}
+.p8 .evd-go .go{width:calc(30px * var(--hz));height:calc(30px * var(--hz))}
+.p8 .zs .s-sv-card .s-btn-white{gap:10px;min-height:42px;padding:0 6px 0 18px;border:0;font-size:14px;font-weight:600}
+.p8 .zs .s-sv-card .s-btn-white .s-ar{box-sizing:content-box;width:16px;height:16px;padding:7px;border-radius:50%;background:#203262;color:#fff}
+/* nella card aperta i tre pulsanti devono stare su una riga come prima (a 1440 px 466 px su 493): niente bordo, capsule
+   velate con 14 px di margine interno */
+.p8 .zs .s-sv-card .s-pill{padding:0 14px;border:0;background:rgba(255,255,255,.16);font-weight:600}
+.p8 .zs .s-sv-card .s-pill:hover{background:rgba(255,255,255,.28)}
+
+/* ----- link, pulsanti e maiuscoletti dell'agenda e del footer: Jost 600, spaziatura .12em ----- */
+.p8 .zm :is(.m-lk,.m-mo-ent,.m-btn){font-weight:600}
+.p8 .zm .m-mb-k{letter-spacing:.12em}
+.p8 .zm .m-ft-mh{font-size:12px;letter-spacing:.12em}
+.p8 .zm .m-ft-h{margin-top:22px}
+
+/* ----- tablet e telefono: testata in colonna, descrizione sotto il titolo ----- */
+@container site (max-width:1080px){
+.p8 .zm .m-ag .m-sh-2,.p8 .zs .s-sh,.p8 .evs .evh{grid-template-columns:minmax(0,1fr)}
+/* descrizione 24 px sotto il titolo, come in «Associarsi» */
+.p8 .zm .m-sh-r,.p8 .zs .s-sh .s-sh-p,.p8 .evh-r{margin-top:24px}
+.p8 .zm .m-sh-r,.p8 .evh-r{gap:18px}
+.p8 .zm .m-ag .m-ag-lead,.p8 .zs .s-sh .s-sh-p,.p8 :is(.evh-r p,.so8-lead){max-width:36em}
+}
+@container site (max-width:760px){
+.p8 .evd-t,.p8 .evd-big .evd-t{font-size:28px;line-height:1.08}
+}
+@container site (max-width:640px){
+.p8 .zm .m-ag .m-ag-lead,.p8 .zs .s-sh .s-sh-p,.p8 :is(.evh-r p,.so8-lead){font-size:16px}
+.p8 .zm .m-mo-t{border-radius:26px}
+/* «Associarsi»: le due azioni una sotto l'altra nella capsula, come nella Sipario */
+.p8 .so8 .so8-cta{flex-direction:column;align-items:stretch;width:100%;border-radius:28px}
+}
+/* @@testate:fine */
+/* @@fogli:inizio — UN FOGLIO PER SEZIONE (16/12/2026)
+   L'utente: «perche in "lastre" e "nel riquadro" lo scroll non è uguale dappertutto? … in agenda va verso alto poi
+   servizi è normale poi in evidenza va verso alto e poi Associarsi torna normale». Prima i fogli erano due (agenda e
+   servizi; In evidenza e Associarsi) e l'effetto della Sipario c'era solo al cambio di foglio. Ora ogni sezione è un
+   foglio suo: sale sopra la precedente, che resta ferma. Il footer arriva normale, come nella Sipario.
+   Fondi alternati: sui fogli chiari niente righe né ombre, quindi due fogli dello stesso colore non avrebbero un bordo
+   visibile. Agenda #F4F7FB, servizi bianchi, In evidenza #F4F7FB, Associarsi bianco.
+   zl1 e zl2 restano sui fogli come gruppi (le regole scritte per agenda e servizi o per In evidenza e Associarsi
+   continuano a valere); zf1…zf4 sono i quattro fogli. Lo script non cambia: lavora già su tutti i figli di main con
+   data-sht. */
+.p8 main>.zf1{z-index:2;background:#F4F7FB}
+.p8 main>.zf2{z-index:3;background:#fff}
+.p8 main>.zf3{z-index:4;background:#F4F7FB}
+.p8 main>.zf4{z-index:5;background:#fff}
+.p8 .zf3 .evs{background:transparent}
+.p8 .zft{z-index:6}
+/* @@fogli:fine */
 </style>
 </helmet>
 <div class="p8 p8n p8t hx hx-1 hx-13 hx-13a hx-kc hx-f1 hx-l2 hx-tm hx-tp hx-in hx-i2 hx-xl hx-fq hx-tg hx-w">
@@ -3097,14 +3284,14 @@ body{margin:0}
 <span class="zveil" aria-hidden="true"></span>
 </section>
 
-<!-- @@sezioni:inizio · agenda della P15 e servizi della Sipario bianca (un foglio), In evidenza e Associarsi della P8 v1.2 (un foglio), footer della P15: sezioni.py, 16/12/2026 -->
-<div class="zsht zl1" data-sht="l">
+<!-- @@sezioni:inizio · un foglio per sezione: agenda della P15, servizi della Sipario bianca, In evidenza e Associarsi della P8 v1.2; footer della P15: sezioni.py, 16/12/2026 -->
+<div class="zsht zl1 zf1" data-sht="l">
 <div class="zw zm">
 <section class="m-ag m-sec" id="agenda" data-bg="p" data-rv="ag" aria-labelledby="p8-ag-h">
 <div class="m-wrap">
 <div class="m-sh m-sh-2">
-<div><p class="m-lab m-rv-f">In agenda</p><h2 id="p8-ag-h" class="m-h2 m-rv-t">Il mese di Cosmetica Italia, a colpo d’occhio.</h2><p class="m-ag-lead m-rv-u" style="--d:260ms">I prossimi appuntamenti, le ultime circolari per gli associati e le notizie in evidenza, in un’unica bacheca.</p></div>
-<p class="m-ag-upd m-rv-u" style="--d:340ms"><i aria-hidden="true"></i>{{ zAgNote }}</p>
+<div><p class="m-lab m-rv-f">In agenda</p><h2 id="p8-ag-h" class="m-h2 m-rv-t">Il mese di Cosmetica Italia, a colpo d’occhio</h2></div>
+<div class="m-sh-r"><p class="m-ag-lead m-rv-u" style="--d:260ms">I prossimi appuntamenti, le ultime circolari per gli associati e le notizie in evidenza, in un’unica bacheca.</p><p class="m-ag-upd m-rv-u" style="--d:340ms"><i aria-hidden="true"></i>{{ zAgNote }}</p></div>
 </div>
 <div class="m-mo">
 <div class="m-mo-c">
@@ -3151,6 +3338,9 @@ body{margin:0}
 </div>
 </section>
 </div>
+</div>
+
+<div class="zsht zl1 zf2" data-sht="l">
 <div class="zw zs">
 <section class="s-sec s-sv" aria-labelledby="p8-sv">
 <div class="s-wrap">
@@ -3182,12 +3372,12 @@ body{margin:0}
 </div>
 </div>
 
-<div class="zsht zl2" data-sht="l">
+<div class="zsht zl2 zf3" data-sht="l">
 <section class="sec evs" aria-labelledby="p8-ev">
 <div class="wrap">
 <div class="evh">
 <div><p class="eyebrow">In evidenza</p><h2 id="p8-ev">Iniziative, analisi e <span class="evh-hl">prospettive per il settore</span></h2></div>
-<div class="evh-r"><p>Le analisi del Centro Studi, gli appuntamenti e i progetti con cui l’associazione racconta l’industria cosmetica italiana.</p><a class="pill-navy" href="https://www.cosmeticaitalia.it/elenco-notizie/">Tutte le notizie<span class="sr"> (sito esterno)</span><span class="go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a></div>
+<div class="evh-r"><p>Le analisi del Centro Studi, gli appuntamenti e i progetti con cui l’associazione racconta l’industria cosmetica italiana.</p><a class="pill-navy" href="https://www.cosmeticaitalia.it/elenco-notizie/">Tutte le notizie<span class="sr"> (sito esterno)</span><span class="go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></div>
 </div>
 <ul class="evd" ref="{{ setEvRef }}">
 <li class="evd-card evd-big" style="--n:0"><a class="evd-a" href="https://www.cosmeticaitalia.it/sostenibilita/osservatorio-sulla-sostenibilita/">
@@ -3211,7 +3401,9 @@ body{margin:0}
 </ul>
 </div>
 </section>
+</div>
 
+<div class="zsht zl2 zf4" data-sht="l">
 <section class="sec so8" id="socio" aria-labelledby="p8-socio">
 <div class="wrap">
 <div class="so8-card" ref="{{ setSoRef }}">
@@ -3221,8 +3413,8 @@ body{margin:0}
 <h2 id="p8-socio">Cresci con l’associazione di <span class="so8-hl">tutta la filiera</span></h2>
 <p class="so8-lead">Rappresentanza, informazione e servizi per le imprese della cosmetica: scopri i requisiti e come aderire.</p>
 <div class="so8-cta">
-<a class="so8-btn" href="https://www.cosmeticaitalia.it/diventa-socio/per-quali-ragioni-conviene-associarsi-a-cosmetica-italia/">Requisiti e adesione<span class="sr"> (sito esterno)</span><span class="go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
-<a class="gpill" href="https://www.cosmeticaitalia.it/associazione/Organismi-associativi/imprese-associate/">Imprese associate<span class="sr"> (sito esterno)</span><span class="go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a>
+<a class="so8-btn" href="https://www.cosmeticaitalia.it/diventa-socio/per-quali-ragioni-conviene-associarsi-a-cosmetica-italia/">Requisiti e adesione<span class="sr"> (sito esterno)</span><span class="go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+<a class="gpill" href="https://www.cosmeticaitalia.it/associazione/Organismi-associativi/imprese-associate/">Imprese associate<span class="sr"> (sito esterno)</span></a>
 </div>
 </div>
 <div class="so8-orb">
@@ -3243,7 +3435,7 @@ body{margin:0}
 <div class="m-wrap">
 <div class="m-ft-top">
 <div class="m-rv-u"><img class="m-ft-logo" src="./assets/36177f9c5a71babc9e46fe5220b0b522.png" alt="Cosmetica Italia — Associazione Nazionale Imprese Cosmetiche" width="1006" height="212" loading="lazy" decoding="async"><p class="m-ft-about">Cosmetica Italia rappresenta le imprese cosmetiche in Italia e in Europa. Aderisce a Federchimica e a Confindustria.</p><ul class="m-ft-soc"><li><a class="m-pill" href="https://www.instagram.com/associazionecosmeticaitalia/">Instagram<span class="m-sr"> (sito esterno)</span><svg class="m-ic m-ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a></li><li><a class="m-pill" href="https://www.linkedin.com/company/cosmetica-italia">LinkedIn<span class="m-sr"> (sito esterno)</span><svg class="m-ic m-ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a></li><li><a class="m-pill" href="https://www.facebook.com/CosmeticaItaliaAssociazione">Facebook<span class="m-sr"> (sito esterno)</span><svg class="m-ic m-ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a></li></ul></div>
-<div class="m-rv-u" style="--d:140ms"><p class="m-lab">Newsletter</p><h2 class="m-ft-h">Le novità del settore, nella tua casella.</h2><form class="m-ft-form" onSubmit="{{ onNews }}"><label class="m-sr" for="p8-nl-mail">Email per la newsletter</label><input id="p8-nl-mail" type="email" autocomplete="email" placeholder="La tua email"><button class="m-btn m-btn-white" type="submit">Iscriviti<svg class="m-ic m-ic-s m-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></form><sc-if value="{{ newsSent }}" hint-placeholder-val="{{ false }}"><p class="m-ft-msg" role="status"><span class="m-demo-tag">Demo</span>Nessuna iscrizione è stata inviata.</p></sc-if></div>
+<div class="m-rv-u" style="--d:140ms"><p class="m-lab">Newsletter</p><h2 class="m-ft-h">Le novità del settore, nella tua casella</h2><form class="m-ft-form" onSubmit="{{ onNews }}"><label class="m-sr" for="p8-nl-mail">Email per la newsletter</label><input id="p8-nl-mail" type="email" autocomplete="email" placeholder="La tua email"><button class="m-btn m-btn-white" type="submit">Iscriviti<svg class="m-ic m-ic-s m-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></form><sc-if value="{{ newsSent }}" hint-placeholder-val="{{ false }}"><p class="m-ft-msg" role="status"><span class="m-demo-tag">Demo</span>Nessuna iscrizione è stata inviata.</p></sc-if></div>
 </div>
 <nav class="m-ft-map m-rv-u" style="--d:220ms" aria-label="Mappa del sito"><sc-for list="{{ zFtMap }}" as="c" hint-placeholder-count="5"><div class="m-ft-col"><p class="m-ft-mh">{{ c.label }}</p><ul><sc-for list="{{ c.links }}" as="l" hint-placeholder-count="5"><li><a href="{{ l.href }}">{{ l.label }}</a></li></sc-for></ul></div></sc-for></nav>
 <div class="m-ft-base m-rv-u" style="--d:300ms">
@@ -3258,7 +3450,7 @@ body{margin:0}
 <!-- @@sezioni:fine -->
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5669}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5654}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -3702,12 +3894,25 @@ class Component extends DCLogic {
           const top = (this._zNat && this._zNat.get(sh[i])) || 0, off = tr.bottom - sh[i].getBoundingClientRect().top;
           const y = top + Math.max(0, off - window.innerHeight + 24);
           if (window.scrollY > y + 1) window.scrollTo({ top: y, behavior: 'auto' });
-        } else if (tr.bottom > nt - 16) window.scrollBy({ top: -(tr.bottom - nt + 40), behavior: 'auto' });
+        } else {
+          // i fogli dopo possono essere fermi anche loro (sticky): conta il bordo più alto fra tutti, e uno scorrimento
+          // solo può non bastare, quindi si rimisura e si ripete (@@fogli)
+          const nx = sh.slice(i + 1).filter((el) => el.parentNode === sh[i].parentNode);
+          for (let k = 0; k < 6; k++) {
+            const b = t.getBoundingClientRect().bottom, n = Math.min(...nx.map((el) => el.getBoundingClientRect().top));
+            if (!(b > n - 16)) break;
+            window.scrollBy({ top: -(b - n + 40), behavior: 'auto' });
+          }
+        }
       }
       const hd = this._zRoot && this._zRoot.querySelector('header');
       if (!hd || hd.contains(t)) return;
-      const hb = hd.getBoundingClientRect().bottom, tr = t.getBoundingClientRect();
-      if (hb > 0 && tr.top < hb + 8 && tr.bottom > 0) window.scrollBy({ top: -(hb + 16 - tr.top), behavior: 'auto' });
+      // un foglio fermo (sticky) non segue lo scorrimento finché non riparte: si rimisura e si ripete (@@fogli)
+      for (let k = 0; k < 4; k++) {
+        const hb = hd.getBoundingClientRect().bottom, tr = t.getBoundingClientRect();
+        if (!(hb > 0 && tr.top < hb + 8 && tr.bottom > 0)) break;
+        window.scrollBy({ top: -(hb + 16 - tr.top), behavior: 'auto' });
+      }
     };
     this._zFoc = (e) => {
       const t = e.target;
