@@ -15,6 +15,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..700&amp;display=swap" rel="stylesheet">
 <style>
+/* @@sezioni:p8 — lo stile della P8 v1.2 nel livello p8: le sezioni portate, fuori dal livello, vincono sempre sulle sue regole generiche */
+@layer p8{
 body{margin:0}
 .p8{container:site/inline-size;position:relative;font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif;font-size:16.5px;line-height:1.6;color:#40403F;background:#FFFFFF;-webkit-font-smoothing:antialiased;overflow:clip}
 .p8 *{box-sizing:border-box}
@@ -2543,6 +2545,411 @@ body{margin:0}
 @media (min-width:641px) and (max-width:1080px) and (min-aspect-ratio:5/4){
 .p8.hx-13.hx-tg .hvt.hvt-t{min-height:52px}
 }
+}
+/* @@sezioni:p8-fine */
+/* @@sezioni:inizio — SEZIONI SOTTO L'APERTURA E SCORRIMENTO A FOGLI (16/12/2026, generato da sezioni.py: non modificarlo qui)
+   Richiesta: scorrimento come P11-Home-sipario-bianca; dopo l'apertura i servizi della Sipario bianca e subito dopo
+   l'agenda della P15 (un foglio, come servizi e agenda nella Sipario); poi «In evidenza» e «Associarsi» della P8 v1.2,
+   uguali (un foglio bianco); footer della P15 con Instagram, LinkedIn e Facebook.
+   - Lo stile della P8 sta tutto nel livello p8 (@layer, sopra): le regole delle sezioni portate, fuori dal livello,
+     vincono sempre sulle sue regole generiche (a, a:hover, h1-h3…). Le classi delle sezioni portate hanno un prefisso
+     (s- dalla Sipario, m- dalla P15): nessuna regola della P8 le tocca, e viceversa.
+   - Le sezioni portate restano al 100% anche dove la P8 è all'80% (zoom 1,25 dentro lo zoom ,8), come nelle pagine
+     originali; ognuna è un contenitore «site» largo quanto la pagina, così cqi e container query funzionano come là.
+   - Fogli (solo desktop dal vivo, data-cov sulla radice, --st per foglio: _zStick): l'apertura resta ferma e il foglio
+     chiaro le sale sopra mentre lei sfuma (--hs: testo, foto e velo); il foglio dei servizi e dell'agenda resta fermo
+     quando il suo fondo arriva in fondo alla finestra e il foglio bianco gli sale sopra. Il footer arriva normale.
+     Bordi dritti, niente ombre né veli sui fogli chiari. Altrove (telefono, tablet, finestre basse o altissime,
+     «riduci movimento») i fogli scorrono come una pagina normale. */
+
+/* ----- fogli ----- */
+.p8 main>[data-sht]{position:relative}
+.p8 main>.hero[data-sht]{z-index:1}
+.p8 main>.zl1{z-index:2;background:#F4F7FB}
+.p8 main>.zl2{z-index:3;background:#fff}
+.p8 .zft{position:relative;z-index:4}
+.p8[data-cov] main>[data-sht]{position:sticky;top:var(--st,0px)}
+.p8[data-cov] main>[data-cv]{visibility:hidden}
+
+/* ----- apertura: scorrendo resta sotto il foglio chiaro e sfuma (come la Sipario: il testo se ne va per primo, la foto
+   scende appena e cresce, un velo bianco; sulle scure un velo blu notte). Valori locali divisi per ,8: a schermo
+   sono quelli della Sipario. Lo spostamento --sc della P8 resta fermo a zero finché ci sono i fogli. ----- */
+.p8 .hero[data-live] .h-in{opacity:calc(1 - var(--hs,0)*1.7);translate:0 calc(var(--hs,0)*-75px)}
+.p8 .hero[data-live] .h-ins{opacity:calc(1 - var(--hs,0)*1.7)}
+.p8 .hero[data-live] .hv{translate:0 calc(var(--hs,0)*87.5px);scale:calc(1 + var(--hs,0)*.05)}
+.p8 .hero .zveil{position:absolute;inset:0;z-index:40;pointer-events:none;opacity:0;background:#fff}
+.p8 .hero[data-live] .zveil{opacity:calc(var(--hs,0)*.8)}
+.p8.hx-d .hero .zveil{background:#01040C}
+.p8.hx-d .hero[data-live] .zveil{opacity:calc(var(--hs,0)*.6)}
+
+/* ----- sezioni portate: contenitori ----- */
+.p8 .zw{position:relative;display:block;container:site/inline-size}
+@media (min-width:1081px){.p8 .zw{zoom:1.25}}
+@media (min-width:2400px){.p8.hx-11 .zw{zoom:1}}
+/* dalla Sipario bianca (radice .p11 e valori ereditati dal foglio chiaro) */
+.p8 .zs{--display:"Jost","Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.22,.8,.2,1);--electric2:#8DB0FF;--fg:#FFFFFF;--fg2:rgba(255,255,255,.74);--gut:clamp(20px,3.3cqi,56px);--ink:#0B0F1C;--mono:"Jost","Helvetica Neue",Arial,sans-serif;--night:#020A18;--rv-e:cubic-bezier(.2,.7,.2,1);--rv-s:1;--sans:"Jost","Helvetica Neue",Arial,sans-serif;
+  --i:initial;--wi:initial;--play:initial;--rv-k:1;--rv-lit:saturate(.8) brightness(.16);
+  font-family:var(--sans);font-size:16px;font-weight:400;font-style:normal;line-height:1.55;letter-spacing:normal;word-spacing:normal;
+  text-transform:none;text-align:start;white-space:normal;font-variant-numeric:normal;font-feature-settings:normal;text-wrap:wrap;
+  color:var(--fg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+@container site (max-width:860px){.p8 .zs>*{--rv-k:.6;--rv-s:.7}}
+:where(.zs) :where(h1,h2,h3,h4){color:inherit}
+/* dalla P15 (radice .p15 e fondo bianco): stesso carattere della testata e dei servizi, Jost al posto di Urbanist */
+.p8 .zm{--bg:#fff;--blue:#1F59A1;--ease:cubic-bezier(.22,.8,.2,1);--fg:#203262;--fg2:#44527C;--fg3:#65719A;--focus:#1F59A1;--gut:clamp(20px,4.4cqi,72px);--lab:#1F59A1;--mist:#E8F0F9;--navy:#203262;--paper:#F4F8FC;--sky:#7BB2D6;--soft:rgba(32,50,98,.06);--soft2:rgba(32,50,98,.11);
+  --sans:"Jost","Helvetica Neue",Arial,sans-serif;--i:initial;--c:initial;--d:initial;
+  font-family:var(--sans);font-size:17px;font-weight:500;font-style:normal;line-height:1.55;letter-spacing:normal;word-spacing:normal;
+  text-transform:none;text-align:start;white-space:normal;font-variant-numeric:normal;font-feature-settings:normal;text-wrap:wrap;
+  color:var(--fg2);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+/* l'agenda sta sul foglio dei servizi (come nella Sipario): il suo fondo bianco lascia vedere quello del foglio */
+.p8 .zl1 .zm [data-bg]{background:transparent}
+/* e sta nella colonna dei servizi: stessi margini (nella P15 la colonna era più stretta, 1380 px con margini del 4,4%) */
+.p8 .zl1 .zm .m-wrap{max-width:1600px;padding-left:clamp(20px,3.3cqi,56px);padding-right:clamp(20px,3.3cqi,56px)}
+
+/* ----- servizi: stile copiato dalla Sipario bianca (extract.py), classi con s- ----- */
+.zs *,.zs *::before,.zs *::after{box-sizing:border-box}
+.zs a{color:inherit;text-underline-offset:3px}
+.zs :focus-visible{outline:2px solid var(--electric2);outline-offset:3px;border-radius:8px}
+:where(.zs) :where(h1,h2,h3){margin:0;font-family:var(--display);font-weight:400;line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+:where(.zs) p{margin:0}
+.zs .s-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.zs .s-wrap{width:100%;max-width:1600px;margin-left:auto;margin-right:auto;padding-left:var(--gut);padding-right:var(--gut)}
+.zs .s-ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.zs .s-ic-s{width:15px;height:15px}
+.zs .s-lab{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;font-weight:400;line-height:1.35;letter-spacing:.01em;color:var(--electric2)}
+.zs .s-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid transparent;font:inherit;font-size:15px;font-weight:500;letter-spacing:-.005em;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .3s,color .3s,border-color .3s,box-shadow .3s,transform .5s var(--ease)}
+.zs .s-btn-white{background:#fff;color:var(--ink)}
+.zs .s-btn-white:hover{background:#E8EEFF}
+.zs .s-btn .s-ar{transition:transform .5s var(--ease)}
+.zs .s-btn:hover .s-ar{transform:translateX(3px)}
+.zs .s-sec{position:relative;padding:clamp(80px,7.2cqi,118px) 0}
+.zs .s-sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);align-items:end;gap:40px;margin-bottom:clamp(40px,4.2cqi,66px)}
+.zs .s-h2{margin-top:18px;font-size:clamp(36px,3.9cqi,62px);line-height:1;letter-spacing:-.038em}
+.zs .s-sh-p{font-size:16px;color:var(--fg2)}
+.zs .s-sv{background:linear-gradient(180deg,#010B1C 0%,var(--night) 30%)}
+.zs .s-sv-row{display:flex;gap:12px;height:clamp(470px,40cqi,590px)}
+.zs .s-sv-card{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border-radius:26px;background:#0A1630;isolation:isolate;transition:flex-grow .9s var(--ease)}
+.zs .s-sv-card.s-is-on{flex-grow:3.3}
+.zs .s-sv-img{position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;background-color:#0A1630;background-size:cover;background-repeat:no-repeat;transform:scale(1.07);transition:transform 1.4s var(--ease),filter .9s}
+.zs .s-sv-card.s-is-on .s-sv-img{transform:scale(1)}
+.zs .s-sv-card:not(.s-is-on) .s-sv-img{filter:saturate(.8) brightness(.6)}
+.zs .s-sv-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(2,10,24,.45) 0%,rgba(2,10,24,0) 24%,rgba(2,10,24,.34) 48%,rgba(2,10,24,.92) 100%)}
+.zs .s-sv-card .s-lab{color:rgba(255,255,255,.9);text-shadow:0 1px 10px rgba(2,10,24,.6)}
+.zs .s-sv-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:24px 26px 28px}
+.zs .s-sv-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:13px;color:rgba(255,255,255,.86)}
+.zs .s-sv-k{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:999px;background:rgba(6,14,32,.34);border:1px solid rgba(255,255,255,.26);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:12px;white-space:nowrap;opacity:0;transition:opacity .5s}
+.zs .s-sv-card.s-is-on .s-sv-k{opacity:1;transition-delay:.35s}
+.zs .s-sv-t{margin:0;font-family:var(--display);font-size:clamp(22px,1.75cqi,30px);font-weight:400;line-height:1.08;letter-spacing:-.02em}
+.zs .s-sv-card.s-is-on .s-sv-t{font-size:clamp(28px,2.6cqi,42px)}
+.zs .s-sv-btn{display:block;padding:0;border:0;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer}
+.zs .s-sv-btn::after{content:"";position:absolute;inset:0;z-index:0}
+.zs .s-sv-btn:focus-visible{outline:none}
+.zs .s-sv-btn:focus-visible::after{outline:2px solid var(--electric2);outline-offset:-4px;border-radius:26px}
+.zs .s-sv-more{position:relative;z-index:1;display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .8s var(--ease),opacity .5s,visibility 0s .8s}
+.zs .s-sv-card.s-is-on .s-sv-more{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .8s var(--ease),opacity .6s .3s,visibility 0s}
+.zs .s-sv-more>div{min-height:0;overflow:hidden}
+.zs .s-sv-p{max-width:440px;margin-top:14px;font-size:16px;line-height:1.5;color:rgba(255,255,255,.84)}
+.zs .s-sv-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.zs .s-sv-links .s-btn{min-height:42px;padding:0 18px;font-size:14px}
+.zs .s-pill{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(6,14,32,.3);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:14px;color:#fff;text-decoration:none;transition:background .25s,border-color .25s}
+.zs .s-pill:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.55)}
+.zs[data-rv-on] [data-rv]{--play:paused}
+.zs[data-rv-on] [data-rv][data-in]{--play:running}
+.zs[data-rv-on] .s-h2 .s-w{display:inline-block}
+.zs[data-rv-on] :is([data-rv="h"],[data-rv="so-c"]) .s-lab{animation:p11rv-lab .7s var(--rv-e) backwards;animation-play-state:var(--play)}
+.zs[data-rv-on] [data-rv] .s-h2 .s-w{animation:p11rv-word .95s var(--rv-e) calc(.08s + var(--wi,0)*.075s*var(--rv-s)) backwards;animation-play-state:var(--play)}
+.zs[data-rv-on] [data-rv="h"] :is(.s-sh-p,.s-fb-side){animation:p11rv-up .8s var(--rv-e) .32s backwards;animation-play-state:var(--play)}
+.zs .s-sv-card:nth-child(2){--i:1}
+.zs .s-sv-card:nth-child(3){--i:2}
+.zs .s-sv-card:nth-child(4){--i:3}
+.zs[data-rv-on] [data-rv="sv"] .s-sv-card{animation:p11rv-rise .95s var(--rv-e) calc(.05s + var(--i,0)*.12s*var(--rv-s)) backwards;animation-play-state:var(--play)}
+.zs[data-rv-on] [data-rv="sv"] .s-sv-img{animation:p11rv-lit 1.5s var(--rv-e) calc(.12s + var(--i,0)*.12s*var(--rv-s)) backwards;animation-play-state:var(--play)}
+.zs[data-rv-on] [data-rv="sv"] .s-sv-in{animation:p11rv-up .8s var(--rv-e) calc(.5s + var(--i,0)*.12s*var(--rv-s)) backwards;animation-play-state:var(--play)}
+@media (prefers-reduced-motion: reduce){
+.zs[data-rv-on] [data-rv],.zs[data-rv-on] [data-rv]::before,.zs[data-rv-on] [data-rv]::after,.zs[data-rv-on] [data-rv] *,.zs[data-rv-on] [data-rv] *::before,.zs[data-rv-on] [data-rv] *::after{animation:none!important}
+}
+@container site (max-width:860px){
+.zs .s-sh{grid-template-columns:1fr;gap:16px}
+.zs .s-sv-row{height:auto;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--gut)*-1);padding:0 var(--gut);scroll-padding:0 var(--gut)}
+.zs .s-sv-row::-webkit-scrollbar{display:none}
+.zs .s-sv-card,.zs .s-sv-card.s-is-on{flex:none;width:min(82cqi,420px);height:520px;scroll-snap-align:start}
+.zs .s-sv-more,.zs .s-sv-card.s-is-on .s-sv-more{grid-template-rows:1fr;opacity:1;visibility:visible}
+.zs .s-sv-k{opacity:1}
+.zs .s-sv-card:not(.s-is-on) .s-sv-img{filter:none;transform:none}
+.zs .s-sv-t,.zs .s-sv-card.s-is-on .s-sv-t{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){
+.zs *,.zs *::before,.zs *::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+}
+.zs :is(.s-sv,.s-nu,.s-bd,.s-ft){--mist:#F4F7FB;--paper:#FFFFFF;--sky:#E3ECF9;--sky2:#CFDEF5;
+  --ink:#0E1E46;--ink2:rgba(14,30,70,.76);--ink3:rgba(14,30,70,.66);
+  --cobalt:#2356D4;--cobalt2:#1945B8;--azure:#5B8DFF;
+  --blue:#1F59A1;--electric:#2356D4;--electric2:#2356D4;--warm:#E39A78;--warm2:#A9573B;
+  --fg:var(--ink);--fg2:var(--ink2);--fg3:var(--ink3);--line:rgba(14,30,70,.08);--line2:rgba(14,30,70,.14);
+  --glass:rgba(255,255,255,.62);--glass2:rgba(255,255,255,.8)}
+.zs :is(.s-sv,.s-nu,.s-bd,.s-ft){color:var(--ink);--rv-lit:saturate(.55) brightness(1.45)}
+.zs :is(.s-sv,.s-nu,.s-bd,.s-ft){isolation:isolate;--sheet-r:clamp(28px,3.2cqi,48px)}
+.zs :is(.s-sv,.s-nu,.s-bd,.s-ft)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--mist)}
+.zs .s-sv{background:linear-gradient(180deg,#020611 50%,#020A18 50%)}
+.zs .s-sv::before{border-radius:var(--sheet-r)}
+.zs :where(.s-sv,.s-nu,.s-bd,.s-ft) .s-btn-white{background:var(--ink);color:#fff}
+.zs :where(.s-sv,.s-nu,.s-bd,.s-ft) .s-btn-white:hover{background:#1B3170}
+.zs .s-sv-shade{background:linear-gradient(180deg,rgba(12,28,66,.42) 0%,rgba(12,28,66,0) 24%,rgba(12,28,66,.3) 48%,rgba(12,28,66,.88) 100%)}
+.zs .s-sv-card .s-lab{text-shadow:0 1px 10px rgba(12,28,66,.55)}
+.zs .s-sv-k,.zs .s-pill{background:rgba(12,28,66,.3)}
+.zs .s-sv-card{background:#E4EBF6;box-shadow:0 40px 70px -50px rgba(22,52,110,.55)}
+.zs .s-sv-img{background-color:#E4EBF6}
+@container site (min-width:861px){
+.zs .s-sv-card:not(.s-is-on) .s-sv-img{filter:saturate(.75) brightness(1.06) blur(3px)}
+.zs .s-sv-card:not(.s-is-on) .s-sv-shade{background:linear-gradient(180deg,rgba(244,247,251,.5) 0%,rgba(244,247,251,.22) 30%,rgba(244,247,251,.62) 58%,rgba(244,247,251,.94) 100%)}
+.zs .s-sv-card:not(.s-is-on) .s-sv-top{color:var(--ink2)}
+.zs .s-sv-card:not(.s-is-on) .s-lab{color:var(--cobalt);text-shadow:none}
+.zs .s-sv-card:not(.s-is-on) .s-sv-btn{color:var(--ink)}
+}
+.zs .s-sv-card .s-btn-white{background:#fff;color:var(--ink)}
+.zs .s-sv-card .s-btn-white:hover{background:#E8EEFF}
+.zs :is(.s-sv,.s-bd,.s-nu,.s-ft)::before{display:none}
+.zs .s-sv{background:none}
+.zs .s-h2{font-weight:300}
+.zs .s-sv-card{border-radius:30px;background:#0E1E46;box-shadow:0 44px 70px -48px rgba(14,30,70,.7)}
+.zs .s-sv-img{background-color:#0E1E46}
+.zs .s-sv-shade{background:linear-gradient(180deg,rgba(8,20,52,.46) 0%,rgba(8,20,52,0) 26%,rgba(8,20,52,.2) 46%,rgba(8,20,52,.9) 100%)}
+@container site (min-width:861px){
+.zs .s-sv-card:not(.s-is-on) .s-sv-img{filter:saturate(.85) brightness(.8)}
+.zs .s-sv-card:not(.s-is-on):hover .s-sv-img{filter:saturate(1) brightness(.95);transform:scale(1.03)}
+.zs .s-sv-card:not(.s-is-on) .s-sv-shade{background:linear-gradient(180deg,rgba(8,20,52,.5) 0%,rgba(8,20,52,.06) 28%,rgba(8,20,52,.3) 52%,rgba(8,20,52,.92) 100%)}
+.zs .s-sv-card:not(.s-is-on) .s-sv-top{color:rgba(255,255,255,.86)}
+.zs .s-sv-card:not(.s-is-on) .s-lab{color:rgba(255,255,255,.9);text-shadow:0 1px 10px rgba(8,20,52,.6)}
+.zs .s-sv-card:not(.s-is-on) .s-sv-btn{color:#fff}
+}
+.zs .s-sv-btn:focus-visible::after{border-radius:30px}
+.zs .s-sv{padding-bottom:clamp(44px,4cqi,64px)}
+.zs .s-lab{font-size:14px;font-weight:600;letter-spacing:0}
+.zs .s-sv-top{font-size:13px;font-weight:500;letter-spacing:0}
+.zs .s-sv-card{background:#1A1818}
+.zs .s-sv-img{background-color:#1A1818}
+.zs .s-sv-shade{background:linear-gradient(180deg,rgba(26,24,24,.3) 0%,rgba(26,24,24,0) 18%,rgba(26,24,24,.16) 42%,rgba(26,24,24,.6) 64%,rgba(26,24,24,.88) 100%)}
+.zs .s-sv-card .s-lab{text-shadow:0 1px 10px rgba(26,24,24,.55)}
+.zs .s-sv-top{color:rgba(255,255,255,.96);text-shadow:0 1px 3px rgba(26,24,24,.6),0 0 16px rgba(26,24,24,.55)}
+.zs .s-sv-card .s-sv-k{background:rgba(26,24,24,.38);-webkit-backdrop-filter:blur(12px) brightness(.72);backdrop-filter:blur(12px) brightness(.72)}
+.zs .s-sv-card .s-pill{background:rgba(26,24,24,.3)}
+.zs .s-sv-card .s-pill:hover{background:rgba(255,255,255,.14)}
+@container site (max-width:860px){
+.zs .s-sv-shade{background:linear-gradient(180deg,rgba(26,24,24,.3) 0%,rgba(26,24,24,0) 13%,rgba(26,24,24,.56) 29%,rgba(26,24,24,.78) 44%,rgba(26,24,24,.86) 62%,rgba(26,24,24,.9) 100%)}
+}
+@container site (min-width:861px){
+.zs .s-sv-card:not(.s-is-on) .s-sv-img{filter:brightness(.86)}
+.zs .s-sv-card:not(.s-is-on):hover .s-sv-img{filter:brightness(.97)}
+.zs .s-sv-card:not(.s-is-on) .s-sv-shade{background:linear-gradient(180deg,rgba(26,24,24,.3) 0%,rgba(26,24,24,.04) 24%,rgba(26,24,24,.26) 52%,rgba(26,24,24,.9) 100%)}
+.zs .s-sv-card:not(.s-is-on) .s-lab{text-shadow:0 1px 10px rgba(26,24,24,.6)}
+}
+@keyframes p11rv-lab{from{opacity:0;translate:calc(var(--rv-k)*-18px) 0}}
+@keyframes p11rv-word{from{opacity:0;translate:0 .32em;filter:blur(8px)}}
+@keyframes p11rv-up{from{opacity:0;translate:0 calc(var(--rv-k)*18px)}}
+@keyframes p11rv-rise{from{opacity:0;translate:0 calc(var(--rv-k)*48px)}}
+@keyframes p11rv-lit{from{filter:var(--rv-lit);scale:1.14}}
+
+/* ----- agenda e footer: stile copiato dalla P15 (extract.py), classi con m- ----- */
+@property --p15-sw{syntax:'<percentage>';inherits:false;initial-value:130%}
+.zm *,.zm *::before,.zm *::after{box-sizing:border-box}
+.zm a{color:inherit}
+.zm :focus-visible{outline:2px solid var(--focus,#1F59A1);outline-offset:3px;border-radius:12px}
+:where(.zm) :where(h1,h2,h3){margin:0;font-weight:300;line-height:1.02;letter-spacing:-.035em;color:var(--fg);text-wrap:balance}
+:where(.zm) p{margin:0}
+:where(.zm) :where(ul,ol,dl,dd){list-style:none;margin:0;padding:0}
+:where(.zm) img{max-width:100%}
+:where(.zm) button{font:inherit;color:inherit}
+.zm .m-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.zm .m-wrap{width:100%;max-width:1380px;margin:0 auto;padding:0 var(--gut)}
+.zm .m-ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.zm .m-ic-s{width:16px;height:16px}
+.zm [data-bg]{position:relative;background:var(--bg);color:var(--fg2)}
+.zm .m-sec{padding:clamp(84px,9.6cqi,152px) 0}
+.zm .m-lab{display:inline-flex;align-items:center;gap:12px;font-size:12.5px;font-weight:700;line-height:1.3;letter-spacing:.17em;text-transform:uppercase;color:var(--lab)}
+.zm .m-lab::before{content:"";width:20px;height:7px;border-radius:99px;background:linear-gradient(90deg,var(--lab),var(--sky));rotate:-9deg;flex:none}
+.zm .m-h2{font-size:clamp(34px,4.7cqi,70px)}
+.zm .m-sh .m-h2{margin-top:22px}
+.zm .m-sh-2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px clamp(32px,7cqi,120px);align-items:end}
+.zm .m-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border:0;border-radius:999px;font:inherit;font-size:16px;font-weight:700;letter-spacing:.005em;line-height:1.2;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .3s,color .3s,box-shadow .3s,scale .5s var(--ease)}
+.zm .m-btn .m-ar{transition:translate .45s var(--ease)}
+.zm .m-btn:hover .m-ar{translate:4px 0}
+.zm .m-btn:active{scale:.97}
+.zm .m-btn-white{background:#fff;color:var(--navy);box-shadow:0 18px 32px -20px rgba(8,16,48,.55)}
+.zm .m-btn-white:hover{background:var(--mist)}
+.zm .m-lk{display:inline-flex;align-items:center;gap:12px;font-size:16px;font-weight:700;color:var(--fg);text-decoration:none}
+.zm .m-lk-c{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--soft2);color:var(--fg);flex:none;transition:background-color .3s,color .3s,translate .45s var(--ease)}
+.zm .m-lk:hover .m-lk-c{background:var(--fg);color:var(--bg);translate:4px 0}
+.zm .m-pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;background:var(--soft);font-size:15px;font-weight:600;color:var(--fg);text-decoration:none;white-space:nowrap;transition:background-color .3s}
+.zm .m-pill:hover{background:var(--soft2)}
+.zm [data-bg="p"]{--bg:#fff;--fg:#203262;--fg2:#44527C;--fg3:#65719A;--lab:#1F59A1;--soft:rgba(32,50,98,.06);--soft2:rgba(32,50,98,.11);--focus:#1F59A1}
+.zm [data-bg="n"]{--bg:#203262;--fg:#fff;--fg2:rgba(255,255,255,.84);--fg3:rgba(255,255,255,.66);--lab:#95C1DE;--soft:rgba(255,255,255,.09);--soft2:rgba(255,255,255,.17);--focus:#fff}
+.zm .m-ag .m-sh-2{grid-template-columns:minmax(0,1fr) auto;gap:24px clamp(28px,4cqi,64px)}
+.zm .m-ag-lead{max-width:500px;margin-top:24px;font-size:18px;line-height:1.55}
+.zm .m-ag-upd{display:inline-flex;align-items:center;gap:11px;min-height:44px;padding:0 20px 0 17px;border-radius:999px;background:var(--soft);font-size:15px;font-weight:600;color:var(--fg);white-space:nowrap}
+.zm .m-ag-upd i{position:relative;flex:none;width:8px;height:8px;border-radius:50%;background:var(--lab)}
+.zm .m-ag-upd i::after{content:"";position:absolute;inset:-5px;border-radius:50%;background:var(--lab);opacity:.2}
+.zm .m-mo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(40px,4.6cqi,68px)}
+.zm .m-mo-c{display:flex;flex-direction:column;gap:20px;min-width:0}
+.zm .m-mo-t{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:36px;background:#fff;box-shadow:0 4px 24px -4px rgba(32,50,98,.1),0 36px 70px -46px rgba(32,50,98,.42);--fg:#203262;--fg2:#44527C;--fg3:#65719A;--lab:#1F59A1;--soft:rgba(32,50,98,.06);--soft2:rgba(32,50,98,.11);--bg:#fff;--focus:#1F59A1;color:var(--fg2);text-decoration:none}
+.zm .m-mo-ls{flex:1 1 auto;padding:30px 30px 26px}
+.zm .m-mo-c:nth-child(3) > .m-mo-ls{flex:none}
+.zm .m-mo-ls.m-is-flush{padding-top:20px}
+.zm .m-ag-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;min-height:38px}
+.zm .m-ag-h h3{font-size:27px;font-weight:400;letter-spacing:-.025em}
+.zm .m-ag-n{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 12px 0 10px;border-radius:999px;background:var(--soft);font-size:12.5px;font-weight:700;color:var(--fg2);white-space:nowrap}
+.zm .m-ag-n .m-ic{width:14px;height:14px;stroke-width:2}
+.zm .m-mo-cal{padding:30px 30px 28px}
+.zm .m-cal-nv{display:flex;gap:4px}
+.zm .m-cal-b{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:var(--soft);color:var(--fg);cursor:pointer;transition:background-color .25s}
+.zm .m-cal-b:hover{background:var(--soft2)}
+.zm .m-cal-b[disabled]{background:var(--soft);opacity:.4;cursor:default}
+.zm .m-cal-m{margin-top:18px;font-size:15px;font-weight:700;color:var(--fg);text-transform:capitalize}
+.zm .m-cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(5,38px);row-gap:6px;margin-top:8px;text-align:center}
+.zm .m-cal-w{padding:6px 0 4px;font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3)}
+.zm .m-cal-d{position:relative;z-index:0;display:grid;place-items:center;height:38px;border-radius:19px;font-size:14.5px;font-weight:600;color:var(--fg2);font-variant-numeric:tabular-nums}
+.zm .m-cal-d.m-is-ev{color:var(--navy);font-weight:700}
+.zm .m-cal-d.m-is-ev::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#DCE7F4}
+.zm .m-cal-d.m-is-ev.m-is-nx::before{background:#F4CBB7}
+.zm .m-cal-d.m-is-a{border-radius:19px 0 0 19px}
+.zm .m-cal-d.m-is-m{border-radius:0}
+.zm .m-cal-d.m-is-z{border-radius:0 19px 19px 0}
+.zm .m-cal-d.m-is-today:not(.m-is-ev){box-shadow:inset 0 0 0 1.5px var(--navy);color:var(--navy);font-weight:700}
+.zm .m-cal-lg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:auto;padding-top:18px;font-size:13px;font-weight:600;color:var(--fg3)}
+.zm .m-cal-lg span{display:inline-flex;align-items:center;gap:8px}
+.zm .m-cal-lg i{width:10px;height:10px;border-radius:50%;background:#DCE7F4}
+.zm .m-cal-lg .m-is-nx{background:#F4CBB7}
+.zm .m-lv{display:grid;gap:2px;margin-top:12px}
+.zm .m-mo-ls.m-is-flush .m-lv{margin-top:0}
+.zm .m-lv-i{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center;margin:0 -10px;padding:9px 10px;border-radius:24px;text-decoration:none;color:var(--fg2);transition:background-color .3s}
+.zm .m-lv-i:hover{background:var(--paper)}
+.zm .m-dt{align-self:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:58px;height:58px;border-radius:19px;color:var(--fg)}
+.zm .m-dt b{font-size:30px;font-weight:400;line-height:.86;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.zm .m-dt i{font-style:normal;font-size:12px;font-weight:700;line-height:1;letter-spacing:.12em;text-indent:.12em;text-transform:uppercase;color:var(--fg3)}
+.zm .m-lv-i.m-is-next{background:#FCF0E9}
+.zm .m-lv-i.m-is-next:hover{background:#FAE7DC}
+.zm .m-lv-i.m-is-next .m-dt{background:#F4CBB7;color:var(--navy)}
+.zm .m-lv-i.m-is-next .m-dt i{color:#5B4636}
+.zm .m-lv-m{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--fg3)}
+.zm .m-lv-m .m-tg{color:var(--blue);letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.zm .m-lv-m .m-fl{padding:1px 8px;border-radius:999px;background:#FBEAD9;color:#8A4A12}
+.zm .m-lv-t{display:block;margin-top:3px;font-size:16.5px;font-weight:600;line-height:1.28;color:var(--fg)}
+.zm .m-ag-f{margin-top:auto;padding-top:22px}
+.zm .m-mo-blue{flex:none;min-height:262px;padding:28px 30px;overflow:hidden;isolation:isolate;background:radial-gradient(120% 150% at 100% 0%,rgba(255,255,255,.13) 0%,rgba(255,255,255,0) 56%),linear-gradient(135deg,#1F59A1 0%,#2867B2 58%,#2F74C0 100%);box-shadow:0 36px 60px -40px rgba(31,89,161,.85);--fg:#fff;--fg2:rgba(255,255,255,.9);--fg3:rgba(255,255,255,.78);color:#fff;transition:transform .5s var(--ease)}
+.zm .m-mo-blue:hover{transform:translateY(-4px)}
+.zm .m-mo-blue::before,.zm .m-mo-blue::after{content:"";position:absolute;z-index:-1;border-radius:999px;rotate:-9deg;pointer-events:none}
+.zm .m-mo-blue::before{right:-90px;top:14px;width:340px;height:100px;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.17) 100%)}
+.zm .m-mo-blue::after{right:-60px;top:134px;width:220px;height:46px;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.11) 100%)}
+.zm .m-mb-k{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.94)}
+.zm .m-mb-k i{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--blue)}
+.zm .m-mb-k .m-ic{width:18px;height:18px;stroke-width:2}
+.zm .m-mb-n{display:block;margin-top:auto;padding-top:26px;font-size:66px;font-weight:200;line-height:.9;letter-spacing:-.05em;color:#fff}
+.zm .m-mb-t{display:block;max-width:calc(100% - 62px);margin-top:14px;font-size:19px;font-weight:600;line-height:1.3;color:#fff}
+.zm .m-mb-d{display:block;margin-top:5px;font-size:14px;font-weight:600;color:rgba(255,255,255,.9)}
+.zm .m-mb-go{position:absolute;right:26px;bottom:26px;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--blue);transition:translate .45s var(--ease)}
+.zm .m-mo-blue:hover .m-mb-go{translate:4px 0}
+.zm .m-mo-ph{flex:1 1 252px;min-height:252px;overflow:hidden;background:#EDE3DA}
+.zm .m-mo-ph img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:56% 35%}
+.zm .m-mo-ent{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:0 10px 0 24px;border:0;border-radius:999px;background:#fff;font-size:16px;font-weight:700;color:var(--navy);text-align:left;cursor:pointer;box-shadow:0 16px 30px -18px rgba(8,16,48,.55)}
+.zm .m-mo-ent .m-lk-c{background:var(--blue);color:#fff}
+.zm .m-mo-ent:hover .m-lk-c{background:var(--navy);color:#fff;translate:4px 0}
+.zm[data-rv-on] .m-mo-t{transition:opacity .9s var(--ease) var(--d,0ms),translate 1.2s var(--ease) var(--d,0ms),transform .5s var(--ease)}
+.zm[data-rv-on] .m-mo-t:not([data-in]){opacity:0;translate:0 48px;transition:none}
+.zm[data-rv-on] .m-mo-t .m-lv > li{transition:opacity .8s var(--ease) calc(var(--d,0ms) + 240ms + var(--i,0)*90ms),translate 1s var(--ease) calc(var(--d,0ms) + 240ms + var(--i,0)*90ms)}
+.zm[data-rv-on] .m-mo-t:not([data-in]) .m-lv > li{opacity:0;translate:0 20px;transition:none}
+.zm .m-lv > li:nth-child(2){--i:1}
+.zm .m-lv > li:nth-child(3){--i:2}
+.zm .m-lv > li:nth-child(4){--i:3}
+.zm .m-lv > li:nth-child(5){--i:4}
+.zm[data-rv-on] .m-mo-cal .m-cal-d.m-is-ev::before{clip-path:inset(0 0 0 0);transition:clip-path .16s linear calc(var(--d,0ms) + 480ms + var(--c,0)*160ms)}
+.zm[data-rv-on] .m-mo-cal:not([data-in]) .m-cal-d.m-is-ev::before{clip-path:inset(0 100% 0 0);transition:none}
+.zm .m-cal-d:nth-child(7n+2){--c:1}
+.zm .m-cal-d:nth-child(7n+3){--c:2}
+.zm .m-cal-d:nth-child(7n+4){--c:3}
+.zm .m-cal-d:nth-child(7n+5){--c:4}
+.zm .m-cal-d:nth-child(7n+6){--c:5}
+.zm .m-cal-d:nth-child(7n){--c:6}
+.zm[data-rv-on] .m-mo-blue::before,.zm[data-rv-on] .m-mo-blue::after{transition:translate 1.6s var(--ease) calc(var(--d,0ms) + 160ms),opacity 1.1s var(--ease) calc(var(--d,0ms) + 160ms)}
+.zm[data-rv-on] .m-mo-blue:not([data-in])::before,.zm[data-rv-on] .m-mo-blue:not([data-in])::after{opacity:0;translate:-90px 14px;transition:none}
+.zm[data-rv-on] .m-mo-blue .m-mb-go{transition:translate .45s var(--ease),scale .7s var(--ease) calc(var(--d,0ms) + 720ms),opacity .5s var(--ease) calc(var(--d,0ms) + 720ms)}
+.zm[data-rv-on] .m-mo-blue:not([data-in]) .m-mb-go{scale:.4;opacity:0;transition:none}
+.zm[data-rv-on] .m-mo-ph[data-in] img{animation:p15-wipe 1.3s cubic-bezier(.3,.7,.2,1) calc(var(--d,0ms) + 140ms) backwards}
+.zm[data-rv-on] .m-mo-ph .m-mo-ent{transition:opacity .8s var(--ease) calc(var(--d,0ms) + 760ms),translate 1s var(--ease) calc(var(--d,0ms) + 760ms)}
+.zm[data-rv-on] .m-mo-ph:not([data-in]) .m-mo-ent{opacity:0;translate:0 16px;transition:none}
+@container site (max-width:1180px){
+.zm .m-mo{grid-template-columns:repeat(2,minmax(0,1fr))}
+.zm .m-mo-c:nth-child(3){grid-column:1/-1;flex-direction:row}
+.zm .m-mo-c:nth-child(3) > .m-mo-t{flex:1 1 0}
+.zm .m-mo-c:nth-child(3) > .m-mo-ph{min-height:300px}
+}
+@container site (max-width:1000px){
+.zm .m-ag .m-sh-2{grid-template-columns:minmax(0,1fr)}
+.zm .m-ag-upd{justify-self:start}
+}
+@container site (max-width:760px){
+.zm .m-mo{grid-template-columns:minmax(0,1fr)}
+.zm .m-mo-c:nth-child(3){flex-direction:column}
+.zm .m-mo-c:nth-child(3) > .m-mo-t{flex:1 1 auto}
+.zm .m-mo-c:nth-child(3) > .m-mo-ph{flex:none;height:250px;min-height:0}
+}
+@container site (max-width:640px){
+.zm .m-ag-lead{font-size:17px;margin-top:18px}
+.zm .m-mo,.zm .m-mo-c{gap:16px}
+.zm .m-mo-t{border-radius:32px}
+.zm .m-mo-ls{padding:24px 22px 22px}
+.zm .m-mo-ls.m-is-flush{padding-top:16px}
+.zm .m-mo-cal{padding:24px 22px 22px}
+.zm .m-mo-blue{padding:24px 24px 24px}
+.zm .m-lv-i{margin:0 -6px;padding:9px 6px;gap:12px}
+}
+.zm .m-ft{padding:clamp(72px,7.4cqi,112px) 0 30px;--focus:#fff}
+.zm .m-ft-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:44px clamp(40px,8cqi,130px);align-items:start}
+.zm .m-ft-logo{display:block;height:38px;width:auto;filter:brightness(0) invert(1)}
+.zm .m-ft-about{max-width:440px;margin-top:22px;font-size:16.5px}
+.zm .m-ft-soc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.zm .m-ft-h{margin-top:20px;font-size:clamp(28px,3cqi,42px);line-height:1.08}
+.zm .m-ft-form{display:flex;gap:6px;margin-top:26px;padding:6px;border-radius:999px;background:var(--soft)}
+.zm .m-ft-form input{flex:1;min-width:0;height:54px;padding:0 22px;border:0;border-radius:999px;background:none;font:inherit;font-size:17px;font-weight:500;color:#fff;outline:0}
+.zm .m-ft-form input::placeholder{color:rgba(255,255,255,.66)}
+.zm .m-ft-form input:focus-visible{box-shadow:inset 0 0 0 2px #fff}
+.zm .m-ft-map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:36px 28px;margin-top:clamp(56px,6cqi,92px)}
+.zm .m-ft-mh{font-size:12.5px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--lab)}
+.zm .m-ft-col ul{display:grid;gap:2px;margin-top:14px}
+.zm .m-ft-col a{display:inline-block;padding:5px 0;font-size:16.5px;font-weight:500;color:var(--fg2);text-decoration:none;transition:color .25s,translate .4s var(--ease)}
+.zm .m-ft-col a:hover{color:#fff;translate:4px 0}
+.zm .m-ft-base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;margin-top:clamp(52px,5.4cqi,84px);padding:12px 12px 12px 28px;border-radius:999px;background:var(--soft);font-size:14.5px;color:var(--fg2)}
+.zm .m-ft-legal{display:flex;flex-wrap:wrap;gap:6px 22px}
+.zm .m-ft-legal a{font-weight:600;text-decoration:none;color:var(--fg2)}
+.zm .m-ft-legal a:hover{color:#fff}
+.zm .m-ft-addr a{color:#fff;font-weight:600;text-decoration:none}
+.zm .m-ft-up{display:inline-flex;align-items:center;gap:12px;border:0;background:none;font-size:14.5px;font-weight:700;color:#fff;cursor:pointer;padding:0}
+.zm .m-ft-up .m-lk-c{background:rgba(255,255,255,.16);color:#fff}
+.zm .m-ft-up:hover .m-lk-c{background:#fff;color:var(--navy);translate:0 -3px}
+.zm .m-ft-note{margin-top:22px;padding:0 28px;font-size:13px;color:var(--fg3)}
+.zm .m-rv-t{padding-bottom:.16em;margin-bottom:-.16em}
+.zm[data-rv-on] .m-rv-t{-webkit-mask-image:linear-gradient(100deg,#000 calc(var(--p15-sw) - 28%),transparent var(--p15-sw));mask-image:linear-gradient(100deg,#000 calc(var(--p15-sw) - 28%),transparent var(--p15-sw));--p15-sw:130%;transition:--p15-sw 1.5s var(--ease) var(--d,0ms),translate 1.3s var(--ease) var(--d,0ms),color .7s var(--ease)}
+.zm[data-rv-on] [data-rv]:not([data-in]) .m-rv-t{--p15-sw:0%;translate:0 .14em;transition:none}
+.zm[data-rv-on] .m-rv-u{transition:opacity 1s var(--ease) var(--d,0ms),translate 1.2s var(--ease) var(--d,0ms),color .7s var(--ease),background-color .7s var(--ease)}
+.zm[data-rv-on] [data-rv]:not([data-in]) .m-rv-u{opacity:0;translate:0 28px;transition:none}
+.zm[data-rv-on] .m-rv-f{transition:opacity 1.1s var(--ease) var(--d,0ms),color .7s var(--ease)}
+.zm[data-rv-on] [data-rv]:not([data-in]) .m-rv-f{opacity:0;transition:none}
+@container site (max-width:1000px){
+.zm .m-sh-2{grid-template-columns:1fr}
+.zm .m-ft-top{grid-template-columns:1fr}
+.zm .m-ft-map{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container site (max-width:640px){
+.zm .m-lab{font-size:11.5px;letter-spacing:.14em;gap:10px}
+.zm .m-h2{font-size:clamp(32px,9.4cqi,40px)}
+.zm .m-ft-map{grid-template-columns:repeat(2,minmax(0,1fr))}
+.zm .m-ft-form{flex-direction:column;border-radius:32px}
+.zm .m-ft-form .m-btn{width:100%}
+.zm .m-ft-base{border-radius:30px;padding:20px 22px;flex-direction:column;align-items:flex-start}
+.zm .m-ft-note{padding:0 4px}
+}
+@media (prefers-reduced-motion:reduce){
+.zm *,.zm *::before,.zm *::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
+@keyframes p15-wipe{from{clip-path:polygon(0 0,0 0,-22% 100%,0 100%)}to{clip-path:polygon(0 0,122% 0,100% 100%,0 100%)}}
+/* @@sezioni:fine */
 </style>
 </helmet>
 <div class="p8 p8n p8t hx hx-1 hx-13 hx-13b hx-kc hx-f1 hx-l2 hx-tm hx-tp hx-in hx-i2 hx-xl hx-fq hx-tg hx-d">
@@ -2613,7 +3020,7 @@ body{margin:0}
 </div>
 </sc-if>
 <main id="contenuto">
-<section class="hero" aria-labelledby="p8-h1" ref="{{ setHeroRef }}">
+<section class="hero" data-sht="d" aria-labelledby="p8-h1" ref="{{ setHeroRef }}">
 <div class="h-bg" aria-hidden="true"><span class="h-grid"></span><span class="h-glow g1"></span><span class="h-glow g2"></span><span class="h-spot"></span></div>
 <div class="h-main">
 <div class="hv hv-1">
@@ -2651,8 +3058,95 @@ body{margin:0}
 </dl>
 <a class="in-more" href="P8-CentroStudi.dc.html"><span>Tutti i numeri della cosmetica italiana</span><span class="go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
 </div>
+<span class="zveil" aria-hidden="true"></span>
 </section>
 
+<!-- @@sezioni:inizio · agenda della P15 e servizi della Sipario bianca (un foglio), In evidenza e Associarsi della P8 v1.2 (un foglio), footer della P15: sezioni.py, 16/12/2026 -->
+<div class="zsht zl1" data-sht="l">
+<div class="zw zm">
+<section class="m-ag m-sec" id="agenda" data-bg="p" data-rv="ag" aria-labelledby="p8-ag-h">
+<div class="m-wrap">
+<div class="m-sh m-sh-2">
+<div><p class="m-lab m-rv-f">In agenda</p><h2 id="p8-ag-h" class="m-h2 m-rv-t">Il mese di Cosmetica Italia, a colpo d’occhio.</h2><p class="m-ag-lead m-rv-u" style="--d:260ms">I prossimi appuntamenti, le ultime circolari per gli associati e le notizie in evidenza, in un’unica bacheca.</p></div>
+<p class="m-ag-upd m-rv-u" style="--d:340ms"><i aria-hidden="true"></i>{{ zAgNote }}</p>
+</div>
+<div class="m-mo">
+<div class="m-mo-c">
+<article class="m-mo-t m-mo-cal" data-rv="mo" aria-labelledby="p8-ag-1">
+<div class="m-ag-h"><h3 id="p8-ag-1">Appuntamenti</h3><div class="m-cal-nv"><button class="m-cal-b" type="button" disabled="{{ zCalPrevOff }}" onClick="{{ zCalPrev }}"><svg class="m-ic m-ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg><span class="m-sr">Mese precedente</span></button><button class="m-cal-b" type="button" disabled="{{ zCalNextOff }}" onClick="{{ zCalNext }}"><svg class="m-ic m-ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg><span class="m-sr">Mese successivo</span></button></div></div>
+<p class="m-cal-m" aria-live="polite">{{ zCalLabel }}</p>
+<div class="m-cal-g" role="img" aria-label="{{ zCalSr }}">
+<span class="m-cal-w" aria-hidden="true">L</span><span class="m-cal-w" aria-hidden="true">M</span><span class="m-cal-w" aria-hidden="true">M</span><span class="m-cal-w" aria-hidden="true">G</span><span class="m-cal-w" aria-hidden="true">V</span><span class="m-cal-w" aria-hidden="true">S</span><span class="m-cal-w" aria-hidden="true">D</span>
+<sc-for list="{{ zCalCells }}" as="c" hint-placeholder-count="35"><span class="{{ c.cls }}" aria-hidden="true">{{ c.d }}</span></sc-for>
+</div>
+<p class="m-cal-lg" aria-hidden="true"><span><i class="m-is-nx"></i>Prossimo appuntamento</span><span><i></i>Altre date</span></p>
+</article>
+<div class="m-mo-t m-mo-ls m-is-flush" data-rv="mo">
+<ol class="m-lv" aria-label="Prossimi appuntamenti"><sc-for list="{{ zAgItems }}" as="a" hint-placeholder-count="3"><li><a class="{{ a.cls }}" href="{{ a.href }}"><span class="m-dt"><b>{{ a.d }}</b><i>{{ a.m }}</i></span><span><span class="m-lv-m"><span class="m-tg">{{ a.type }}</span><sc-if value="{{ a.wh }}" hint-placeholder-val="{{ false }}"><span>{{ a.wh }}</span></sc-if><span class="{{ a.scls }}">{{ a.st }}</span></span><span class="m-lv-t">{{ a.title }}<span class="m-sr">{{ a.sr }}</span></span></span></a></li></sc-for></ol>
+<p class="m-ag-f"><a class="m-lk" href="https://www.cosmeticaitalia.it/appuntamenti/elenco-completo/">Calendario completo<span class="m-lk-c" aria-hidden="true"><svg class="m-ic m-ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></p>
+</div>
+</div>
+<div class="m-mo-c">
+<a class="m-mo-t m-mo-blue" data-rv="mo" style="--d:110ms" href="{{ zCi0Href }}">
+<span class="m-mb-k"><i aria-hidden="true"><svg class="m-ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></i>Ultima circolare</span>
+<span class="m-mb-n m-rv-t" style="--d:420ms">{{ zCi0Num }}</span>
+<span class="m-mb-t">{{ zCi0Title }}</span>
+<span class="m-mb-d">{{ zCi0When }}</span>
+<span class="m-mb-go" aria-hidden="true"><svg class="m-ic m-ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+<article class="m-mo-t m-mo-ls" data-rv="mo" aria-labelledby="p8-ag-2">
+<div class="m-ag-h"><h3 id="p8-ag-2">Circolari</h3><span class="m-ag-n"><svg class="m-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Riservate agli associati</span></div>
+<ol class="m-lv"><sc-for list="{{ zCiItems }}" as="c" hint-placeholder-count="4"><li><a class="m-lv-i" href="{{ c.href }}"><span class="m-dt"><b>{{ c.d }}</b><i>{{ c.m }}</i></span><span><span class="m-lv-m"><span class="m-tg">N. {{ c.num }}</span></span><span class="m-lv-t">{{ c.title }}</span></span></a></li></sc-for></ol>
+<p class="m-ag-f"><a class="m-lk" href="https://www.cosmeticaitalia.it/circolari/">Tutte le circolari<span class="m-lk-c" aria-hidden="true"><svg class="m-ic m-ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></p>
+</article>
+</div>
+<div class="m-mo-c">
+<article class="m-mo-t m-mo-ls" data-rv="mo" style="--d:220ms" aria-labelledby="p8-ag-3">
+<div class="m-ag-h"><h3 id="p8-ag-3">Notizie e iniziative</h3></div>
+<ol class="m-lv"><sc-for list="{{ zInItems }}" as="c" hint-placeholder-count="4"><li><a class="m-lv-i" href="{{ c.href }}"><span class="m-dt"><b>{{ c.d }}</b><i>{{ c.m }}</i></span><span><span class="m-lv-m"><span class="m-tg">{{ c.kind }}</span></span><span class="m-lv-t">{{ c.title }}<span class="m-sr">{{ c.sr }}</span></span></span></a></li></sc-for></ol>
+<p class="m-ag-f"><a class="m-lk" href="https://www.cosmeticaitalia.it/elenco-notizie/">Tutte le notizie<span class="m-lk-c" aria-hidden="true"><svg class="m-ic m-ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></p>
+</article>
+<div class="m-mo-t m-mo-ph" data-rv="mo">
+<img src="./assets/p15m-ag.webp" alt="" width="1160" height="817" loading="lazy" decoding="async">
+<button class="m-mo-ent" type="button" aria-haspopup="dialog" aria-expanded="{{ loginExp }}" onClick="{{ toggleLogin }}">Entra nell’area riservata<span class="m-lk-c" aria-hidden="true"><svg class="m-ic m-ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="zw zs">
+<section class="s-sec s-sv" aria-labelledby="p8-sv">
+<div class="s-wrap">
+<div class="s-sh" data-rv="h">
+<div><p class="s-lab">Servizi agli associati</p><h2 id="p8-sv" class="s-h2"><span class="s-w" style="--wi:0">Quattro</span> <span class="s-w" style="--wi:1">servizi,</span><br><span class="s-w" style="--wi:2">un’unica</span> <span class="s-w" style="--wi:3">regia</span></h2></div>
+<p class="s-sh-p">Dall’assistenza normativa ai mercati esteri, dalla formazione alla sostenibilità: l’associazione lavora ogni giorno accanto alle imprese.</p>
+</div>
+<div class="s-sv-row" data-rv="sv">
+<sc-for list="{{ zSvcs }}" as="v" hint-placeholder-count="4">
+<article class="{{ v.cls }}" onMouseEnter="{{ v.on }}">
+<span class="s-sv-img" style="{{ v.bg }}"></span>
+<span class="s-sv-shade" aria-hidden="true"></span>
+<div class="s-sv-in">
+<p class="s-sv-top"><span>{{ v.num }}</span><span class="s-sv-k">{{ v.pill }}</span></p>
+<div>
+<p class="s-lab">{{ v.kicker }}</p>
+<h3 class="s-sv-t"><button class="s-sv-btn" type="button" aria-expanded="{{ v.exp }}" onClick="{{ v.on }}" onFocus="{{ v.on }}">{{ v.title }}</button></h3>
+<div class="s-sv-more"><div>
+<p class="s-sv-p">{{ v.desc }}</p>
+<div class="s-sv-links"><a class="s-btn s-btn-white" href="{{ v.href }}">Scopri il servizio<span class="s-sr"> {{ v.kicker }}</span><svg class="s-ic s-ic-s s-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><sc-for list="{{ v.links }}" as="l" hint-placeholder-count="2"><a class="s-pill" href="{{ l.href }}">{{ l.label }}<span class="s-sr">{{ l.srExt }}</span></a></sc-for></div>
+</div></div>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+</div>
+</div>
+
+<div class="zsht zl2" data-sht="l">
 <section class="sec evs" aria-labelledby="p8-ev">
 <div class="wrap">
 <div class="evh">
@@ -2682,99 +3176,6 @@ body{margin:0}
 </div>
 </section>
 
-<section class="sec cs8" aria-labelledby="p8-num">
-<div class="cs8-bg" aria-hidden="true"></div>
-<div class="wrap">
-<div class="evh">
-<div><p class="eyebrow">Centro Studi</p><h2 id="p8-num">Capire dove va <span class="cs8-hl">la cosmetica italiana</span></h2></div>
-<div class="evh-r"><p>Le analisi del Centro Studi sull’andamento del settore, i due report di riferimento dell’anno e gli studi realizzati con i partner.</p><a class="pill-navy" href="P8-CentroStudi.dc.html">Tutte le pubblicazioni<span class="go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></div>
-</div>
-<div class="c8" ref="{{ setNumRef }}">
-<article class="c8x c8-grow" aria-labelledby="p8-grow">
-<p class="c8-k">Scenario economico 2026 · stime di chiusura</p>
-<h3 id="p8-grow">Dove cresce il settore nel 2026</h3>
-<div class="gb" role="img" aria-label="Crescita 2026 per area: mercato interno più 2,3 per cento, e-commerce più 9,0 per cento, export più 0,5 per cento">
-<div class="gb-plot" aria-hidden="true">
-<span class="gb-g g0" style="--t:0"></span><span class="gb-g" style="--t:33.333"></span><span class="gb-g" style="--t:66.667"></span><span class="gb-g" style="--t:100"></span>
-<div class="gb-r c-int" style="--v:25.56"><span class="gb-n"><b>Mercato interno</b><small>13,1 mld €</small></span><span class="gb-tr"><span class="gb-bar"></span></span><b class="gb-val">+2,3%</b></div>
-<div class="gb-r c-ecm is-top" style="--v:100"><span class="gb-n"><b>E-commerce</b><small>il canale più dinamico</small></span><span class="gb-tr"><span class="gb-bar"></span></span><b class="gb-val">+9,0%</b></div>
-<div class="gb-r c-exp" style="--v:5.56"><span class="gb-n"><b>Export</b><small>in rallentamento</small></span><span class="gb-tr"><span class="gb-bar"></span></span><b class="gb-val">+0,5%</b></div>
-<div class="gb-ax"><span style="--t:0">0</span><span style="--t:33.333">+3%</span><span style="--t:66.667">+6%</span><span style="--t:100">+9%</span></div>
-</div>
-</div>
-<p class="c8-txt">Il settore cresce soprattutto grazie al mercato interno, trainato da canali digitali e farmacia; la crescita globale si sposta verso Medio Oriente e Africa.</p>
-<div class="ctas"><a class="btn btn-navy" href="https://www.cosmeticaitalia.it/centro-studi/Scenario-economico-della-cosmetica-2026/">Leggi la sintesi</a><button class="btn btn-line" type="button" onClick="{{ toggleLogin }}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Report integrale</button></div>
-<p class="src">Fonte: Centro Studi, Scenario economico della cosmetica 2026, 16 settembre 2026</p>
-</article>
-<article class="c8x c8-cal" aria-labelledby="p8-cal" ref="{{ setCalRef }}">
-<p class="c8-k">Il calendario del Centro Studi</p>
-<h3 id="p8-cal">Due report di riferimento ogni anno</h3>
-<div class="c8-calin">
-<div class="yr" aria-hidden="true">
-<span class="yr-now"><b>oggi</b><i></i></span>
-<div class="yr-cols"><span class="yr-c" style="--i:0">G</span><span class="yr-c" style="--i:1">F</span><span class="yr-c is-r c-o" style="--i:2"><em>Outlook</em>M</span><span class="yr-c" style="--i:3">A</span><span class="yr-c" style="--i:4">M</span><span class="yr-c" style="--i:5">G</span><span class="yr-c" style="--i:6">L</span><span class="yr-c" style="--i:7">A</span><span class="yr-c is-r c-s" style="--i:8"><em>Scenario</em>S</span><span class="yr-c" style="--i:9">O</span><span class="yr-c" style="--i:10">N</span><span class="yr-c" style="--i:11">D</span></div>
-</div>
-<ul class="rep8">
-<li class="r1"><span class="rep8-m mono">Marzo</span><b>Outlook</b><span class="rep8-d">Contesto macro e commercio estero, presentato a Cosmoprof Worldwide Bologna</span></li>
-<li class="r2"><span class="rep8-m mono">Settembre</span><b>Scenario economico</b><span class="rep8-d">Il settore in Italia e i consumi, presentato alla Milano Beauty Week</span></li>
-</ul>
-<p class="rep8-now" aria-hidden="true"><i></i>oggi</p>
-</div>
-</article>
-<article class="c8x c8-pub" aria-labelledby="p8-pub">
-<div class="c8-hd"><div><p class="c8-k">Ultime pubblicazioni</p><h3 id="p8-pub">Studi e analisi sul settore</h3></div><a class="more" href="P8-CentroStudi.dc.html">Archivio<svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
-<ul class="shelf"><sc-for list="{{ pubs4 }}" as="p" hint-placeholder-count="4"><li><a class="{{ p.cls }}" href="{{ p.href }}"><span class="pc8-cv"><span class="pc8-ph" aria-hidden="true"></span><span class="pc8-k">{{ p.kind }}</span><span class="pc8-src">{{ p.src }}</span><span class="pc8-ar" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span><span class="pc8-b"><span class="pc8-d mono">{{ p.date }}</span><span class="pc8-t">{{ p.title }}</span><span class="pc8-f">{{ p.fmt }}</span></span></a></li></sc-for></ul>
-</article>
-</div>
-</div>
-</section>
-
-<section class="sec sx8" aria-labelledby="p8-serv">
-<div class="wrap">
-<div class="evh">
-<div><p class="eyebrow">Servizi agli associati</p><h2 id="p8-serv">Al fianco delle imprese, <span class="sx8-hl">ogni giorno</span></h2></div>
-<div class="evh-r"><p>Assistenza tecnica e normativa, supporto sui mercati esteri, formazione e sostenibilità: i servizi dedicati alle imprese associate.</p></div>
-</div>
-<div class="{{ svGrid }}" ref="{{ setSvRef }}">
-<sc-for list="{{ svcs }}" as="v" hint-placeholder-count="4"><div class="{{ v.cls }}"><span class="sx-media" aria-hidden="true"></span>
-<button class="sx-b" type="button" id="{{ v.tid }}" aria-expanded="{{ v.sel }}" aria-controls="{{ v.pid }}" onClick="{{ v.pick }}" onFocus="{{ v.pick }}" onKeyDown="{{ v.key }}"><span class="sx-ic" aria-hidden="true"><sc-if value="{{ v.ic0 }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5" pathLength="1"></path></svg></sc-if><sc-if value="{{ v.ic1 }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0zM3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" pathLength="1"></path></svg></sc-if><sc-if value="{{ v.ic2 }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5zM7 11v5c3 2 7 2 10 0v-5" pathLength="1"></path></svg></sc-if><sc-if value="{{ v.ic3 }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24"><path d="M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11zM12 7v9" pathLength="1"></path></svg></sc-if></span><span class="sx-tx"><span class="sx-t">{{ v.title }}</span><span class="sx-s">{{ v.short }}</span><span class="sx-tg" aria-hidden="true"><sc-for list="{{ v.tags }}" as="t" hint-placeholder-count="3"><span class="sx-tag">{{ t.label }}</span></sc-for></span></span><span class="sx-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button>
-<div class="sx-body" id="{{ v.pid }}" role="region" aria-labelledby="{{ v.tid }}"><sc-if value="{{ v.on }}" hint-placeholder-val="{{ false }}"><p class="sx-d">{{ v.desc }}</p><ul class="sx-acts"><sc-for list="{{ v.links }}" as="l" hint-placeholder-count="4"><li><a class="{{ l.cls }}" href="{{ l.href }}"><span>{{ l.label }}<span class="sr">{{ l.srExt }}</span></span><svg class="ic sx-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a></li></sc-for></ul></sc-if></div>
-</div></sc-for>
-</div>
-</div>
-</section>
-
-<section class="sec upd8" aria-labelledby="p8-upd">
-<div class="upd8-bg" aria-hidden="true"><i class="au au1"></i><i class="au au2"></i><i class="au au3"></i></div>
-<div class="wrap">
-<div class="evh">
-<div><p class="eyebrow eyebrow-l">Aggiornamenti</p><h2 id="p8-upd">Circolari e <span class="upd8-hl">appuntamenti</span></h2></div>
-<div class="evh-r"><p>Le comunicazioni per le imprese associate e il calendario dell’associazione: incontri, presentazioni e fiere in Italia e nel mondo.</p><div class="upd8-links"><a class="pill-navy" href="https://www.cosmeticaitalia.it/appuntamenti/elenco-completo/">Calendario completo<span class="sr"> (sito esterno)</span><span class="go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a><a class="gpill" href="https://www.cosmeticaitalia.it/circolari/">Archivio circolari<span class="sr"> (sito esterno)</span><span class="go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></a></div></div>
-</div>
-<div class="upd8-grid u9" ref="{{ setUpdRef }}">
-<div class="u9-ag">
-<div class="u9-h"><h3>Prossimi appuntamenti</h3><span class="gx-count">{{ updCount }} in agenda</span></div>
-<div class="{{ updRowCls }}">
-<sc-if value="{{ updHasNext }}" hint-placeholder-val="{{ true }}">
-<a class="{{ updNext.fcls }}" href="{{ updNext.href }}"><span class="u9f-top"><span class="agf-rel"><span class="agf-dot"></span>{{ updNext.rel }}</span><span class="u9-ty">{{ updNext.type }}</span></span><span class="u9f-date"><b>{{ updNext.d }}</b><span><span>{{ updNext.mfull }}</span> <span>{{ updNext.year }}</span></span></span><span class="u9f-t">{{ updNext.title }}</span><span class="u9f-when"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg><span class="mono">{{ updNext.when }}</span></span><span class="u9-go" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
-</sc-if>
-<sc-for list="{{ updRest }}" as="a" hint-placeholder-count="2"><a class="{{ a.ccls }}" href="{{ a.href }}"><span class="u9c-date"><b>{{ a.d }}</b><span><span>{{ a.mfull }}</span> <span>{{ a.year }}</span></span><sc-if value="{{ a.flag }}" hint-placeholder-val="{{ false }}"><em class="u9-flag">{{ a.flag }}</em></sc-if></span><span class="u9c-b"><span class="u9-ty">{{ a.type }}</span><span class="u9c-t">{{ a.title }}</span></span><span class="u9-go" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></sc-for>
-</div>
-<sc-if value="{{ updNone }}" hint-placeholder-val="{{ false }}"><p class="u9-empty">Nessun appuntamento in programma nelle prossime settimane. Il calendario completo raccoglie anche gli eventi passati.</p></sc-if>
-</div>
-<div class="u9-ci">
-<div class="u9-cil">
-<span class="gx-lock"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Riservate agli associati</span>
-<h3>Ultime circolari</h3>
-<p>Le comunicazioni dell’associazione alle imprese associate. Il testo completo è disponibile dopo l’accesso.</p>
-<button class="cir-btn" type="button" onClick="{{ toggleLogin }}"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Accedi all’area riservata</button>
-</div>
-<ul class="u9-cir"><sc-for list="{{ circolari }}" as="c" hint-placeholder-count="4"><li><a href="{{ c.href }}"><span class="u9-cm"><b class="mono">{{ c.num }}</b><span class="mono">{{ c.date }}</span></span><span class="u9-ct">{{ c.title }}</span><span class="u9-go" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></li></sc-for></ul>
-</div>
-</div>
-</div>
-</section>
-
 <section class="sec so8" id="socio" aria-labelledby="p8-socio">
 <div class="wrap">
 <div class="so8-card" ref="{{ setSoRef }}">
@@ -2798,38 +3199,34 @@ body{margin:0}
 </div>
 </div>
 </section>
+</div>
 </main>
 
-<footer class="f8" ref="{{ setFootRef }}">
-<div class="f8-bg" aria-hidden="true"><span class="f8-glow f8-g1"></span><span class="f8-glow f8-g2"></span></div>
-<div class="wrap">
-<div class="f8-top">
-<div class="f8-id">
-<img src="./assets/55d12bf129c50be99b5544c07787cf95.png" alt="Cosmetica Italia — Associazione Nazionale Imprese Cosmetiche">
-<address class="f8-addr">Via Accademia, 33 – 20131 Milano<br>C.F. 05901970151 · PEC <a href="mailto:cosmetica_italia@pec.it">cosmetica_italia@pec.it</a></address>
-<ul class="f8-soc"><li><a href="https://www.linkedin.com/company/cosmetica-italia">LinkedIn<span class="sr"> (sito esterno)</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a></li><li><a href="https://www.instagram.com/associazionecosmeticaitalia/">Instagram<span class="sr"> (sito esterno)</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a></li></ul>
+<div class="zw zm zft" data-sht="d">
+<footer class="m-ft" data-bg="n" data-rv="ft" ref="{{ setFootRef }}">
+<div class="m-wrap">
+<div class="m-ft-top">
+<div class="m-rv-u"><img class="m-ft-logo" src="./assets/36177f9c5a71babc9e46fe5220b0b522.png" alt="Cosmetica Italia — Associazione Nazionale Imprese Cosmetiche" width="1006" height="212" loading="lazy" decoding="async"><p class="m-ft-about">Cosmetica Italia rappresenta le imprese cosmetiche in Italia e in Europa. Aderisce a Federchimica e a Confindustria.</p><ul class="m-ft-soc"><li><a class="m-pill" href="https://www.instagram.com/associazionecosmeticaitalia/">Instagram<span class="m-sr"> (sito esterno)</span><svg class="m-ic m-ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a></li><li><a class="m-pill" href="https://www.linkedin.com/company/cosmetica-italia">LinkedIn<span class="m-sr"> (sito esterno)</span><svg class="m-ic m-ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a></li><li><a class="m-pill" href="https://www.facebook.com/CosmeticaItaliaAssociazione">Facebook<span class="m-sr"> (sito esterno)</span><svg class="m-ic m-ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a></li></ul></div>
+<div class="m-rv-u" style="--d:140ms"><p class="m-lab">Newsletter</p><h2 class="m-ft-h">Le novità del settore, nella tua casella.</h2><form class="m-ft-form" onSubmit="{{ onNews }}"><label class="m-sr" for="p8-nl-mail">Email per la newsletter</label><input id="p8-nl-mail" type="email" autocomplete="email" placeholder="La tua email"><button class="m-btn m-btn-white" type="submit">Iscriviti<svg class="m-ic m-ic-s m-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></form><sc-if value="{{ newsSent }}" hint-placeholder-val="{{ false }}"><p class="m-ft-msg" role="status"><span class="m-demo-tag">Demo</span>Nessuna iscrizione è stata inviata.</p></sc-if></div>
 </div>
-<div class="f8-news">
-<h2 class="f8-h">Resta aggiornato con la <span class="hl">newsletter</span></h2>
-<form class="f8-form" onSubmit="{{ onNews }}"><label class="sr" for="p8-mail">Email per la newsletter</label><input id="p8-mail" type="email" autocomplete="email" placeholder="La tua email"><button class="f8-sub" type="submit">Iscriviti<span class="go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button></form>
-<sc-if value="{{ newsSent }}" hint-placeholder-val="{{ false }}"><p class="f8-msg" role="status"><span class="demo-tag">Demo</span>Nessuna iscrizione è stata inviata.</p></sc-if>
+<nav class="m-ft-map m-rv-u" style="--d:220ms" aria-label="Mappa del sito"><sc-for list="{{ zFtMap }}" as="c" hint-placeholder-count="5"><div class="m-ft-col"><p class="m-ft-mh">{{ c.label }}</p><ul><sc-for list="{{ c.links }}" as="l" hint-placeholder-count="5"><li><a href="{{ l.href }}">{{ l.label }}</a></li></sc-for></ul></div></sc-for></nav>
+<div class="m-ft-base m-rv-u" style="--d:300ms">
+<ul class="m-ft-legal"><li><a href="https://www.cosmeticaitalia.it/associazione/privacy/index.html">Privacy policy</a></li><li><a href="https://www.cosmeticaitalia.it/associazione/privacy/cookie/index.html">Cookie policy</a></li><li><a href="https://www.cosmeticaitalia.it/associazione/credits/index.html">Credits</a></li><li><a href="https://www.cosmeticaitalia.it/press-area-r.html">Press Area</a></li></ul>
+<p class="m-ft-addr">Via Accademia, 33 – 20131 Milano · C.F. 05901970151 · PEC <a href="mailto:cosmetica_italia@pec.it">cosmetica_italia@pec.it</a></p>
+<button class="m-ft-up" type="button" onClick="{{ toTop }}">Torna su<span class="m-lk-c" aria-hidden="true"><svg class="m-ic m-ic-s" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></span></button>
 </div>
-</div>
-<nav class="f8-grid" aria-label="Mappa del sito"><sc-for list="{{ navMenus }}" as="n" hint-placeholder-count="5"><div><h2>{{ n.label }}</h2><ul><sc-for list="{{ n.links }}" as="l" hint-placeholder-count="5"><li><a href="{{ l.href }}">{{ l.label }}<span class="sr">{{ l.srExt }}</span></a></li></sc-for></ul></div></sc-for></nav>
-<div class="f8-base">
-<ul class="f8-legal"><li><a href="https://www.cosmeticaitalia.it/associazione/privacy/index.html">Privacy policy</a></li><li><a href="https://www.cosmeticaitalia.it/associazione/privacy/cookie/index.html">Cookie policy</a></li><li><a href="https://www.cosmeticaitalia.it/associazione/credits/index.html">Credits</a></li><li><a href="https://www.cosmeticaitalia.it/press-area-r.html">Press Area</a></li><li><a href="https://www.cosmeticaitalia.it/thisisbellezza/">This is Bellezza</a></li></ul>
-<p class="mono">Prototipo di restyling — Proposta 8, versione 1.2 · direzione non definitiva · contenuti dal sito pubblico al 17/11/2026</p>
-<button class="f8-up" type="button" onClick="{{ toTop }}">Torna su<span class="f8-pr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></span></button>
-</div>
+<p class="m-ft-note">Prototipo di restyling — Proposta 8, versione 1.2 · direzione non definitiva · contenuti dal sito pubblico al 17/11/2026</p>
 </div>
 </footer>
 </div>
+<!-- @@sezioni:fine -->
+</div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5826}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5566}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { open: null, menu: false, search: false, login: false, q: '', newsSent: false, tab: 'c', seg: 'all', year: '2026', q2: '', feat: 'reg', sort: 'date', svc: 'reg', scrolled: false, lite: false };
+    this.state = { open: null, menu: false, search: false, login: false, q: '', newsSent: false, tab: 'c', seg: 'all', year: '2026', q2: '', feat: 'reg', sort: 'date', svc: 'reg', scrolled: false, lite: false, zsv: 0, zcal: 0 };
     this.qEl = null;
   }
   services() {
@@ -3023,6 +3420,297 @@ class Component extends DCLogic {
       }
     };
   }
+  // @@sezioni:metodi-inizio — servizi della Sipario bianca, agenda e footer della P15, fogli come la Sipario (16/12/2026,
+  // generato da sezioni.py: non modificarlo qui). Dati copiati dalle due pagine (services dalla Sipario bianca; agenda,
+  // circolari, news e nav, per la mappa del footer, dalla P15).
+  _zData() {
+    if (this._zd) return this._zd;
+    const S = 'https://www.cosmeticaitalia.it';
+    const CS = 'P8-CentroStudi.dc.html';
+    this._zd = {
+      services: [
+        { pill: 'Regolamento 1223/2009', kicker: 'Tecnico regolatorio', title: 'Norme chiare, prodotti sicuri', desc: 'Linee guida, documenti e assistenza per applicare le regole sul prodotto cosmetico, dalla formula all’etichetta.', img: './assets/p11-sipario-svf-1.webp', pos: '60% 50%', href: S + '/tecnico-regolatorio/', links: [['Linee guida', S + '/pubblicazioni/linee-guida/'], ['Certificati di libera vendita', S + '/tecnico-regolatorio/clv/']] },
+        { pill: 'Cosmoprof nel mondo', kicker: 'Attività internazionali', title: 'Il made in Italy sui mercati esteri', desc: 'Fiere, missioni e schede Paese per accompagnare le imprese che esportano.', img: './assets/p11-sipario-svf-2.webp', pos: '70% 40%', href: S + '/servizi-per-linternazionalizzazione/', links: [['Schede Paesi', S + '/servizi-per-linternazionalizzazione/paesi/'], ['Cosmoprof', S + '/appuntamenti/cosmoprof/']] },
+        { pill: 'Corsi e webinar', kicker: 'Formazione', title: 'Competenze che crescono', desc: 'Corsi, webinar e Information Day, anche con Cosmetica Italia Servizi.', img: './assets/p11-sipario-svf-3.webp', pos: '30% 30%', href: 'https://www.cosmeticaitaliaservizi.it/corsi/', links: [['Webinar', S + '/pubblicazioni/webinar/'], ['Information Day', S + '/appuntamenti/information-day/']] },
+        { pill: 'Osservatorio 2026', kicker: 'Sostenibilità', title: 'Una filiera più sostenibile', desc: 'L’Osservatorio di settore, percorsi e strumenti per misurare e migliorare.', img: './assets/p11-sipario-svf-4.webp', pos: '50% 45%', href: S + '/sostenibilita/osservatorio-sulla-sostenibilita/', links: [['Cosmetica Italia per la sostenibilità', S + '/sostenibilita/cosmetica-italia-per-la-sostenibilita/']] }
+      ],
+      agenda: [
+        { s: '2026-11-19', e: '2026-11-19', type: 'Webinar', title: 'Finanza agevolata: partecipa a Cosmoprof Worldwide Bologna e al suo network internazionale con il sostegno degli incentivi', flag: '', href: S + '/appuntamenti/elenco-completo/' },
+        { s: '2026-11-24', e: '2026-11-24', type: 'Sostenibilità', title: 'Dalle iniziative alle scelte d’impresa – Osservatorio sulla sostenibilità del settore cosmetico in Italia 2026', flag: '', href: S + '/appuntamenti/elenco-completo/' },
+        { s: '2026-12-10', e: '2026-12-12', type: 'Fiera', title: 'Cosmoprof India, Mumbai', flag: '', href: S + '/circolari/dettaglio/Fiera-COSMOPROF-INDIA-2026-iniziative-e-modalita-di-partecipazione/' },
+        { s: '2026-12-17', e: '2026-12-17', type: 'Progetto', title: 'L’economia circolare e la sua declinazione per le aziende cosmetiche', flag: 'Posticipato', href: S + '/appuntamenti/elenco-completo/' },
+        { s: '2027-01-18', e: '2027-01-18', type: 'Corso', title: 'AI@Beauty: come orientarsi in modo pratico tra nuovi strumenti e prompt', flag: '', href: 'https://www.cosmeticaitaliaservizi.it/corsi/' },
+        { s: '2027-01-21', e: '2027-01-21', type: 'Corso', title: 'Basi teoriche della formulazione cosmetica', flag: '', href: 'https://www.cosmeticaitaliaservizi.it/corsi/' },
+        { s: '2027-03-18', e: '2027-03-21', type: 'Fiera', title: 'Cosmoprof Worldwide Bologna 2027', flag: '', href: 'https://www.cosmoprof.com/' }
+      ],
+      circolari: [
+        { num: '2026/100', date: '10/11/2026', title: 'Ultime novità sul PPWR', href: S + '/circolari/dettaglio/Ultime-novita-sul-PPWR/' },
+        { num: '2026/99', date: '05/11/2026', title: 'Normativa Cybersecurity: aggiornamenti su registrazione e verifiche di coerenza', href: S + '/circolari/dettaglio/Normativa-Cybersecurity-aggiornamenti-su-registrazione-e-verifiche-di-coerenza/' },
+        { num: '2026/98', date: '28/10/2026', title: 'Fiera Cosmoprof North America Miami 2027: iniziative e modalità di partecipazione', href: S + '/circolari/dettaglio/Fiera-COSMOPROF-NORTH-AMERICA-MIAMI-2027-iniziative-e-modalita-di-partecipazione/' },
+        { num: '2026/97', date: '22/10/2026', title: 'Fiera Cosmoprof India 2026: iniziative e modalità di partecipazione', href: S + '/circolari/dettaglio/Fiera-COSMOPROF-INDIA-2026-iniziative-e-modalita-di-partecipazione/' },
+        { num: '2026/96', date: '19/10/2026', title: 'Indonesia: proroga per la certificazione Halal dei cosmetici', href: S + '/circolari/' }
+      ],
+      news: [
+        { kind: 'Sostenibilità', date: '24/11/2026', title: 'Osservatorio sulla sostenibilità del settore cosmetico 2026', href: S + '/sostenibilita/osservatorio-sulla-sostenibilita/' },
+        { kind: 'Notizia', date: '12/11/2026', title: 'Corsi di formazione IAP', href: S + '/elenco-notizie/' },
+        { kind: 'Notizia', date: '11/11/2026', title: 'Regolamento imballaggi e rifiuti di imballaggio (PPWR): Q&A', href: S + '/elenco-notizie/Regolamento-imballaggi-e-rifiuti-di-imballaggio-PPWR-QA-00001/' },
+        { kind: 'Notizia', date: '06/11/2026', title: 'Cosmoprof North America Miami: le opportunità del mercato beauty negli Stati Uniti', href: S + '/elenco-notizie/' },
+        { kind: 'Notizia', date: '28/10/2026', title: 'Webinar EUDR: regolamento prodotti a deforestazione zero', href: S + '/elenco-notizie/' }
+      ],
+      nav: [
+        { id: 'ass', label: 'L’associazione', intro: 'Chi siamo, come siamo organizzati, notizie e appuntamenti.', links: [['Chi siamo', S + '/associazione/chi-siamo/storia/'], ['Organismi associativi', S + '/associazione/Organismi-associativi/governance/'], ['Imprese associate', S + '/associazione/Organismi-associativi/imprese-associate/'], ['Gruppi', S + '/Gruppi/'], ['Struttura organizzativa', S + '/associazione/struttura-organizzativa-e-operativa/struttura-organizzativa/'], ['Enti correlati', S + '/associazione/enti-correlati/cosmetica-italia-servizi-srl/'], ['Notizie', S + '/elenco-notizie/'], ['Appuntamenti', S + '/appuntamenti/elenco-completo/'], ['Press Area', S + '/press-area-r.html']] },
+        { id: 'set', label: 'Il settore', intro: 'L’industria cosmetica italiana: numeri, filiera e cultura del prodotto.', links: [['La cosmetica italiana', S + '/conoscere-lindustria-cosmetica/La-cosmetica-italiana/'], ['I numeri della cosmetica', CS], ['ABC Cosmetici', S + '/abc-cosmetici/Conoscere-i-cosmetici/cose-un-cosmetico/'], ['Domande e risposte', S + '/abc-cosmetici/qa/'], ['Education', S + '/education/progetto/'], ['Milano Beauty Week', S + '/appuntamenti/milano-beauty-week/']] },
+        { id: 'serv', label: 'Servizi agli associati', intro: 'Assistenza, informazione e strumenti per le imprese associate.', links: [['Tecnico regolatorio', S + '/tecnico-regolatorio/'], ['Circolari', S + '/circolari/'], ['Attività internazionali', S + '/servizi-per-linternazionalizzazione/'], ['Corsi di Cosmetica Italia Servizi', 'https://www.cosmeticaitaliaservizi.it/corsi/'], ['Webinar', S + '/pubblicazioni/webinar/'], ['Information Day', S + '/appuntamenti/information-day/'], ['Cosmoprof', S + '/appuntamenti/cosmoprof/'], ['Newsletter', S + '/newsletter/iscrizione/']] },
+        { id: 'temi', label: 'Temi e posizioni', intro: 'Le priorità dell’associazione e la documentazione di riferimento.', links: [['Sostenibilità', S + '/sostenibilita/cosmetica-italia-per-la-sostenibilita/'], ['Osservatorio sulla sostenibilità', S + '/sostenibilita/osservatorio-sulla-sostenibilita/'], ['Regolamento 1223/2009', S + '/pubblicazioni/documentazione-su-regolamento-1223-2009/'], ['Linee guida', S + '/pubblicazioni/linee-guida/'], ['Quaderni', S + '/pubblicazioni/quaderni/'], ['Statuto e normativa', S + '/associazione/chi-siamo/statuto-e-normativa/']] },
+        { id: 'cs', label: 'Centro Studi', intro: 'Analisi economiche, scenari e studi sul settore.', links: [['Tutte le pubblicazioni', CS], ['Scenario economico 2026', S + '/centro-studi/Scenario-economico-della-cosmetica-2026/'], ['Outlook 2025', S + '/centro-studi/Outlook-2025/'], ['Studi dei partner', CS]] },
+        { id: 'tib', label: 'This is Bellezza', intro: '', href: S + '/thisisbellezza/', links: [] }
+      ]
+    };
+    return this._zd;
+  }
+  // valori per il modello: servizi (zsv = scheda aperta), agenda (zcal = mese mostrato), mappa del footer
+  _zVals() {
+    const s = this.state;
+    const d = this._zData();
+    const isExt = (h) => /^https?:/.test(h) && h.indexOf('https://www.cosmeticaitalia.it') !== 0;
+    const MS = ['GEN', 'FEB', 'MAR', 'APR', 'MAG', 'GIU', 'LUG', 'AGO', 'SET', 'OTT', 'NOV', 'DIC'];
+    const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+    const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    const pd = (x) => { const m = x.split('-'); return new Date(+m[0], +m[1] - 1, +m[2]); };
+    const two = (n) => String(n).padStart(2, '0');
+    // appuntamenti: i prossimi tre non ancora finiti (come la P15)
+    const agAll = d.agenda.map((a) => {
+      const st = pd(a.s), en = pd(a.e);
+      const dd = Math.round((st - t0) / 864e5);
+      const rel = st <= t0 && en >= t0 ? 'In corso' : (dd === 1 ? 'Domani' : (dd < 60 ? 'Tra ' + dd + ' giorni' : 'Tra ' + Math.round(dd / 30) + ' mesi'));
+      const one = +st === +en, sm = st.getMonth() === en.getMonth();
+      return { st, end: en, d: two(st.getDate()), m: MS[st.getMonth()], wh: one ? '' : (sm ? st.getDate() + '–' + en.getDate() + ' ' + MESI[st.getMonth()] : st.getDate() + ' ' + MESI[st.getMonth()].slice(0, 3) + ' – ' + en.getDate() + ' ' + MESI[en.getMonth()].slice(0, 3)), type: a.type, st2: a.flag || rel, scls: a.flag ? 'm-fl' : '', title: a.title, href: a.href, sr: isExt(a.href) ? ' (sito esterno)' : '' };
+    });
+    let up = agAll.filter((a) => a.end >= t0);
+    if (!up.length) up = agAll.slice(-2);
+    const agItems = up.slice(0, 3).map((a, i) => ({ cls: 'm-lv-i' + (i === 0 ? ' m-is-next' : ''), d: a.d, m: a.m, wh: a.wh, type: a.type, st: a.st2, scls: a.scls || (i === 0 ? 'm-cd' : ''), title: a.title, href: a.href, sr: a.sr }));
+    // il mese a colpo d'occhio: dal mese del prossimo appuntamento a quello dell'ultimo in agenda
+    const first = up[0].st, last = agAll[agAll.length - 1].end;
+    const maxOff = Math.max(0, (last.getFullYear() - first.getFullYear()) * 12 + last.getMonth() - first.getMonth());
+    const off = Math.max(0, Math.min(maxOff, s.zcal || 0));
+    const m0 = new Date(first.getFullYear(), first.getMonth() + off, 1);
+    const dim = new Date(m0.getFullYear(), m0.getMonth() + 1, 0).getDate();
+    const lead = (m0.getDay() + 6) % 7;
+    const calCells = [];
+    for (let i = 0; i < lead; i++) calCells.push({ cls: 'm-cal-d', d: '' });
+    const inMonth = [];
+    for (let day = 1; day <= dim; day++) {
+      const dt = new Date(m0.getFullYear(), m0.getMonth(), day), col = (lead + day - 1) % 7;
+      const ev = agAll.find((a) => a.st <= dt && a.end >= dt);
+      let cls = 'm-cal-d';
+      if (ev) {
+        const L = +dt === +ev.st || col === 0 || day === 1, R = +dt === +ev.end || col === 6 || day === dim;
+        cls += ' m-is-ev' + (L && R ? '' : L ? ' m-is-a' : R ? ' m-is-z' : ' m-is-m');
+        if (ev === up[0]) cls += ' m-is-nx';
+        if (inMonth.indexOf(ev) < 0) inMonth.push(ev);
+      }
+      if (+dt === +t0) cls += ' m-is-today';
+      calCells.push({ cls, d: String(day) });
+    }
+    const calLabel = MESI[m0.getMonth()] + ' ' + m0.getFullYear();
+    const dayTxt = (a) => { const a0 = a.st.getMonth() === m0.getMonth() ? a.st.getDate() : 1, a1 = a.end.getMonth() === m0.getMonth() ? a.end.getDate() : dim; return a0 === a1 ? 'il ' + a0 : 'dal ' + a0 + ' al ' + a1; };
+    const calSr = calLabel + ': ' + (inMonth.length ? inMonth.map((a) => a.title + ' ' + dayTxt(a)).join('; ') : 'nessun appuntamento in agenda') + '.';
+    const dm = (x) => { const p = x.split('/'); return { d: p[0], m: MS[+p[1] - 1] }; };
+    // l'ultima circolare ha la sua tessera; nell'elenco le quattro precedenti
+    const ci0 = d.circolari[0], ci0p = ci0.date.split('/');
+    return {
+      zSvcs: d.services.map((v, i) => ({
+        cls: 's-sv-card' + (i === (s.zsv || 0) ? ' s-is-on' : ''), exp: i === (s.zsv || 0) ? 'true' : 'false',
+        on: () => { if ((this.state.zsv || 0) !== i) this.setState({ zsv: i }); },
+        num: two(i + 1), pill: v.pill, kicker: v.kicker, title: v.title, desc: v.desc, bg: 'background-image:url(' + v.img + ');background-position:' + v.pos, href: v.href,
+        links: v.links.map((l) => ({ label: l[0], href: l[1], srExt: isExt(l[1]) ? ' (sito esterno)' : '' }))
+      })),
+      zAgItems: agItems,
+      zCiItems: d.circolari.slice(1, 5).map((c) => Object.assign(dm(c.date), { num: c.num, title: c.title, href: c.href })),
+      zInItems: d.news.slice(0, 4).map((c) => Object.assign(dm(c.date), { kind: c.kind, title: c.title, href: c.href, sr: isExt(c.href) ? ' (sito esterno)' : '' })),
+      zCi0Num: ci0.num, zCi0Title: ci0.title, zCi0Href: ci0.href, zCi0When: (+ci0p[0]) + ' ' + MESI[+ci0p[1] - 1] + ' ' + ci0p[2],
+      zAgNote: 'Aggiornato al ' + t0.getDate() + ' ' + MESI[t0.getMonth()],
+      zCalCells: calCells, zCalLabel: calLabel, zCalSr: calSr,
+      zCalPrevOff: off <= 0, zCalNextOff: off >= maxOff,
+      zCalPrev: () => this.setState({ zcal: Math.max(0, off - 1) }),
+      zCalNext: () => this.setState({ zcal: Math.min(maxOff, off + 1) }),
+      // mappa del sito nel footer: le voci del menu, come nella P15
+      zFtMap: d.nav.filter((n) => !n.href).map((n) => { const pick = { ass: [0, 1, 2, 3, 6], set: [0, 1, 2, 4, 5], serv: [0, 1, 2, 4, 5], temi: [0, 1, 2, 3, 4], cs: [0, 1, 2, 3] }[n.id] || [0, 1, 2, 3]; return { label: n.label, links: pick.map((i) => n.links[i]).filter(Boolean).map((l) => ({ label: l[0], href: l[1] })) }; })
+    };
+  }
+  // pagina viva (ingressi): finestra di altezza normale e niente «riduci movimento»
+  _zAnim() {
+    if (typeof window === 'undefined' || this._rm) return false;
+    const h = window.innerHeight;
+    return h >= 360 && h <= 1400;
+  }
+  // fogli dal vivo: solo desktop (oltre 860 px), finestra fra 560 e 1400 px di altezza, senza «riduci movimento»
+  _zLiveSet() {
+    const root = this._zRoot;
+    if (!root) return;
+    const w = root.getBoundingClientRect().width, h = window.innerHeight;
+    this._zLiveOn = !this._rm && h >= 560 && h <= 1400 && w > 860;
+  }
+  // il tono della testata è quello del foglio che passa a metà testata (alta 78 px)
+  _zTone() {
+    let t = this._zRoot && this._zRoot.classList.contains('hx-w') ? 'l' : 'd';
+    for (const el of this._zSh || []) { const r = el.getBoundingClientRect(); if (r.top <= 39 && r.bottom > 39) t = el.getAttribute('data-sht'); }
+    return t;
+  }
+  // zoom effettivo di un elemento (la P8 è all'80% sul desktop): misure a schermo ↔ misure CSS dell'elemento
+  _zZoom(el) {
+    let z = 1;
+    for (let p = el; p && p.nodeType === 1; p = p.parentElement) z *= parseFloat(getComputedStyle(p).zoom) || 1;
+    return z;
+  }
+  // fogli fermi: ogni foglio resta dov'è quando il suo fondo arriva al fondo della finestra e il successivo gli scorre
+  // sopra (sticky con --st = finestra − altezza del foglio, mai sopra lo zero). _zNat: posizioni naturali.
+  _zStick() {
+    const root = this._zRoot;
+    if (!root || typeof window === 'undefined') return;
+    const on = !!this._zLiveOn;
+    if (on) root.setAttribute('data-cov', ''); else root.removeAttribute('data-cov');
+    const hx = this.heroEl;
+    if (hx) { if (on) hx.setAttribute('data-live', ''); else { hx.removeAttribute('data-live'); hx.style.removeProperty('--hs'); } }
+    const main = root.querySelector('main');
+    const hv = window.innerHeight;
+    this._zNat = new Map();
+    if (!main) return;
+    const els = Array.from(main.children).filter((el) => el.hasAttribute('data-sht'));
+    let y = main.getBoundingClientRect().top + window.scrollY;
+    els.forEach((el) => {
+      const h = el.getBoundingClientRect().height;
+      this._zNat.set(el, y);
+      y += h;
+      if (on) el.style.setProperty('--st', (Math.min(0, hv - h) / this._zZoom(el)).toFixed(2) + 'px'); else el.style.removeProperty('--st');
+    });
+    if (!on) (this._zSh || []).forEach((el) => el.removeAttribute('data-cv'));
+  }
+  // un foglio coperto del tutto (il successivo è arrivato in cima alla finestra) non va più disegnato
+  _zCover() {
+    const root = this._zRoot;
+    if (!root || !this._zLiveOn || this._zKb) return;
+    const main = root.querySelector('main');
+    const sh = (this._zSh || []).filter((el) => el.parentNode === main);
+    for (let i = 0; i < sh.length - 1; i++) {
+      const el = sh[i], cov = sh[i + 1].getBoundingClientRect().top <= 0;
+      if (cov !== el.hasAttribute('data-cv')) { if (cov) el.setAttribute('data-cv', ''); else el.removeAttribute('data-cv'); }
+    }
+  }
+  _zFrame() {
+    this._zFr = 0;
+    if (typeof window === 'undefined') return;
+    const lt = this._zTone() !== 'd';
+    if (lt !== this.state.lite) this.setState({ lite: lt });
+    if (!this._zLiveOn) return;
+    const hx = this.heroEl;
+    if (hx) {
+      // l'apertura resta ferma sotto il foglio chiaro: l'avanzamento è lo scorrimento sulla sua altezza
+      const s = Math.min(1, Math.max(0, (window.scrollY - ((this._zNat && this._zNat.get(hx)) || 0)) / Math.max(1, window.innerHeight)));
+      hx.style.setProperty('--hs', s.toFixed(4));
+      hx.style.setProperty('--sc', '0');
+    }
+    this._zCover();
+  }
+  _zIn(el) {
+    if (el.hasAttribute('data-in')) return;
+    el.setAttribute('data-in', '');
+    if (this._zRv) this._zRv.unobserve(el);
+  }
+  _zRvOff() {
+    if (!this._zRv) return;
+    this._zRv.disconnect();
+    this._zRv = null;
+    (this._zWr || []).forEach((w) => w.removeAttribute('data-rv-on'));
+  }
+  _zInit() {
+    if (typeof window === 'undefined' || !this.heroEl || !this.heroEl.closest) return;
+    const root = this.heroEl.closest('.p8');
+    if (!root) return;
+    this._zRoot = root;
+    this._zSh = Array.from(root.querySelectorAll('[data-sht]'));
+    this._zWr = Array.from(root.querySelectorAll('.zw'));
+    // ingressi delle sezioni portate, come nelle pagine originali: un solo osservatore sui blocchi [data-rv]
+    if (this._zAnim() && typeof IntersectionObserver !== 'undefined') {
+      this._zWr.forEach((w) => w.setAttribute('data-rv-on', ''));
+      this._zBl = Array.from(root.querySelectorAll('.zw [data-rv]'));
+      this._zRv = new IntersectionObserver((list) => {
+        list.forEach((x) => { if (x.isIntersecting) this._zIn(x.target); });
+        // dopo un salto (ancore, «Torna su») i blocchi scavalcati, ormai sopra la finestra, sono già pronti
+        this._zBl.forEach((b) => { if (!b.hasAttribute('data-in') && b.getBoundingClientRect().bottom <= 0) this._zIn(b); });
+      }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+      this._zBl.forEach((el) => this._zRv.observe(el));
+    }
+    this._zFit = () => { this._zLiveSet(); this._zStick(); this._zFrame(); if (this._zRv && !this._zAnim()) this._zRvOff(); };
+    this._zFit();
+    window.addEventListener('resize', this._zFit);
+    this._zSc = () => { if (!this._zFr) this._zFr = requestAnimationFrame(() => this._zFrame()); };
+    window.addEventListener('scroll', this._zSc, { passive: true });
+    // i fogli cambiano altezza (caratteri caricati, foto, larghezza): le misure dei fogli fermi vanno rifatte
+    if (typeof ResizeObserver !== 'undefined') {
+      this._zRo = new ResizeObserver(() => { if (this._zRoF) return; this._zRoF = requestAnimationFrame(() => { this._zRoF = 0; this._zStick(); this._zFrame(); }); });
+      this._zSh.forEach((el) => this._zRo.observe(el));
+    }
+    // fuoco da tastiera su un elemento rimasto sotto il foglio successivo: la pagina torna indietro quanto basta a scoprirlo.
+    // Si misura quando il browser ha finito di portarlo in vista (lo fa dopo l'evento): nella Sipario la misura era
+    // prima e un salto lungo lasciava l'elemento coperto. Nell'apertura si torna dove non è ancora sbiadita.
+    // Poi, anche sul telefono, un elemento finito sotto la testata fissa (il browser lo porta al bordo della finestra)
+    // scende quanto basta a vederlo; vale solo per il fuoco, non per i salti alle ancore.
+    this._zFix = (t) => {
+      if (!t.getBoundingClientRect) return;
+      const sh = this._zSh || [];
+      const i = this._zLiveOn ? sh.findIndex((el) => el.contains(t)) : -1;
+      if (i >= 0 && sh[i + 1] && sh[i + 1].parentNode === sh[i].parentNode) {
+        const tr = t.getBoundingClientRect(), nt = sh[i + 1].getBoundingClientRect().top;
+        if (sh[i] === this.heroEl) {
+          const top = (this._zNat && this._zNat.get(sh[i])) || 0, off = tr.bottom - sh[i].getBoundingClientRect().top;
+          const y = top + Math.max(0, off - window.innerHeight + 24);
+          if (window.scrollY > y + 1) window.scrollTo({ top: y, behavior: 'auto' });
+        } else if (tr.bottom > nt - 16) window.scrollBy({ top: -(tr.bottom - nt + 40), behavior: 'auto' });
+      }
+      const hd = this._zRoot && this._zRoot.querySelector('header');
+      if (!hd || hd.contains(t)) return;
+      const hb = hd.getBoundingClientRect().bottom, tr = t.getBoundingClientRect();
+      if (hb > 0 && tr.top < hb + 8 && tr.bottom > 0) window.scrollBy({ top: -(hb + 16 - tr.top), behavior: 'auto' });
+    };
+    this._zFoc = (e) => {
+      const t = e.target;
+      let last = NaN, same = 0, n = 0;
+      const step = () => {
+        this._zFocF = 0;
+        if (document.activeElement !== t) return;
+        if (window.scrollY === last) same++; else { last = window.scrollY; same = 0; }
+        if (same < 2 && ++n < 90) { this._zFocF = requestAnimationFrame(step); return; }
+        this._zFix(t);
+      };
+      if (this._zFocF) cancelAnimationFrame(this._zFocF);
+      this._zFocF = requestAnimationFrame(step);
+    };
+    document.addEventListener('focusin', this._zFoc);
+    // con la tastiera i fogli coperti restano disegnati: un elemento nascosto (visibility) non riceve il fuoco e il tasto
+    // Tab salterebbe apertura, agenda e servizi; si torna a nasconderli al primo clic o tocco
+    this._zKey = (e) => {
+      if (e.key !== 'Tab' || this._zKb) return;
+      this._zKb = true;
+      (this._zSh || []).forEach((el) => el.removeAttribute('data-cv'));
+    };
+    this._zPtr = () => { if (!this._zKb) return; this._zKb = false; this._zCover(); };
+    document.addEventListener('keydown', this._zKey, true);
+    document.addEventListener('pointerdown', this._zPtr, true);
+  }
+  _zStop() {
+    if (this._zFit) window.removeEventListener('resize', this._zFit);
+    if (this._zSc) window.removeEventListener('scroll', this._zSc);
+    if (this._zFoc) document.removeEventListener('focusin', this._zFoc);
+    if (this._zKey) document.removeEventListener('keydown', this._zKey, true);
+    if (this._zPtr) document.removeEventListener('pointerdown', this._zPtr, true);
+    if (this._zFocF) cancelAnimationFrame(this._zFocF);
+    if (this._zRo) this._zRo.disconnect();
+    if (this._zRv) this._zRv.disconnect();
+    if (this._zFr) cancelAnimationFrame(this._zFr);
+    if (this._zRoF) cancelAnimationFrame(this._zRoF);
+  }
+  // @@sezioni:metodi-fine
   componentDidMount() {
     setTimeout(() => {
       const _h = this.heroEl;
@@ -3051,8 +3739,8 @@ class Component extends DCLogic {
       this._rm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       this._sc = () => {
         const v = window.scrollY > 24; if (v !== this.state.scrolled) this.setState({ scrolled: v });
-        const lt = !!this.heroEl && this.heroEl.getBoundingClientRect().bottom < 70; if (lt !== this.state.lite) this.setState({ lite: lt });
-        if (!this._rm && this.heroEl) this.heroEl.style.setProperty('--sc', (Math.min(window.scrollY, 900) / 100).toFixed(2));
+        const lt = this._zSh ? this._zTone() !== 'd' : (!!this.heroEl && this.heroEl.getBoundingClientRect().bottom < 70); if (lt !== this.state.lite) this.setState({ lite: lt });
+        if (!this._rm && this.heroEl) this.heroEl.style.setProperty('--sc', this._zLiveOn ? '0' : (Math.min(window.scrollY, 900) / 100).toFixed(2));
       };
       window.addEventListener('scroll', this._sc, { passive: true });
       this._sc();
@@ -3063,6 +3751,7 @@ class Component extends DCLogic {
       };
       this._fit();
       window.addEventListener('resize', this._fit);
+      this._zInit(); this._sc(); // @@sezioni
       const _root = this.heroEl && this.heroEl.closest ? this.heroEl.closest('.p8') : null;
       if (_root && typeof IntersectionObserver !== 'undefined') {
         const _els = Array.prototype.slice.call(_root.querySelectorAll('.evh, .evd, .c8x, .sx, .gx, .so8-txt, .so8-orb, .f8-top, .f8-grid, .f8-base'));
@@ -3132,6 +3821,7 @@ class Component extends DCLogic {
     }, 1000);
   }
   componentWillUnmount() {
+    if (this._zStop) this._zStop(); // @@sezioni
     if (this._hvStop) this._hvStop();
     if (this._sc) window.removeEventListener('scroll', this._sc);
     if (this._fit) window.removeEventListener('resize', this._fit);
@@ -3365,6 +4055,7 @@ class Component extends DCLogic {
       setSvRef: (el) => { this.svEl = el; },
       setSoRef: (el) => { this.soEl = el; },
       setFootRef: (el) => { this.footEl = el; },
+      ...this._zVals(), // @@sezioni
       toTop: () => { const r = this.footEl && this.footEl.closest('.p8'); if (r) r.scrollIntoView({ behavior: this._rm ? 'auto' : 'smooth', block: 'start' }); },
       svcs: svList.map((v, i) => ({
         title: v.title, short: v.short, icon: v.icon, desc: v.desc,
