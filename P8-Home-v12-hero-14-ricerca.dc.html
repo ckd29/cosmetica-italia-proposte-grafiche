@@ -3253,7 +3253,7 @@ html .zm .m-btn-white{box-shadow:none}
    Richiesta: una homepage nuova che parte dalla «Nel riquadro · Bianca · Sulla foto» e cambia solo l'apertura, presa dalla
    P13 «Luce mediterranea»: grande foto in un riquadro arrotondato, quattro slide (bellezza, ricerca, artigianalità,
    natura), senza la card «Prossimi appuntamenti» (il riquadro è un rettangolo uniforme); dentro il riquadro elementi e
-   colori riordinati; la striscia sotto («Seguici», Confindustria, Federchimica…) resta com'è nella P13.
+   colori riordinati. La striscia sotto il riquadro non è più quella della P13: è il blocco @@striscia, in fondo.
    - La sezione è .h14 (non .hero): nessuna regola dell'apertura della P8 la tocca. Resta il primo foglio (data-sht="l"):
      scorrendo sta ferma sotto l'agenda e sfuma (--hs, come le altre aperture).
    - Dentro .h14-z le misure sono a schermo (zoom 1,25 nello zoom ,8 della P8, come .zw) e .h14-z è il contenitore «site»:
@@ -3274,7 +3274,7 @@ html .zm .m-btn-white{box-shadow:none}
      dal vivo); a ingresso finito l'attributo si toglie e resta la pagina ferma. [data-run]: giro vivo (pausa e linea
      del tempo). */
 .p8 main>.h14[data-sht]{z-index:1;background:#fff}
-.p8 .h14{--R:32px;--line:#E2E7EF;--e:cubic-bezier(.22,.8,.2,1);--ve:cubic-bezier(.2,.7,.2,1);
+.p8 .h14{--R:32px;--e:cubic-bezier(.22,.8,.2,1);--ve:cubic-bezier(.2,.7,.2,1);
   --bg:#203262;--tc:#fff;--dot:#95C1DE;--gl:linear-gradient(rgba(255,255,255,.13),rgba(255,255,255,.13)),rgba(14,26,74,.42);--gb:blur(18px) saturate(1.3);--b1:#fff;--b1t:#203262;--b1h:#E9EEFB;--b2h:rgba(255,255,255,.14);--tk:rgba(255,255,255,.3);--fo:#fff}
 .p8 .h14-z{container:site/inline-size;position:relative;display:flex;flex-direction:column;min-height:var(--fh,0px);padding-top:78px;
   --gut:clamp(20px,3.3cqi,56px);--bx:max(var(--gut),calc(50cqi - 800px + var(--gut)));--tx:max(28px,calc(max(8cqi,50cqi - 640px) - var(--bx)));--by:clamp(28px,3.1cqi,46px);
@@ -3290,7 +3290,7 @@ html .zm .m-btn-white{box-shadow:none}
 .p8 .h14-sl.is-on{opacity:1}
 .p8 .h14-sl img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;--zk:1.07;transform:scale(calc(var(--fl,1)*var(--zk)),var(--zk));transition:transform 9s cubic-bezier(.2,.6,.3,1)}
 .p8 .h14-sl.is-on img{--zk:1}
-.p8 .h14-veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(12,24,70,.66) 0%,rgba(12,24,70,.58) 14%,rgba(12,24,70,.44) 28%,rgba(12,24,70,.28) 40%,rgba(12,24,70,.15) 50%,rgba(12,24,70,.06) 58%,rgba(12,24,70,0) 66%),linear-gradient(0deg,rgba(12,24,70,.52) 0%,rgba(12,24,70,.36) 12%,rgba(12,24,70,.18) 26%,rgba(12,24,70,.06) 38%,rgba(12,24,70,0) 48%)}
+.p8 .h14-veil{position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;background:linear-gradient(90deg,rgba(12,24,70,.66) 0%,rgba(12,24,70,.58) 14%,rgba(12,24,70,.44) 28%,rgba(12,24,70,.28) 40%,rgba(12,24,70,.15) 50%,rgba(12,24,70,.06) 58%,rgba(12,24,70,0) 66%),linear-gradient(0deg,rgba(12,24,70,.52) 0%,rgba(12,24,70,.36) 12%,rgba(12,24,70,.18) 26%,rgba(12,24,70,.06) 38%,rgba(12,24,70,0) 48%)}
 
 /* testo: occhiello col puntino, titolo sottile su due righe (uno per tema), due azioni. Le righe del titolo entrano da
    sotto la loro maschera: partono dal 124% perché al 104% della P13 le aste di Jost spuntavano di un pixel. Al cambio
@@ -3345,24 +3345,7 @@ html .zm .m-btn-white{box-shadow:none}
 .p8 .h14:not([data-run]) .h14-tab.is-on .tb-t i{transform:none}
 .p8 .h14 :is(.h14-b1,.h14-b2,.h14-tab,.h14-play):focus-visible{outline:2px solid var(--fo);outline-offset:3px}
 
-/* striscia sotto il riquadro: social e rete, com'è nella P13 */
-.p8 .h14-lg{flex:1;display:flex;align-items:center;min-height:108px}
-.p8 .h14-lgin{display:flex;align-items:center;gap:30px;width:100%;padding:0 6px}
-.p8 .h14-soc{display:flex;align-items:center;gap:6px;flex:none;height:62px;padding:0 10px 0 24px;border-radius:999px;border:1px solid var(--line);background:#fff;--pw:62px}
-.p8 .h14-soc>span{margin-right:10px;font-size:16px;font-weight:500;color:#0B0D12}
-.p8 .h14-soc a,.p8 .h14-soc a:hover{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;color:#0B0D12;transition:background .2s,color .2s}
-.p8 .h14-soc a:hover{background:#0B0D12;color:#fff}
-.p8 .h14-soc .ic{width:18px;height:18px;stroke-width:1.8}
-.p8 .h14-sep{flex:none;width:1px;height:40px;background:var(--line)}
-/* i sei nomi stanno su una riga: fra 1200 e 1430 px di larghezza corpo e distanze si stringono quanto basta (nella P13
-   l'ultimo nome usciva dal margine) */
-.p8 .h14-net{display:flex;align-items:center;justify-content:space-between;flex:1;gap:clamp(10px,calc(4.6cqi - 44px),24px);min-width:0;margin:0;padding:0;list-style:none}
-.p8 .h14-net li{font-size:clamp(12px,1.05cqi,15px);font-weight:600;line-height:1.55;letter-spacing:.1em;text-transform:uppercase;color:#5E6878;white-space:nowrap}
-.p8 .h14 :is(.h14-soc a:nth-of-type(2),.h14-net li:nth-child(2)){--n:1}
-.p8 .h14 :is(.h14-soc a:nth-of-type(3),.h14-net li:nth-child(3)){--n:2}
-.p8 .h14-net li:nth-child(4){--n:3}
-.p8 .h14-net li:nth-child(5){--n:4}
-.p8 .h14-net li:nth-child(6){--n:5}
+/* la striscia sotto il riquadro è nel blocco @@striscia, in fondo */
 
 /* scorrendo, l'apertura resta sotto il foglio dell'agenda e sfuma (come le altre aperture: --hs dallo script dei fogli).
    L'opacità va sugli elementi e non su un loro contenitore: sotto un antenato semitrasparente il vetro perde la sfocatura */
@@ -3379,7 +3362,7 @@ html .zm .m-btn-white{box-shadow:none}
    prima foto: da ritoccare quando cambia la foto) ----- */
 .p8 .h14{--t1:1.05s;--t2:1.25s;--t3:1.5s;--wt:11%;--wr:7%;--wb:30%;--wl:57%;--zo:74% 37%;--hz:1.24}
 .p8 .h14-sl:first-child img{transform-origin:var(--zo)}
-.p8 .h14[data-e=wait] :is(.h14-ph,.h14-k,.h14-ts,.h14-cta,.h14-bar,.h14-soc,.h14-sep,.h14-net li){opacity:0}
+.p8 .h14[data-e=wait] :is(.h14-ph,.h14-k,.h14-ts,.h14-cta,.h14-bar){opacity:0}
 .p8 .h14[data-e=wait] .h14-sl.is-on img{--zk:1.07;transition:none}
 .p8 .h14[data-e=go] .h14-ph{animation:h14-win 1.4s cubic-bezier(.5,.05,.2,1) backwards}
 .p8 .h14[data-e=go] .h14-sl.is-on img{--z0:var(--hz);transition-duration:9.6s;animation:h14-zoom 2s cubic-bezier(.45,.05,.15,1) backwards}
@@ -3388,40 +3371,18 @@ html .zm .m-btn-white{box-shadow:none}
 .p8 .h14[data-e=go] .h14-t.is-on .ln>span{animation:h14-line 1.1s var(--ve) calc(var(--t1) + var(--i,0)*.1s) backwards}
 .p8 .h14[data-e=go] .h14-cta{--dy:18px;animation:h14-up .95s var(--ve) calc(var(--t1) + .3s) backwards}
 .p8 .h14[data-e=go] .h14-bar{animation:h14-bar 1.15s var(--ve) var(--t2) backwards}
-.p8 .h14[data-e=go] .h14-soc{animation:h14-pill 1.1s var(--ve) var(--t3) backwards}
-.p8 .h14[data-e=go] .h14-soc a{animation:h14-pop .75s var(--ve) calc(var(--t3) + .3s + var(--n,0)*.08s) backwards}
-.p8 .h14[data-e=go] .h14-sep{animation:h14-fade .8s var(--ve) calc(var(--t3) + .3s) backwards}
-.p8 .h14[data-e=go] .h14-net li{animation:h14-mask .95s var(--ve) calc(var(--t3) + .2s + var(--n,0)*.065s) backwards}
 @keyframes h14-up{from{opacity:0;translate:0 var(--dy,24px)}}
 @keyframes h14-fade{from{opacity:0}}
-@keyframes h14-pop{from{opacity:0;scale:.5}}
 @keyframes h14-mask{from{translate:0 calc(100% + .3em);clip-path:inset(-.6em -.6em 100% -.6em)}to{translate:0 0;clip-path:inset(-.6em -.6em -.3em -.6em)}}
-@keyframes h14-pill{0%{opacity:0;clip-path:inset(0 calc(100% - var(--pw,56px)) 0 0 round 999px)}35%{opacity:1}100%{clip-path:inset(0 0 0 0 round 999px)}}
 @keyframes h14-zoom{from{scale:var(--z0,1.2)}}
 @keyframes h14-win{0%{opacity:0;clip-path:inset(var(--wt) var(--wr) var(--wb) var(--wl) round 28px)}12%{opacity:1;clip-path:inset(var(--wt) var(--wr) var(--wb) var(--wl) round 28px)}100%{clip-path:inset(-2px -2px -2px -2px round calc(var(--R) + 2px))}}
 @keyframes h14-bar{0%{opacity:0;clip-path:inset(0 calc(100% - var(--pw)) 0 0 round 999px)}35%{opacity:1}100%{clip-path:inset(-30px -40px -60px -40px round 90px)}}
 @keyframes h14-line{from{translate:0 124%}}
 
-/* ----- finestre strette del computer: la striscia e la barra dei temi si stringono ----- */
+/* ----- finestre strette del computer: la barra dei temi si stringe ----- */
 @container site (max-width:1280px){
   .p8 .h14 .h14-tabs{gap:18px}
   .p8 .h14 .h14-tab{min-width:88px}
-}
-@container site (max-width:1200px){
-  .p8 .h14-net{gap:24px}
-  .p8 .h14-net li{font-size:15px}
-  .p8 .h14-net li:nth-child(n+5){display:none}
-}
-@container site (max-width:1000px){
-  .p8 .h14-net li:nth-child(n+4){display:none}
-}
-@container site (max-width:860px){
-  .p8 .h14-lgin{flex-direction:column;align-items:stretch;gap:20px}
-  .p8 .h14-lg{padding:24px 0 28px}
-  .p8 .h14-sep{display:none}
-  .p8 .h14-soc{align-self:flex-start}
-  .p8 .h14-net{flex-wrap:wrap;justify-content:flex-start;gap:12px 22px}
-  .p8 .h14-net li:nth-child(n+4){display:list-item}
 }
 
 /* ----- TABLET E TELEFONO (sotto i 1081 px). Le altezze vengono da svh e non dallo script: sul telefono la barra del
@@ -3467,9 +3428,6 @@ html .zm .m-btn-white{box-shadow:none}
   .p8 .h14 .h14-cta a{font-size:14.5px}
   .p8 .h14 .h14-b1,.p8 .h14 .h14-b1:hover{flex:1}
   .p8 .h14 .h14-b2,.p8 .h14 .h14-b2:hover{padding:0 20px 0 14px}
-  .p8 .h14-soc{height:56px;--pw:56px}
-  .p8 .h14-net{gap:10px 20px}
-  .p8 .h14-net li{font-size:13px}
 }
 /* schermi bassi (iPhone SE con la barra di Safari, 375×548): titolo un po' più piccolo e spazi più stretti, così la
    foto resta grande e il viso non finisce sotto le capsule */
@@ -3489,6 +3447,121 @@ html .zm .m-btn-white{box-shadow:none}
   .p8 .h14 *,.p8 .h14 *::before,.p8 .h14 *::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
 }
 /* @@hero14:fine */
+/* @@striscia:inizio — STRISCIA SOTTO IL RIQUADRO: «SEGUICI» E I CINQUE ENTI (16/12/2026)
+   Richiesta: «devi modificare questa parte, non mi sembra coerente con il resto del sito, le voci rimangono sono
+   Cosmetica Italia Servizi, Milano Beauty Week, Accademia del Profumo, Camera dell'acconciatura, La forza e il sorriso.
+   Deve essere elegante e armonioso con il resto». Dopo la prima versione, senza i social: «il seguici instagram linkedin
+   e facebook doveva rimanere però, al massimo potevi sostituirlo». Dopo la seconda, rientrata sulla colonna del testo:
+   «mi dà un po' fastidio che non sia allineato a sinistra» → a filo della foto («sì montala»). Poi: «io toglierei
+   quelle freccette, che dici? non mi convincono molto» → tolte («sì togli»).
+   Prima era la striscia della P13: capsula «Seguici» col bordo (LinkedIn, Instagram, newsletter), filetto verticale, sei
+   nomi grigi in maiuscolo non cliccabili. Ora:
+   - va da un bordo all'altro del riquadro, come la testata: «Seguici» parte dal bordo sinistro della foto, sotto il
+     marchio, e l'ultimo nome arriva al bordo destro, sotto «Area riservata». Fuori dalla foto l'occhio prende come
+     riferimento il bordo della foto, non la colonna del testo che sta dentro (--tx): per questo qui --tx non c'è;
+   - «Seguici» resta dov'era, in capsula, ma senza bordo né nero: il fondo chiaro del tondo della ricerca in testata e
+     del riquadro «Aggiornato al…», la parola scritta come gli enti, tre tondi bianchi come il tasto della pausa
+     (Instagram, LinkedIn, Facebook, con gli indirizzi del footer); al passaggio del mouse il tondo diventa blu notte;
+   - i cinque enti sono link ai loro siti, scritti come il menu della testata (Jost 500, blu notte #203262) senza
+     altri segni: le freccette dei link esterni sono state tolte (cinque uguali in fila facevano rumore); che il link
+     porta fuori dal sito lo dice il testo nascosto «(sito esterno)». Al passaggio del mouse la pillola chiara del menu;
+   - niente bordi, filetti, nero o grigio.
+   Larghezze: da 1241 px (dove la testata mostra il menu intero) tutto su una riga, con lo stesso spazio fra «Seguici» e
+   il primo ente e fra un ente e l'altro; fra 1241 e 1440 capsula, corpo (13,5 → 15 px) e rientri si stringono un poco.
+   Fino a 1240 «Seguici» sale sopra gli enti, che restano su una riga da un bordo all'altro; fino a 1080 px gli enti
+   vanno su due righe (3 + 2), accanto a «Seguici» se c'è posto; in verticale e sul telefono tutto al centro, sotto il
+   titolo centrato, un ente per riga quando lo schermo è stretto.
+   Altezze: da 1241 px la striscia resta alta 108 px (la tavola, larga 1440, non cambia: 5640). Dove «Seguici» sta sopra
+   gli enti la striscia cresce e il riquadro si accorcia di altrettanto, così nella prima schermata resta solo
+   l'apertura: 140 px fra 1081 e 1240 (--bh ricalcolato da --fh, più sotto); sul tablet in orizzontale 146 px con
+   «Seguici» accanto agli enti (860–1080) e 184 px con «Seguici» sopra (sotto gli 860).
+   Lo scrive striscia.py (strumenti-hero/hero14/striscia): va rilanciato dopo build14.py. */
+.p8 .h14-lg{flex:1;display:flex;align-items:center;min-height:108px}
+.p8 .h14-rt{display:flex;align-items:center;gap:8px 0;width:100%;--lp:clamp(8px,calc(2.01cqi - 16.94px),12px);--fz:clamp(13.5px,calc(.754cqi + 4.143px),15px);--cs:clamp(34px,calc(3.36cqi - 7.7px),38px)}
+/* «Seguici»: la capsula chiara con i tre tondi */
+.p8 .h14-sg{display:flex;align-items:center;gap:clamp(10px,calc(1.68cqi - 10.85px),12px);flex:none;height:calc(var(--cs) + 12px);padding:0 6px 0 clamp(16px,calc(3.36cqi - 25.7px),20px);border-radius:999px;background:rgba(32,50,98,.06);--pw:calc(var(--cs) + 12px)}
+.p8 .h14-sg-k{margin:0;font-size:var(--fz);font-weight:500;line-height:1.2;letter-spacing:-.005em;color:#203262;white-space:nowrap}
+.p8 .h14-sg-l,.p8 .h14-rt-l{display:flex;align-items:center;margin:0;padding:0;list-style:none}
+.p8 .h14-sg-l{gap:4px}
+.p8 .h14-sg-l li,.p8 .h14-rt-l li{flex:none}
+.p8 .h14-sg-l a,.p8 .h14-sg-l a:hover{display:grid;place-items:center;width:var(--cs);height:var(--cs);border-radius:50%;background:#fff;color:#203262;transition:background-color .3s,color .3s}
+.p8 .h14-sg-l a:hover{background:#203262;color:#fff}
+.p8 .h14-sg-l .ic{width:17px;height:17px;stroke-width:1.7}
+/* gli enti: l'ultimo nome arriva al bordo del riquadro, il margine negativo assorbe il rientro della pillola. Il
+   primo elemento, vuoto, fa sì che lo spazio fra la capsula e il primo ente sia lo stesso che c'è fra gli enti */
+.p8 .h14-rt-n{flex:1;min-width:0}
+.p8 .h14-rt-l{justify-content:space-between;margin-right:calc(var(--lp)*-1)}
+.p8 .h14-rt-l::before{content:"";flex:none;width:0;margin-right:var(--lp)}
+.p8 .h14-rt-l a,.p8 .h14-rt-l a:hover{display:flex;align-items:center;min-height:38px;padding:0 var(--lp);border-radius:999px;font-size:var(--fz);font-weight:500;line-height:1.2;letter-spacing:-.005em;color:#203262;white-space:nowrap;text-decoration:none;transition:background-color .3s}
+.p8 .h14-rt-l a:hover{background:rgba(32,50,98,.06)}
+.p8 .h14-rt :is(.h14-sg-l,.h14-rt-l) a:focus-visible{outline:2px solid #203262;outline-offset:2px}
+.p8 .h14-rt .h14-sg-l a:focus-visible{outline-offset:1px}
+.p8 .h14-rt li:nth-child(2){--n:1}
+.p8 .h14-rt li:nth-child(3){--n:2}
+.p8 .h14-rt li:nth-child(4){--n:3}
+.p8 .h14-rt li:nth-child(5){--n:4}
+/* ingresso: per ultima, con i gesti che aveva: la capsula si srotola da un tondo, i tre tondi spuntano uno dopo
+   l'altro, gli enti escono da sotto la loro maschera come le righe del titolo */
+.p8 .h14[data-e=wait] :is(.h14-sg,.h14-rt-l li){opacity:0}
+.p8 .h14[data-e=go] .h14-sg{animation:h14-rt-pill 1.1s var(--ve) var(--t3) backwards}
+.p8 .h14[data-e=go] .h14-sg-l li{animation:h14-rt-pop .75s var(--ve) calc(var(--t3) + .3s + var(--n,0)*.08s) backwards}
+.p8 .h14[data-e=go] .h14-rt-l li{animation:h14-mask .95s var(--ve) calc(var(--t3) + .2s + var(--n,0)*.065s) backwards}
+@keyframes h14-rt-pill{0%{opacity:0;clip-path:inset(0 calc(100% - var(--pw)) 0 0 round 999px)}35%{opacity:1}100%{clip-path:inset(0 0 0 0 round 999px)}}
+@keyframes h14-rt-pop{from{opacity:0;scale:.5}}
+/* finestra stretta del computer (fino a 1240 px, la stessa soglia a cui la testata chiude il menu nel pulsante:
+   @media (max-width:1240px) nel blocco della testata, così le due cose cambiano insieme): «Seguici» sopra, gli
+   enti su una riga larga quanto il riquadro. La striscia cresce di 32 px e il riquadro si accorcia di altrettanto (lo
+   script mette --bh = finestra − 186 sulla sezione: qui diventa finestra − 218; nella pagina ferma --fh non c'è, la
+   regola cade e resta l'altezza di sempre) */
+@container site (max-width:1240px){
+  .p8 .h14-lg{min-height:140px}
+  .p8 .h14-rt{flex-direction:column;align-items:flex-start;justify-content:center;--lp:12px;--fz:15px;--cs:38px}
+  .p8 .h14-sg{gap:12px;padding-left:20px}
+  .p8 .h14-rt-n{flex:none;align-self:stretch}
+  .p8 .h14-rt-l{margin:0 calc(var(--lp)*-1)}
+  .p8 .h14-rt-l::before{display:none}
+}
+@media (min-width:1081px) and (max-width:1240px){
+  .p8 .h14{--bh:clamp(380px,calc(var(--fh) - 218px),900px) !important}
+}
+/* tablet in orizzontale: gli enti su due righe, tre e due, accanto a «Seguici»; sotto gli 860 px «Seguici» torna
+   sopra. La striscia è alta 146 px (184 sotto gli 860) e il riquadro si accorcia di altrettanto: nella prima schermata
+   resta solo l'apertura. Fra un nome e l'altro 40 px (20 di spazio più i rientri delle due pillole): senza le
+   freccette a dividerli, i nomi di più parole vanno tenuti ben staccati */
+@container site (max-width:1080px){
+  .p8 .h14-lg{min-height:146px}
+  .p8 .h14-rt{flex-direction:row;align-items:center;justify-content:flex-start;column-gap:36px;--lp:10px;--fz:14.5px}
+  .p8 .h14-rt-n{flex:1;align-self:auto}
+  .p8 .h14-rt-l{flex-wrap:wrap;justify-content:flex-start;gap:2px 20px;max-width:680px}
+}
+@container site (max-width:859.98px){
+  .p8 .h14-lg{min-height:184px}
+  .p8 .h14-rt{flex-direction:column;align-items:flex-start;justify-content:center}
+  .p8 .h14-rt-n{flex:none;align-self:stretch}
+}
+@media (max-width:1080px){
+  .p8 .h14 .h14-z{--bh:clamp(300px,calc(100svh - 224px),900px)}
+}
+@media (max-width:859.98px){
+  .p8 .h14 .h14-z{--bh:clamp(300px,calc(100svh - 262px),900px)}
+}
+/* in verticale (e sotto gli 800 px): al centro, sotto il titolo centrato; i tondi crescono per le dita */
+@media (max-width:1080px) and (max-aspect-ratio:5/4),(max-width:799.98px){
+  .p8 .h14 .h14-lg{min-height:0;padding:26px 0 30px}
+  .p8 .h14 .h14-rt{flex-direction:column;align-items:center;justify-content:center;row-gap:12px}
+  .p8 .h14 .h14-rt-n{flex:none;align-self:center}
+  .p8 .h14 .h14-rt-l{justify-content:center;margin:0}
+  .p8 .h14 .h14-rt{--cs:42px}
+  .p8 .h14 .h14-sg-l .ic{width:18px;height:18px}
+}
+/* telefono: un ente per riga */
+@media (max-width:640px){
+  .p8 .h14 .h14-lg{padding:24px 0 26px}
+  .p8 .h14 .h14-rt{row-gap:10px;--fz:15px}
+  .p8 .h14 .h14-rt-l{flex-direction:column;gap:0}
+  .p8 .h14 .h14-rt-l a{min-height:42px}
+}
+/* @@striscia:fine */
 </style>
 </helmet>
 <div class="p8 p8n p8t hx hx-1 hx-13 hx-13b hx-kc hx-f1 hx-l2 hx-tm hx-tp hx-in hx-i2 hx-xl hx-fq hx-tg hx-w hx-14">
@@ -3603,17 +3676,25 @@ html .zm .m-btn-white{box-shadow:none}
 </div>
 </div>
 
-<div class="h14-lg" role="group" aria-label="Social e rete">
-<div class="h14-lgin">
-<div class="h14-soc"><span>Seguici</span>
-<a href="https://www.linkedin.com/company/cosmetica-italia"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"></rect><path d="M8 10.5v6M8 7.6v.01M11.5 16.5v-6M11.5 13.2a2.6 2.6 0 0 1 5 0v3.3"></path></svg><span class="sr">LinkedIn (sito esterno)</span></a>
-<a href="https://www.instagram.com/associazionecosmeticaitalia/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="3.8"></circle><path d="M16.9 7.1v.01"></path></svg><span class="sr">Instagram (sito esterno)</span></a>
-<a href="https://www.cosmeticaitalia.it/newsletter/iscrizione/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="3"></rect><path d="M4.5 7.5l7.5 5.5 7.5-5.5"></path></svg><span class="sr">Newsletter</span></a>
-</div>
-<span class="h14-sep" aria-hidden="true"></span>
-<ul class="h14-net" aria-label="Rete e iniziative">
-<li>Confindustria</li><li>Federchimica</li><li>Cosmetics Europe</li><li>Cosmoprof</li><li>This is Bellezza</li><li>Milano Beauty Week</li>
+<div class="h14-lg">
+<div class="h14-rt">
+<div class="h14-sg" role="group" aria-labelledby="p8-sg-k">
+<p class="h14-sg-k" id="p8-sg-k">Seguici</p>
+<ul class="h14-sg-l">
+<li><a href="https://www.instagram.com/associazionecosmeticaitalia/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="3.8"></circle><path d="M16.9 7.1v.01"></path></svg><span class="sr">Instagram (sito esterno)</span></a></li>
+<li><a href="https://www.linkedin.com/company/cosmetica-italia"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"></rect><path d="M8 10.5v6M8 7.6v.01M11.5 16.5v-6M11.5 13.2a2.6 2.6 0 0 1 5 0v3.3"></path></svg><span class="sr">LinkedIn (sito esterno)</span></a></li>
+<li><a href="https://www.facebook.com/CosmeticaItaliaAssociazione"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"></rect><path d="M13.4 20.5v-9.1a3 3 0 0 1 3-3h.7M10.6 13.2h5.6"></path></svg><span class="sr">Facebook (sito esterno)</span></a></li>
 </ul>
+</div>
+<nav class="h14-rt-n" aria-label="Enti e iniziative">
+<ul class="h14-rt-l">
+<li><a href="https://www.cosmeticaitaliaservizi.it/">Cosmetica Italia Servizi<span class="sr"> (sito esterno)</span></a></li>
+<li><a href="https://www.milanobeautyweek.it/">Milano Beauty Week<span class="sr"> (sito esterno)</span></a></li>
+<li><a href="https://www.accademiadelprofumo.it/">Accademia del Profumo<span class="sr"> (sito esterno)</span></a></li>
+<li><a href="https://www.camitacc.it/">Camera Italiana dell’Acconciatura<span class="sr"> (sito esterno)</span></a></li>
+<li><a href="https://www.laforzaeilsorriso.it/">La forza e il sorriso<span class="sr"> (sito esterno)</span></a></li>
+</ul>
+</nav>
 </div>
 </div>
 </div>
