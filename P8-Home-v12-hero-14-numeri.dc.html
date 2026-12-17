@@ -3559,6 +3559,223 @@ html .zm .m-btn-white{box-shadow:none}
 .p8 .zm .m-ft-msg{padding-left:0}
 }
 /* @@contatti:fine */
+/* @@settore:inizio — «IL SETTORE» IN NUMERI, DALLA P15, SU FOGLIO CHIARO (17/12/2026)
+   Richiesta: «devi aggiungere la sezione con i numeri, la sezione la riprendi da P15-Home.dc.html, ovviamente deve essere
+   adattato in maniera che sia coerente e armonioso con il resto, lo sfondo chiaro e non scuro, niente pennellate».
+   Dalla P15 restano impianto e contenuti: occhiello e titolo, link a tutti i numeri, quattro numeri in fila (export,
+   fatturato, lavoratori, imprese associate) con voce, nota e fonte, e sotto una fila di tre card con la foto (nella P15
+   erano le pubblicazioni «Dal Centro Studi»: dal 17/12 sono i rimandi, vedi sotto). Cambia la veste, che è quella di
+   questa pagina:
+   - foglio suo (zf0), il primo dopo l'apertura, bianco: i fondi dei fogli restano alternati (numeri bianco, agenda
+     #F4F7FB, servizi bianco, In evidenza #F4F7FB, Associarsi bianco). Stesso z-index dell'agenda: fra pari vince chi viene
+     dopo nel documento, quindi l'agenda gli sale sopra e @@fogli non va toccato. Ha anche la classe del gruppo zl1:
+     prende la colonna unica dell'agenda (@@larghezze) e lascia vedere il fondo del foglio;
+   - niente blu notte, niente luce, niente vetro: le lastre sono card chiare #F4F7FB (il fondo dei fogli), senza bordo e
+     senza ombra, perché sul bianco le stacca già il tono;
+   - niente pennellate: l'occhiello ha il puntino delle altre sezioni (@@testate) e il vetrino col fondotinta sotto il
+     48% non c'è più, quindi le quattro lastre sono uguali;
+   - testata come le altre (@@testate): occhiello, titolo Jost 300 senza punto finale, a destra la descrizione in una
+     colonna di 440 px allineata in basso e sotto il link col cerchio; stessi spazi sopra, sotto e fra testata e contenuto;
+   - cifre grandi e sottili blu notte con unità e tilde #1F59A1, come i numeri delle altre aperture della famiglia;
+     voce 600, nota #44527C; fonti e date #5F6B94, cioè il grigio-blu #65719A delle altre sezioni scurito di un filo,
+     perché sulla lastra #F4F7FB tenga lo stesso contrasto che l'altro ha sul bianco (4,8); un carattere solo, Jost.
+   RIMANDI (17/12, seconda e terza richiesta). «Il cliente voleva appunto un bannerino per mettere appunto dei link a dei
+   rimandi, io sfrutterei questo spazio»: la fila sotto i numeri non è più l'elenco delle pubblicazioni (che restano in
+   «In evidenza» e dietro «Tutti i numeri del settore») ma lo spazio dei rimandi, «Da non perdere». Ogni rimando dice
+   dove porta: tipo (fiera, portale, progetto…), nome, una riga libera (date, a chi serve) e l'azione, → se resta nel
+   sito e ↗ se esce (classe m-is-out; per lo schermo parlante «sito esterno»). Più stacco dai numeri: è uno spazio a sé.
+   Poi il brief: «Il numero di rimandi può variare da uno a tre o più. Nel caso in cui siano presenti più di tre rimandi,
+   prevedere uno scorrimento orizzontale tramite frecce di navigazione. Nel caso di uno o due rimandi […] soluzioni
+   grafiche dedicate per ciascuna configurazione […] evitando l'effetto di una griglia a tre elementi semplicemente
+   incompleta o di card ridimensionate per riempire lo spazio». Il markup di un rimando è sempre lo stesso; la veste la
+   sceglie lo stile contando i <li> dell'elenco (:has), quindi basta aggiungere o togliere un rimando:
+   - uno: un banner largo quanto le quattro lastre, foto quadrata a sinistra, titolo grande e sottile come i titoli
+     della pagina, azione scritta («Scopri», «Vai al sito») a destra; sul telefono foto a sinistra, testo e azione a
+     destra. La prima versione (foto larga 2:1 a destra) non ha convinto: «il rapporto delle immagini dovrebbe essere
+     sempre uguale, a quadrato, perché non lasciarlo a sinistra?»;
+   - due: due schede, testo in alto a sinistra che parte dove partono le cifre delle lastre, azione scritta in basso,
+     foto quadrata a destra; sul tablet una sotto l'altra, sul telefono elenco di card raccolte;
+   - tre: tre card raccolte in fila (foto a sinistra, freccia nel cerchio a destra); sotto i 1001 px una per riga;
+   - più di tre: le stesse card in una fila che scorre, tre alla volta (due sul tablet, una sul telefono), con le due
+     frecce accanto al titolo, uguali a quelle del calendario dell'agenda. Non è un nastro: non si muove da sola, non
+     gira all'infinito e non lascia spuntare mezza card.
+   La foto è sempre un quadrato ed è facoltativa in tutte le vesti (una card senza .m-nu-rph resta di solo testo:
+   «ogni rimando avrà una foto, non è obbligatorio però»). I tre rimandi sono confermati dall'utente («vanno bene
+   quelli»); le foto sono prese da altre proposte. Le configurazioni si vedono tutte insieme nella pagina di prova
+   P8-Home-v12-hero-14-ricerca-rimandi-prove.dc.html (rimandi-prove.py).
+   Ingressi (solo dal vivo, come le altre sezioni portate dalla P15): testata con le classi m-rv-*, le lastre salgono una
+   dopo l'altra e dentro ognuna la cifra esce da sotto la sua riga mentre conta da zero (_nuInit nello script); poi i
+   rimandi. Pagina ferma e «riduci movimento»: tutto visibile, valori finali.
+   Larghezze: quattro lastre in fila fino a 1001 px di pagina, sotto due per riga con le righe condivise (subgrid), sul
+   telefono più raccolte; per i rimandi vedi sopra.
+   Lo monta strumenti-hero/hero14/settore/settore.py (pezzi: settore.css, settore.html, settore.js): si può rilanciare,
+   sostituisce i tre blocchi e lascia il resto della pagina com'è. */
+.p8 main>.zf0{z-index:2;background:#fff}
+.p8 .zm .m-nu.m-sec{padding:clamp(72px,7.5cqi,112px) 0}
+
+/* ----- testata: le stesse misure di @@testate ----- */
+.p8 .zm .m-nu .m-sh-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:0 clamp(32px,5cqi,96px);align-items:end}
+.p8 .zm .m-nu .m-h2{margin-top:22px;max-width:14em;font-size:clamp(36px,3.9cqi,60px);font-weight:300;line-height:1.04;letter-spacing:-.035em;color:#203262}
+.p8 .zm .m-nu .m-nu-lead{max-width:none;margin:0;font-size:17px;font-weight:400;line-height:1.6;color:#44527C}
+
+/* ----- i quattro numeri: lastre chiare, righe condivise (cifra, voce, nota, fonte) ----- */
+.p8 .zm .m-nu-kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,auto);gap:0 clamp(14px,1.4cqi,20px);margin-top:clamp(40px,4cqi,60px)}
+.p8 .zm .m-nu-k{display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start;min-width:0;padding:30px 30px 28px;border-radius:30px;background:#F4F7FB}
+.p8 .zm .m-nu-fig{font-size:clamp(54px,5.5cqi,80px);font-weight:300;line-height:.9;letter-spacing:-.045em;font-variant-numeric:normal;color:#203262;white-space:nowrap}
+.p8 .zm .m-nu-v{display:flex;align-items:baseline;gap:.1em;width:fit-content}
+.p8 .zm .m-nu-v b{font-weight:inherit}
+.p8 .zm .m-nu-v i{font-style:normal;font-size:.33em;font-weight:600;line-height:1;letter-spacing:0;color:#1F59A1}
+.p8 .zm .m-nu-v .zdec{margin-left:-.12em}
+.p8 .zm .m-nu-t{margin-right:-.04em;color:#1F59A1}
+.p8 .zm .m-nu-l{margin-top:clamp(34px,3.6cqi,52px);font-size:17px;font-weight:600;line-height:1.3;color:#203262}
+.p8 .zm .m-nu-d{margin-top:4px;font-size:15px;font-weight:400;line-height:1.45;color:#44527C}
+.p8 .zm .m-nu-s{margin-top:12px;font-size:13px;font-weight:500;line-height:1.4;color:#5F6B94}
+/* ingresso: la lastra sale (m-rv-u), la cifra esce da sotto la sua riga; il conteggio lo fa lo script */
+.p8 .zm[data-rv-on] .m-nu-kp[data-in] .m-nu-v{animation:p8nu-mask 1.15s var(--ease) calc(var(--d,0ms) + 160ms) backwards}
+@keyframes p8nu-mask{from{translate:0 calc(100% + .3em);clip-path:inset(-.6em -.6em 100% -.6em)}to{translate:0 0;clip-path:inset(-.6em -.6em -.3em -.6em)}}
+
+/* ----- rimandi («Da non perdere»): la veste dipende da quanti sono (:has conta i <li>) -----
+   tre (base): card raccolte in fila, foto a sinistra, tipo, nome, una riga e freccia nel cerchio;
+   più di tre: le stesse card in una fila che scorre, tre alla volta, con le due frecce accanto al titolo;
+   due: due schede più grandi, testo in alto a sinistra, azione in basso, foto grande a destra;
+   uno: un banner a tutta colonna, titolo grande e sottile, azione scritta, foto larga a destra. */
+.p8 .zm .m-nu-rm{margin-top:clamp(56px,5.8cqi,84px)}
+/* foglio con i soli rimandi (pagine che hanno già i numeri nell'apertura, es. la -numeri): niente stacco sopra, foglio più basso */
+.p8 .zm .m-nu-solo .m-nu-rm{margin-top:0}
+.p8 .zm .m-nu.m-nu-solo.m-sec{padding:clamp(64px,6.4cqi,96px) 0}
+.p8 .zm .m-nu-rmh{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:22px}
+.p8 .zm .m-nu-rmh h3{font-size:27px;font-weight:400;line-height:1.1;letter-spacing:-.025em;color:#203262}
+/* le frecce (come quelle del calendario dell'agenda) ci sono solo se i rimandi sono più di tre */
+.p8 .zm .m-nu-rmn{display:none;flex:none;gap:8px;margin:-4px 0}
+.p8 .zm .m-nu-rm:has(.m-nu-rmr>li:nth-child(4)) .m-nu-rmn{display:flex}
+.p8 .zm .m-nu-rmb{display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:var(--soft);color:#203262;cursor:pointer;transition:background-color .25s,opacity .25s}
+.p8 .zm .m-nu-rmb:hover{background:var(--soft2)}
+.p8 .zm .m-nu-rmb[aria-disabled="true"]{background:var(--soft);opacity:.4;cursor:default}
+.p8 .zm .m-nu-rmr{--rg:clamp(14px,1.4cqi,20px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--rg)}
+
+/* card di base */
+.p8 .zm .m-nu-rc{display:grid;grid-template-columns:clamp(72px,6.1cqi,88px) minmax(0,1fr) auto;gap:16px;align-items:center;height:100%;padding:12px 18px 12px 12px;border-radius:28px;background:#F4F7FB;color:#44527C;text-decoration:none;transition:background-color .4s}
+.p8 .zm .m-nu-rc:hover{background:#EBF1F8}
+/* senza foto: solo testo e freccia */
+.p8 .zm .m-nu-rc:not(:has(.m-nu-rph)){grid-template-columns:minmax(0,1fr) auto;padding:20px 18px 20px 26px}
+/* la foto è sempre un quadrato, in tutte le vesti («il rapporto delle immagini dovrebbe essere sempre uguale, a
+   quadrato», 17/12): la larghezza la dà la colonna, l'altezza segue; se il testo è più alto la foto resta al centro */
+.p8 .zm .m-nu-rph{position:relative;display:block;align-self:center;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#E3EBF5}
+.p8 .zm .m-nu-rph img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;transition:scale 1.2s var(--ease)}
+.p8 .zm .m-nu-rc:hover .m-nu-rph img{scale:1.07}
+.p8 .zm .m-nu-rt{display:flex;flex-direction:column;gap:5px;min-width:0}
+.p8 .zm .m-nu-rk{font-size:12px;font-weight:700;line-height:1.3;letter-spacing:.12em;text-transform:uppercase;color:#1F59A1}
+.p8 .zm .m-nu-rn{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:17px;font-weight:600;line-height:1.26;text-wrap:balance;color:#203262}
+.p8 .zm .m-nu-rd{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;font-weight:400;line-height:1.4;text-wrap:balance;color:#44527C}
+/* un intervallo di date non si spezza al trattino */
+.p8 .zm .m-nu-rd .m-nw{white-space:nowrap}
+/* l'azione: nelle card raccolte solo la freccia nel cerchio, nelle schede e nel banner anche la scritta */
+.p8 .zm .m-nu-rgo{display:flex;align-items:center;gap:12px;flex:none}
+.p8 .zm .m-nu-rgl{display:none;font-size:16px;font-weight:600;line-height:1.3;color:#203262}
+.p8 .zm .m-nu-rgc{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--soft2);color:#203262;transition:background-color .3s,color .3s,translate .45s var(--ease)}
+.p8 .zm .m-nu-rc:hover .m-nu-rgc{background:#203262;color:#fff;translate:4px 0}
+.p8 .zm .m-nu-rc.m-is-out:hover .m-nu-rgc{translate:2px -2px}
+/* finestre strette del computer e tablet in orizzontale: le card raccolte si stringono, così il testo non si tronca */
+@container site (min-width:1001px) and (max-width:1240px){
+.p8 .zm .m-nu-rmr:has(>li:nth-child(3)) .m-nu-rc{grid-template-columns:64px minmax(0,1fr) auto;gap:12px;padding:10px 14px 10px 10px;border-radius:26px}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(3)) .m-nu-rk{letter-spacing:.08em}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(3)) .m-nu-rn{font-size:16px}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(3)) .m-nu-rd{-webkit-line-clamp:3;font-size:13.5px}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(3)) .m-nu-rgc{width:32px;height:32px}
+}
+
+/* ----- più di tre rimandi: la fila scorre in orizzontale. Niente nastro che si muove da solo e niente card che
+   spunta dal bordo: si vedono tre card intere, le frecce spostano la fila di una schermata (_rmInit), col dito o col
+   trackpad la fila si ferma sempre su una card. Il margine interno lascia posto all'anello del fuoco e alla salita
+   dell'ingresso, che il contenitore altrimenti taglierebbe. ----- */
+.p8 .zm .m-nu-rmr:has(>li:nth-child(4)){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 2*var(--rg))/3);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px 8px 36px;margin:-8px -8px -36px;scroll-padding-inline:8px}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(4))::-webkit-scrollbar{display:none}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(4))>li{scroll-snap-align:start}
+
+/* ----- due rimandi: due schede. Il testo parte dove partono le cifre delle lastre (30 px dal bordo), l'azione sta in
+   basso, la foto prende tutta l'altezza a destra ----- */
+@container site (min-width:641px){
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child){grid-template-columns:minmax(0,1fr)}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rc{grid-template-columns:minmax(0,1fr) clamp(140px,19cqi,170px);grid-template-rows:1fr auto;gap:0 clamp(18px,1.8cqi,26px);align-items:stretch;padding:12px;border-radius:30px}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rph{grid-column:2;grid-row:1/span 2;border-radius:20px}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rt{grid-column:1;grid-row:1;align-self:start;gap:8px;margin:14px 0 0 18px}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rn{-webkit-line-clamp:2;font-size:clamp(21px,1.7cqi,24px);font-weight:400;line-height:1.15;letter-spacing:-.02em}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rd{font-size:15.5px;line-height:1.45}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rgo{grid-column:1;grid-row:2;align-self:end;justify-self:start;margin:16px 0 12px 18px}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rgl{display:block;font-size:15.5px}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rgc{width:38px;height:38px}
+/* senza foto: il testo resta in alto a sinistra (accanto a una scheda con la foto le due righe del tipo restano
+   allineate), l'azione va nell'angolo in basso a destra */
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rc:not(:has(.m-nu-rph)){grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rc:not(:has(.m-nu-rph)) .m-nu-rt{margin:14px 0 14px 18px}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rc:not(:has(.m-nu-rph)) .m-nu-rgo{grid-column:2;grid-row:1;align-self:end;margin:0 14px 12px 0}
+}
+@container site (min-width:1001px){
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rc:has(.m-nu-rph){grid-template-columns:minmax(0,1fr) clamp(140px,11.2cqi,162px)}
+}
+
+/* ----- un rimando solo: il banner. Una lastra larga quanto le quattro dei numeri: foto quadrata a sinistra, come
+   nelle card («perché non lasciarlo a sinistra?», 17/12; la prima versione aveva una foto larga a destra e non ha
+   convinto), titolo grande e sottile come i titoli della pagina, azione scritta a destra. Senza foto: testo a sinistra,
+   che parte dove partono le cifre delle lastre, e azione a destra ----- */
+@container site (min-width:641px){
+.p8 .zm .m-nu-rmr:has(>li:only-child){grid-template-columns:minmax(0,1fr)}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rc{grid-template-columns:clamp(150px,13.9cqi,200px) minmax(0,1fr) auto;gap:clamp(22px,2.5cqi,36px);padding:12px 30px 12px 12px;border-radius:30px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rc:not(:has(.m-nu-rph)){grid-template-columns:minmax(0,1fr) auto;padding:30px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rph{border-radius:20px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rt{gap:10px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rn{-webkit-line-clamp:2;max-width:17em;font-size:clamp(28px,2.5cqi,36px);font-weight:300;line-height:1.08;letter-spacing:-.03em}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rd{max-width:34em;font-size:17px;line-height:1.5}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rgl{display:block}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rgc{width:40px;height:40px}
+}
+
+/* ----- tablet e telefono ----- */
+@container site (max-width:1080px){
+.p8 .zm .m-nu .m-sh-2{grid-template-columns:minmax(0,1fr)}
+.p8 .zm .m-nu .m-nu-lead{max-width:36em}
+}
+@container site (max-width:1000px){
+/* due numeri per riga: le righe restano condivise (otto), la seconda coppia scende quanto il passo fra le lastre */
+.p8 .zm .m-nu-kp{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(8,auto)}
+.p8 .zm .m-nu-k:nth-child(n+3){margin-top:clamp(14px,1.4cqi,20px)}
+.p8 .zm .m-nu-rmr{grid-template-columns:minmax(0,1fr)}
+/* la fila che scorre: due card alla volta */
+.p8 .zm .m-nu-rmr:has(>li:nth-child(4)){grid-template-columns:none;grid-auto-columns:calc((100% - var(--rg))/2)}
+}
+@container site (max-width:640px){
+.p8 .zm .m-nu .m-nu-lead{font-size:16px}
+.p8 .zm .m-nu-kp{column-gap:12px}
+.p8 .zm .m-nu-k{padding:20px 18px 18px;border-radius:26px}
+.p8 .zm .m-nu-k:nth-child(n+3){margin-top:12px}
+.p8 .zm .m-nu-fig{font-size:clamp(40px,12.4cqi,50px)}
+.p8 .zm .m-nu-l{margin-top:24px;font-size:15px}
+.p8 .zm .m-nu-d{font-size:13.5px;line-height:1.4}
+.p8 .zm .m-nu-s{margin-top:10px;font-size:12px;line-height:1.35}
+.p8 .zm .m-nu-rmh{margin-bottom:18px}
+.p8 .zm .m-nu-rmh h3{font-size:24px}
+/* sul telefono due e tre rimandi sono un elenco di card raccolte; più di tre, una card alla volta */
+.p8 .zm .m-nu-rmr{--rg:12px}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(4)){grid-auto-columns:100%}
+.p8 .zm .m-nu-rc{grid-template-columns:72px minmax(0,1fr) auto;gap:14px;padding:10px 14px 10px 10px;border-radius:24px}
+.p8 .zm .m-nu-rc:not(:has(.m-nu-rph)){padding:16px 14px 16px 20px}
+.p8 .zm .m-nu-rph{border-radius:14px}
+.p8 .zm .m-nu-rn{font-size:16px}
+.p8 .zm .m-nu-rd{-webkit-line-clamp:3;font-size:13.5px}
+.p8 .zm .m-nu-rgc{width:34px;height:34px}
+/* un rimando solo: foto quadrata a sinistra, a destra il testo e sotto l'azione scritta */
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rc{grid-template-columns:104px minmax(0,1fr);gap:0 14px;align-items:start;padding:10px 14px 12px 10px;border-radius:26px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rc:not(:has(.m-nu-rph)){grid-template-columns:minmax(0,1fr);padding:18px 20px 18px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rph{grid-row:1/span 2;align-self:start;border-radius:16px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rt{gap:6px;margin-top:4px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rn{font-size:22px;font-weight:300;line-height:1.12;letter-spacing:-.025em}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rd{font-size:14.5px;line-height:1.4}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rc:has(.m-nu-rph) .m-nu-rgo{grid-column:2}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rgo{justify-self:start;margin-top:12px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rgl{display:block;font-size:15px}
+}
+/* @@settore:fine */
 </style>
 </helmet>
 <div class="p8 p8n p8t hx hx-1 hx-13 hx-13b hx-kc hx-f1 hx-l2 hx-tm hx-tp hx-in hx-i2 hx-xl hx-fq hx-tg hx-w hx-14">
@@ -3690,6 +3907,22 @@ html .zm .m-btn-white{box-shadow:none}
 <span class="zveil" aria-hidden="true"></span>
 </section>
 
+<!-- @@settore:inizio · i rimandi «Da non perdere» su un foglio chiaro, primo dopo l'apertura; qui un rimando solo (il banner): i numeri del settore questa pagina li ha già nelle card dell'apertura, quindi niente lastre. settore.py --html=rimandi-uno.html, 17/12/2026 -->
+<div class="zsht zl1 zf0" data-sht="l">
+<div class="zw zm">
+<section class="m-nu m-nu-solo m-sec" id="rimandi" data-bg="p" data-rv="nu" aria-labelledby="p8-nu-rmt">
+<div class="m-wrap">
+<div class="m-nu-rm" data-rv="rm">
+<div class="m-nu-rmh m-rv-u"><h3 id="p8-nu-rmt">Da non perdere</h3><div class="m-nu-rmn"><button class="m-nu-rmb" type="button" data-rm="-1" aria-controls="p8-nu-rm"><svg class="m-ic m-ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg><span class="m-sr">Rimandi precedenti</span></button><button class="m-nu-rmb" type="button" data-rm="1" aria-controls="p8-nu-rm"><svg class="m-ic m-ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg><span class="m-sr">Rimandi successivi</span></button></div></div>
+<ul class="m-nu-rmr" id="p8-nu-rm">
+<li class="m-rv-u" style="--d:80ms"><a class="m-nu-rc m-is-out" href="https://www.cosmoprof.com/"><span class="m-nu-rph"><img src="./assets/p11-sipario-pb-1.webp" alt="" width="1040" height="1300" loading="lazy" decoding="async" style="object-position:50% 16%"></span><span class="m-nu-rt"><span class="m-nu-rk">Fiera</span><span class="m-nu-rn">Cosmoprof Worldwide Bologna<span class="m-sr"> (sito esterno)</span></span><span class="m-nu-rd">Bologna, <span class="m-nw">18–21 marzo 2027</span></span></span><span class="m-nu-rgo" aria-hidden="true"><span class="m-nu-rgl">Vai al sito</span><span class="m-nu-rgc"><svg class="m-ic m-ic-s" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></span></a></li>
+</ul>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- @@settore:fine -->
 <!-- @@sezioni:inizio · un foglio per sezione: agenda della P15, servizi della Sipario bianca, In evidenza e Associarsi della P8 v1.2; footer della P15: sezioni.py, 16/12/2026 -->
 <div class="zsht zl1 zf1" data-sht="l">
 <div class="zw zm">
@@ -3860,7 +4093,7 @@ html .zm .m-btn-white{box-shadow:none}
 <!-- @@sezioni:fine -->
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5725}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6185}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -4392,6 +4625,88 @@ class Component extends DCLogic {
     if (this._zRoF) cancelAnimationFrame(this._zRoF);
   }
   // @@sezioni:metodi-fine
+  // @@settore:metodi-inizio — «Il settore» in numeri (17/12/2026); lo stile è nel blocco @@settore.
+  // Nella pagina ferma e con «riduci movimento» restano i valori scritti nel markup. Dal vivo le quattro cifre partono
+  // da zero e contano quando entrano le lastre: l'elenco riceve [data-in] dall'osservatore delle sezioni (_zIn) e qui
+  // si guarda quell'attributo, così il conteggio parte insieme all'ingresso comunque ci si arrivi (scorrendo, da
+  // un'ancora, dopo un salto). Se la pagina diventa ferma (finestra molto alta) le cifre vanno subito al valore finale.
+  // Le cifre passano da _zPut, come nelle altre pagine della famiglia: decimale in .zdec e, davanti a un'unità, bordo
+  // destro fermo mentre corrono (le cifre di Jost sono proporzionali). Gli elementi si cercano nella sezione e non
+  // passano da cntRef0-3 (this.cnt): quei riferimenti li usa la variante «Con i numeri» per le card dell'apertura.
+  _nuInit() {
+    const rmStop = this._rmInit();
+    this._nuStop = rmStop;
+    const root = this._zRoot;
+    if (!root || typeof window === 'undefined' || typeof MutationObserver === 'undefined') return;
+    const kp = root.querySelector('.m-nu-kp');
+    const zw = kp && kp.closest ? kp.closest('.zw') : null;
+    if (!kp || !zw || !zw.hasAttribute('data-rv-on')) return;
+    const els = Array.from(kp.querySelectorAll('.m-nu-v b'));
+    const tg = [[48, 0], [18.1, 1], [500, 0], [650, 0]];
+    const fmt = (v, d) => (d ? v.toFixed(d).replace('.', ',') : String(Math.round(v)));
+    const put = (f) => els.forEach((el, i) => { if (el && tg[i]) this._zPut(el, fmt(tg[i][0] * f(i), tg[i][1]), fmt(tg[i][0], tg[i][1])); });
+    let raf = 0, on = false, mo = null;
+    const end = () => { cancelAnimationFrame(raf); raf = 0; if (mo) { mo.disconnect(); mo = null; } put(() => 1); };
+    const run = () => {
+      if (on) return;
+      on = true;
+      const t0 = performance.now() + 260;
+      const step = (t) => {
+        let fin = true;
+        put((i) => { const p = Math.max(0, Math.min(1, (t - t0 - i * 100) / 1800)); if (p < 1) fin = false; return 1 - Math.pow(1 - p, 3); });
+        if (fin) end(); else raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+    put(() => 0);
+    mo = new MutationObserver(() => {
+      if (!zw.hasAttribute('data-rv-on')) { end(); return; }
+      if (kp.hasAttribute('data-in')) run();
+    });
+    mo.observe(kp, { attributes: true, attributeFilter: ['data-in'] });
+    mo.observe(zw, { attributes: true, attributeFilter: ['data-rv-on'] });
+    if (kp.hasAttribute('data-in')) run();
+    this._nuStop = () => { cancelAnimationFrame(raf); if (mo) mo.disconnect(); if (rmStop) rmStop(); };
+  }
+  // Rimandi («Da non perdere»). La veste la decide lo stile contando i <li>; qui ci sono solo le due frecce, che lo
+  // stile mostra quando i rimandi sono più di tre e la fila scorre. Ogni clic sposta la fila di una schermata di card
+  // (larghezza visibile più un passo); agli estremi la freccia si spegne con aria-disabled e non con disabled, così
+  // chi usa la tastiera non perde il fuoco. Vale anche a pagina ferma; con «riduci movimento» lo spostamento è secco.
+  // Le misure sono tutte dell'elenco (scrollLeft, clientWidth), quindi lo zoom della pagina non conta.
+  _rmInit() {
+    const root = this._zRoot;
+    if (!root || typeof window === 'undefined') return null;
+    const offs = [];
+    root.querySelectorAll('.m-nu-rm').forEach((box) => {
+      const list = box.querySelector('.m-nu-rmr');
+      const btn = Array.from(box.querySelectorAll('.m-nu-rmb'));
+      if (!list || btn.length !== 2) return;
+      let raf = 0;
+      const upd = () => {
+        raf = 0;
+        const max = list.scrollWidth - list.clientWidth, x = list.scrollLeft;
+        btn[0].setAttribute('aria-disabled', x <= 2 ? 'true' : 'false');
+        btn[1].setAttribute('aria-disabled', x >= max - 2 ? 'true' : 'false');
+      };
+      const ask = () => { if (!raf) raf = requestAnimationFrame(upd); };
+      const go = (e) => {
+        const b = e.currentTarget;
+        if (b.getAttribute('aria-disabled') === 'true') return;
+        const cs = getComputedStyle(list);
+        const w = list.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0) + (parseFloat(cs.columnGap) || 0);
+        const calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        list.scrollBy({ left: (+b.getAttribute('data-rm') || 1) * w, behavior: calm ? 'auto' : 'smooth' });
+      };
+      btn.forEach((b) => b.addEventListener('click', go));
+      list.addEventListener('scroll', ask, { passive: true });
+      const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(ask) : null;
+      if (ro) ro.observe(list);
+      upd();
+      offs.push(() => { cancelAnimationFrame(raf); btn.forEach((b) => b.removeEventListener('click', go)); list.removeEventListener('scroll', ask); if (ro) ro.disconnect(); });
+    });
+    return offs.length ? () => offs.forEach((f) => f()) : null;
+  }
+  // @@settore:metodi-fine
   componentDidMount() {
     setTimeout(() => {
       const _h = this.heroEl;
@@ -4460,6 +4775,7 @@ class Component extends DCLogic {
     this._glow(this.numEl);
     this._glow(this.svEl);
     this._h14Init(); // @@hero14
+    this._nuInit(); // @@settore
     if (this.calEl) {
       const t = new Date();
       const dim = new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate();
@@ -4469,6 +4785,7 @@ class Component extends DCLogic {
   }
   componentWillUnmount() {
     if (this._zStop) this._zStop(); // @@sezioni
+    if (this._nuStop) this._nuStop(); // @@settore
     if (this._hvStop) this._hvStop();
     if (this._nuStop) this._nuStop(); // @@numeri
     if (this._sc) window.removeEventListener('scroll', this._sc);

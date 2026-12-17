@@ -3630,20 +3630,35 @@ html .zm .m-btn-white{box-shadow:none}
    - cifre grandi e sottili blu notte con unità e tilde #1F59A1, come i numeri delle altre aperture della famiglia;
      voce 600, nota #44527C; fonti e date #5F6B94, cioè il grigio-blu #65719A delle altre sezioni scurito di un filo,
      perché sulla lastra #F4F7FB tenga lo stesso contrasto che l'altro ha sul bianco (4,8); un carattere solo, Jost.
-   RIMANDI (17/12, seconda richiesta): «il cliente voleva appunto un bannerino per mettere appunto dei link a dei rimandi,
-   io sfrutterei questo spazio e farei qualche modifica»; alla proposta a card: «si procedi pure». La fila sotto i numeri
-   non è più l'elenco delle pubblicazioni (che restano in «In evidenza» e dietro «Tutti i numeri del settore»): è lo
-   spazio dei rimandi, «Da non perdere». Ogni card dice dove porta: tipo (fiera, portale, progetto…), nome, una riga
-   libera (date, a chi serve) e la freccia nel cerchio, → se resta nel sito e ↗ se esce (classe m-is-out; per lo schermo
-   parlante «sito esterno»). Niente date di pubblicazione, niente «Tutte le pubblicazioni». Più stacco dai numeri: è uno
-   spazio a sé. La foto è facoltativa: una card senza .m-nu-rph resta di solo testo. Il numero è libero: tre in fila;
-   con due, due card larghe; con quattro, due righe da due (la fila da quattro sarebbe troppo stretta). I tre rimandi di
-   adesso e le loro foto sono segnaposto: li sceglie il cliente.
+   RIMANDI (17/12, seconda e terza richiesta). «Il cliente voleva appunto un bannerino per mettere appunto dei link a dei
+   rimandi, io sfrutterei questo spazio»: la fila sotto i numeri non è più l'elenco delle pubblicazioni (che restano in
+   «In evidenza» e dietro «Tutti i numeri del settore») ma lo spazio dei rimandi, «Da non perdere». Ogni rimando dice
+   dove porta: tipo (fiera, portale, progetto…), nome, una riga libera (date, a chi serve) e l'azione, → se resta nel
+   sito e ↗ se esce (classe m-is-out; per lo schermo parlante «sito esterno»). Più stacco dai numeri: è uno spazio a sé.
+   Poi il brief: «Il numero di rimandi può variare da uno a tre o più. Nel caso in cui siano presenti più di tre rimandi,
+   prevedere uno scorrimento orizzontale tramite frecce di navigazione. Nel caso di uno o due rimandi […] soluzioni
+   grafiche dedicate per ciascuna configurazione […] evitando l'effetto di una griglia a tre elementi semplicemente
+   incompleta o di card ridimensionate per riempire lo spazio». Il markup di un rimando è sempre lo stesso; la veste la
+   sceglie lo stile contando i <li> dell'elenco (:has), quindi basta aggiungere o togliere un rimando:
+   - uno: un banner largo quanto le quattro lastre, foto quadrata a sinistra, titolo grande e sottile come i titoli
+     della pagina, azione scritta («Scopri», «Vai al sito») a destra; sul telefono foto a sinistra, testo e azione a
+     destra. La prima versione (foto larga 2:1 a destra) non ha convinto: «il rapporto delle immagini dovrebbe essere
+     sempre uguale, a quadrato, perché non lasciarlo a sinistra?»;
+   - due: due schede, testo in alto a sinistra che parte dove partono le cifre delle lastre, azione scritta in basso,
+     foto quadrata a destra; sul tablet una sotto l'altra, sul telefono elenco di card raccolte;
+   - tre: tre card raccolte in fila (foto a sinistra, freccia nel cerchio a destra); sotto i 1001 px una per riga;
+   - più di tre: le stesse card in una fila che scorre, tre alla volta (due sul tablet, una sul telefono), con le due
+     frecce accanto al titolo, uguali a quelle del calendario dell'agenda. Non è un nastro: non si muove da sola, non
+     gira all'infinito e non lascia spuntare mezza card.
+   La foto è sempre un quadrato ed è facoltativa in tutte le vesti (una card senza .m-nu-rph resta di solo testo:
+   «ogni rimando avrà una foto, non è obbligatorio però»). I tre rimandi sono confermati dall'utente («vanno bene
+   quelli»); le foto sono prese da altre proposte. Le configurazioni si vedono tutte insieme nella pagina di prova
+   P8-Home-v12-hero-14-ricerca-rimandi-prove.dc.html (rimandi-prove.py).
    Ingressi (solo dal vivo, come le altre sezioni portate dalla P15): testata con le classi m-rv-*, le lastre salgono una
    dopo l'altra e dentro ognuna la cifra esce da sotto la sua riga mentre conta da zero (_nuInit nello script); poi i
    rimandi. Pagina ferma e «riduci movimento»: tutto visibile, valori finali.
    Larghezze: quattro lastre in fila fino a 1001 px di pagina, sotto due per riga con le righe condivise (subgrid), sul
-   telefono più raccolte; rimandi in fila, sotto i 1001 px uno per riga.
+   telefono più raccolte; per i rimandi vedi sopra.
    Lo monta strumenti-hero/hero14/settore/settore.py (pezzi: settore.css, settore.html, settore.js): si può rilanciare,
    sostituisce i tre blocchi e lascia il resto della pagina com'è. */
 .p8 main>.zf0{z-index:2;background:#fff}
@@ -3676,6 +3691,9 @@ html .zm .m-btn-white{box-shadow:none}
    due: due schede più grandi, testo in alto a sinistra, azione in basso, foto grande a destra;
    uno: un banner a tutta colonna, titolo grande e sottile, azione scritta, foto larga a destra. */
 .p8 .zm .m-nu-rm{margin-top:clamp(56px,5.8cqi,84px)}
+/* foglio con i soli rimandi (pagine che hanno già i numeri nell'apertura, es. la -numeri): niente stacco sopra, foglio più basso */
+.p8 .zm .m-nu-solo .m-nu-rm{margin-top:0}
+.p8 .zm .m-nu.m-nu-solo.m-sec{padding:clamp(64px,6.4cqi,96px) 0}
 .p8 .zm .m-nu-rmh{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:22px}
 .p8 .zm .m-nu-rmh h3{font-size:27px;font-weight:400;line-height:1.1;letter-spacing:-.025em;color:#203262}
 /* le frecce (come quelle del calendario dell'agenda) ci sono solo se i rimandi sono più di tre */
@@ -3687,13 +3705,13 @@ html .zm .m-btn-white{box-shadow:none}
 .p8 .zm .m-nu-rmr{--rg:clamp(14px,1.4cqi,20px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--rg)}
 
 /* card di base */
-.p8 .zm .m-nu-rc{display:grid;grid-template-columns:clamp(72px,5.8cqi,84px) minmax(0,1fr) auto;gap:16px;align-items:center;height:100%;padding:12px 18px 12px 12px;border-radius:28px;background:#F4F7FB;color:#44527C;text-decoration:none;transition:background-color .4s}
+.p8 .zm .m-nu-rc{display:grid;grid-template-columns:clamp(72px,6.1cqi,88px) minmax(0,1fr) auto;gap:16px;align-items:center;height:100%;padding:12px 18px 12px 12px;border-radius:28px;background:#F4F7FB;color:#44527C;text-decoration:none;transition:background-color .4s}
 .p8 .zm .m-nu-rc:hover{background:#EBF1F8}
 /* senza foto: solo testo e freccia */
 .p8 .zm .m-nu-rc:not(:has(.m-nu-rph)){grid-template-columns:minmax(0,1fr) auto;padding:20px 18px 20px 26px}
-/* la foto è alta quanto la card (almeno un quadrato): il margine intorno resta uguale sui tre lati qualunque sia
-   l'altezza del testo */
-.p8 .zm .m-nu-rph{position:relative;display:block;align-self:stretch;min-height:clamp(72px,5.8cqi,84px);border-radius:16px;overflow:hidden;background:#E3EBF5}
+/* la foto è sempre un quadrato, in tutte le vesti («il rapporto delle immagini dovrebbe essere sempre uguale, a
+   quadrato», 17/12): la larghezza la dà la colonna, l'altezza segue; se il testo è più alto la foto resta al centro */
+.p8 .zm .m-nu-rph{position:relative;display:block;align-self:center;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#E3EBF5}
 .p8 .zm .m-nu-rph img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;transition:scale 1.2s var(--ease)}
 .p8 .zm .m-nu-rc:hover .m-nu-rph img{scale:1.07}
 .p8 .zm .m-nu-rt{display:flex;flex-direction:column;gap:5px;min-width:0}
@@ -3711,7 +3729,6 @@ html .zm .m-btn-white{box-shadow:none}
 /* finestre strette del computer e tablet in orizzontale: le card raccolte si stringono, così il testo non si tronca */
 @container site (min-width:1001px) and (max-width:1240px){
 .p8 .zm .m-nu-rmr:has(>li:nth-child(3)) .m-nu-rc{grid-template-columns:64px minmax(0,1fr) auto;gap:12px;padding:10px 14px 10px 10px;border-radius:26px}
-.p8 .zm .m-nu-rmr:has(>li:nth-child(3)) .m-nu-rph{min-height:64px}
 .p8 .zm .m-nu-rmr:has(>li:nth-child(3)) .m-nu-rk{letter-spacing:.08em}
 .p8 .zm .m-nu-rmr:has(>li:nth-child(3)) .m-nu-rn{font-size:16px}
 .p8 .zm .m-nu-rmr:has(>li:nth-child(3)) .m-nu-rd{-webkit-line-clamp:3;font-size:13.5px}
@@ -3730,39 +3747,39 @@ html .zm .m-btn-white{box-shadow:none}
    basso, la foto prende tutta l'altezza a destra ----- */
 @container site (min-width:641px){
 .p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child){grid-template-columns:minmax(0,1fr)}
-.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rc{grid-template-columns:minmax(0,1fr) clamp(180px,26cqi,240px);grid-template-rows:1fr auto;gap:0 clamp(18px,1.8cqi,26px);align-items:stretch;padding:12px;border-radius:30px}
-.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rph{grid-column:2;grid-row:1/span 2;min-height:clamp(148px,11.2cqi,162px);border-radius:20px}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rc{grid-template-columns:minmax(0,1fr) clamp(140px,19cqi,170px);grid-template-rows:1fr auto;gap:0 clamp(18px,1.8cqi,26px);align-items:stretch;padding:12px;border-radius:30px}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rph{grid-column:2;grid-row:1/span 2;border-radius:20px}
 .p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rt{grid-column:1;grid-row:1;align-self:start;gap:8px;margin:14px 0 0 18px}
 .p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rn{-webkit-line-clamp:2;font-size:clamp(21px,1.7cqi,24px);font-weight:400;line-height:1.15;letter-spacing:-.02em}
 .p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rd{font-size:15.5px;line-height:1.45}
 .p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rgo{grid-column:1;grid-row:2;align-self:end;justify-self:start;margin:16px 0 12px 18px}
 .p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rgl{display:block;font-size:15.5px}
 .p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rgc{width:38px;height:38px}
-/* senza foto: testo a sinistra e azione a destra, come nel banner senza foto */
-.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rc:not(:has(.m-nu-rph)){grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;align-items:center;padding:26px 26px 26px 12px}
-.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rc:not(:has(.m-nu-rph)) .m-nu-rt{align-self:center;margin:0 0 0 18px}
-.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rc:not(:has(.m-nu-rph)) .m-nu-rgo{grid-column:2;grid-row:1;align-self:center;margin:0}
+/* senza foto: il testo resta in alto a sinistra (accanto a una scheda con la foto le due righe del tipo restano
+   allineate), l'azione va nell'angolo in basso a destra */
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rc:not(:has(.m-nu-rph)){grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rc:not(:has(.m-nu-rph)) .m-nu-rt{margin:14px 0 14px 18px}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rc:not(:has(.m-nu-rph)) .m-nu-rgo{grid-column:2;grid-row:1;align-self:end;margin:0 14px 12px 0}
 }
 @container site (min-width:1001px){
 .p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
-.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rc:has(.m-nu-rph){grid-template-columns:minmax(0,1fr) clamp(148px,12.6cqi,182px)}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rc:has(.m-nu-rph){grid-template-columns:minmax(0,1fr) clamp(140px,11.2cqi,162px)}
 }
 
-/* ----- un rimando solo: il banner. Una lastra larga quanto le quattro dei numeri, titolo grande e sottile come i
-   titoli della pagina, azione scritta, foto larga a destra. Senza foto: testo a sinistra e azione a destra ----- */
+/* ----- un rimando solo: il banner. Una lastra larga quanto le quattro dei numeri: foto quadrata a sinistra, come
+   nelle card («perché non lasciarlo a sinistra?», 17/12; la prima versione aveva una foto larga a destra e non ha
+   convinto), titolo grande e sottile come i titoli della pagina, azione scritta a destra. Senza foto: testo a sinistra,
+   che parte dove partono le cifre delle lastre, e azione a destra ----- */
 @container site (min-width:641px){
 .p8 .zm .m-nu-rmr:has(>li:only-child){grid-template-columns:minmax(0,1fr)}
-.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rc{grid-template-columns:minmax(0,1fr) clamp(230px,33cqi,430px);grid-template-rows:auto auto;gap:0 clamp(24px,3.4cqi,48px);align-items:stretch;padding:12px;border-radius:30px}
-.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rph{grid-column:2;grid-row:1/span 2;min-height:clamp(172px,14.4cqi,208px);border-radius:20px}
-.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rt{grid-column:1;grid-row:1;align-self:end;gap:10px;margin:18px 0 0 18px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rc{grid-template-columns:clamp(150px,13.9cqi,200px) minmax(0,1fr) auto;gap:clamp(22px,2.5cqi,36px);padding:12px 30px 12px 12px;border-radius:30px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rc:not(:has(.m-nu-rph)){grid-template-columns:minmax(0,1fr) auto;padding:30px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rph{border-radius:20px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rt{gap:10px}
 .p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rn{-webkit-line-clamp:2;max-width:17em;font-size:clamp(28px,2.5cqi,36px);font-weight:300;line-height:1.08;letter-spacing:-.03em}
 .p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rd{max-width:34em;font-size:17px;line-height:1.5}
-.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rgo{grid-column:1;grid-row:2;align-self:start;justify-self:start;margin:20px 0 18px 18px}
 .p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rgl{display:block}
 .p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rgc{width:40px;height:40px}
-.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rc:not(:has(.m-nu-rph)){grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;gap:0 clamp(24px,3.4cqi,48px);align-items:center;padding:30px 30px 30px 12px}
-.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rc:not(:has(.m-nu-rph)) .m-nu-rt{align-self:center;margin:0 0 0 18px}
-.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rc:not(:has(.m-nu-rph)) .m-nu-rgo{grid-column:2;grid-row:1;align-self:center;margin:0}
 }
 
 /* ----- tablet e telefono ----- */
@@ -3794,19 +3811,20 @@ html .zm .m-btn-white{box-shadow:none}
 .p8 .zm .m-nu-rmr:has(>li:nth-child(4)){grid-auto-columns:100%}
 .p8 .zm .m-nu-rc{grid-template-columns:72px minmax(0,1fr) auto;gap:14px;padding:10px 14px 10px 10px;border-radius:24px}
 .p8 .zm .m-nu-rc:not(:has(.m-nu-rph)){padding:16px 14px 16px 20px}
-.p8 .zm .m-nu-rph{min-height:72px;border-radius:14px}
+.p8 .zm .m-nu-rph{border-radius:14px}
 .p8 .zm .m-nu-rn{font-size:16px}
 .p8 .zm .m-nu-rd{-webkit-line-clamp:3;font-size:13.5px}
 .p8 .zm .m-nu-rgc{width:34px;height:34px}
-/* un rimando solo: il banner in verticale, foto sopra e testo sotto */
-.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rc{grid-template-columns:minmax(0,1fr);gap:0;align-items:stretch;padding:10px;border-radius:26px}
-.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rph{min-height:0;aspect-ratio:16/9;border-radius:18px}
-.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rt{gap:8px;margin:18px 10px 0}
-.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rn{font-size:26px;font-weight:300;line-height:1.1;letter-spacing:-.03em}
-.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rd{font-size:15.5px;line-height:1.45}
-.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rgo{justify-self:start;margin:16px 10px 12px}
-.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rgl{display:block;font-size:15.5px}
-.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rgc{width:38px;height:38px}
+/* un rimando solo: foto quadrata a sinistra, a destra il testo e sotto l'azione scritta */
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rc{grid-template-columns:104px minmax(0,1fr);gap:0 14px;align-items:start;padding:10px 14px 12px 10px;border-radius:26px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rc:not(:has(.m-nu-rph)){grid-template-columns:minmax(0,1fr);padding:18px 20px 18px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rph{grid-row:1/span 2;align-self:start;border-radius:16px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rt{gap:6px;margin-top:4px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rn{font-size:22px;font-weight:300;line-height:1.12;letter-spacing:-.025em}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rd{font-size:14.5px;line-height:1.4}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rc:has(.m-nu-rph) .m-nu-rgo{grid-column:2}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rgo{justify-self:start;margin-top:12px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rgl{display:block;font-size:15px}
 }
 /* @@settore:fine */
 </style>
@@ -3950,7 +3968,7 @@ html .zm .m-btn-white{box-shadow:none}
 <span class="zveil" aria-hidden="true"></span>
 </section>
 
-<!-- @@settore:inizio · «Il settore» in numeri, dalla P15, su foglio chiaro (primo foglio dopo l'apertura), con i rimandi «Da non perdere»: settore.py, 17/12/2026 -->
+<!-- @@settore:inizio · «Il settore» in numeri, dalla P15, su foglio chiaro (primo foglio dopo l'apertura), con i rimandi «Da non perdere» (uno, due, tre o più: la veste la sceglie lo stile contando i <li>; qui cinque, la fila che scorre con le frecce): settore.py, 17/12/2026 -->
 <div class="zsht zl1 zf0" data-sht="l">
 <div class="zw zm">
 <section class="m-nu m-sec" id="settore" data-bg="p" data-rv="nu" aria-labelledby="p8-nu-h">
@@ -3971,6 +3989,8 @@ html .zm .m-btn-white{box-shadow:none}
 <li class="m-rv-u" style="--d:80ms"><a class="m-nu-rc m-is-out" href="https://www.cosmoprof.com/"><span class="m-nu-rph"><img src="./assets/p11-sipario-pb-1.webp" alt="" width="1040" height="1300" loading="lazy" decoding="async" style="object-position:50% 16%"></span><span class="m-nu-rt"><span class="m-nu-rk">Fiera</span><span class="m-nu-rn">Cosmoprof Worldwide Bologna<span class="m-sr"> (sito esterno)</span></span><span class="m-nu-rd">Bologna, <span class="m-nw">18–21 marzo 2027</span></span></span><span class="m-nu-rgo" aria-hidden="true"><span class="m-nu-rgl">Vai al sito</span><span class="m-nu-rgc"><svg class="m-ic m-ic-s" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></span></a></li>
 <li class="m-rv-u" style="--d:160ms"><a class="m-nu-rc" href="https://www.cosmeticaitalia.it/abc-cosmetici/Conoscere-i-cosmetici/cose-un-cosmetico/"><span class="m-nu-rph"><img src="./assets/p17-ev-3.webp" alt="" width="700" height="840" loading="lazy" decoding="async" style="object-position:50% 30%"></span><span class="m-nu-rt"><span class="m-nu-rk">Per i consumatori</span><span class="m-nu-rn">ABC Cosmetici</span><span class="m-nu-rd">Conoscere i cosmetici, spiegati a chi li usa</span></span><span class="m-nu-rgo" aria-hidden="true"><span class="m-nu-rgl">Scopri</span><span class="m-nu-rgc"><svg class="m-ic m-ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span></a></li>
 <li class="m-rv-u" style="--d:240ms"><a class="m-nu-rc" href="https://www.cosmeticaitalia.it/education/progetto/"><span class="m-nu-rph"><img src="./assets/p11-sipario-pb-2.webp" alt="" width="1040" height="1300" loading="lazy" decoding="async" style="object-position:50% 28%"></span><span class="m-nu-rt"><span class="m-nu-rk">Università</span><span class="m-nu-rn">Progetto Education</span><span class="m-nu-rd">Incontri e docenze fra imprese e università</span></span><span class="m-nu-rgo" aria-hidden="true"><span class="m-nu-rgl">Scopri</span><span class="m-nu-rgc"><svg class="m-ic m-ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span></a></li>
+<li class="m-rv-u" style="--d:320ms"><a class="m-nu-rc" href="https://www.cosmeticaitalia.it/press-area-r.html"><span class="m-nu-rph"><img src="./assets/p13-sv-mercato.webp" alt="" width="1800" height="1200" loading="lazy" decoding="async" style="object-position:62% 40%"></span><span class="m-nu-rt"><span class="m-nu-rk">Media</span><span class="m-nu-rn">Press Area</span><span class="m-nu-rd">Comunicati e materiali per la stampa</span></span><span class="m-nu-rgo" aria-hidden="true"><span class="m-nu-rgl">Scopri</span><span class="m-nu-rgc"><svg class="m-ic m-ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span></a></li>
+<li class="m-rv-u" style="--d:400ms"><a class="m-nu-rc" href="https://www.cosmeticaitalia.it/associazione/Organismi-associativi/imprese-associate/"><span class="m-nu-rph"><img src="./assets/p17-ag.webp" alt="" width="1280" height="640" loading="lazy" decoding="async" style="object-position:50% 30%"></span><span class="m-nu-rt"><span class="m-nu-rk">Associazione</span><span class="m-nu-rn">Imprese associate</span><span class="m-nu-rd">Chi fa parte di Cosmetica Italia</span></span><span class="m-nu-rgo" aria-hidden="true"><span class="m-nu-rgl">Scopri</span><span class="m-nu-rgc"><svg class="m-ic m-ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span></a></li>
 </ul>
 </div>
 </div>
