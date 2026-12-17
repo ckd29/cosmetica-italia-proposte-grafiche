@@ -36,11 +36,20 @@ a{color:inherit}
 .grid b{font-weight:600;color:var(--ink)}
 .grid span{font-size:14px;color:var(--muted)}
 
+/* tab */
+.tabs{display:inline-flex;gap:4px;margin:0 0 24px;padding:4px;border-radius:999px;background:#ECEEF3}
+.tabs button{padding:10px 20px;border:0;border-radius:999px;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--muted);cursor:pointer;transition:background-color .2s,color .2s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--navy);color:#fff}
+.tabs button:focus-visible{border-radius:999px}
+
 footer{padding-top:32px;padding-bottom:48px;font-size:13px;color:var(--muted)}
 
 @media (max-width:720px){
   .wrap{padding:0 16px}
   .top img{height:36px}
+  .tabs{display:flex}
+  .tabs button{flex:1;padding:10px 8px}
 }
 </style>
 </head>
@@ -54,26 +63,68 @@ footer{padding-top:32px;padding-bottom:48px;font-size:13px;color:var(--muted)}
     <h1 id="tavole">Homepage</h1>
     <p>Le homepage delle proposte. Le pagine si adattano anche a tablet e smartphone.</p>
 
-    <ul class="grid">
-      <li><a href="P11-Home-sipario-bianca.dc.html"><b>Sipario a puntini · Bianca</b><span>Pagina bianca con i blu di Confindustria. Nell’apertura pennello, profumo e rossetto nascono da un punto, si aprono in una nuvola di puntini vivi e prendono forma; oggetto e granelli fanno ombra sul bianco, e sotto il mouse l’oggetto torna puntini. I puntini ritornano nelle altre sezioni: gli oggetti e la linea dei passaggi della filiera, le tre copertine delle ultime pubblicazioni, la parola che cambia in «Questo spazio aspetta la tua impresa». Agenda e numeri stanno su un piano bianco, con le cifre che salgono contando; le sezioni salgono una sopra l’altra come fogli.</span></a></li>
-      <li><a href="P11-Home-sipario.dc.html"><b>Sipario a puntini · Blu notte</b><span>La stessa pagina con l’apertura blu notte: pennello, profumo e rossetto nascono da una nuvola di puntini vivi e sotto il mouse tornano puntini, con il prossimo appuntamento e l’ultima circolare in basso. L’apertura resta ferma e le sezioni la coprono una dopo l’altra come i fogli di un sipario: servizi con quattro foto vere, una per colore; agenda con una foto e il mese a calendario; filiera e «Questo spazio aspetta la tua impresa» sul blu notte. Un carattere solo, Jost.</span></a></li>
-      <li><a href="P11-Home-sipario-bianca-puntino.dc.html"><b>Sipario a puntini · Bianca con il grande puntino</b><span>La pagina bianca con l’apertura in rilievo, senza sfumature: pennello, profumo e rossetto prendono forma davanti a un grande puntino, un disco di colore pieno che nasce dallo stesso punto dei puntini e cambia colore con l’oggetto. Oggetto e granelli fanno ombra sul bianco. Il resto è la stessa pagina: i puntini nella filiera, nelle pubblicazioni e nella parola che cambia, agenda e numeri su un piano bianco, le sezioni che salgono come fogli.</span></a></li>
-      <li><a href="P15-Home.dc.html"><b>Materia</b><span>La bellezza come materia: sotto il titolo una spalmata di gel blu resa in tempo reale, che si stende al caricamento e si sposta sotto il mouse come sotto un dito, accanto a un tocco di fondotinta. Pagina bianca con il blu di Confindustria e pochi accenti caldi: numeri del settore su lastre di vetro, servizi in una frase da completare con una grande foto, agenda a mosaico con il prossimo appuntamento color fondotinta e, in chiusura, crema avorio sul blu da toccare allo stesso modo.</span></a></li>
-      <li><a href="P17-Home.dc.html"><b>Tessere</b><span>Pagina bianca con il blu di Confindustria e foto vere dai toni caldi. Accanto al titolo quattro tessere arrotondate, due foto e due capsule con il prossimo appuntamento e il fatturato del settore, che si aprono a diaframma da un solo cerchio e seguono il mouse. Le tessere tornano in tutta la pagina: agenda in tre capsule con il mese a calendario, servizi in cinque capsule che si allargano, numeri in tessere, «In evidenza» con le foto che si aprono a diaframma. Un carattere solo, Figtree.</span></a></li>
-      <li><a href="P13-Home.dc.html"><b>Luce mediterranea</b><span>La luce del sole e il blu del mare: nell’apertura ritratti veri al sole, su cielo e mare, che si alternano, con il prossimo appuntamento in una card che si incastra nella foto. Titoli sottili e card a incastro anche più sotto: filiera su una grande foto, servizi a schede sfogliate con un mazzo di foto, agenda e circolari.</span></a></li>
-      <li><a href="P8-Home-v12-hero-11-bianca.dc.html"><b>Lastre a fogli · Bianca</b><span>Pagina bianca con i blu di Confindustria. Nell’apertura una persona alla volta racconta il settore (bellezza, ricerca, artigianalità, natura) davanti a due lastre inclinate che spuntano appena, con i quattro temi scritti sotto i pulsanti e i numeri del settore in una colonna di vetro. Sotto, le sezioni salgono una sopra l’altra come fogli, come nella Sipario: il mese di Cosmetica Italia con calendario, circolari e notizie, i quattro servizi con le foto, «In evidenza» e «Associarsi»; in fondo il footer con la mappa del sito e i link a Instagram, LinkedIn e Facebook.</span></a></li>
-      <li><a href="P8-Home-v12-hero-11-scura.dc.html"><b>Lastre a fogli · Blu</b><span>La stessa apertura su fondo blu, con la luce dietro la persona: le due lastre, i quattro temi scritti e i numeri in una colonna di vetro blu. Scorrendo l’apertura resta ferma e si spegne sotto il primo foglio chiaro. Sotto, le sezioni salgono una sopra l’altra come fogli, come nella Sipario: il mese di Cosmetica Italia con calendario, circolari e notizie, i quattro servizi con le foto, «In evidenza» e «Associarsi»; in fondo il footer con la mappa del sito e i link a Instagram, LinkedIn e Facebook.</span></a></li>
-      <li><a href="P8-Home-v12-hero-13a-scura.dc.html"><b>Nel riquadro a fogli · Blu · Da margine a margine</b><span>Apertura blu con la luce dietro la persona, davanti a una forma a gradino tono su tono; i quattro numeri del settore già nella prima schermata, in card di vetro in una fila da margine a margine. Sotto, le sezioni salgono una sopra l’altra come fogli, come nella Sipario: il mese di Cosmetica Italia con calendario, circolari e notizie, i quattro servizi con le foto, «In evidenza» e «Associarsi»; in fondo il footer con la mappa del sito e i link a Instagram, LinkedIn e Facebook.</span></a></li>
-      <li><a href="P8-Home-v12-hero-13b-scura.dc.html"><b>Nel riquadro a fogli · Blu · Sulla foto</b><span>La stessa apertura blu, con il testo più in basso e i quattro numeri in card di vetro raccolti a destra, sopra la foto. Sotto, le sezioni salgono una sopra l’altra come fogli, come nella Sipario: il mese di Cosmetica Italia con calendario, circolari e notizie, i quattro servizi con le foto, «In evidenza» e «Associarsi»; in fondo il footer con la mappa del sito e i link a Instagram, LinkedIn e Facebook.</span></a></li>
-      <li><a href="P8-Home-v12-hero-13a-bianca.dc.html"><b>Nel riquadro a fogli · Bianca · Da margine a margine</b><span>La stessa apertura su fondo bianco, con i blu di Confindustria: la persona davanti a una forma a gradino azzurro chiaro e i quattro numeri in card bianche da margine a margine. Sotto, le sezioni salgono una sopra l’altra come fogli, come nella Sipario: il mese di Cosmetica Italia con calendario, circolari e notizie, i quattro servizi con le foto, «In evidenza» e «Associarsi»; in fondo il footer con la mappa del sito e i link a Instagram, LinkedIn e Facebook.</span></a></li>
-      <li><a href="P8-Home-v12-hero-13b-bianca.dc.html"><b>Nel riquadro a fogli · Bianca · Sulla foto</b><span>La versione bianca con il testo più in basso e i quattro numeri in card bianche raccolti a destra, sopra la foto. Sotto, le sezioni salgono una sopra l’altra come fogli, come nella Sipario: il mese di Cosmetica Italia con calendario, circolari e notizie, i quattro servizi con le foto, «In evidenza» e «Associarsi»; in fondo il footer con la mappa del sito e i link a Instagram, LinkedIn e Facebook.</span></a></li>
-      <li><a href="P8-Home-v12-hero-14-ricerca.dc.html"><b>Grande foto a fogli · Foto nuove</b><span>La stessa apertura con la grande foto nel riquadro arrotondato e i quattro temi, con tre foto nuove: la vetreria di laboratorio su fondo blu per la ricerca, le mani che posano viole su una lastra di travertino per l’artigianalità, iris e bergamotto sul mare per la natura. La bellezza resta il ritratto al sole. Sotto, le stesse sezioni a fogli.</span></a></li>
-      <li><a href="P8-Home-v12-hero-14-numeri.dc.html"><b>Grande foto a fogli · Con i numeri</b><span>La stessa apertura con le foto nuove; sotto il riquadro, al posto dei social e della rete dell’associazione, i numeri del settore in quattro card chiare da un bordo all’altro della foto: fatturato, export, lavoratori e imprese associate, con le cifre che salgono contando. Sotto, le stesse sezioni a fogli.</span></a></li>
-      <li><a href="P8-Home-v12.dc.html"><b>Banner blu in movimento</b><span>Un banner blu con un video: flacone, siero e rossetto in movimento su un piedistallo cromato, accanto a un titolo deciso con un accento rosa. Sotto l’apertura i numeri del settore in riquadri; più giù gli insight del Centro Studi, i servizi, circolari e appuntamenti in card.</span></a></li>
-    </ul>
+    <div class="tabs" role="tablist" aria-label="Proposte">
+      <button type="button" role="tab" id="tab-nuove" aria-controls="nuove" aria-selected="true">Proposte nuove</button>
+      <button type="button" role="tab" id="tab-vecchie" aria-controls="vecchie" aria-selected="false" tabindex="-1">Proposte vecchie</button>
+    </div>
+
+    <div id="nuove" role="tabpanel" aria-labelledby="tab-nuove">
+      <ul class="grid">
+        <li><a href="P8-Home-v12-hero-13b-scura.dc.html"><b>Nel riquadro a fogli · Blu · Sulla foto</b><span>Apertura blu con la luce dietro la persona, davanti a una forma a gradino tono su tono; i quattro numeri del settore già nella prima schermata, in card di vetro raccolte a destra, sopra la foto. Sotto, le sezioni salgono una sopra l’altra come fogli, come nella Sipario: il mese di Cosmetica Italia con calendario, circolari e notizie, i quattro servizi con le foto, «In evidenza» e «Associarsi»; in fondo il footer con la mappa del sito e i link a Instagram, LinkedIn e Facebook.</span></a></li>
+        <li><a href="P8-Home-v12-hero-13a-scura.dc.html"><b>Nel riquadro a fogli · Blu · Da margine a margine</b><span>La stessa apertura blu, con il testo più in alto e i quattro numeri in card di vetro in una fila da margine a margine. Sotto, le sezioni salgono una sopra l’altra come fogli, come nella Sipario: il mese di Cosmetica Italia con calendario, circolari e notizie, i quattro servizi con le foto, «In evidenza» e «Associarsi»; in fondo il footer con la mappa del sito e i link a Instagram, LinkedIn e Facebook.</span></a></li>
+        <li><a href="P8-Home-v12-hero-13b-bianca.dc.html"><b>Nel riquadro a fogli · Bianca · Sulla foto</b><span>La stessa apertura su fondo bianco, con i blu di Confindustria: la persona davanti a una forma a gradino azzurro chiaro e i quattro numeri in card bianche raccolte a destra, sopra la foto. Sotto, le sezioni salgono una sopra l’altra come fogli, come nella Sipario: il mese di Cosmetica Italia con calendario, circolari e notizie, i quattro servizi con le foto, «In evidenza» e «Associarsi»; in fondo il footer con la mappa del sito e i link a Instagram, LinkedIn e Facebook.</span></a></li>
+        <li><a href="P8-Home-v12-hero-13a-bianca.dc.html"><b>Nel riquadro a fogli · Bianca · Da margine a margine</b><span>La versione bianca con il testo più in alto e i quattro numeri in card bianche in una fila da margine a margine. Sotto, le sezioni salgono una sopra l’altra come fogli, come nella Sipario: il mese di Cosmetica Italia con calendario, circolari e notizie, i quattro servizi con le foto, «In evidenza» e «Associarsi»; in fondo il footer con la mappa del sito e i link a Instagram, LinkedIn e Facebook.</span></a></li>
+        <li><a href="P8-Home-v12-hero-11-scura.dc.html"><b>Lastre a fogli · Blu</b><span>Apertura blu con la luce dietro la persona: una persona alla volta racconta il settore (bellezza, ricerca, artigianalità, natura) davanti a due lastre inclinate che spuntano appena, con i quattro temi scritti sotto i pulsanti e i numeri del settore in una colonna di vetro blu. Scorrendo l’apertura resta ferma e si spegne sotto il primo foglio chiaro. Sotto, le sezioni salgono una sopra l’altra come fogli, come nella Sipario: il mese di Cosmetica Italia con calendario, circolari e notizie, i quattro servizi con le foto, «In evidenza» e «Associarsi»; in fondo il footer con la mappa del sito e i link a Instagram, LinkedIn e Facebook.</span></a></li>
+        <li><a href="P8-Home-v12-hero-11-bianca.dc.html"><b>Lastre a fogli · Bianca</b><span>La stessa apertura su pagina bianca, con i blu di Confindustria: le due lastre, i quattro temi scritti e i numeri in una colonna di vetro. Sotto, le sezioni salgono una sopra l’altra come fogli, come nella Sipario: il mese di Cosmetica Italia con calendario, circolari e notizie, i quattro servizi con le foto, «In evidenza» e «Associarsi»; in fondo il footer con la mappa del sito e i link a Instagram, LinkedIn e Facebook.</span></a></li>
+        <li><a href="P8-Home-v12-hero-14-ricerca.dc.html"><b>Grande foto a fogli · Foto nuove</b><span>Apertura con una grande foto in un riquadro arrotondato: quattro temi, ognuno con la sua foto e il suo titolo, scritte bianche su un velo blu notte, azioni e temi in capsule di vetro; sotto il riquadro i social e la rete dell’associazione. Le foto: la vetreria di laboratorio su fondo blu per la ricerca, le mani che posano viole su una lastra di travertino per l’artigianalità, iris e bergamotto sul mare per la natura. Per la bellezza, un ritratto al sole. Più giù le sezioni salgono una sopra l’altra come fogli, come nella Sipario: il mese di Cosmetica Italia con calendario, circolari e notizie, i quattro servizi con le foto, «In evidenza» e «Associarsi»; in fondo il footer con la mappa del sito e i link a Instagram, LinkedIn e Facebook.</span></a></li>
+        <li><a href="P8-Home-v12-hero-14-numeri.dc.html"><b>Grande foto a fogli · Con i numeri</b><span>La stessa apertura con le stesse foto; sotto il riquadro, al posto dei social e della rete dell’associazione, i numeri del settore in quattro card chiare da un bordo all’altro della foto: fatturato, export, lavoratori e imprese associate, con le cifre che salgono contando. Sotto, le stesse sezioni a fogli.</span></a></li>
+      </ul>
+    </div>
+
+    <div id="vecchie" role="tabpanel" aria-labelledby="tab-vecchie" hidden>
+      <ul class="grid">
+        <li><a href="P11-Home-sipario-bianca.dc.html"><b>Sipario a puntini · Bianca</b><span>Pagina bianca con i blu di Confindustria. Nell’apertura pennello, profumo e rossetto nascono da un punto, si aprono in una nuvola di puntini vivi e prendono forma; oggetto e granelli fanno ombra sul bianco, e sotto il mouse l’oggetto torna puntini. I puntini ritornano nelle altre sezioni: gli oggetti e la linea dei passaggi della filiera, le tre copertine delle ultime pubblicazioni, la parola che cambia in «Questo spazio aspetta la tua impresa». Agenda e numeri stanno su un piano bianco, con le cifre che salgono contando; le sezioni salgono una sopra l’altra come fogli.</span></a></li>
+        <li><a href="P11-Home-sipario.dc.html"><b>Sipario a puntini · Blu notte</b><span>La stessa pagina con l’apertura blu notte: pennello, profumo e rossetto nascono da una nuvola di puntini vivi e sotto il mouse tornano puntini, con il prossimo appuntamento e l’ultima circolare in basso. L’apertura resta ferma e le sezioni la coprono una dopo l’altra come i fogli di un sipario: servizi con quattro foto vere, una per colore; agenda con una foto e il mese a calendario; filiera e «Questo spazio aspetta la tua impresa» sul blu notte. Un carattere solo, Jost.</span></a></li>
+        <li><a href="P11-Home-sipario-bianca-puntino.dc.html"><b>Sipario a puntini · Bianca con il grande puntino</b><span>La pagina bianca con l’apertura in rilievo, senza sfumature: pennello, profumo e rossetto prendono forma davanti a un grande puntino, un disco di colore pieno che nasce dallo stesso punto dei puntini e cambia colore con l’oggetto. Oggetto e granelli fanno ombra sul bianco. Il resto è la stessa pagina: i puntini nella filiera, nelle pubblicazioni e nella parola che cambia, agenda e numeri su un piano bianco, le sezioni che salgono come fogli.</span></a></li>
+        <li><a href="P15-Home.dc.html"><b>Materia</b><span>La bellezza come materia: sotto il titolo una spalmata di gel blu resa in tempo reale, che si stende al caricamento e si sposta sotto il mouse come sotto un dito, accanto a un tocco di fondotinta. Pagina bianca con il blu di Confindustria e pochi accenti caldi: numeri del settore su lastre di vetro, servizi in una frase da completare con una grande foto, agenda a mosaico con il prossimo appuntamento color fondotinta e, in chiusura, crema avorio sul blu da toccare allo stesso modo.</span></a></li>
+        <li><a href="P17-Home.dc.html"><b>Tessere</b><span>Pagina bianca con il blu di Confindustria e foto vere dai toni caldi. Accanto al titolo quattro tessere arrotondate, due foto e due capsule con il prossimo appuntamento e il fatturato del settore, che si aprono a diaframma da un solo cerchio e seguono il mouse. Le tessere tornano in tutta la pagina: agenda in tre capsule con il mese a calendario, servizi in cinque capsule che si allargano, numeri in tessere, «In evidenza» con le foto che si aprono a diaframma. Un carattere solo, Figtree.</span></a></li>
+        <li><a href="P13-Home.dc.html"><b>Luce mediterranea</b><span>La luce del sole e il blu del mare: nell’apertura ritratti veri al sole, su cielo e mare, che si alternano, con il prossimo appuntamento in una card che si incastra nella foto. Titoli sottili e card a incastro anche più sotto: filiera su una grande foto, servizi a schede sfogliate con un mazzo di foto, agenda e circolari.</span></a></li>
+        <li><a href="P8-Home-v12.dc.html"><b>Banner blu in movimento</b><span>Un banner blu con un video: flacone, siero e rossetto in movimento su un piedistallo cromato, accanto a un titolo deciso con un accento rosa. Sotto l’apertura i numeri del settore in riquadri; più giù gli insight del Centro Studi, i servizi, circolari e appuntamenti in card.</span></a></li>
+      </ul>
+    </div>
   </section>
 </main>
 
 <footer class="wrap">Cosmetica Italia · Restyling sito · materiale di lavoro riservato</footer>
+<script>
+// l'indirizzo ricorda il tab aperto: tornando indietro da una pagina si ritrova lo stesso
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  function open(id){
+    tabs.forEach(function(t){
+      var on=t.getAttribute('aria-controls')===id;
+      t.setAttribute('aria-selected',on);
+      t.tabIndex=on?0:-1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+    });
+  }
+  function fromHash(){open(location.hash==='#proposte-vecchie'?'vecchie':'nuove')}
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){
+      var id=t.getAttribute('aria-controls');
+      open(id);
+      history.replaceState(null,'',id==='vecchie'?'#proposte-vecchie':location.pathname+location.search);
+    });
+    t.addEventListener('keydown',function(e){
+      if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+      e.preventDefault();
+      var n=tabs[(i+1)%tabs.length];
+      n.focus();n.click();
+    });
+  });
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
+})();
+</script>
 </body>
 </html>
