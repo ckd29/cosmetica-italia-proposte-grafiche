@@ -3590,23 +3590,19 @@ html .zm .m-btn-white{box-shadow:none}
 }
 /* @@menu:fine */
 /* @@contatti:inizio — modulo «Contattaci» nel footer, al posto della newsletter (17/12/2026), strumenti-hero/menu.
-   Dal SAL del 10/12: «la newsletter è sostituita da un modulo "Contattaci"». Stesse capsule di prima: nome ed email
-   affiancati, sotto il messaggio con il pulsante dentro. Sul telefono uno sotto l'altro. */
+   Dal SAL del 10/12: «la newsletter è sostituita da un modulo "Contattaci"». Richiesta dell'utente (17/12): solo il campo
+   email con il pulsante, nella capsula della newsletter (.m-ft-form, stile già nella pagina); gli altri campi andrebbero
+   in una finestra che si apre col pulsante, da non fare per ora. Qui: àncora del menu, email riempita dal browser
+   senza la pillola chiara, messaggio della demo allineato al testo del campo (6 + 22 px). Sul telefono la capsula va
+   in colonna e il campo, con flex:1, restava alto 24 px sopra il pulsante da 54 (succedeva già con la newsletter):
+   flex:none gli ridà i suoi 54. */
 .p8 .zm #contattaci{scroll-margin-top:118px}
-.p8 .zm .m-ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:26px}
-.p8 .zm .m-ct :is(input,textarea){display:block;width:100%;min-width:0;margin:0;border:0;outline:0;background:none;font:inherit;font-size:17px;font-weight:500;color:#fff}
-.p8 .zm .m-ct ::placeholder{color:rgba(255,255,255,.66);opacity:1}
-.p8 .zm .m-ct input{height:58px;padding:0 26px;border-radius:999px;background:var(--soft)}
-.p8 .zm .m-ct input:autofill{-webkit-text-fill-color:#fff;caret-color:#fff;box-shadow:inset 0 0 0 60px #344470}
-.p8 .zm .m-ct-box{grid-column:1/-1;display:flex;align-items:flex-end;gap:6px;padding:6px;border-radius:33px;background:var(--soft)}
-.p8 .zm .m-ct textarea{flex:1;height:104px;padding:13px 12px 0 20px;line-height:1.5;resize:none;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
-.p8 .zm .m-ct input:focus-visible,.p8 .zm .m-ct-box:has(textarea:focus-visible){box-shadow:inset 0 0 0 2px #fff}
-.p8 .zm .m-ft-msg{display:flex;align-items:center;gap:10px;margin-top:16px;padding-left:26px;font-size:15px}
+.p8 .zm .m-ft-form input:autofill{-webkit-text-fill-color:#fff;caret-color:#fff;box-shadow:inset 0 0 0 60px #344470}
+.p8 .zm .m-ft-form input:autofill:focus-visible{box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 60px #344470}
+.p8 .zm .m-ft-msg{display:flex;align-items:center;gap:10px;margin-top:16px;padding-left:28px;font-size:15px}
 .p8 .zm .m-demo-tag{flex:none;padding:3px 11px;border-radius:999px;background:var(--soft2);font-size:13px;font-weight:600;color:#fff}
 @container site (max-width:640px){
-.p8 .zm .m-ct{grid-template-columns:minmax(0,1fr)}
-.p8 .zm .m-ct-box{flex-direction:column;align-items:stretch;gap:12px}
-.p8 .zm .m-ct textarea{flex:none;height:128px}
+.p8 .zm .m-ft-form input{flex:none}
 .p8 .zm .m-ft-msg{padding-left:0}
 }
 /* @@contatti:fine */
@@ -4149,11 +4145,7 @@ html .zm .m-btn-white{box-shadow:none}
 <div class="m-wrap">
 <div class="m-ft-top">
 <div class="m-rv-u"><img class="m-ft-logo" src="./assets/36177f9c5a71babc9e46fe5220b0b522.png" alt="Cosmetica Italia — Associazione Nazionale Imprese Cosmetiche" width="1006" height="212" loading="lazy" decoding="async"><p class="m-ft-about">Cosmetica Italia rappresenta le imprese cosmetiche in Italia e in Europa. Aderisce a Federchimica e a Confindustria.</p><ul class="m-ft-soc"><li><a class="m-pill" href="https://www.instagram.com/associazionecosmeticaitalia/">Instagram<span class="m-sr"> (sito esterno)</span><svg class="m-ic m-ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a></li><li><a class="m-pill" href="https://www.linkedin.com/company/cosmetica-italia">LinkedIn<span class="m-sr"> (sito esterno)</span><svg class="m-ic m-ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a></li><li><a class="m-pill" href="https://www.facebook.com/CosmeticaItaliaAssociazione">Facebook<span class="m-sr"> (sito esterno)</span><svg class="m-ic m-ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a></li></ul></div>
-<div class="m-rv-u" id="contattaci" style="--d:140ms"><p class="m-lab">Contattaci</p><h2 class="m-ft-h">Hai una domanda? Scrivici</h2><form class="m-ct" onSubmit="{{ onContatto }}">
-<label class="m-sr" for="p8-ct-nome">Nome e cognome</label><input id="p8-ct-nome" name="nome" type="text" autocomplete="name" placeholder="Nome e cognome" required>
-<label class="m-sr" for="p8-ct-mail">La tua email</label><input id="p8-ct-mail" name="email" type="email" autocomplete="email" placeholder="La tua email" required>
-<div class="m-ct-box"><label class="m-sr" for="p8-ct-testo">Il tuo messaggio</label><textarea id="p8-ct-testo" name="messaggio" rows="3" placeholder="Il tuo messaggio" required></textarea><button class="m-btn m-btn-white" type="submit">Invia<svg class="m-ic m-ic-s m-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></div>
-</form><sc-if value="{{ contattoInviato }}" hint-placeholder-val="{{ false }}"><p class="m-ft-msg" role="status"><span class="m-demo-tag">Demo</span>Nessun messaggio è stato inviato.</p></sc-if></div>
+<div class="m-rv-u" id="contattaci" style="--d:140ms"><p class="m-lab">Contattaci</p><h2 class="m-ft-h">Hai una domanda? Scrivici</h2><form class="m-ft-form" onSubmit="{{ onContatto }}"><label class="m-sr" for="p8-ct-mail">La tua email</label><input id="p8-ct-mail" name="email" type="email" autocomplete="email" placeholder="La tua email" required><button class="m-btn m-btn-white" type="submit">Invia<svg class="m-ic m-ic-s m-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></form><sc-if value="{{ contattoInviato }}" hint-placeholder-val="{{ false }}"><p class="m-ft-msg" role="status"><span class="m-demo-tag">Demo</span>Nessun messaggio è stato inviato.</p></sc-if></div>
 </div>
 <nav class="m-ft-map m-rv-u" style="--d:220ms" aria-label="Mappa del sito"><sc-for list="{{ zFtMap }}" as="c" hint-placeholder-count="5"><div class="m-ft-col"><p class="m-ft-mh">{{ c.label }}</p><ul><sc-for list="{{ c.links }}" as="l" hint-placeholder-count="5"><li><a href="{{ l.href }}">{{ l.label }}</a></li></sc-for></ul></div></sc-for></nav>
 <div class="m-ft-base m-rv-u" style="--d:300ms">
@@ -4168,7 +4160,7 @@ html .zm .m-btn-white{box-shadow:none}
 <!-- @@sezioni:fine -->
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6645}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6529}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
