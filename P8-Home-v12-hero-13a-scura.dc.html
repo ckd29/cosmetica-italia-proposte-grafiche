@@ -3293,6 +3293,186 @@ html .zm .m-btn-white{box-shadow:none}
 .p8 .zm .m-ft-msg{padding-left:0}
 }
 /* @@contatti:fine */
+/* @@evento:inizio — «L'EVENTO DELL'ANNO», LA SEZIONE DI MARKETING SOTTO L'APERTURA (17/12/2026, evento.py: non modificarlo qui)
+   Richiesta: «una sezione più marketing … l'evento più importante dell'anno, tipo i 60 anni di cosmetica, Milano Beauty
+   Week, Cosmoprof … ogni 6 mesi la variano … il cliente ha chiesto proprio esplicitamente effetto wow».
+   È un foglio come gli altri (main > [data-sht]): sale sopra l'apertura, resta fermo per un tratto di scorrimento (.gv-st,
+   sticky dentro il foglio, alto quanto la finestra) e in quel tratto la foto dell'evento prende tutto lo schermo; poi il
+   foglio dell'agenda gli scorre sopra. Le misure sono in --u (un pixel del bozzetto a 1440×900: scala con il palco, in
+   larghezza e in altezza), i testi hanno i minimi di 16 e 12 px. Senza fogli vivi (telefono, tablet, finestre molto alte o
+   basse, «riduci movimento») il palco è la composizione finale, ferma. Contenuti in _gvData() (un oggetto per evento). */
+.p8 main>.gv{z-index:2;background:#fff}
+.p8 .gv-z{display:block;position:relative}
+@media (min-width:1081px){.p8 .gv-z{zoom:1.25}}
+.p8 .gv-st{position:relative;overflow:hidden;container-type:size;height:clamp(600px,62.5vw,900px);--q:min(1cqw,1.6cqh);--u:calc(var(--q) / 14.4);--mg:max(8cqw,calc((100cqw - 1440px) / 2));font-family:"Jost","Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.6;letter-spacing:0;color:#203262}
+.p8 .gv[data-on] .gv-z{height:calc(var(--gvh) + var(--gvd))}
+.p8 .gv[data-on] .gv-st{position:sticky;top:0;height:var(--gvh)}
+.p8 .gv :where(p,h2){margin:0}
+
+/* ----- fondo chiaro con il testo blu notte: quello che si vede mentre il foglio sale ----- */
+.p8 .gv-gr{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#fff 0%,#fff 46%,#F4F7FB 100%)}
+
+/* ----- il testo: due copie identiche, blu notte sul fondo e bianca dentro la foto ----- */
+.p8 .gv-tx{position:absolute;left:var(--mg);top:78px;bottom:calc(34 * var(--u));width:calc(640 * var(--u));display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.p8 .gv-eye{display:flex;align-items:center;gap:10px;font-size:max(12px,calc(12.5 * var(--u)));font-weight:700;line-height:1.3;letter-spacing:.12em;text-transform:uppercase;color:#1F59A1}
+.p8 .gv-eye i{flex:none;width:7px;height:7px;border-radius:50%;background:currentColor}
+.p8 .gv-t{margin-top:calc(22 * var(--u));font-family:inherit;font-size:max(40px,calc(92 * var(--u)));font-weight:300;line-height:1;letter-spacing:-.04em;color:#203262;text-wrap:nowrap}
+.p8 .gv-l{display:block}
+.p8 .gv-wh{display:flex;flex-wrap:wrap;align-items:center;gap:6px calc(16 * var(--u));margin-top:calc(30 * var(--u));font-size:max(16px,calc(20 * var(--u)));font-weight:500;line-height:1.3;letter-spacing:-.005em;color:#203262}
+.p8 .gv-wh span+span{display:inline-flex;align-items:center;gap:calc(16 * var(--u))}
+.p8 .gv-wh span+span::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5}
+.p8 .gv-wh span:empty{display:none}
+.p8 .gv-ld{max-width:calc(470 * var(--u));margin-top:calc(14 * var(--u));font-size:max(16px,calc(17.5 * var(--u)));line-height:1.6;color:#44527C}
+/* la capsula di vetro delle due azioni, come nell'apertura */
+.p8 .gv-cta{display:flex;align-items:center;gap:2px;width:fit-content;max-width:100%;margin-top:calc(34 * var(--u));padding:5px;border-radius:999px;background:rgba(32,50,98,.06)}
+.p8 .gv-cta a{display:inline-flex;align-items:center;flex:none;min-height:max(44px,calc(46 * var(--u)));border-radius:999px;font-family:inherit;font-size:max(15px,calc(15.5 * var(--u)));font-weight:500;line-height:1.2;letter-spacing:-.005em;white-space:nowrap;text-decoration:none;transition:background-color .3s,color .3s}
+.p8 .gv-b1{justify-content:space-between;gap:10px;padding:0 7px 0 22px;background:#203262;color:#fff}
+.p8 .gv-b1:hover{background:#2A4183}
+.p8 .gv-go{display:grid;place-items:center;flex:none;width:max(32px,calc(33 * var(--u)));height:max(32px,calc(33 * var(--u)));border-radius:50%;background:#fff;color:#203262;transition:transform .5s cubic-bezier(.22,.8,.2,1)}
+.p8 .gv-go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.p8 .gv-b1:hover .gv-go{transform:translateX(3px)}
+.p8 .gv-b2{justify-content:center;padding:0 22px 0 16px;color:#203262}
+.p8 .gv-b2:hover{background:rgba(32,50,98,.1)}
+.p8 .gv a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/* copia bianca, sulla foto */
+.p8 .gv-tx-w :is(.gv-eye,.gv-t,.gv-wh){color:#fff}
+.p8 .gv-tx-w .gv-ld{color:rgba(255,255,255,.9)}
+.p8 .gv-tx-w .gv-cta{background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+.p8 .gv-tx-w .gv-b1{background:#fff;color:#203262}
+.p8 .gv-tx-w .gv-b1:hover{background:#E8EEFF}
+.p8 .gv-tx-w .gv-go{background:#203262;color:#fff}
+.p8 .gv-tx-w .gv-b2{color:#fff}
+.p8 .gv-tx-w .gv-b2:hover{background:rgba(255,255,255,.14)}
+
+/* ----- la finestra sulla foto: senza script è già tutta aperta (composizione finale) ----- */
+.p8 .gv-win{position:absolute;inset:0;z-index:1;overflow:hidden;border-radius:0;box-shadow:0 calc(46 * var(--u)) calc(90 * var(--u)) calc(-44 * var(--u)) rgba(32,50,98,.42)}
+.p8 .gv-fx{position:absolute;left:0;top:0;width:100cqw;height:100cqh;will-change:transform}
+/* la foto copre il palco senza essere tagliata dal suo riquadro (la taglia la finestra): --gva proporzioni, --gvx/--gvy
+   il punto che resta in vista quando il palco è più stretto o più basso della foto */
+.p8 .gv-ph{position:absolute;display:block;max-width:none;--pw:max(100cqw,calc(100cqh * var(--gva,2.098)));--phh:max(100cqh,calc(100cqw / var(--gva,2.098)));width:var(--pw);height:var(--phh);left:calc((100cqw - var(--pw)) * var(--gvx,.55));top:calc((100cqh - var(--phh)) * var(--gvy,.5));transform-origin:0 0;will-change:transform}
+/* velo neutro (non blu: non deve virare la foto) sotto il testo */
+.p8 .gv-sc{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,10,22,.3) 0%,rgba(6,10,22,.16) 30%,rgba(6,10,22,0) 56%)}
+.p8 :is(.gv-gl,.gv-cv){position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none}
+.p8 .gv-cv{z-index:2}
+
+/* ----- conto alla rovescia: una lastra di vetro sulla foto, cifre sottili ----- */
+.p8 .gv-cd{position:absolute;z-index:4;right:var(--mg);bottom:calc(62 * var(--u));padding:calc(22 * var(--u)) calc(34 * var(--u)) calc(24 * var(--u)) calc(30 * var(--u));border-radius:calc(30 * var(--u));background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(22px) saturate(1.35);backdrop-filter:blur(22px) saturate(1.35);color:#fff}
+.p8 .gv-cd[data-off]{display:none}
+.p8 .gv-cd-k{font-size:max(12px,calc(12.5 * var(--u)));font-weight:700;line-height:1.3;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.92)}
+.p8 .gv-cd-r{display:flex;gap:calc(28 * var(--u));margin-top:calc(12 * var(--u))}
+.p8 .gv-cd-g{display:flex;flex-direction:column;min-width:calc(62 * var(--u))}
+.p8 .gv-cd-g b{display:flex;font-size:max(34px,calc(54 * var(--u)));font-weight:300;line-height:1;letter-spacing:-.03em;overflow:hidden;padding-bottom:.06em}
+.p8 .gv-cd-g b span{display:block}
+.p8 .gv-cd-g i{margin-top:calc(6 * var(--u));font-style:normal;font-size:max(12px,calc(12 * var(--u)));font-weight:600;line-height:1.3;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.86)}
+@keyframes gv-up{from{opacity:0;translate:0 .42em}to{opacity:1;translate:0 0}}
+.p8 .gv-cd-g b span.gv-n{animation:gv-up .5s cubic-bezier(.22,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.p8 .gv-cd-g b span.gv-n{animation:none}}
+
+/* ----- ingresso, una volta sola, quando il foglio sale (data-in dal motore): le righe del testo salgono una dopo l'altra
+   (le due copie insieme: stesse regole, stesso istante) e la finestra si apre dal basso, come l'ingresso dell'apertura ----- */
+.p8 .gv-tx>:nth-child(1){--i:0}
+.p8 .gv-l:nth-child(1){--i:1}.p8 .gv-l:nth-child(2){--i:2}.p8 .gv-l:nth-child(3){--i:3}
+.p8 .gv-tx>:nth-child(3){--i:4}.p8 .gv-tx>:nth-child(4){--i:5}.p8 .gv-tx>:nth-child(5){--i:6}
+@keyframes gv-in{from{opacity:0;translate:0 calc(38 * var(--u))}}
+@keyframes gv-wi{from{opacity:0;transform:translateY(calc(70 * var(--u))) scale(.93)}}
+.p8 .gv[data-on]:not([data-in]) :is(.gv-tx>:not(.gv-t),.gv-l){opacity:0}
+.p8 .gv[data-on]:not([data-in])[data-gv="a"] .gv-win{opacity:0}
+.p8 .gv[data-on][data-in] :is(.gv-tx>:not(.gv-t),.gv-l){animation:gv-in 1.05s cubic-bezier(.22,.8,.2,1) backwards;animation-delay:calc(var(--i,0) * 85ms + 60ms)}
+.p8 .gv[data-on][data-in][data-gv="a"] .gv-win{transform-origin:50% 100%;animation:gv-wi 1.5s cubic-bezier(.35,.15,.1,1) backwards}
+
+/* ----- telefono e tablet verticale (provvisorio): foto, poi il testo sul fondo chiaro, poi il conto alla rovescia ----- */
+@media (max-width:760px){
+.p8 .gv-st{container-type:inline-size;height:auto;display:flex;flex-direction:column;--u:1px;--mg:24px}
+.p8 .gv-gr{position:static;order:2;background:#fff}
+.p8 .gv-tx-n{position:static;width:auto;padding:34px 24px 8px}
+.p8 .gv-tx-n .gv-t{font-size:clamp(44px,13cqw,64px);text-wrap:balance}
+.p8 .gv-tx-n .gv-ld{max-width:34em}
+.p8 .gv-win{position:relative;inset:auto;order:1;aspect-ratio:1/1.02;box-shadow:none}
+.p8 .gv-fx{position:absolute;inset:0;width:auto;height:auto;will-change:auto}
+.p8 .gv-ph{left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:74% 50%;will-change:auto}
+.p8 .gv-sc,.p8 .gv-tx-w{display:none}
+.p8 .gv-cd{position:static;order:3;align-self:stretch;margin:22px 24px 40px;padding:20px 22px 22px;border-radius:26px;background:#F4F7FB;-webkit-backdrop-filter:none;backdrop-filter:none;color:#203262}
+.p8 .gv-cd-k{color:#1F59A1}
+.p8 .gv-cd-r{gap:0;justify-content:space-between}
+.p8 .gv-cd-g{min-width:0}
+.p8 .gv-cd-g i{color:#44527C}
+}
+/* variante D «Si volta»: tre piani sospesi nello spazio del foglio chiaro — la foto dell'evento in un grande riquadro,
+   davanti una lastra di vetro blu con il testo e una più piccola con il conto alla rovescia. Entrano di tre quarti,
+   staccati l'uno dall'altro, e scorrendo si voltano verso chi guarda e si ricompongono. Niente markup in più: la lastra
+   del testo è la copia blu notte (.gv-tx-n, portata davanti alla foto), l'ombra che getta sulla foto è .gv-sc.
+   I colori: di base i blu della pagina; se l'evento ha un colore suo (colore, in _gvData) evento-d.js scrive sul foglio
+   le variabili --dg1…--dg4 (vetro), --dgi (pulsante), --dgh (alone), --dgs (ombra), --dgt e --dgb (tinta del foglio),
+   --dgp (puntini), come terne r,g,b. */
+@media (min-width:761px){
+.p8 .gv[data-gv="d"] .gv-st{perspective:calc(1700 * var(--u));perspective-origin:50% 50%;background:radial-gradient(120% 90% at 78% 108%,rgba(var(--dgt,227,236,248),1) 0%,rgba(var(--dgt,227,236,248),0) 58%),linear-gradient(180deg,#fff 0%,#fff 40%,rgb(var(--dgb,244,247,251)) 100%)}
+.p8 .gv[data-gv="d"] .gv-gr{z-index:3;background:none;perspective:calc(1700 * var(--u));perspective-origin:50% 50%;pointer-events:none}
+/* la foto: un riquadro da margine a margine */
+.p8 .gv[data-gv="d"] .gv-win{left:var(--mg);right:var(--mg);top:calc(78px + 30 * var(--u));bottom:calc(58 * var(--u));border-radius:calc(30 * var(--u));box-shadow:0 calc(20 * var(--u)) calc(60 * var(--u)) calc(-22 * var(--u)) rgba(var(--dgh,32,50,98),.24);will-change:transform,opacity}
+.p8 .gv[data-gv="d"] .gv-tx-w{display:none}
+.p8 .gv[data-gv="d"] .gv-ph{left:0;top:0;transform-origin:50% 50%}
+/* l'ombra della lastra del testo sulla foto: si allarga e si alleggerisce quando la lastra si stacca */
+.p8 .gv[data-gv="d"] .gv-sc{inset:auto;left:0;top:0;border-radius:calc(28 * var(--u));background:rgba(var(--dgs,10,20,62),.55);filter:blur(calc(30 * var(--u)));will-change:transform,opacity}
+/* la lastra di vetro con il testo: il vetro delle card dei numeri dell'apertura, in grande */
+.p8 .gv[data-gv="d"] .gv-tx-n{pointer-events:auto;left:calc(var(--mg) + 32 * var(--u));top:78px;bottom:auto;width:max(392px,calc(492 * var(--u)));justify-content:flex-start;padding:calc(42 * var(--u)) calc(46 * var(--u)) calc(44 * var(--u));border-radius:calc(28 * var(--u));background:linear-gradient(140deg,rgba(var(--dg1,54,76,138),var(--dga,.76)) 0%,rgba(var(--dg2,38,56,108),var(--dga,.76)) 46%,rgba(var(--dg3,30,46,96),var(--dga,.76)) 100%);-webkit-backdrop-filter:blur(30px) saturate(1.35);backdrop-filter:blur(30px) saturate(1.35);box-shadow:none;overflow:hidden;will-change:transform,opacity}
+/* il riflesso che attraversa il vetro mentre la lastra si volta (segue l'angolo, non il tempo) */
+.p8 .gv[data-gv="d"] .gv-tx-n::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-130%;width:130%;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,0) 33%,rgba(255,255,255,.15) 50%,rgba(255,255,255,.04) 60%,rgba(255,255,255,0) 68%);transform:translateX(calc(var(--dsh,2) * 100%));will-change:transform}
+.p8 .gv[data-gv="d"] .gv-tx-n>*{position:relative}
+.p8 .gv[data-gv="d"] .gv-tx-n :is(.gv-eye,.gv-t,.gv-wh){color:#fff}
+.p8 .gv[data-gv="d"] .gv-tx-n .gv-eye i{background:var(--dgp,currentColor)}
+.p8 .gv[data-gv="d"] .gv-tx-n .gv-wh span+span::before{background:var(--dgp,currentColor);opacity:var(--dgpo,.5)}
+.p8 .gv[data-gv="d"] .gv-tx-n .gv-t{font-size:max(40px,calc(84 * var(--u)))}
+.p8 .gv[data-gv="d"] .gv-tx-n .gv-ld{max-width:none;color:rgba(255,255,255,.9)}
+.p8 .gv[data-gv="d"] .gv-tx-n .gv-cta{background:rgba(255,255,255,.14)}
+.p8 .gv[data-gv="d"] .gv-tx-n .gv-b1{background:#fff;color:var(--dgi,#203262)}
+.p8 .gv[data-gv="d"] .gv-tx-n .gv-b1:hover{background:rgb(var(--dgt,232,238,255))}
+.p8 .gv[data-gv="d"] .gv-tx-n .gv-go{background:var(--dgi,#203262);color:#fff}
+.p8 .gv[data-gv="d"] .gv-tx-n .gv-b2{color:#fff}
+.p8 .gv[data-gv="d"] .gv-tx-n .gv-b2:hover{background:rgba(255,255,255,.14)}
+/* la lastra del conto alla rovescia: stesso vetro, nell'angolo in basso a destra del riquadro */
+.p8 .gv[data-gv="d"] .gv-cd{right:calc(var(--mg) + 32 * var(--u));bottom:calc(90 * var(--u));background:linear-gradient(140deg,rgba(var(--dg1,54,76,138),var(--dga,.76)) 0%,rgba(var(--dg4,34,50,100),var(--dga,.76)) 100%);-webkit-backdrop-filter:blur(26px) saturate(1.35);backdrop-filter:blur(26px) saturate(1.35);box-shadow:none;will-change:transform,opacity}
+}
+/* tablet in verticale senza fogli vivi: il palco è più alto, così sotto la lastra del testo c'è posto per quella del conto */
+@media (min-width:761px) and (max-width:1080px) and (orientation:portrait){
+.p8 .gv[data-gv="d"]:not([data-on]) .gv-st{height:clamp(600px,100vw,900px)}
+}
+
+/* ----- telefono e tablet stretto (fino a 760 px): gli stessi tre piani, uno sotto l'altro. La foto in un riquadro
+   arrotondato; la lastra di vetro del testo le sta posata sopra, a cavallo del bordo in basso; sotto, se c'è una data,
+   la lastra del conto. Arrivano di tre quarti e si voltano una volta sola, quando il riquadro entra nello schermo
+   (data-dvm: ingresso armato da evento-d.js; data-dv: visto). Senza script o con «riduci movimento» sono già fermi. ----- */
+@media (max-width:760px){
+.p8 .gv[data-gv="d"] .gv-st{padding:26px 16px 40px;background:radial-gradient(130% 60% at 80% 104%,rgba(var(--dgt,227,236,248),1) 0%,rgba(var(--dgt,227,236,248),0) 62%),linear-gradient(180deg,#fff 0%,#fff 38%,rgb(var(--dgb,244,247,251)) 100%)}
+.p8 .gv[data-gv="d"] .gv-win{aspect-ratio:auto;height:clamp(300px,112cqw,540px);border-radius:26px;box-shadow:0 18px 44px -22px rgba(var(--dgh,32,50,98),.3)}
+.p8 .gv[data-gv="d"] .gv-ph{object-position:calc(var(--gvx,.5) * 100%) calc(var(--gvy,.5) * 100%)}
+.p8 .gv[data-gv="d"] .gv-gr{position:relative;z-index:2;margin:-88px 10px 0;background:none}
+.p8 .gv[data-gv="d"] .gv-tx-n{padding:26px 22px 22px;border-radius:24px;overflow:hidden;background:linear-gradient(150deg,rgba(var(--dg1,54,76,138),.9) 0%,rgba(var(--dg2,38,56,108),.92) 48%,rgba(var(--dg3,30,46,96),.94) 100%);-webkit-backdrop-filter:blur(22px) saturate(1.35);backdrop-filter:blur(22px) saturate(1.35)}
+.p8 .gv[data-gv="d"] .gv-tx-n :is(.gv-eye,.gv-t,.gv-wh){color:#fff}
+.p8 .gv[data-gv="d"] .gv-tx-n .gv-eye i{background:var(--dgp,currentColor)}
+.p8 .gv[data-gv="d"] .gv-tx-n .gv-wh span+span::before{background:var(--dgp,currentColor);opacity:var(--dgpo,.5)}
+.p8 .gv[data-gv="d"] .gv-tx-n .gv-t{margin-top:16px;font-size:clamp(40px,12.4cqw,60px)}
+.p8 .gv[data-gv="d"] .gv-tx-n .gv-wh{margin-top:20px;gap:3px 26px;overflow:hidden;align-items:flex-start;width:100%}
+.p8 .gv[data-gv="d"] .gv-tx-n .gv-wh span+span{display:block;position:relative;margin-left:-16px;padding-left:16px}
+.p8 .gv[data-gv="d"] .gv-tx-n .gv-wh span+span::before{position:absolute;left:0;top:.65em;margin-top:-2.5px}
+.p8 .gv[data-gv="d"] .gv-tx-n .gv-ld{max-width:none;margin-top:10px;color:rgba(255,255,255,.9)}
+.p8 .gv[data-gv="d"] .gv-tx-n .gv-cta{flex-wrap:wrap;width:100%;max-width:440px;margin-top:24px;border-radius:29px;background:rgba(255,255,255,.14)}
+.p8 .gv[data-gv="d"] .gv-tx-n .gv-cta a{flex:1 1 auto;min-height:48px}
+.p8 .gv[data-gv="d"] .gv-tx-n .gv-b1{background:#fff;color:var(--dgi,#203262)}
+.p8 .gv[data-gv="d"] .gv-tx-n .gv-go{background:var(--dgi,#203262);color:#fff}
+.p8 .gv[data-gv="d"] .gv-tx-n .gv-b2{color:#fff}
+.p8 .gv[data-gv="d"] .gv-cd{margin:10px 10px 0;padding:18px 22px 20px;border-radius:22px;background:linear-gradient(150deg,rgba(var(--dg1,54,76,138),.95) 0%,rgba(var(--dg4,34,50,100),.97) 100%);color:#fff}
+.p8 .gv[data-gv="d"] .gv-cd-k{color:rgba(255,255,255,.92)}
+.p8 .gv[data-gv="d"] .gv-cd-r{max-width:400px}
+.p8 .gv[data-gv="d"] .gv-cd-g b{font-size:clamp(34px,12.5cqw,54px)}
+.p8 .gv[data-gv="d"] .gv-cd-g i{color:rgba(255,255,255,.86)}
+.p8 .gv[data-gv="d"][data-dvm][data-dv] :is(.gv-win,.gv-tx-n,.gv-cd){transition:transform 1.15s cubic-bezier(.22,.8,.2,1),opacity .55s ease-out}
+.p8 .gv[data-gv="d"][data-dvm][data-dv] .gv-tx-n{transition-delay:.12s}
+.p8 .gv[data-gv="d"][data-dvm][data-dv] .gv-cd{transition-delay:.26s}
+.p8 .gv[data-gv="d"][data-dvm]:not([data-dv]) .gv-win{opacity:0;transform:perspective(1100px) rotateY(24deg) rotateX(6deg) translate3d(4px,38px,-40px) scale(.92)}
+.p8 .gv[data-gv="d"][data-dvm]:not([data-dv]) .gv-tx-n{opacity:0;transform:perspective(1100px) rotateY(24deg) rotateX(6deg) translate3d(12px,92px,60px)}
+.p8 .gv[data-gv="d"][data-dvm]:not([data-dv]) .gv-cd{opacity:0;transform:translateY(44px)}
+}
+/* @@evento:fine */
 </style>
 </helmet>
 <div class="p8 p8n p8t hx hx-1 hx-13 hx-13a hx-kc hx-f1 hx-l2 hx-tm hx-tp hx-in hx-i2 hx-xl hx-fq hx-tg hx-d">
@@ -3405,6 +3585,45 @@ html .zm .m-btn-white{box-shadow:none}
 <span class="zveil" aria-hidden="true"></span>
 </section>
 
+<!-- @@evento:inizio · foglio «L'evento dell'anno», la sezione di marketing subito sotto l'apertura (evento.py: non modificarlo qui) -->
+<section class="gv" data-sht="l" data-gv="d" aria-labelledby="gv-t">
+<div class="gv-z">
+<div class="gv-st">
+<div class="gv-gr">
+<div class="gv-tx gv-tx-n">
+<p class="gv-eye"><i aria-hidden="true"></i>{{ gvKick }}</p>
+<h2 class="gv-t" id="gv-t"><sc-for list="{{ gvTitle }}" as="l" hint-placeholder-count="3"><span class="gv-l">{{ l }}</span></sc-for></h2>
+<p class="gv-wh"><span>{{ gvWhen }}</span><span>{{ gvWhere }}</span></p>
+<p class="gv-ld">{{ gvLead }}</p>
+<div class="gv-cta"><a class="gv-b1" href="{{ gvHref }}"><span>{{ gvCta }}</span><span class="gv-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a><a class="gv-b2" href="{{ gvHref2 }}">{{ gvCta2 }}</a></div>
+</div>
+</div>
+<div class="gv-win"><div class="gv-fx">
+<img class="gv-ph" src="./assets/p8h14-natura-iris.webp" alt="" width="1817" height="866" decoding="async">
+<canvas class="gv-gl"></canvas>
+<span class="gv-sc"></span>
+<div class="gv-tx gv-tx-w">
+<p class="gv-eye"><i aria-hidden="true"></i>{{ gvKick }}</p>
+<h2 class="gv-t"><sc-for list="{{ gvTitle }}" as="l" hint-placeholder-count="3"><span class="gv-l">{{ l }}</span></sc-for></h2>
+<p class="gv-wh"><span>{{ gvWhen }}</span><span>{{ gvWhere }}</span></p>
+<p class="gv-ld">{{ gvLead }}</p>
+<div class="gv-cta"><a class="gv-b1" href="{{ gvHref }}"><span>{{ gvCta }}</span><span class="gv-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a><a class="gv-b2" href="{{ gvHref2 }}">{{ gvCta2 }}</a></div>
+</div>
+</div></div>
+<canvas class="gv-cv" aria-hidden="true"></canvas>
+<div class="gv-cd" role="timer" aria-label="{{ gvCdSr }}">
+<p class="gv-cd-k">{{ gvCdK }}</p>
+<div class="gv-cd-r" aria-hidden="true">
+<span class="gv-cd-g"><b data-u="d">000</b><i>giorni</i></span>
+<span class="gv-cd-g"><b data-u="h">00</b><i>ore</i></span>
+<span class="gv-cd-g"><b data-u="m">00</b><i>minuti</i></span>
+<span class="gv-cd-g"><b data-u="s">00</b><i>secondi</i></span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- @@evento:fine -->
 <!-- @@sezioni:inizio · un foglio per sezione: agenda della P15, servizi della Sipario bianca, In evidenza e Associarsi della P8 v1.2; footer della P15: sezioni.py, 16/12/2026 -->
 <div class="zsht zl1 zf1" data-sht="l">
 <div class="zw zm">
@@ -3571,7 +3790,7 @@ html .zm .m-btn-white{box-shadow:none}
 <!-- @@sezioni:fine -->
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5609}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6509}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -4114,6 +4333,522 @@ class Component extends DCLogic {
     if (this._zRoF) cancelAnimationFrame(this._zRoF);
   }
   // @@sezioni:metodi-fine
+  // @@evento:metodi-inizio — foglio «L'evento dell'anno», sotto l'apertura (17/12/2026, evento.py: non modificarlo qui).
+  // L'EVENTO SI CAMBIA QUI: un oggetto per evento (testi, date, luogo, immagine, conto alla rovescia). «quale» è quello
+  // mostrato; nelle pagine di prova si può scegliere anche dall'indirizzo: ?ev=sessanta|cosmoprof|mbw
+  // (e le anteprime di Milano Beauty Week con i suoi colori: mbw-tramonto|mbw-duomo|mbw-cappotto).
+  // - title: le righe del titolo (due o tre, corte); when e where: data e luogo; lead: una frase;
+  // - cta e cta2: le due azioni della capsula [testo, indirizzo];
+  // - count: giorno e ora a cui punta il conto alla rovescia (senza, la lastra non c'è; passata la data sparisce da sola);
+  // - img: la foto (larga, con la parte sinistra calma: lì va il testo), ar le sue proporzioni, pos il punto che resta in
+  //   vista quando la finestra è più stretta della foto (0 sinistra … 1 destra; 0 alto … 1 basso);
+  // - sign: il numero dell'evento, per la variante che apre la foto dentro la cifra.
+  // - colore (facoltativo): il colore della manifestazione, uno solo, scritto #RRGGBB; nella variante D colora le lastre
+  //   di vetro, il pulsante, l'alone e la tinta del foglio (senza, restano i blu della pagina); colore2: i puntini.
+  _gvData() {
+    if (this._gvd) return this._gvd;
+    const S = 'https://www.cosmeticaitalia.it';
+    const EV = {
+      sessanta: {
+        kick: 'L’evento dell’anno', sign: '60',
+        title: ['Sessant’anni', 'di bellezza', 'italiana.'],
+        when: '10 giugno 2027', where: 'Milano',
+        lead: 'Dal 1967 diamo voce all’industria cosmetica italiana: nel 2027 lo festeggiamo con un anno di incontri, mostre e pubblicazioni.',
+        cta: ['Scopri il programma', S + '/appuntamenti/elenco-completo/'], cta2: ['Salva la data', '#agenda'],
+        count: '2027-06-10T18:00:00+02:00',
+        img: './assets/p8h14-natura-iris.webp', ar: 1817 / 866, pos: [.55, .5]
+      },
+      cosmoprof: {
+        kick: 'L’evento dell’anno', sign: '58',
+        title: ['Cosmoprof', 'Worldwide', 'Bologna'],
+        when: '18 — 21 marzo 2027', where: 'Quartiere fieristico di Bologna',
+        lead: 'La 58ª edizione della fiera di riferimento per l’industria cosmetica mondiale, nell’anno dei suoi sessant’anni.',
+        cta: ['Partecipa con noi', S + '/appuntamenti/cosmoprof/'], cta2: ['Salva la data', '#agenda'],
+        count: '2027-03-18T09:30:00+01:00',
+        img: './assets/p8h14-artigianalita-viole.webp', ar: 1817 / 866, pos: [.6, .5]
+      },
+      mbw: {
+        kick: 'L’evento dell’anno', sign: '6',
+        title: ['Milano', 'Beauty', 'Week'],
+        when: 'Settembre 2027', where: 'Milano',
+        lead: 'La settimana che porta in città la cultura della bellezza e del benessere, con eventi aperti a tutti.',
+        cta: ['Scopri la settimana', S + '/appuntamenti/milano-beauty-week/'], cta2: ['Salva la data', '#agenda'],
+        count: '',
+        img: './assets/p13-hero-ritratto.webp', ar: 2400 / 1602, pos: [.62, .3]
+      }
+    };
+    // Milano Beauty Week con i suoi colori (bordeaux #7E212A e rosa antico #C18274, letti il 17/12/2026 dal sito della
+    // manifestazione) e una foto di Milano: tre anteprime, da ridurre a una sola (al posto di «mbw») quando l'utente
+    // sceglie. colore e colore2 li usa la variante D (lastre, pulsante, alone, tinta del foglio); le altre li ignorano.
+    const MBW = Object.assign({}, EV.mbw, { colore: '#7E212A', colore2: '#C18274' });
+    EV['mbw-tramonto'] = Object.assign({}, MBW, { img: './assets/p8ev-mbw-tramonto.webp', ar: 2209 / 1880, pos: [.72, .5] });
+    EV['mbw-duomo'] = Object.assign({}, MBW, { img: './assets/p8ev-mbw-duomo-rosa.webp', ar: 2880 / 1920, pos: [.5, .2] });
+    EV['mbw-cappotto'] = Object.assign({}, MBW, { img: './assets/p8ev-mbw-cappotto.webp', ar: 2880 / 1920, pos: [.6, .55] });
+    let quale = 'mbw-duomo', v = '';
+    if (typeof window !== 'undefined') { try { const q = new URLSearchParams(window.location.search); if (EV[q.get('ev')]) quale = q.get('ev'); v = q.get('v') || ''; } catch (e) {} }
+    this._gvd = Object.assign({ key: quale, v: /^[d]$/.test(v) ? v : '' }, EV[quale]);
+    return this._gvd;
+  }
+  _gvVals() {
+    const d = this._gvData();
+    let sr = '';
+    if (d.count) { const n = Math.max(0, Math.ceil((new Date(d.count) - Date.now()) / 864e5)); sr = (n === 1 ? 'Manca 1 giorno' : 'Mancano ' + n + ' giorni') + ': ' + d.when + (d.where ? ', ' + d.where : ''); }
+    return { gvKick: d.kick, gvTitle: d.title, gvWhen: d.when, gvWhere: d.where || '', gvLead: d.lead, gvCta: d.cta[0], gvHref: d.cta[1], gvCta2: d.cta2[0], gvHref2: d.cta2[1], gvCdK: 'Mancano', gvCdSr: sr };
+  }
+  // Avanzamento s: da 0 a 1 il foglio sale sopra l'apertura, da 1 a 1 + D resta fermo (D = tratto fermo, in altezze di
+  // finestra). Lo scorrimento arriva ammorbidito (g.s insegue il valore vero), così anche la rotella a scatti è fluida.
+  _gvInit() {
+    if (typeof window === 'undefined' || !this._zRoot) return;
+    const el = this._zRoot.querySelector('main > .gv');
+    if (!el) return;
+    const d = this._gvData(), q = (s) => el.querySelector(s);
+    const g = this._gv = { el, d, st: q('.gv-st'), gr: q('.gv-gr'), win: q('.gv-win'), fx: q('.gv-fx'), ph: q('.gv-ph'), cd: q('.gv-cd'), cv: q('.gv-cv'), gl: q('.gv-gl'), v: d.v || el.getAttribute('data-gv') || 'a', s: 0, mx: 0, my: 0, px: 0, py: 0, t: 0, raf: 0, live: false, vis: true, tone: '' };
+    if (!g.st || !g.win || !g.fx || !g.ph) return;
+    el.setAttribute('data-gv', g.v);
+    if (d.img && g.ph.getAttribute('src') !== d.img) g.ph.src = d.img;
+    g.st.style.setProperty('--gva', d.ar.toFixed(4));
+    g.st.style.setProperty('--gvx', String(d.pos[0]));
+    g.st.style.setProperty('--gvy', String(d.pos[1]));
+    const cl = (x) => Math.min(1, Math.max(0, x));
+    g.kick = () => { if (!g.raf) g.raf = requestAnimationFrame(g.tick); };
+    g.target = () => {
+      if (!g.live) return g.end;
+      const r = el.getBoundingClientRect(), hv = window.innerHeight;
+      g.vis = r.bottom > 0 && r.top < hv && !el.hasAttribute('data-cv');
+      return cl((hv - r.top) / hv) + cl(-r.top / g.dw) * g.D;
+    };
+    g.tick = (now) => {
+      g.raf = 0;
+      const dt = Math.min(64, g.t ? now - g.t : 16);
+      g.t = now;
+      const to = g.target();
+      g.s += (to - g.s) * (1 - Math.exp(-dt / 105));
+      if (Math.abs(to - g.s) < .0006) g.s = to;
+      const kp = 1 - Math.exp(-dt / 280);
+      g.px += (g.mx - g.px) * kp;
+      g.py += (g.my - g.py) * kp;
+      if (Math.abs(g.mx - g.px) < .002) g.px = g.mx;
+      if (Math.abs(g.my - g.py) < .002) g.py = g.my;
+      if (!g.in && (!g.live || g.s > .3)) { g.in = true; el.setAttribute('data-in', ''); }
+      if (g.vis || !g.live) this._gvDraw(g);
+      if (g.s !== to || g.px !== g.mx || g.py !== g.my) g.kick(); else g.t = 0;
+    };
+    g.fit = () => {
+      g.live = !!this._zLiveOn;
+      g.flat = !!(window.matchMedia && window.matchMedia('(max-width:760px)').matches);
+      const hv = window.innerHeight, ze = this._zZoom(g.st) || 1;
+      g.D = g.dwell || { a: 1.05, b: 1.3, c: 1.15 }[g.v] || 1.05;
+      g.end = 1 + g.D;
+      g.dw = hv * g.D;
+      if (g.live) {
+        el.setAttribute('data-on', '');
+        el.style.setProperty('--gvh', (hv / ze).toFixed(2) + 'px');
+        el.style.setProperty('--gvd', (g.dw / ze).toFixed(2) + 'px');
+      } else {
+        el.removeAttribute('data-on');
+        el.style.removeProperty('--gvh');
+        el.style.removeProperty('--gvd');
+      }
+      if (this._zStick) this._zStick();
+      g.W = g.st.clientWidth;
+      g.H = g.st.clientHeight;
+      g.u = Math.min(g.W / 100, 1.6 * g.H / 100) / 14.4;
+      g.pw = Math.max(g.W, g.H * d.ar);
+      g.phh = Math.max(g.H, g.W / d.ar);
+      g.pl = (g.W - g.pw) * d.pos[0];
+      g.pt = (g.H - g.phh) * d.pos[1];
+      g.s = g.target();
+      g.px = g.mx; g.py = g.my;
+      g._k = '';
+      this._gvDraw(g);
+      if (this._zFrame) this._zFrame();
+    };
+    // conto alla rovescia: un tic al secondo, solo le cifre che cambiano salgono
+    if (g.cd) {
+      const t1 = d.count ? +new Date(d.count) : 0;
+      const U = {};
+      ['d', 'h', 'm', 's'].forEach((k) => { U[k] = g.cd.querySelector('[data-u="' + k + '"]'); });
+      const two = (n) => String(n).padStart(2, '0');
+      const put = (b, str) => {
+        if (!b || b._v === str) return;
+        const old = b._v || '';
+        b._v = str;
+        if (old.length !== str.length) {
+          b.textContent = '';
+          for (const ch of str) { const sp = document.createElement('span'); sp.textContent = ch; b.appendChild(sp); }
+          return;
+        }
+        for (let i = 0; i < str.length; i++) {
+          if (str[i] === old[i]) continue;
+          const sp = document.createElement('span');
+          sp.textContent = str[i];
+          sp.className = 'gv-n';
+          b.replaceChild(sp, b.children[i]);
+        }
+      };
+      const lab = (b, n, one, many) => { const i = b && b.nextElementSibling; if (i && i._one !== (n === 1)) { i._one = n === 1; i.textContent = n === 1 ? one : many; } };
+      g.count = () => {
+        let x = t1 ? Math.floor((t1 - Date.now()) / 1000) : 0;
+        if (x <= 0) { g.cd.setAttribute('data-off', ''); return false; }
+        const dd = Math.floor(x / 86400); x -= dd * 86400;
+        const hh = Math.floor(x / 3600); x -= hh * 3600;
+        const mm = Math.floor(x / 60), ss = x - mm * 60;
+        put(U.d, String(dd)); put(U.h, two(hh)); put(U.m, two(mm)); put(U.s, two(ss));
+        lab(U.d, dd, 'giorno', 'giorni'); lab(U.h, hh, 'ora', 'ore'); lab(U.m, mm, 'minuto', 'minuti'); lab(U.s, ss, 'secondo', 'secondi');
+        return true;
+      };
+      if (g.count()) {
+        const arm = () => { g.cdT = setTimeout(() => { if (!document.hidden && (g.vis || !g.live)) g.count(); arm(); }, 1000 - (Date.now() % 1000) + 12); };
+        arm();
+      }
+    }
+    if (this['_gvInit' + g.v.toUpperCase()]) this['_gvInit' + g.v.toUpperCase()](g);
+    g.fit();
+    g.kick();
+    g.onSc = () => g.kick();
+    g.onRs = () => { g.fit(); g.kick(); };
+    window.addEventListener('scroll', g.onSc, { passive: true });
+    window.addEventListener('resize', g.onRs);
+    if (!this._rm && window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      g.onPm = (e) => {
+        if (g.live && !g.vis) return;
+        g.mx = cl(e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+        g.my = cl(e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
+        g.kick();
+      };
+      window.addEventListener('pointermove', g.onPm, { passive: true });
+    }
+  }
+  // Disegno di un fotogramma. Variante A «Si apre»: la finestra arrotondata con la foto cresce fino a tutto lo schermo; la
+  // foto resta ferma rispetto al palco (la finestra la scopre) e intanto arretra un poco; il testo non si muove: è scritto
+  // due volte, blu notte sul fondo e bianco dentro la finestra, e cambia colore dove passa il bordo della foto.
+  _gvDraw(g) {
+    const cl = (x) => Math.min(1, Math.max(0, x)), sm = (x) => x * x * (3 - 2 * x);
+    const W = g.W, H = g.H, u = g.u, s = g.s, live = g.live;
+    if (!W || !H) return;
+    if (g.flat) {
+      // telefono e tablet verticale: la sezione è in colonna (foto, testo, conto alla rovescia) e il motore non sposta nulla
+      if (g._k !== 'flat') {
+        g._k = 'flat';
+        ['left', 'top', 'right', 'bottom', 'borderRadius'].forEach((k) => { g.win.style[k] = ''; });
+        g.fx.style.transform = ''; g.ph.style.transform = '';
+        if (g.gr) { g.gr.style.transform = ''; g.gr.style.opacity = ''; g.gr.style.visibility = ''; }
+        if (g.cd) { g.cd.style.opacity = ''; g.cd.style.transform = ''; g.cd.style.visibility = ''; }
+        g._top = false; g.win.setAttribute('inert', ''); if (g.gr) g.gr.removeAttribute('inert');
+        if (g.tone !== 'l') { g.tone = 'l'; g.el.setAttribute('data-sht', 'l'); if (this._zSc) this._zSc(); }
+      }
+      return;
+    }
+    // la foto: scala zf attorno al punto (cx, cy) del palco, segue appena il puntatore; dy = scorrimento dentro la finestra
+    const photo = (zf, cx, cy, dy) => {
+      const tx = (cx - g.pl) * (1 - zf) - g.px * 8 * u, ty = (cy - g.pt) * (1 - zf) - g.py * 5 * u + (dy || 0);
+      g.ph.style.transform = 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) scale(' + zf.toFixed(5) + ')';
+      g.pr = [g.pl + tx, g.pt + ty, g.pw * zf, g.phh * zf];
+    };
+    const fn = this['_gvDraw' + g.v.toUpperCase()];
+    let o = 1, dd = 1;
+    if (fn) { const r = fn.call(this, g, s, cl, sm, photo); o = r.o; dd = r.d; }
+    else {
+      o = live ? sm(cl((s - .88) / .74)) : 1;
+      dd = live ? sm(cl((s - 1.5) / .3)) : 1;
+      const L = Math.round(W * .555 * (1 - o)), T = Math.round(H * .155 * (1 - o)), R = Math.round(W * .08 * (1 - o)), B = Math.round(H * .13 * (1 - o));
+      const k = L + ',' + T + ',' + R + ',' + B;
+      if (k !== g._k) {
+        g._k = k;
+        g.win.style.left = L + 'px'; g.win.style.top = T + 'px'; g.win.style.right = R + 'px'; g.win.style.bottom = B + 'px';
+        g.fx.style.transform = 'translate(' + (-L) + 'px,' + (-T) + 'px)';
+        g.win.style.borderRadius = (30 * u * cl((1 - o) * 5)).toFixed(1) + 'px';
+      }
+      // mentre il foglio sale la foto scorre un poco dentro la finestra (più lenta della cornice), poi arretra aprendosi
+      photo(1.03 + .2 * (1 - o), W * .7375, H * .5125, live ? -(1 - sm(cl(s))) * 56 * u : 0);
+    }
+    if (g.cd) {
+      g.cd.style.opacity = dd.toFixed(3);
+      g.cd.style.transform = 'translate(' + (g.px * 4 * u).toFixed(2) + 'px,' + ((1 - dd) * 30 * u + g.py * 3 * u).toFixed(2) + 'px)';
+      g.cd.style.visibility = dd > 0 ? '' : 'hidden';
+    }
+    // la copia del testo che si vede è quella attiva (l'altra è inerte: né fuoco né clic)
+    const top = o > .5;
+    if (top !== g._top) {
+      g._top = top;
+      g.win.toggleAttribute('inert', !top);
+      if (g.gr) g.gr.toggleAttribute('inert', top);
+    }
+    // la testata prende il tono del fondo che ha sotto: chiaro finché c'è il foglio bianco, scuro sulla foto
+    const tone = o > .86 ? 'd' : 'l';
+    if (tone !== g.tone) { g.tone = tone; g.el.setAttribute('data-sht', tone); if (this._zSc) this._zSc(); }
+  }
+  _gvStop() {
+    const g = this._gv;
+    if (!g) return;
+    if (g.onSc) window.removeEventListener('scroll', g.onSc);
+    if (g.onRs) window.removeEventListener('resize', g.onRs);
+    if (g.onPm) window.removeEventListener('pointermove', g.onPm);
+    if (g.raf) cancelAnimationFrame(g.raf);
+    if (g.cdT) clearTimeout(g.cdT);
+    if (g.stop) g.stop();
+    this._gv = null;
+  }
+  // ----- variante D «Si volta» -----
+  // Tre piani nello spazio del foglio chiaro: la foto in un grande riquadro, davanti la lastra di vetro con il testo e,
+  // se c'è una data, quella del conto alla rovescia. Entrano visti di tre quarti e staccati l'uno dall'altro; scorrendo
+  // si voltano verso chi guarda e si ricompongono (un gesto solo: l'ingresso a tempo e lo scorrimento girano dalla stessa
+  // parte). Il puntatore inclina i piani, che stanno a distanze diverse. Nessun markup in più: i tre piani sono .gv-win,
+  // .gv-tx-n e .gv-cd; ruotano tutti attorno al centro del riquadro (transform-origin) con translate, rotate e scale
+  // (la proprietà transform di .gv-cd resta al motore).
+  _gvInitD(g) {
+    const tx = g.el.querySelector('.gv-tx-n'), sc = g.el.querySelector('.gv-sc');
+    if (!tx || !g.gr || !sc || !g.win.style || typeof g.win.style.rotate === 'undefined') { g.v = 'a'; g.el.setAttribute('data-gv', 'a'); return; }
+    g.dwell = 1.1;
+    const p = g.p = { tx, sc, W: 0, H: 0, t0: 0, c0: 0, shown: -1, days: 0, a1: .76, a2: .76, s1: '', s2: '' };
+    // i colori dell'evento: da un solo colore (d.colore, quello della manifestazione) escono il vetro delle lastre, il
+    // pulsante, l'alone del riquadro, l'ombra e la tinta chiara del foglio; d.colore2 (facoltativo) va ai puntini.
+    // Senza d.colore restano i blu della pagina (i valori di riserva di evento-d.css).
+    const hx = (h) => { const m = /^#?([0-9a-f]{6})$/i.exec(h || ''); return m ? [0, 2, 4].map((i) => parseInt(m[1].substr(i, 2), 16)) : null; };
+    let C = hx(g.d.colore);
+    if (C) {
+      const lin = (v) => { v /= 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); };
+      const lum = (c) => .2126 * lin(c[0]) + .7152 * lin(c[1]) + .0722 * lin(c[2]);
+      const mix = (c, t, k) => c.map((v) => Math.round(v + (t - v) * k));
+      // sulle lastre il testo è bianco: un colore chiaro viene scurito finché il bianco ci si legge bene (almeno 7 : 1)
+      let n = 0;
+      while (lum(C) > .1 && n++ < 40) C = mix(C, 0, .06);
+      const S = g.el.style, C2 = hx(g.d.colore2);
+      p.gc = mix(C, 255, .13);
+      S.setProperty('--dg1', p.gc.join(','));
+      S.setProperty('--dg2', C.join(','));
+      S.setProperty('--dg3', mix(C, 0, .2).join(','));
+      S.setProperty('--dg4', mix(C, 0, .1).join(','));
+      S.setProperty('--dgh', C.join(','));
+      S.setProperty('--dgs', mix(C, 0, .62).join(','));
+      S.setProperty('--dgt', mix(C, 255, .9).join(','));
+      S.setProperty('--dgb', mix(C, 255, .955).join(','));
+      S.setProperty('--dgi', 'rgb(' + C.join(',') + ')');
+      if (C2) { S.setProperty('--dgp', 'rgb(' + C2.join(',') + ')'); S.setProperty('--dgpo', '1'); }
+      // finché sono staccate le lastre sporgono sul bianco del foglio: quanto deve essere pieno lì il vetro di questo
+      // colore perché il testo bianco resti ad almeno 5 : 1
+      const need = (lim) => { let a = .6; while (a < .9 && lum(p.gc.map((v) => a * v + (1 - a) * 255)) > lim) a += .01; return a; };
+      p.f1 = need(.16); p.f2 = need(.15);
+    }
+    // i giorni salgono contando mentre i piani si ricompongono: il motore continua a scrivere ore, minuti e secondi
+    p.dEl = g.cd ? g.cd.querySelector('[data-u="d"]') : null;
+    if (g.count && p.dEl) {
+      const c0 = g.count;
+      p.sync = () => { const x = g.d.count ? Math.floor((+new Date(g.d.count) - Date.now()) / 864e5) : 0; p.days = Math.max(0, x); };
+      p.put = () => {
+        if (p.frac >= 1 || !p.days) { if (p.shown !== -1) { p.shown = -1; p.dEl._v = ''; c0(); } return; }
+        const n = Math.round(p.days * p.frac);
+        if (n === p.shown) return;
+        p.shown = n;
+        p.dEl._v = '';
+        p.dEl.textContent = String(n);
+      };
+      g.count = () => { const r = c0(); p.sync(); if (r && p.frac < 1) { p.shown = -1; p.put(); } return r; };
+      p.sync();
+    }
+    p.frac = 1;
+    // sul telefono (colonna provvisoria) i piani tornano fermi
+    p.clear = () => {
+      [g.win, tx, g.cd, sc, g.ph, g.fx].forEach((el) => { if (el) ['translate', 'rotate', 'scale', 'opacity', 'transformOrigin', 'transform', 'left', 'top', 'right', 'bottom', 'width', 'height'].forEach((k) => { el.style[k] = ''; }); });
+      tx.style.removeProperty('--dsh'); tx.style.removeProperty('--dga');
+      if (g.cd) g.cd.style.removeProperty('--dga');
+      p.s1 = p.s2 = '';
+      const ti = tx.querySelector('.gv-t');
+      if (ti) ti.style.fontSize = '';
+      p.W = p.H = 0;
+    };
+    p.mq = window.matchMedia('(max-width:760px)');
+    // sul telefono i piani arrivano di tre quarti e si voltano una volta sola, quando il riquadro della foto entra nello
+    // schermo (lo stile è in evento-d.css: data-dvm arma l'ingresso, data-dv lo fa partire)
+    p.arm = () => {
+      if (!p.mq.matches || this._rm || p.io || g.el.hasAttribute('data-dv') || !('IntersectionObserver' in window)) return;
+      g.el.setAttribute('data-dvm', '');
+      p.io = new IntersectionObserver((en) => {
+        if (!en.some((x) => x.isIntersecting)) return;
+        g.el.setAttribute('data-dv', '');
+        p.io.disconnect(); p.io = null;
+      }, { threshold: .28 });
+      p.io.observe(g.win);
+    };
+    p.onMq = () => { if (p.mq.matches) { p.clear(); p.arm(); } };
+    // senza fogli vivi (tablet, finestre basse) i piani arrivano di tre quarti e si voltano a tempo, una volta sola,
+    // quando il palco entra nello schermo; con «riduci movimento» e nelle finestre altissime restano fermi
+    p.seen = !!this._rm || !('IntersectionObserver' in window);
+    if (!p.seen) {
+      p.io2 = new IntersectionObserver((en) => {
+        if (!en.some((x) => x.isIntersecting)) return;
+        p.seen = true;
+        p.io2.disconnect(); p.io2 = null;
+        g.kick();
+      }, { threshold: .3 });
+      p.io2.observe(g.st);
+    }
+    if (p.mq.addEventListener) p.mq.addEventListener('change', p.onMq);
+    p.arm();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (this._gv === g) { p.W = 0; g.kick(); } });
+    g.stop = () => { if (p.mq.removeEventListener) p.mq.removeEventListener('change', p.onMq); if (p.io) { p.io.disconnect(); p.io = null; } if (p.io2) { p.io2.disconnect(); p.io2 = null; } };
+  }
+  // misure: il riquadro della foto, dove stanno le due lastre e il centro attorno a cui tutto ruota
+  _gvLayD(g) {
+    const p = g.p, W = g.W, H = g.H, u = g.u, d = g.d;
+    p.W = W; p.H = H;
+    [g.win, p.tx, g.cd].forEach((el) => { if (el) { el.style.translate = ''; el.style.rotate = ''; el.style.scale = ''; } });
+    const L = g.win.offsetLeft, T = g.win.offsetTop, sw = g.win.offsetWidth, sh = g.win.offsetHeight;
+    p.L = L; p.T = T; p.sw = sw; p.sh = sh;
+    p.cx = L + sw / 2; p.cy = T + sh / 2;
+    g.fx.style.transform = 'translate(' + (-L) + 'px,' + (-T) + 'px)';
+    // la foto copre il riquadro (non tutto il palco): se ne vede di più ed è più nitida
+    const pw = Math.max(sw, sh * d.ar), ph = Math.max(sh, sw / d.ar);
+    g.ph.style.width = pw.toFixed(1) + 'px';
+    g.ph.style.height = ph.toFixed(1) + 'px';
+    g.ph.style.left = (L + (sw - pw) * d.pos[0]).toFixed(1) + 'px';
+    g.ph.style.top = (T + (sh - ph) * d.pos[1]).toFixed(1) + 'px';
+    // il titolo: se una parola non entra nella lastra, il corpo scende quanto basta
+    const ti = p.tx.querySelector('.gv-t');
+    if (ti) {
+      ti.style.fontSize = '';
+      let need = 0;
+      ti.querySelectorAll('.gv-l').forEach((l) => { need = Math.max(need, l.scrollWidth); });
+      const cs = getComputedStyle(p.tx), av = p.tx.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (need > av + 1) ti.style.fontSize = Math.max(30, Math.floor(parseFloat(getComputedStyle(ti).fontSize) * av / need)) + 'px';
+    }
+    // la lastra del testo: al centro dell'altezza del riquadro, staccata dal bordo sinistro quanto da quelli sopra e sotto
+    const th = p.tx.offsetHeight, ins = Math.round(Math.max(24 * u, Math.min(76 * u, (sh - th) / 2)));
+    p.tx.style.top = Math.round(T + (sh - th) / 2) + 'px';
+    p.tx.style.left = (L + ins) + 'px';
+    const tl = p.tx.offsetLeft, tw = p.tx.offsetWidth;
+    let tt = p.tx.offsetTop;
+    // la lastra del conto alla rovescia: nell'angolo in basso a destra del riquadro, con lo stesso stacco
+    if (g.cd) {
+      g.cd.style.right = (g.st.clientWidth - L - sw + ins) + 'px';
+      g.cd.style.bottom = (g.st.clientHeight - T - sh + ins) + 'px';
+      // nei riquadri stretti (tablet in verticale) le due lastre non stanno affiancate: se il riquadro è alto quanto
+      // basta stanno una sotto l'altra (quella del testo sale un poco), altrimenti resta solo quella del testo
+      // (la visibilità di .gv-cd è del motore: la lastra si spegne restituendo d = 0)
+      p.nocd = false;
+      if (!g.cd.offsetWidth) p.nocd = true;
+      else if (g.cd.offsetLeft - (tl + tw) < 12 * u) {
+        const ch = g.cd.offsetHeight, gp = Math.round(16 * u) + 8, i2 = Math.round((sh - th - ch - gp) / 2);
+        if (g.cd.offsetTop - (tt + th) < gp) {
+          if (i2 >= Math.round(20 * u) + 8) {
+            p.tx.style.top = (T + i2) + 'px';
+            g.cd.style.bottom = (g.st.clientHeight - T - sh + i2) + 'px';
+            tt = p.tx.offsetTop;
+          } else p.nocd = true;
+        }
+      }
+      g.cd.style.transformOrigin = (p.cx - g.cd.offsetLeft).toFixed(1) + 'px ' + (p.cy - g.cd.offsetTop).toFixed(1) + 'px';
+    }
+    p.tx.style.transformOrigin = (p.cx - tl).toFixed(1) + 'px ' + (p.cy - tt).toFixed(1) + 'px';
+    p.sc.style.left = tl + 'px'; p.sc.style.top = tt + 'px'; p.sc.style.width = tw + 'px'; p.sc.style.height = th + 'px';
+    // quanto è pieno il vetro lo decide la foto: dove sotto una lastra è chiara il vetro si fa più pieno, così il testo
+    // bianco si legge con qualsiasi foto (almeno 4,5 : 1); dove è scura resta più trasparente
+    if (g.ph.complete && g.ph.naturalWidth) {
+      try {
+        const cw = 28, ch = Math.max(6, Math.round(cw * ph / pw)), c = p.cv || (p.cv = document.createElement('canvas'));
+        c.width = cw; c.height = ch;
+        const x = c.getContext('2d', { willReadFrequently: true });
+        x.imageSmoothingQuality = 'high';
+        x.drawImage(g.ph, 0, 0, cw, ch);
+        const phl = g.ph.offsetLeft, pht = g.ph.offsetTop;
+        const lin = (v) => { v /= 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); };
+        const sat = (v, l) => Math.max(0, Math.min(255, l + 1.35 * (v - l)));
+        const G = p.gc || [54, 76, 138];
+        const glass = (el, lim) => {
+          const x0 = Math.max(0, Math.floor((el.offsetLeft - phl) / pw * cw) - 1), x1 = Math.min(cw, Math.ceil((el.offsetLeft + el.offsetWidth - phl) / pw * cw) + 1);
+          const y0 = Math.max(0, Math.floor((el.offsetTop - pht) / ph * ch) - 1), y1 = Math.min(ch, Math.ceil((el.offsetTop + el.offsetHeight - pht) / ph * ch) + 1);
+          let a = .6;
+          if (x1 > x0 && y1 > y0) {
+            const d = x.getImageData(x0, y0, x1 - x0, y1 - y0).data;
+            for (let i = 0; i < d.length; i += 4) {
+              const l = .213 * d[i] + .715 * d[i + 1] + .072 * d[i + 2], r = sat(d[i], l), gr = sat(d[i + 1], l), b = sat(d[i + 2], l);
+              while (a < .86 && .2126 * lin(a * G[0] + (1 - a) * r) + .7152 * lin(a * G[1] + (1 - a) * gr) + .0722 * lin(a * G[2] + (1 - a) * b) > lim) a += .01;
+            }
+          }
+          return a;
+        };
+        p.a1 = glass(p.tx, .16);
+        if (g.cd) p.a2 = glass(g.cd, .15);
+      } catch (e) {}
+    } else if (!p.wait) {
+      p.wait = 1;
+      g.ph.addEventListener('load', () => { if (this._gv === g) { p.W = 0; g.kick(); } }, { once: true });
+    }
+  }
+  _gvDrawD(g, s, cl, sm) {
+    const p = g.p, u = g.u, live = g.live;
+    if (p.mq.matches) { if (p.W) p.clear(); return { o: 0, d: 1 }; }
+    if (p.W !== g.W || p.H !== g.H) this._gvLayD(g);
+    // ingresso a tempo: parte quando il foglio è salito per un terzo e dura un secondo e mezzo
+    let ein = 1;
+    // tm: senza fogli vivi il movimento è tutto a tempo e parte quando il palco entra nello schermo
+    const tm = !live && !this._rm && window.innerHeight <= 1400;
+    if (live || tm) {
+      if (live ? !g.in : !p.seen) ein = 0;
+      else {
+        const now = performance.now();
+        if (!p.t0) p.t0 = now;
+        const x = cl((now - p.t0) / 1500);
+        ein = 1 - Math.pow(1 - x, 3);
+        if (x < 1) g.kick();
+      }
+    }
+    // t: quanto i piani si sono ricomposti (0 di tre quarti e staccati, 1 di fronte e uniti)
+    const x = live ? cl((s - .5) / (.5 + .8 * g.D)) : tm ? (p.seen && p.t0 ? cl((performance.now() - p.t0 - 250) / 1900) : 0) : 1;
+    if (tm && p.seen && x < 1) g.kick();
+    const t = x * x * x * (x * (6 * x - 15) + 10), e = 1 - t, n = 1 - ein;
+    const dg = Math.PI / 180;
+    const pose = (w) => {
+      const al = (e * 7 + n * 5 - g.py * 2.4 * w) * dg, be = (e * 32 + n * 15 + g.px * 3.2 * w) * dg, ga = (e * -3.5 - n * 1.5) * dg;
+      const ca = Math.cos(al), sa = Math.sin(al), cb = Math.cos(be), sb = Math.sin(be), cg = Math.cos(ga), sg = Math.sin(ga);
+      const m = [cb, 0, sb, sa * sb, ca, -sa * cb, -ca * sb, sa, ca * cb];
+      const r = [cg * m[0] - sg * m[3], cg * m[1] - sg * m[4], cg * m[2] - sg * m[5], sg * m[0] + cg * m[3], sg * m[1] + cg * m[4], sg * m[2] + cg * m[5], m[6], m[7], m[8]];
+      const th = Math.acos(Math.max(-1, Math.min(1, (r[0] + r[4] + r[8] - 1) / 2)));
+      let rot = '0deg';
+      if (th > 1e-5) { const f = 1 / (2 * Math.sin(th)); rot = ((r[7] - r[5]) * f).toFixed(5) + ' ' + ((r[2] - r[6]) * f).toFixed(5) + ' ' + ((r[3] - r[1]) * f).toFixed(5) + ' ' + th.toFixed(5) + 'rad'; }
+      return { rot, nx: r[2], ny: r[5], nz: r[8], be: be / dg, al: al / dg };
+    };
+    const k = 1 - e * .2 - n * .05;
+    const gx = (e * 64 + n * 70) * u, gy = (e * 4 + n * 120 - (live ? (1 - sm(cl(s))) * 50 : 0)) * u;
+    const op = cl(ein * 2.6).toFixed(3);
+    const put = (el, ps, z) => {
+      el.style.translate = (gx + k * z * ps.nx).toFixed(2) + 'px ' + (gy + k * z * ps.ny).toFixed(2) + 'px ' + (k * z * ps.nz).toFixed(2) + 'px';
+      el.style.rotate = ps.rot;
+      el.style.scale = k.toFixed(5);
+    };
+    const P = pose(1), P1 = pose(Math.max(e, n));
+    // a riposo i tre piani stanno a profondità zero (trasformazione nulla): testo nitido e angoli del riquadro arrotondati
+    // (in Chrome un riquadro arrotondato con dentro la foto su un livello suo perde gli angoli se è solo spinto indietro)
+    const z0 = -(e * 90 + n * 30) * u, z1 = (e * 240 + n * 90) * u, z2 = (e * 420 + n * 150) * u;
+    put(g.win, P, z0); g.win.style.opacity = op;
+    put(p.tx, P1, z1); p.tx.style.opacity = op;
+    if (g.cd) put(g.cd, P, z2);
+    // la foto dentro il riquadro: arretra un poco e scivola al contrario della rotazione, come vista da una finestra
+    const zf = 1.045 + e * .075 + n * .03;
+    g.ph.style.transform = 'translate(' + (-P.be * 1.5 * u).toFixed(2) + 'px,' + (P.al * 1.3 * u).toFixed(2) + 'px) scale(' + zf.toFixed(5) + ')';
+    // l'ombra della lastra del testo sulla foto: più lontana la lastra, più larga, spostata e leggera
+    const gap = (z1 - z0) / u;
+    p.sc.style.transform = 'translate(' + ((gap * .16 - P.be * .9) * u).toFixed(2) + 'px,' + ((gap * .2 + 10) * u).toFixed(2) + 'px) scale(' + (1 + gap * .00035).toFixed(4) + ')';
+    p.sc.style.opacity = (+op * Math.min(.62, gap * .0022)).toFixed(3);
+    p.tx.style.setProperty('--dsh', (1.8 * cl(1 - P1.be / 30)).toFixed(3));
+    // finché sono staccate le lastre sporgono dalla foto, sul bianco: lì il vetro è un po' più pieno (il testo si legge anche all'arrivo)
+    const de = Math.max(e, n), a1 = (p.a1 + Math.max(0, (p.f1 || .74) - p.a1) * cl(de * 1.4)).toFixed(2), a2 = (p.a2 + Math.max(0, (p.f2 || .84) - p.a2) * cl(de * 1.6)).toFixed(2);
+    if (a1 !== p.s1) p.tx.style.setProperty('--dga', p.s1 = a1);
+    if (g.cd && a2 !== p.s2) g.cd.style.setProperty('--dga', p.s2 = a2);
+    // i giorni salgono contando quando la lastra è tutta a vista (a tempo: chi si ferma a metà legge il numero vero)
+    if (p.put) {
+      let f = 1;
+      if (live) {
+        if (!p.c0 && s > .92 && ein > .25) p.c0 = performance.now();
+        const y = p.c0 ? cl((performance.now() - p.c0) / 1300) : 0;
+        f = 1 - Math.pow(1 - y, 3);
+        if (p.c0 && y < 1) g.kick();
+      }
+      p.frac = f; p.put();
+    }
+    return { o: 0, d: p.nocd ? 0 : live || tm ? cl((ein - .12) * 2.2) : 1 };
+  }
+  // @@evento:metodi-fine
   componentDidMount() {
     setTimeout(() => {
       const _h = this.heroEl;
@@ -4155,6 +4890,7 @@ class Component extends DCLogic {
       this._fit();
       window.addEventListener('resize', this._fit);
       this._zInit(); this._sc(); // @@sezioni
+      this._gvInit(); // @@evento
       const _root = this.heroEl && this.heroEl.closest ? this.heroEl.closest('.p8') : null;
       if (_root && typeof IntersectionObserver !== 'undefined') {
         const _els = Array.prototype.slice.call(_root.querySelectorAll('.evh, .evd, .c8x, .sx, .gx, .so8-txt, .so8-orb, .f8-top, .f8-grid, .f8-base'));
@@ -4225,6 +4961,7 @@ class Component extends DCLogic {
   }
   componentWillUnmount() {
     if (this._zStop) this._zStop(); // @@sezioni
+    if (this._gvStop) this._gvStop(); // @@evento
     if (this._hvStop) this._hvStop();
     if (this._sc) window.removeEventListener('scroll', this._sc);
     if (this._fit) window.removeEventListener('resize', this._fit);
@@ -4459,6 +5196,7 @@ class Component extends DCLogic {
       setSoRef: (el) => { this.soEl = el; },
       setFootRef: (el) => { this.footEl = el; },
       ...this._zVals(), // @@sezioni
+      ...this._gvVals(), // @@evento
       toTop: () => { const r = this.footEl && this.footEl.closest('.p8'); if (r) r.scrollIntoView({ behavior: this._rm ? 'auto' : 'smooth', block: 'start' }); },
       svcs: svList.map((v, i) => ({
         title: v.title, short: v.short, icon: v.icon, desc: v.desc,

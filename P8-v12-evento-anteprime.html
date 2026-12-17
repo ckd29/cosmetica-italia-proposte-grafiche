@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anteprime · L’evento dell’anno, la sezione sotto l’apertura</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{background:#F4F7FB}
+body{margin:0;font-family:"Jost","Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.55;color:#203262;-webkit-font-smoothing:antialiased}
+.pg{max-width:1720px;margin:0 auto;padding:34px clamp(20px,3vw,48px) 48px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:end}
+.eye{display:flex;align-items:center;gap:10px;margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1F59A1}
+.eye i{width:7px;height:7px;border-radius:50%;background:currentColor}
+h1{margin:10px 0 0;font-size:clamp(34px,3.4vw,52px);font-weight:300;line-height:1.04;letter-spacing:-.035em}
+.sub{margin:12px 0 0;max-width:64em;font-size:17px;color:#44527C}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.evs{display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(32,50,98,.06)}
+.evs[hidden],.grid[hidden]{display:none}
+.evs button,.bar button,.card button{font:inherit;cursor:pointer;border:0}
+.evs button{min-height:40px;padding:0 18px;border-radius:999px;background:transparent;font-size:15px;font-weight:500;color:#203262;white-space:nowrap}
+.evs button[aria-pressed="true"]{background:#203262;color:#fff}
+.bar{display:flex;align-items:center;gap:18px;margin-top:26px;padding:10px 22px 10px 10px;border-radius:999px;background:#fff;box-shadow:0 4px 24px -4px rgba(32,50,98,.1)}
+.play{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 8px;border-radius:999px;background:#203262;font-size:15px;font-weight:500;color:#fff;white-space:nowrap}
+.play span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:#203262}
+.play svg{width:14px;height:14px;fill:currentColor}
+.play .pa{display:none}
+.play[aria-pressed="true"] .pa{display:block}
+.play[aria-pressed="true"] .pl{display:none}
+.bar input{flex:1;min-width:0;accent-color:#203262;height:28px}
+.bar small{font-size:14px;color:#44527C;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:22px;margin-top:22px}
+.card{display:flex;flex-direction:column;border-radius:30px;background:#fff;box-shadow:0 4px 24px -4px rgba(32,50,98,.1);overflow:hidden}
+.fr{position:relative;aspect-ratio:1440/900;overflow:hidden;background:#0B1436}
+.fr iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;transform:scale(var(--k,.3));pointer-events:none}
+.tx{padding:20px 24px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tx h2{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0;font-size:26px;font-weight:400;line-height:1.1;letter-spacing:-.02em}
+.tx h2 b{font-weight:300;color:#1F59A1}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;background:#203262;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.tx p{margin:0;font-size:16px;color:#44527C}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.acts a,.acts button{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:rgba(32,50,98,.06);font-size:15px;font-weight:500;color:#203262;text-decoration:none}
+.acts a:hover,.acts button:hover{background:rgba(32,50,98,.12)}
+.grid[data-solo]{grid-template-columns:minmax(0,1fr)}
+.grid[data-solo] .card{display:none;max-width:1500px;width:100%;margin:0 auto}
+.grid[data-solo] .card.is-solo{display:flex}
+.note{margin:26px 0 0;max-width:86em;font-size:15px;color:#44527C}
+.note b{font-weight:600;color:#203262}
+:focus-visible{outline:2px solid #1F59A1;outline-offset:3px}
+@media (max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.side{align-items:flex-start}.evs{width:fit-content;max-width:100%;overflow:auto}}
+</style>
+</head>
+<body>
+<div class="pg">
+<div class="top">
+<div>
+<p class="eye"><i aria-hidden="true"></i>Nel riquadro · Blu · sezione nuova sotto l’apertura</p>
+<h1>L’evento dell’anno: le anteprime</h1>
+<p class="sub">Stessa sezione e stesso contenuto, modi diversi di far entrare la foto dell’evento. «Riproduci» scorre le pagine insieme; il cursore le porta dove vuoi. In alto a destra scegli se confrontare le tre proposte (e con quale evento), vedere la proposta nuova con i tre eventi uno accanto all’altro, oppure le tre foto di Milano per Milano Beauty Week con i suoi colori. Per provarne una con rotella e mouse, aprila a pagina intera.</p>
+</div>
+<div class="side">
+<div class="evs" role="group" aria-label="Che cosa confronti" data-modi>
+<button type="button" data-md="tre" aria-pressed="true">Le tre proposte</button>
+<button type="button" data-md="eventi" aria-pressed="false">La D con i tre eventi</button>
+<button type="button" data-md="mbw" aria-pressed="false">Milano Beauty Week: tre foto</button>
+</div>
+<div class="evs" role="group" aria-label="Evento di esempio" data-eventi>
+<button type="button" data-ev="sessanta" aria-pressed="true">60 anni</button>
+<button type="button" data-ev="cosmoprof" aria-pressed="false">Cosmoprof</button>
+<button type="button" data-ev="mbw" aria-pressed="false">Milano Beauty Week</button>
+</div>
+</div>
+</div>
+<div class="bar">
+<button class="play" type="button" aria-pressed="false"><span><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5h3.4v13H7zM13.6 5.5H17v13h-3.4z"></path></svg></span><em style="font-style:normal">Riproduci</em></button>
+<input type="range" min="0" max="1000" value="0" aria-label="Posizione dello scorrimento">
+<small>dall’apertura al foglio dell’agenda</small>
+</div>
+<main>
+<div class="grid" data-md="tre">
+<article class="card" data-v="a">
+<div class="fr"><iframe title="Anteprima A, Si apre" loading="eager"></iframe></div>
+<div class="tx">
+<h2><b>A</b> Si apre</h2>
+<p>La foto sta in una finestra sul foglio chiaro; scorrendo la finestra si apre fino a prendere tutto lo schermo e il testo, fermo al suo posto, passa da blu a bianco dove arriva la foto. Va bene con qualsiasi evento e qualsiasi foto.</p>
+<div class="acts"><a target="_blank" rel="noopener" data-open>Apri a pagina intera</a><button type="button" data-solo>Ingrandisci</button></div>
+</div>
+</article>
+<article class="card" data-v="b">
+<div class="fr"><iframe title="Anteprima B, Dentro la cifra" loading="eager"></iframe></div>
+<div class="tx">
+<h2><b>B</b> Dentro la cifra</h2>
+<p>Il numero dell’evento (60 anni, 58ª edizione) è la finestra: la foto si vede dentro le cifre e scorrendo ci si entra. È la più scenografica, ma ha una cifra molto grande e serve un evento con un numero; se manca, la sezione usa da sola la finestra della A.</p>
+<div class="acts"><a target="_blank" rel="noopener" data-open>Apri a pagina intera</a><button type="button" data-solo>Ingrandisci</button></div>
+</div>
+</article>
+<article class="card" data-v="d" data-ev-mbw="mbw-duomo">
+<div class="fr"><iframe title="Anteprima D, Si volta" loading="eager"></iframe></div>
+<div class="tx">
+<h2><b>D</b> Si volta <span class="tag">Nuova · consigliata</span></h2>
+<p>La foto sta in un grande riquadro; davanti, staccate, due lastre di vetro blu (lo stesso vetro delle card dei numeri dell’apertura): una con il testo, una con il conto alla rovescia. Arrivano viste di tre quarti; scorrendo si voltano verso di te e si ricompongono, e il mouse le inclina. Va bene con qualsiasi evento e qualsiasi foto: senza data resta senza la lastra del conto. Con Milano Beauty Week le lastre prendono il bordeaux della manifestazione.</p>
+<div class="acts"><a target="_blank" rel="noopener" data-open>Apri a pagina intera</a><button type="button" data-solo>Ingrandisci</button></div>
+</div>
+</article>
+</div>
+<div class="grid" data-md="eventi" hidden>
+<article class="card" data-v="d" data-ev="sessanta">
+<div class="fr"><iframe title="Anteprima D con i 60 anni" loading="eager"></iframe></div>
+<div class="tx">
+<h2><b>D</b> 60 anni</h2>
+<p>Foto di natura (iris e limoni sul mare), titolo su tre righe, conto alla rovescia.</p>
+<div class="acts"><a target="_blank" rel="noopener" data-open>Apri a pagina intera</a><button type="button" data-solo>Ingrandisci</button></div>
+</div>
+</article>
+<article class="card" data-v="d" data-ev="cosmoprof">
+<div class="fr"><iframe title="Anteprima D con Cosmoprof" loading="eager"></iframe></div>
+<div class="tx">
+<h2><b>D</b> Cosmoprof</h2>
+<p>Foto scura dall’alto (mani al lavoro), data e luogo su due righe, conto alla rovescia.</p>
+<div class="acts"><a target="_blank" rel="noopener" data-open>Apri a pagina intera</a><button type="button" data-solo>Ingrandisci</button></div>
+</div>
+</article>
+<article class="card" data-v="d" data-ev="mbw-duomo">
+<div class="fr"><iframe title="Anteprima D con Milano Beauty Week" loading="eager"></iframe></div>
+<div class="tx">
+<h2><b>D</b> Milano Beauty Week</h2>
+<p>Con i colori della manifestazione (lastra di vetro bordeaux, puntini rosa antico) e il Duomo nella luce rosa della sera. Nessuna data certa: la sezione resta senza la lastra del conto.</p>
+<div class="acts"><a target="_blank" rel="noopener" data-open>Apri a pagina intera</a><button type="button" data-solo>Ingrandisci</button></div>
+</div>
+</article>
+</div>
+<div class="grid" data-md="mbw" hidden>
+<article class="card" data-v="d" data-ev="mbw-tramonto">
+<div class="fr"><iframe title="Milano Beauty Week, tramonto dalle guglie" loading="eager"></iframe></div>
+<div class="tx">
+<h2><b>1</b> Tramonto dalle guglie</h2>
+<p>Milano al tramonto vista dal tetto del Duomo: una statua dorata sulla sua guglia, il cielo arancio e rosa, la città sotto. Pochi elementi e colori caldi, vicini al bordeaux.</p>
+<div class="acts"><a target="_blank" rel="noopener" data-open>Apri a pagina intera</a><button type="button" data-solo>Ingrandisci</button></div>
+</div>
+</article>
+<article class="card" data-v="d" data-ev="mbw-duomo">
+<div class="fr"><iframe title="Milano Beauty Week, il Duomo rosa" loading="eager"></iframe></div>
+<div class="tx">
+<h2><b>2</b> Il Duomo rosa <span class="tag">Scelta</span></h2>
+<p>La facciata del Duomo nella luce rosa della sera, sotto un cielo di nuvole chiare. È Milano al primo sguardo; più calma delle altre due.</p>
+<div class="acts"><a target="_blank" rel="noopener" data-open>Apri a pagina intera</a><button type="button" data-solo>Ingrandisci</button></div>
+</div>
+</article>
+<article class="card" data-v="d" data-ev="mbw-cappotto">
+<div class="fr"><iframe title="Milano Beauty Week, il cappotto rosso" loading="eager"></iframe></div>
+<div class="tx">
+<h2><b>3</b> Il cappotto rosso</h2>
+<p>Una donna col cappotto rosso attraversa la piazza verso il Duomo. C’è una persona e c’è movimento (la figura è mossa apposta); il rosso richiama il bordeaux delle lastre.</p>
+<div class="acts"><a target="_blank" rel="noopener" data-open>Apri a pagina intera</a><button type="button" data-solo>Ingrandisci</button></div>
+</div>
+</article>
+</div>
+</main>
+<p class="note"><b>Contenuti di esempio.</b> Testi e foto sono segnaposto (foto già nel repo, da sostituire con quella dell’evento, larga almeno 2880 px). «60 anni»: la data del 10 giugno 2027 è inventata per far girare il conto alla rovescia. «Cosmoprof»: 18–21 marzo 2027, data vera. «Milano Beauty Week»: le date 2027 non sono ancora annunciate, quindi niente conto alla rovescia; nella D usa i colori letti dal sito della manifestazione (bordeaux #7E212A, rosa antico #C18274) e una foto di Milano presa da Unsplash (uso libero, da verificare per l’uso definitivo); A e B con Milano Beauty Week sono rimaste com’erano. Per ora solo desktop; telefono e tablet si rifiniscono sulla variante scelta. La proposta C «Sipario di vetro» è stata tolta.</p>
+</div>
+<script>
+(() => {
+  const PAGE = 'P8-Home-v12-hero-13a-scura-evento-prove.dc.html';
+  const all = Array.from(document.querySelectorAll('.card'));
+  const grids = Array.from(document.querySelectorAll('.grid'));
+  const evs = document.querySelector('[data-eventi]');
+  const play = document.querySelector('.play'), lab = play.querySelector('em'), range = document.querySelector('.bar input');
+  let ev = 'sessanta', md = 'tre', p = 0, on = false, t0 = 0, raf = 0;
+  // le card della griglia accesa: l'altra non carica le sue pagine
+  const cards = () => all.filter((c) => !c.closest('.grid').hidden);
+  // data-ev: evento fisso della card; data-ev-<evento>: con quell'evento la card ne mostra un altro (la D con Milano Beauty Week)
+  const url = (c) => PAGE + '?v=' + c.getAttribute('data-v') + '&ev=' + (c.getAttribute('data-ev') || c.getAttribute('data-ev-' + ev) || ev);
+  const fit = () => cards().forEach((c) => { const f = c.querySelector('.fr'); f.style.setProperty('--k', (f.clientWidth / 1440).toFixed(5)); });
+  // posizione comune p (0…1) → scorrimento di ogni pagina: salita del foglio, tratto fermo (diverso per variante), arrivo dell'agenda
+  const put = () => cards().forEach((c) => {
+    const w = c.querySelector('iframe').contentWindow;
+    let g = null;
+    try { g = w.document.querySelector('main > .gv'); } catch (e) {}
+    if (!g) return;
+    const hv = w.innerHeight, h = g.getBoundingClientRect().height;
+    const a = hv, b = hv + Math.max(0, h - hv), z = b + hv * .72;
+    const y = p < .24 ? a * (p / .24) : p < .86 ? a + (b - a) * ((p - .24) / .62) : b + (z - b) * ((p - .86) / .14);
+    w.scrollTo(0, y);
+  });
+  const load = (only) => all.forEach((c) => {
+    const f = c.querySelector('iframe');
+    if (c.closest('.grid').hidden) { if (f.getAttribute('src')) f.removeAttribute('src'); return; }
+    if (only && !only(c)) return;
+    c.querySelector('[data-open]').href = url(c);
+    f.addEventListener('load', () => setTimeout(put, 600), { once: true });
+    f.src = url(c);
+  });
+  const stop = () => { on = false; play.setAttribute('aria-pressed', 'false'); lab.textContent = p >= 1 ? 'Rivedi' : 'Riproduci'; if (raf) cancelAnimationFrame(raf); raf = 0; };
+  const step = (now) => {
+    raf = 0;
+    if (!on) return;
+    if (!t0) t0 = now - p * 12000;
+    p = Math.min(1, (now - t0) / 12000);
+    range.value = Math.round(p * 1000);
+    put();
+    if (p >= 1) { stop(); return; }
+    raf = requestAnimationFrame(step);
+  };
+  play.addEventListener('click', () => {
+    if (on) { stop(); return; }
+    if (p >= 1) p = 0;
+    on = true; t0 = 0;
+    play.setAttribute('aria-pressed', 'true'); lab.textContent = 'Pausa';
+    raf = requestAnimationFrame(step);
+  });
+  range.addEventListener('input', () => { if (on) stop(); p = range.value / 1000; lab.textContent = 'Riproduci'; put(); });
+  evs.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+    ev = b.getAttribute('data-ev');
+    evs.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    load((c) => !c.hasAttribute('data-ev'));
+  }));
+  document.querySelectorAll('[data-modi] button').forEach((b) => b.addEventListener('click', () => {
+    if (md === b.getAttribute('data-md')) return;
+    md = b.getAttribute('data-md');
+    document.querySelectorAll('[data-modi] button').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    grids.forEach((g) => { g.hidden = g.getAttribute('data-md') !== md; });
+    evs.hidden = md !== 'tre';
+    fit();
+    load();
+  }));
+  all.forEach((c) => c.querySelector('[data-solo]').addEventListener('click', () => {
+    const grid = c.closest('.grid'), k = String(all.indexOf(c)), solo = grid.getAttribute('data-solo') === k;
+    if (solo) grid.removeAttribute('data-solo'); else grid.setAttribute('data-solo', k);
+    Array.from(grid.querySelectorAll('.card')).forEach((x) => { x.classList.toggle('is-solo', !solo && x === c); x.querySelector('[data-solo]').textContent = !solo && x === c ? 'Torna al confronto' : 'Ingrandisci'; });
+    fit();
+    requestAnimationFrame(put);
+  }));
+  grids.forEach((g) => g.style.setProperty('--n', String(Math.min(3, g.querySelectorAll('.card').length))));
+  window.addEventListener('resize', fit);
+  fit();
+  load();
+})();
+</script>
+</body>
+</html>
