@@ -2808,18 +2808,35 @@ html .zm .m-btn-white{box-shadow:none}
 .p8.hx-13 .hvt{margin-top:clamp(12px,calc(var(--hv,900px) * .2 - 104px),24px)}
 }
 /* @@apertura:fine */
-/* @@menu:inizio — testata delle proposte nuove (17/12/2026), strumenti-hero/menu.
-   Cinque voci (Chi siamo, Centro studi, Servizi, This is Bellezza, Media) e, a destra, «Diventa socio», il lucchetto
-   dell'area riservata e la lente, nell'ordine della P13. Il pulsante è alto quanto i due tondi. Con tre elementi a
-   destra le voci scivolerebbero verso sinistra: la griglia le tiene al centro della pagina.
-   Sul blu i tondi sono pieni e senza bordo, come nella P13 e come già sulla testata chiara. */
+/* @@menu:inizio — testata delle proposte nuove (17/12/2026, ritoccata il 18/12), strumenti-hero/menu.
+   Cinque voci (Chi siamo, Centro studi, Servizi, This is Bellezza, Media) e, a destra, «Diventa socio», «Area riservata»
+   e la lente, nell'ordine della P13. I pulsanti sono alti quanto il tondo della lente.
+   18/12, richieste dell'utente: le voci erano «troppo piccole e poco leggibili»; il maiuscolo come nella P13 è stato
+   provato e scartato (15 px «troppo grosso», a 13 px «il maiuscolo non mi convince»). Scelta la variante D: minuscolo,
+   15 px, peso 500, colore pieno (prima 14 px, peso 450, all'86%). «Area riservata» è scritta al posto del lucchetto,
+   perché gli utenti la trovino. Il marchio è più grande, perché «si vede troppo piccolo»: 44 px sul computer come nella
+   P13, 40 sul tablet, 34 sul telefono (prima 31 dappertutto). Le voci stanno al centro fra marchio e pulsanti, come
+   nella P13: al centro della pagina non ci stanno più.
+   Questo blocco sta fuori da @layer p8, quindi vince su tutta la testata: i colori delle voci sono ripetuti qui con la
+   voce aperta e la testata chiara, e solo sul desktop (il menu del telefono ha i suoi).
+   Sul blu il pulsante di vetro e il tondo della lente sono pieni e senza bordo, come nella P13 e sulla testata chiara. */
 .p8 .sh-tools .sh-btn{min-height:42px;padding:0 20px}
 .p8 .sh:not(.is-light) .sh-ic{border-color:transparent;background:rgba(255,255,255,.13)}
 .p8 .sh:not(.is-light) .sh-ic:hover{background:rgba(255,255,255,.22)}
+.p8 .sh .sh-btn-v{gap:8px;background:rgba(255,255,255,.13);color:#fff}
+.p8 .sh .sh-btn-v:hover{background:rgba(255,255,255,.22)}
+.p8 .sh.is-light .sh-btn-v{background:rgba(32,50,98,.06);color:var(--ink)}
+.p8 .sh.is-light .sh-btn-v:hover{background:rgba(32,50,98,.12)}
+.p8 .sh-btn-v .ic{width:17px;height:17px;stroke-width:1.7}
+.p8 .sh-brand img{height:44px}
+@media (max-width:1240px){.p8 .sh-brand img{height:40px}}
+@media (max-width:640px){.p8 .sh-brand img{height:34px}}
 @media (min-width:1241px){
-.p8 .sh-in{display:grid;grid-template-columns:1fr auto 1fr}
-.p8 .sh-brand{justify-self:start}
-.p8 .sh-tools{justify-self:end;margin-left:0}
+.p8 .sh-in{gap:32px}
+.p8 .sh-nb,.p8 a.sh-nb{height:42px;gap:6px;padding:0 13px;font-size:15px;font-weight:500;letter-spacing:0}
+.p8 .sh .sh-nb{color:#fff}
+.p8 .sh .sh-nb.is-open{color:var(--ink)}
+.p8 .sh.is-light .sh-nb{color:var(--ink)}
 }
 /* Con il menu a panino restano lente e panino: «Diventa socio» e area riservata sono dentro il menu, come nella P13.
    Il pannello segue la testata: bianco quando è chiara (prima restava blu notte con le voci blu, illeggibili), blu
@@ -2830,9 +2847,6 @@ html .zm .m-btn-white{box-shadow:none}
 .p8 .sh.is-light.is-menu .sh-nav{background:#fff;border-color:transparent;box-shadow:0 44px 90px -40px rgba(22,52,110,.45)}
 .p8 .sh.is-light.is-menu .sh-nb.is-open{background:rgba(14,30,70,.05);color:var(--ink);box-shadow:none}
 .p8 .sh.is-menu .sh-m .sh-btn{flex:1 1 auto;max-width:220px;min-height:48px;font-size:15px}
-.p8 .sh .sh-btn-v{gap:8px;background:rgba(255,255,255,.13);color:#fff}
-.p8 .sh.is-light .sh-btn-v{background:rgba(32,50,98,.06);color:var(--ink)}
-.p8 .sh-btn-v .ic{width:17px;height:17px;stroke-width:1.7}
 }
 /* @@menu:fine */
 /* @@contatti:inizio — modulo «Contattaci» nel footer, al posto della newsletter (17/12/2026), strumenti-hero/menu.
@@ -2885,7 +2899,7 @@ html .zm .m-btn-white{box-shadow:none}
 </nav>
 <div class="sh-tools">
 <a class="sh-btn sh-btn-w sh-hide-s" href="#socio" onClick="{{ closeMenu }}">Diventa socio</a>
-<button class="sh-ic sh-hide-s" type="button" aria-haspopup="dialog" aria-expanded="{{ loginExp }}" onClick="{{ toggleLogin }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><span class="sr">Area riservata</span></button>
+<button class="sh-btn sh-btn-v sh-hide-s" type="button" aria-haspopup="dialog" aria-expanded="{{ loginExp }}" onClick="{{ toggleLogin }}">Area riservata</button>
 <button class="sh-ic" type="button" aria-haspopup="dialog" aria-expanded="{{ searchExp }}" onClick="{{ toggleSearch }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg><span class="sr">Cerca nel sito</span></button>
 <button class="sh-ic sh-burger" type="button" aria-expanded="{{ menuExp }}" aria-controls="p8-nav" onClick="{{ toggleMenu }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg><span class="sr">Menu</span></button>
 </div>
