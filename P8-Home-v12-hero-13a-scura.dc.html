@@ -3487,6 +3487,152 @@ html .zm .m-btn-white{box-shadow:none}
 .p8 .gv[data-gv="d"][data-dvm]:not([data-dv]) .gv-cd{opacity:0;transform:translateY(44px)}
 }
 /* @@evento:fine */
+/* @@rimandi:inizio — «DA NON PERDERE» SOTTO «L'EVENTO DELL'ANNO» (18/12/2026)
+   Richiesta: «Nelle prime due proposte delle versioni nuove sotto la sezione wow di cosmoprof e milano beaty week ho
+   bisogno che aggiungi il banner sottile dei link presente in P8-Home-v12-hero-14-ricerca.dc.html. vedi pure tu come
+   piazzarla se mettere il titolo etc, l'importante è che venga bene e armonioso con il resto». Montata prima la striscia
+   «Seguici» con gli enti, l'utente ha mostrato le card: «non intendevo quelli ma questi». Sono i rimandi «Da non
+   perdere» della 14-ricerca (il «bannerino» chiesto dal cliente), con le stesse regole, copiate da
+   strumenti-hero/hero14/settore/settore.css del 17/12 (vanno tenute uguali): la veste la sceglie lo stile contando i
+   <li>, quindi per cambiarla basta aggiungere o togliere un rimando (uno: banner; due: schede; tre: card raccolte in
+   fila; più di tre: fila che scorre con le frecce accanto al titolo).
+   Qui sono un foglio a sé, come nella 14-numeri (classe zf0): bianco fra l'evento, che sfuma nel colore dell'evento, e
+   l'agenda #F4F7FB, quindi i fondi restano alternati. Sale sopra l'evento fermo come ogni foglio e l'agenda gli sale
+   sopra; con la classe del gruppo zl1 prende la colonna dell'agenda, cioè gli stessi bordi della foto dell'evento.
+   È più basso della finestra: dal vivo si ferma in cima e la testata gli copre l'inizio, quindi lì il titolo parte più
+   in basso (sotto la testata con lo stesso respiro che ha sopra le card).
+   Titolo «Da non perdere» come nella 14, in h2 perché qui è una sezione sua. Lo monta
+   strumenti-hero/rimandi-evento/rimandi.py; i rimandi di ogni pagina sono in rimandi-13a.html e rimandi-13b.html. */
+.p8 main>.zf0{z-index:2;background:#fff}
+/* ----- rimandi («Da non perdere»): la veste dipende da quanti sono (:has conta i <li>) -----
+   tre (base): card raccolte in fila, foto a sinistra, tipo, nome, una riga e freccia nel cerchio;
+   più di tre: le stesse card in una fila che scorre, tre alla volta, con le due frecce accanto al titolo;
+   due: due schede più grandi, testo in alto a sinistra, azione in basso, foto grande a destra;
+   uno: un banner a tutta colonna, foto quadrata a sinistra, titolo grande e sottile, azione scritta. */
+.p8 .zm .m-nu-rm{margin-top:clamp(56px,5.8cqi,84px)}
+/* foglio con i soli rimandi (pagine che hanno già i numeri nell'apertura, es. la -numeri): niente stacco sopra, foglio più basso */
+.p8 .zm .m-nu-solo .m-nu-rm{margin-top:0}
+.p8 .zm .m-nu.m-nu-solo.m-sec{padding:clamp(64px,6.4cqi,96px) 0}
+.p8 .zm .m-nu-rmh{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:22px}
+.p8 .zm .m-nu-rmh :is(h2,h3){font-size:27px;font-weight:400;line-height:1.1;letter-spacing:-.025em;color:#203262}
+/* le frecce (come quelle del calendario dell'agenda) ci sono solo se i rimandi sono più di tre */
+.p8 .zm .m-nu-rmn{display:none;flex:none;gap:8px;margin:-4px 0}
+.p8 .zm .m-nu-rm:has(.m-nu-rmr>li:nth-child(4)) .m-nu-rmn{display:flex}
+.p8 .zm .m-nu-rmb{display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:var(--soft);color:#203262;cursor:pointer;transition:background-color .25s,opacity .25s}
+.p8 .zm .m-nu-rmb:hover{background:var(--soft2)}
+.p8 .zm .m-nu-rmb[aria-disabled="true"]{background:var(--soft);opacity:.4;cursor:default}
+.p8 .zm .m-nu-rmr{--rg:clamp(14px,1.4cqi,20px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--rg)}
+
+/* card di base */
+.p8 .zm .m-nu-rc{display:grid;grid-template-columns:clamp(72px,6.1cqi,88px) minmax(0,1fr) auto;gap:16px;align-items:center;height:100%;padding:12px 18px 12px 12px;border-radius:28px;background:#F4F7FB;color:#44527C;text-decoration:none;transition:background-color .4s}
+.p8 .zm .m-nu-rc:hover{background:#EBF1F8}
+/* senza foto: solo testo e freccia */
+.p8 .zm .m-nu-rc:not(:has(.m-nu-rph)){grid-template-columns:minmax(0,1fr) auto;padding:20px 18px 20px 26px}
+/* la foto è sempre un quadrato, in tutte le vesti («il rapporto delle immagini dovrebbe essere sempre uguale, a
+   quadrato», 17/12): la larghezza la dà la colonna, l'altezza segue; se il testo è più alto la foto resta al centro */
+.p8 .zm .m-nu-rph{position:relative;display:block;align-self:center;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#E3EBF5}
+.p8 .zm .m-nu-rph img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;transition:scale 1.2s var(--ease)}
+.p8 .zm .m-nu-rc:hover .m-nu-rph img{scale:1.07}
+.p8 .zm .m-nu-rt{display:flex;flex-direction:column;gap:5px;min-width:0}
+.p8 .zm .m-nu-rk{font-size:12px;font-weight:700;line-height:1.3;letter-spacing:.12em;text-transform:uppercase;color:#1F59A1}
+.p8 .zm .m-nu-rn{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:17px;font-weight:600;line-height:1.26;text-wrap:balance;color:#203262}
+.p8 .zm .m-nu-rd{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;font-weight:400;line-height:1.4;text-wrap:balance;color:#44527C}
+/* un intervallo di date non si spezza al trattino */
+.p8 .zm .m-nu-rd .m-nw{white-space:nowrap}
+/* l'azione: nelle card raccolte solo la freccia nel cerchio, nelle schede e nel banner anche la scritta */
+.p8 .zm .m-nu-rgo{display:flex;align-items:center;gap:12px;flex:none}
+.p8 .zm .m-nu-rgl{display:none;font-size:16px;font-weight:600;line-height:1.3;color:#203262}
+.p8 .zm .m-nu-rgc{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--soft2);color:#203262;transition:background-color .3s,color .3s,translate .45s var(--ease)}
+.p8 .zm .m-nu-rc:hover .m-nu-rgc{background:#203262;color:#fff;translate:4px 0}
+.p8 .zm .m-nu-rc.m-is-out:hover .m-nu-rgc{translate:2px -2px}
+/* finestre strette del computer e tablet in orizzontale: le card raccolte si stringono, così il testo non si tronca */
+@container site (min-width:1001px) and (max-width:1240px){
+.p8 .zm .m-nu-rmr:has(>li:nth-child(3)) .m-nu-rc{grid-template-columns:64px minmax(0,1fr) auto;gap:12px;padding:10px 14px 10px 10px;border-radius:26px}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(3)) .m-nu-rk{letter-spacing:.08em}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(3)) .m-nu-rn{font-size:16px}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(3)) .m-nu-rd{-webkit-line-clamp:3;font-size:13.5px}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(3)) .m-nu-rgc{width:32px;height:32px}
+}
+
+/* ----- più di tre rimandi: la fila scorre in orizzontale. Niente nastro che si muove da solo e niente card che
+   spunta dal bordo: si vedono tre card intere, le frecce spostano la fila di una schermata (_rmInit), col dito o col
+   trackpad la fila si ferma sempre su una card. Il margine interno lascia posto all'anello del fuoco e alla salita
+   dell'ingresso, che il contenitore altrimenti taglierebbe. ----- */
+.p8 .zm .m-nu-rmr:has(>li:nth-child(4)){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 2*var(--rg))/3);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px 8px 36px;margin:-8px -8px -36px;scroll-padding-inline:8px}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(4))::-webkit-scrollbar{display:none}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(4))>li{scroll-snap-align:start}
+
+/* ----- due rimandi: due schede. Il testo parte dove partono le cifre delle lastre (30 px dal bordo), l'azione sta in
+   basso, la foto prende tutta l'altezza a destra ----- */
+@container site (min-width:641px){
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child){grid-template-columns:minmax(0,1fr)}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rc{grid-template-columns:minmax(0,1fr) clamp(140px,19cqi,170px);grid-template-rows:1fr auto;gap:0 clamp(18px,1.8cqi,26px);align-items:stretch;padding:12px;border-radius:30px}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rph{grid-column:2;grid-row:1/span 2;border-radius:20px}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rt{grid-column:1;grid-row:1;align-self:start;gap:8px;margin:14px 0 0 18px}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rn{-webkit-line-clamp:2;font-size:clamp(21px,1.7cqi,24px);font-weight:400;line-height:1.15;letter-spacing:-.02em}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rd{font-size:15.5px;line-height:1.45}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rgo{grid-column:1;grid-row:2;align-self:end;justify-self:start;margin:16px 0 12px 18px}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rgl{display:block;font-size:15.5px}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rgc{width:38px;height:38px}
+/* senza foto: il testo resta in alto a sinistra (accanto a una scheda con la foto le due righe del tipo restano
+   allineate), l'azione va nell'angolo in basso a destra */
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rc:not(:has(.m-nu-rph)){grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rc:not(:has(.m-nu-rph)) .m-nu-rt{margin:14px 0 14px 18px}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rc:not(:has(.m-nu-rph)) .m-nu-rgo{grid-column:2;grid-row:1;align-self:end;margin:0 14px 12px 0}
+}
+@container site (min-width:1001px){
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(2):last-child) .m-nu-rc:has(.m-nu-rph){grid-template-columns:minmax(0,1fr) clamp(140px,11.2cqi,162px)}
+}
+
+/* ----- un rimando solo: il banner. Una lastra larga quanto le quattro dei numeri: foto quadrata a sinistra, come
+   nelle card («perché non lasciarlo a sinistra?», 17/12; la prima versione aveva una foto larga a destra e non ha
+   convinto), titolo grande e sottile come i titoli della pagina, azione scritta a destra. Senza foto: testo a sinistra,
+   che parte dove partono le cifre delle lastre, e azione a destra ----- */
+@container site (min-width:641px){
+.p8 .zm .m-nu-rmr:has(>li:only-child){grid-template-columns:minmax(0,1fr)}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rc{grid-template-columns:clamp(150px,13.9cqi,200px) minmax(0,1fr) auto;gap:clamp(22px,2.5cqi,36px);padding:12px 30px 12px 12px;border-radius:30px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rc:not(:has(.m-nu-rph)){grid-template-columns:minmax(0,1fr) auto;padding:30px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rph{border-radius:20px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rt{gap:10px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rn{-webkit-line-clamp:2;max-width:17em;font-size:clamp(28px,2.5cqi,36px);font-weight:300;line-height:1.08;letter-spacing:-.03em}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rd{max-width:34em;font-size:17px;line-height:1.5}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rgl{display:block}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rgc{width:40px;height:40px}
+}
+
+/* ----- tablet e telefono ----- */
+@container site (max-width:1000px){
+.p8 .zm .m-nu-rmr{grid-template-columns:minmax(0,1fr)}
+/* la fila che scorre: due card alla volta */
+.p8 .zm .m-nu-rmr:has(>li:nth-child(4)){grid-template-columns:none;grid-auto-columns:calc((100% - var(--rg))/2)}
+}
+@container site (max-width:640px){
+.p8 .zm .m-nu-rmh{margin-bottom:18px}
+.p8 .zm .m-nu-rmh :is(h2,h3){font-size:24px}
+/* sul telefono due e tre rimandi sono un elenco di card raccolte; più di tre, una card alla volta */
+.p8 .zm .m-nu-rmr{--rg:12px}
+.p8 .zm .m-nu-rmr:has(>li:nth-child(4)){grid-auto-columns:100%}
+.p8 .zm .m-nu-rc{grid-template-columns:72px minmax(0,1fr) auto;gap:14px;padding:10px 14px 10px 10px;border-radius:24px}
+.p8 .zm .m-nu-rc:not(:has(.m-nu-rph)){padding:16px 14px 16px 20px}
+.p8 .zm .m-nu-rph{border-radius:14px}
+.p8 .zm .m-nu-rn{font-size:16px}
+.p8 .zm .m-nu-rd{-webkit-line-clamp:3;font-size:13.5px}
+.p8 .zm .m-nu-rgc{width:34px;height:34px}
+/* un rimando solo: foto quadrata a sinistra, a destra il testo e sotto l'azione scritta */
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rc{grid-template-columns:104px minmax(0,1fr);gap:0 14px;align-items:start;padding:10px 14px 12px 10px;border-radius:26px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rc:not(:has(.m-nu-rph)){grid-template-columns:minmax(0,1fr);padding:18px 20px 18px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rph{grid-row:1/span 2;align-self:start;border-radius:16px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rt{gap:6px;margin-top:4px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rn{font-size:22px;font-weight:300;line-height:1.12;letter-spacing:-.025em}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rd{font-size:14.5px;line-height:1.4}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rc:has(.m-nu-rph) .m-nu-rgo{grid-column:2}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rgo{justify-self:start;margin-top:12px}
+.p8 .zm .m-nu-rmr:has(>li:only-child) .m-nu-rgl{display:block;font-size:15px}
+}
+/* dal vivo il foglio si ferma in cima, sotto la testata (78 px): il titolo parte sotto di lei */
+.p8[data-cov] .zm .m-nu.m-nu-solo.m-sec{padding-top:max(clamp(64px,6.4cqi,96px),112px)}
+/* @@rimandi:fine */
 </style>
 </helmet>
 <div class="p8 p8n p8t hx hx-1 hx-13 hx-13a hx-kc hx-f1 hx-l2 hx-tm hx-tp hx-in hx-i2 hx-xl hx-fq hx-tg hx-d">
@@ -3638,6 +3784,24 @@ html .zm .m-btn-white{box-shadow:none}
 </div>
 </section>
 <!-- @@evento:fine -->
+<!-- @@rimandi:inizio · i rimandi «Da non perdere» della 14-ricerca, un foglio a sé subito sotto «L'evento dell'anno»: pagina con Milano Beauty Week, i tre rimandi della 14-ricerca (Cosmoprof, ABC Cosmetici, Progetto Education) (rimandi.py, 18/12/2026). La veste la sceglie lo stile contando i <li>: per aggiungere un rimando si copia un <li> (con un ritardo di 80 ms in più) e si rilancia rimandi.py. -->
+<div class="zsht zl1 zf0" data-sht="l">
+<div class="zw zm">
+<section class="m-nu m-nu-solo m-sec" id="rimandi" data-bg="p" data-rv="nu" aria-labelledby="p8-nu-rmt">
+<div class="m-wrap">
+<div class="m-nu-rm" data-rv="rm">
+<div class="m-nu-rmh m-rv-u"><h2 id="p8-nu-rmt">Da non perdere</h2><div class="m-nu-rmn"><button class="m-nu-rmb" type="button" data-rm="-1" aria-controls="p8-nu-rm"><svg class="m-ic m-ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg><span class="m-sr">Rimandi precedenti</span></button><button class="m-nu-rmb" type="button" data-rm="1" aria-controls="p8-nu-rm"><svg class="m-ic m-ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg><span class="m-sr">Rimandi successivi</span></button></div></div>
+<ul class="m-nu-rmr" id="p8-nu-rm">
+<li class="m-rv-u" style="--d:80ms"><a class="m-nu-rc m-is-out" href="https://www.cosmoprof.com/"><span class="m-nu-rph"><img src="./assets/p11-sipario-pb-1.webp" alt="" width="1040" height="1300" loading="lazy" decoding="async" style="object-position:50% 16%"></span><span class="m-nu-rt"><span class="m-nu-rk">Fiera</span><span class="m-nu-rn">Cosmoprof Worldwide Bologna<span class="m-sr"> (sito esterno)</span></span><span class="m-nu-rd">Bologna, <span class="m-nw">18–21 marzo 2027</span></span></span><span class="m-nu-rgo" aria-hidden="true"><span class="m-nu-rgl">Vai al sito</span><span class="m-nu-rgc"><svg class="m-ic m-ic-s" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></span></a></li>
+<li class="m-rv-u" style="--d:160ms"><a class="m-nu-rc" href="https://www.cosmeticaitalia.it/abc-cosmetici/Conoscere-i-cosmetici/cose-un-cosmetico/"><span class="m-nu-rph"><img src="./assets/p17-ev-3.webp" alt="" width="700" height="840" loading="lazy" decoding="async" style="object-position:50% 30%"></span><span class="m-nu-rt"><span class="m-nu-rk">Per i consumatori</span><span class="m-nu-rn">ABC Cosmetici</span><span class="m-nu-rd">Conoscere i cosmetici, spiegati a chi li usa</span></span><span class="m-nu-rgo" aria-hidden="true"><span class="m-nu-rgl">Scopri</span><span class="m-nu-rgc"><svg class="m-ic m-ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span></a></li>
+<li class="m-rv-u" style="--d:240ms"><a class="m-nu-rc" href="https://www.cosmeticaitalia.it/education/progetto/"><span class="m-nu-rph"><img src="./assets/p11-sipario-pb-2.webp" alt="" width="1040" height="1300" loading="lazy" decoding="async" style="object-position:50% 28%"></span><span class="m-nu-rt"><span class="m-nu-rk">Università</span><span class="m-nu-rn">Progetto Education</span><span class="m-nu-rd">Incontri e docenze fra imprese e università</span></span><span class="m-nu-rgo" aria-hidden="true"><span class="m-nu-rgl">Scopri</span><span class="m-nu-rgc"><svg class="m-ic m-ic-s" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span></a></li>
+</ul>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- @@rimandi:fine -->
 <!-- @@sezioni:inizio · un foglio per sezione: agenda della P15, servizi della Sipario bianca, In evidenza e Associarsi della P8 v1.2; footer della P15: sezioni.py, 16/12/2026 -->
 <div class="zsht zl1 zf1" data-sht="l">
 <div class="zw zm">
@@ -3804,7 +3968,7 @@ html .zm .m-btn-white{box-shadow:none}
 <!-- @@sezioni:fine -->
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6509}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6857}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -4863,6 +5027,49 @@ class Component extends DCLogic {
     return { o: 0, d: p.nocd ? 0 : live || tm ? cl((ein - .12) * 2.2) : 1 };
   }
   // @@evento:metodi-fine
+  // @@rimandi:metodi-inizio — rimandi «Da non perdere» sotto «L'evento dell'anno» (18/12/2026); stile nel blocco
+  // @@rimandi. La veste la decide lo stile contando i <li>; qui ci sono solo le due frecce, che lo stile mostra quando i
+  // rimandi sono più di tre e la fila scorre: è _rmInit della 14-ricerca (strumenti-hero/hero14/settore/settore.js).
+  // Ogni clic sposta la fila di una schermata di card; agli estremi la freccia si spegne con aria-disabled e non con
+  // disabled, così chi usa la tastiera non perde il fuoco. Con «riduci movimento» lo spostamento è secco.
+  _rmeInit() {
+    const root = this._zRoot;
+    if (!root || typeof window === 'undefined') return;
+    const offs = [];
+    root.querySelectorAll('.zf0 .m-nu-rm').forEach((box) => {
+      const list = box.querySelector('.m-nu-rmr');
+      const btn = Array.from(box.querySelectorAll('.m-nu-rmb'));
+      if (!list || btn.length !== 2) return;
+      let raf = 0;
+      const upd = () => {
+        raf = 0;
+        const max = list.scrollWidth - list.clientWidth, x = list.scrollLeft;
+        btn[0].setAttribute('aria-disabled', x <= 2 ? 'true' : 'false');
+        btn[1].setAttribute('aria-disabled', x >= max - 2 ? 'true' : 'false');
+      };
+      const ask = () => { if (!raf) raf = requestAnimationFrame(upd); };
+      const go = (e) => {
+        const b = e.currentTarget;
+        if (b.getAttribute('aria-disabled') === 'true') return;
+        const cs = getComputedStyle(list);
+        const w = list.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0) + (parseFloat(cs.columnGap) || 0);
+        const calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        list.scrollBy({ left: (+b.getAttribute('data-rm') || 1) * w, behavior: calm ? 'auto' : 'smooth' });
+      };
+      btn.forEach((b) => b.addEventListener('click', go));
+      list.addEventListener('scroll', ask, { passive: true });
+      const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(ask) : null;
+      if (ro) ro.observe(list);
+      upd();
+      offs.push(() => { cancelAnimationFrame(raf); btn.forEach((b) => b.removeEventListener('click', go)); list.removeEventListener('scroll', ask); if (ro) ro.disconnect(); });
+    });
+    this._rmeOff = offs;
+  }
+  _rmeStop() {
+    (this._rmeOff || []).forEach((f) => f());
+    this._rmeOff = null;
+  }
+  // @@rimandi:metodi-fine
   componentDidMount() {
     setTimeout(() => {
       const _h = this.heroEl;
@@ -4904,6 +5111,7 @@ class Component extends DCLogic {
       this._fit();
       window.addEventListener('resize', this._fit);
       this._zInit(); this._sc(); // @@sezioni
+      this._rmeInit(); // @@rimandi
       this._gvInit(); // @@evento
       const _root = this.heroEl && this.heroEl.closest ? this.heroEl.closest('.p8') : null;
       if (_root && typeof IntersectionObserver !== 'undefined') {
@@ -4975,6 +5183,7 @@ class Component extends DCLogic {
   }
   componentWillUnmount() {
     if (this._zStop) this._zStop(); // @@sezioni
+    if (this._rmeStop) this._rmeStop(); // @@rimandi
     if (this._gvStop) this._gvStop(); // @@evento
     if (this._hvStop) this._hvStop();
     if (this._sc) window.removeEventListener('scroll', this._sc);
